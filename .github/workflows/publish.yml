@@ -40,7 +40,7 @@ jobs:
           ASSET_URL=$(curl -fsSL \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/KillgoreAlpha/BotsandAcesDeckbuilder/releases/tags/card-images-v1" \
+            "https://api.github.com/repos/KillgoreAlpha/Bots-AcesDeckbuilder/releases/tags/card-images-v1" \
             | jq -r '.assets[] | select(.name == "card-images.tar.gz") | .url')
           curl -fsSL \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
