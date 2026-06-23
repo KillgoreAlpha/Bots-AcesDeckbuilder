@@ -1,0 +1,67 @@
+# Dependencies (reinstalled during build)
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Next.js build output
+.next
+out
+build
+
+# Testing
+coverage
+__tests__
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+jest.config.*
+
+# Environment files (passed at runtime, never baked in)
+.env
+.env.*
+
+# Misc
+.DS_Store
+*.pem
+Thumbs.db
+*.tsbuildinfo
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker (not needed inside the image)
+.dockerignore
+docker-compose.yml
+docker-compose.production.yml
+
+# Documentation
+README.md
+CLAUDE.md
+AGENTS.md
+LICENSE
+docs/
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Cloud platform configs
+k8s
+railway.json
+render.yaml
+fly.toml
+
+# Vercel
+.vercel

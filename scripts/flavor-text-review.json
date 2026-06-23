@@ -1,0 +1,66 @@
+{
+  "pureFlavor": {
+    "weapons": {
+      "A006": {
+        "extractedText": "Prepare to fire cannon",
+        "suggestedValue": null,
+        "reason": "Flavor text — no game mechanics"
+      },
+      "A007": {
+        "extractedText": "I always carry backup",
+        "suggestedValue": null,
+        "reason": "Flavor text — no game mechanics"
+      },
+      "A031": {
+        "extractedText": "On a Bot even a 60mm shell can be fired with no recoil",
+        "suggestedValue": null,
+        "reason": "Flavor text — missed by detector (contains 'Bot')"
+      },
+      "A037": {
+        "extractedText": "The Long Range means you can hit them before they hit you",
+        "suggestedValue": null,
+        "reason": "Flavor text — missed by detector (contains 'Range')"
+      },
+      "A038": {
+        "extractedText": "You can't beat the Gatling Gun's rate of fire",
+        "suggestedValue": null,
+        "reason": "Flavor text — no game mechanics"
+      },
+      "B015": {
+        "extractedText": "My barrage will shatter your defenses",
+        "suggestedValue": null,
+        "reason": "Flavor text — no game mechanics"
+      }
+    }
+  },
+  "mixed": {
+    "subSystems": {
+      "A140": {
+        "extractedText": "(Increase this Bot's Initiative by 20.)\n\nAll joints have had our new coating applied and should feel a lot more responsive",
+        "suggestedRulesText": "(Increase this Bot's Initiative by 20.)",
+        "flavorText": "All joints have had our new coating applied and should feel a lot more responsive",
+        "reason": "Rules text followed by flavor paragraph"
+      },
+      "A148": {
+        "extractedText": "[Increase this Bot's Initiative by 30.]\n\nEssentially the Bot now has its own nervous system linked to your mind",
+        "suggestedRulesText": "[Increase this Bot's Initiative by 30.]",
+        "flavorText": "Essentially the Bot now has its own nervous system linked to your mind",
+        "reason": "Rules text followed by flavor paragraph — missed by detector (contains 'Bot')"
+      },
+      "B143": {
+        "extractedText": "[This Bot's Armor is 1.]\nJust don't let it rust",
+        "suggestedRulesText": "[This Bot's Armor is 1.]",
+        "flavorText": "Just don't let it rust",
+        "reason": "Rules text followed by trailing flavor line"
+      }
+    }
+  },
+  "falsePositive": {
+    "subSystems": {
+      "A169": {
+        "extractedText": "You may use Bits and Funnels as if you had a Psyco Interface.",
+        "note": "Flagged as flavor by detector but is rules text — Bits, Funnels, and Psyco Interface are game terms. Keep as-is."
+      }
+    }
+  }
+}

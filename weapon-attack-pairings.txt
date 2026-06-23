@@ -1,0 +1,265 @@
+=== ALPHA SET ===
+
+A001  Beam Sword                         ->  A056 Beam Riposte
+A002  Scatter Beam Grenade               ->  A057 Daisy Cutter
+A003  Beam Dagger                        ->  A058 Pin Point Strike
+A004  Beam Whip                          ->  A059 Energy Snare
+A005  Beam Rifle                         ->  A060 Charge Shot
+A006  Beam Cannon                        ->  A061 Overcharge
+A007  Beam Shooter                       ->  A062 Quick Draw
+A008  Beam Sniper                        ->  A063 Dead Eye Shot
+A009  Hyperion Beam Cannon               ->  A069 Hyper Blast
+A010  Beam Funnel                        ->  A064 Laser Swarm
+A011  Mega Beam Cannon                   ->  A065 Clear Shot
+A012  Wired Beam Shooter                 ->  A066 Shield Shredder
+A013  Beam Blade Funnel                  ->  A067 Formation Attack
+A014  Wired Beam Claw                    ->  A068 Claw Mark
+A015  60mm Missile Launcher              ->  A070 Area of Denial
+A016  Long Range Missile Pod             ->  A071 Last Resort
+A017  Electro Cannon                     ->  A072 Electrical Discharge
+A018  Flamethrower                       ->  A074 Overheat
+A019  Wired Flamethrower                 ->  A073 Ignition
+A020  Thermal Grenade                    ->  A075 Controlled Demolition
+A021  Heat Cleaver                       ->  A076 Beam Splitter
+A022  Heat Dagger                        ->  A077 Hidden Dagger
+A023  Viper Whip                         ->  A078 Short Circuit
+A024  Super Bazooka                      ->  A079 Hot Shot
+A025  Missile Pod                        ->  A080 Missile Volley
+A026  40mm Missile Launcher              ->  A081 Missile Fusilade
+A027  Coil Bit                           ->  A082 Trinity Cannon
+A028  Wired Viper                        ->  A083 Electric Web
+A029  Frag Grenade                       ->  A084 Grenade Stick
+A030  Tactical Dagger                    ->  A085 Dagger Parry
+A031  60mm Vulcan                        ->  A086 Vulcan Barrage
+A032  240mm Cannon                       ->  A087 Bombardment
+A033  Ball & Chain                       ->  A088 Crushing Hammer Throw
+A034  Mega Bow                           ->  A089 Overdrawn Shot
+A035  Grenade Laucher                    ->  A090 Ammo Swap
+A036  75mm Machine Gun                   ->  A091 Run & Gun
+A037  120mm LR Cannon                    ->  A092 Arch Shot
+A038  35mm Gatling Gun                   ->  A093 Rapid Fire
+A039  Gatling Bit                        ->  A094 Flabking Fire
+A040  Razor Funnel                       ->  A095 Modular Strike
+A041  Wired Iron Fist                    ->  A096 Tethered Retrieval
+A042  Wired Sub-Machine Gun              ->  A097 All Out Assault
+A043  Forearm Shield                     ->  A098 Shield Throw
+A044  Tower Shield                       ->  A099 Shield Bash
+A045  Shield Bit                         ->  A100 Energy Barrier
+A046  Explosive Rocket                   ->  (no signature attack)
+A047  Beam Slug                          ->  (no signature attack)
+A048  Grapeshot                          ->  (no signature attack)
+A049  Heat Seeker                        ->  (no signature attack)
+A050  Armor Piercer                      ->  (no signature attack)
+A051  Fragmentation Round                ->  (no signature attack)
+A052  Thermal Round                      ->  (no signature attack)
+A053  Scatter Beam Round                 ->  (no signature attack)
+A054  Flash Round                        ->  (no signature attack)
+A055  Smoke Round                        ->  (no signature attack)
+
+=== BETA SET ===
+
+B001  Gleaming Ryusei                    ->  B056 Inseki no Ame
+B002  Beam Scythe                        ->  B057 Gleaming Barrier
+B003  Laser Lance                        ->  B058 Hyper Joust
+B004  Plasma Shredder                    ->  B059 Plasma Cut
+B005  Beam Spear                         ->  B060 Phalanx
+B006  Scatter-Beam Gun                   ->  B061 Glint Burst
+B007  Moon Bow                           ->  B062 Moon Phase Shift
+B008  Photon Torpedo                     ->  B063 Critical Heat
+B009  High Output Beam Rifle             ->  B064 Scoped Shot
+B010  Laser Repeater                     ->  B065 Sustained Fire
+B011  Beam Array                         ->  B066 Particle Storm
+B012  Laser Bit                          ->  B067 Laser Meltdown
+B013  Mirror Funnel                      ->  B068 Reflective Focus
+B014  Beam Claw Bit                      ->  B069 Pack Attack
+B015  Viper Ikazuchi                     ->  B070 Iaijutsu
+B016  Viper Sickles                      ->  B071 Electrical Short
+B017  Great Heat Cleaver                 ->  B072 Best Defense
+B018  Cryo Spikes                        ->  B073 Insult to Injury
+B019  Heat Halberd                       ->  B074 Breakthrough
+B020  Flame Shot                         ->  B075 Volcanic Eruption
+B021  Stinger Rocket Launcher            ->  B076 Collateral Damage
+B022  Coil Cannon                        ->  B077 Tesla Disruption
+B023  Freeze Ray                         ->  B078 Permafrost
+B024  Solar Cannon                       ->  B079 Sunburn
+B025  Cryo Rifle                         ->  B080 Hydraulic Freeze
+B026  Napalm Launcher                    ->  B081 Backdraft
+B027  Detonator Funnel                   ->  B082 Premature Detonation
+B028  Dragon Funnel                      ->  B083 Draco Constellation
+B029  Shino Tsume                        ->  B084 Surasshu no Toppu
+B030  Steel Boomerang                    ->  B085 Rear-Frame Collision
+B031  Rocket Hammer                      ->  B086 Hammer Spin
+B032  Serrated Talons                    ->  B087 Fury of Blows
+B033  OO-Naginata                        ->  B088 Taijutsu
+B034  Six Iron                           ->  B089 Standoff
+B035  Rail Gun                           ->  B090 High Speed Nail
+B036  LR Multi-Type Cannon               ->  B091 Double Shot
+B037  Battle Rifle                       ->  B092 Dead Center
+B038  High Tension Crossbow              ->  B093 Point Blank
+B039  Fang Funnel                        ->  B094 Tooth and Nail
+B040  Mega Drill                         ->  B095 Pierce the Heavens
+B041  Drill Bit                          ->  B096 Hollow Out
+B042  Pile Driver                        ->  B097 Finishing Move
+B043  Spike Shield                       ->  B098 Shield Rush
+B044  Solid Shell                        ->  (no signature attack)
+B045  Incindiary Shell                   ->  (no signature attack)
+B046  Photon Shell                       ->  (no signature attack)
+B047  Cluster Shell                      ->  (no signature attack)
+B048  Chain Shell                        ->  (no signature attack)
+B049  Light Arrow                        ->  (no signature attack)
+B050  Heavy Arrow                        ->  (no signature attack)
+B051  Fire Arrow                         ->  (no signature attack)
+B052  Split Arrow                        ->  (no signature attack)
+B053  Charged Arrow                      ->  (no signature attack)
+B054  Surveillance Bit                   ->  B099 All Seeing Eye
+B055  Atomic Warhead                     ->  B100 Fallout
+
+=== CHARLIE SET ===
+
+C001  Beam Staff                         ->  C056 Beam Sweep
+C002  Laser Claymore                     ->  C057 Final Cutter
+C003  Beam Star                          ->  C058 Shooting Star
+C004  Long Barrel Beam Pistol            ->  C059 Head Shot
+C005  Heavy Beam Rifle                   ->  C060 Volley Overload
+C006  Beam Vulcan                        ->  C061 Light'em Up
+C007  MAT Assault Rifle                  ->  C062 Mag Dump
+C008  Strahl Pistol                      ->  C063 Shoot First
+C009  Partical Shotgun                   ->  C064 Double Barrel
+C010  Plasma Grenade                     ->  C065 Plasma Geyser
+C011  Hexa Beam Rifle                    ->  C066 Full Charge
+C012  Beam Flak Cannon                   ->  C067 Flak Torrent
+C013  Anti-Ship Rifle                    ->  C068 Pierce the Veil
+C014  Beam Silencer                      ->  C069 Aim Adjusment
+C015  Gyro Pistol                        ->  C070 Curve the Bullet
+C016  Radiation Cannon                   ->  C071 Irradiate
+C017  Flame Sword                        ->  C072 Burn Through
+C018  Viper Dao                          ->  C073 Hydra Strike
+C019  Cryo Dagger                        ->  C074 Cold Steel Chain
+C020  Flame Chainsaw                     ->  C075 Excaliburn
+C021  Cryo Jet                           ->  C076 Blast Chill
+C022  Cryo Grenade                       ->  C077 Snowball
+C023  Frost Carbine                      ->  C078 Cold Start
+C024  Particle Agitation Cannon          ->  C079 Electron Scrambler
+C025  Granada Rocket Launcher            ->  C080 No Man's Land
+C026  Viper Disuptor Launcher            ->  C081 Voltage Spike
+C027  Viper Pile Rifle                   ->  C082 Lightning Rod
+C028  E.M.P. Grenade                     ->  C083 Haywire
+C029  Particle Agitation Rifle           ->  C084 System Fryer
+C030  Anti-Tank Rifle                    ->  C085 Pinning Barrage
+C031  Rail Cannon                        ->  C086 Sundering Shot
+C032  Express Repeater                   ->  C087 Siege Tactics
+C033  Spike Launcher                     ->  C088 Shard Trap
+C034  Grav Grenade                       ->  C089 Collapsing Singularity
+C035  Anti-Armor Pistol                  ->  C090 Cracking Shot
+C036  Junk Cannon                        ->  C091 Junk Pile
+C037  Rocket Propelled Cover             ->  C092 Instant Cover
+C038  Smart Gun                          ->  C093 Tracking Bullet
+C039  Hyper Ballista                     ->  C094 Explosive Shot
+C040  Gravity Gun                        ->  C095 Gravity Crush
+C041  Demolition Charge                  ->  C096 Structural Collapse
+C042  Steel Crusher                      ->  C097 Crushing Grip
+C043  Beam Shield                        ->  C098 Shield Edge
+C044  Shot Cartridge                     ->  (no signature attack)
+C045  Dragon's Breath                    ->  (no signature attack)
+C046  Particle Cartridge                 ->  (no signature attack)
+C047  Magnum Cartridge                   ->  (no signature attack)
+C048  Net Cartridge                      ->  (no signature attack)
+C049  Laser Magazine                     ->  (no signature attack)
+C050  Ballistic Magazine                 ->  (no signature attack)
+C051  Tracer Magazine                    ->  (no signature attack)
+C052  Tungsten Magazine                  ->  (no signature attack)
+C053  Viper Rod Magazine                 ->  (no signature attack)
+C054  Varia Shotgun                      ->  C099 Shot Grouping
+C055  Orbital Laser Targeter             ->  C100 Laser Redirect
+
+=== NO WEAPON ASSOCIATION ===
+
+A101  Universal Attack
+A102  Beam Attack
+A103  Beam Shot
+A104  Beam Strike
+A105  Short Range Beam Shot
+A106  Mid Range Beam Shot
+A107  Long Range Beam Shot
+A108  Heat Attack
+A109  Heat Shot
+A110  Heat Strike
+A111  Short Range Heat Shot
+A112  Mid Range Heat Shot
+A113  Long Range Heat Shot
+A114  Solid Attack
+A115  Solid Shot
+A116  Solid Strike
+A117  Short Range Solid Shot
+A118  Mid Range Solid Shot
+A119  Long Range Solid Shot
+A120  Standard Shot
+A121  Standard Strike
+A122  Short Range Shot
+A123  Mid Range Shot
+A124  Long Range Shot
+A125  Glaring Grasp
+A126  Blazing Kick
+A127  Slash Hurricane
+A128  Close Attack
+A129  Energy Ball
+A130  Burning Blast
+A131  Goal Shot Kick
+A132  Dive Kick
+A133  Dragon Punch
+A134  Energy Wave
+A135  Shocking Fist
+A136  Overhead Smash
+A137  Takedown
+A138  Afterimage
+A139  Energy Crush
+B204  Pounce
+B207  Target Shot
+B208  Far Shot
+B209  Sensor Disruption
+B210  Beam Onslaught
+B211  Heat Onslaught
+B212  Solid Onslaught
+B213  Discombobulate
+B214  Burn Up
+B215  Energy Blast
+B216  Dash Attack
+B217  Follow Through
+B218  Thruster Burn
+B219  Flash
+B220  Disruptor Blast
+C160  Rushdown
+C161  Mirage
+C162  Mirror Breaker
+C163  Repelling Ward
+C164  Tempered Attack
+C165  Shining Attack
+C166  Radiant Attack
+C167  Psionic Blast
+C168  Astral Push
+C169  Novashock
+C170  Blinding Sacrifice
+C171  Burning Sacrifice
+C172  Shredding Sacrifice
+C173  Laser Line
+C220  Sensor Glitch
+C221  Costly Block
+C222  Called Block
+C223  Counter Reflect
+C224  Partial Block
+C225  Restored Faith
+C226  Attack and Defend
+C227  Bait and Switch
+C228  Renewed Vigor
+C229  Weapon Malfunction
+C230  Grave Outcome
+C231  Counter Activation
+C232  Counter Change
+C233  Alt-Switch Beam
+C234  Alt-Switch Heat
+C235  Alt-Switch Solid
+C236  Switch Up
+C237  Armor Up
+C238  Weapon Boost
+C239  Attack Boost
+C251  Shockwave

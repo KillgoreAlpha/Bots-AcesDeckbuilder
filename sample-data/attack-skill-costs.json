@@ -1,0 +1,87 @@
+{
+  "attacks": [
+    {
+      "cardNumber": "AT001",
+      "cardName": "Standard Beam Attack",
+      "cost": 0,
+      "attackType": "Standard",
+      "description": "Basic ranged attack with no build point cost"
+    },
+    {
+      "cardNumber": "AT002", 
+      "cardName": "Beam Rifle Special Attack",
+      "cost": 0,
+      "attackType": "Special",
+      "rank": "A",
+      "description": "Special attack granted by Beam Rifle weapon, uses Skill Ranks only"
+    },
+    {
+      "cardNumber": "AT003",
+      "cardName": "Overdrive Beam Cannon",
+      "cost": 25,
+      "attackType": "Ace Special",
+      "rank": "S",
+      "description": "Standalone special attack with build point cost"
+    },
+    {
+      "cardNumber": "AT004",
+      "cardName": "Psyco Funnel Barrage", 
+      "cost": 40,
+      "attackType": "Ace Special",
+      "rank": "S",
+      "description": "High-cost psychic attack"
+    },
+    {
+      "cardNumber": "AT005",
+      "cardName": "Universal Attack",
+      "cost": 0,
+      "attackType": "Standard",
+      "description": "Generic attack card, no cost"
+    }
+  ],
+  "skills": [
+    {
+      "cardNumber": "SK001",
+      "cardName": "Evasive Maneuver",
+      "cost": 0,
+      "rank": "S",
+      "description": "High-rank defensive skill, uses Skill Ranks only"
+    },
+    {
+      "cardNumber": "SK002",
+      "cardName": "Quick Reload",
+      "cost": 0,
+      "rank": "A", 
+      "description": "Standard skill, uses Skill Ranks only"
+    },
+    {
+      "cardNumber": "SK003",
+      "cardName": "Ace Pilot Training",
+      "cost": 20,
+      "rank": "S",
+      "description": "Premium skill with build point cost + Skill Rank requirement"
+    },
+    {
+      "cardNumber": "SK004",
+      "cardName": "Psyco Interface Sync",
+      "cost": 15,
+      "rank": "A",
+      "description": "Specialized skill requiring build points and Skill Ranks"
+    },
+    {
+      "cardNumber": "SK005",
+      "cardName": "Basic Tactics",
+      "cost": 0,
+      "rank": "D",
+      "description": "Low-level skill, no build point cost"
+    }
+  ],
+  "cost_guidelines": {
+    "standard_attacks": "Always 0 BP - unlimited copies allowed",
+    "weapon_special_attacks": "Always 0 BP - granted by weapons, use Skill Ranks only",
+    "ace_special_attacks": "May have BP cost - standalone attacks with powerful effects",
+    "basic_skills": "Usually 0 BP - use Skill Ranks only",
+    "premium_skills": "May have BP cost - special abilities beyond normal skill system",
+    "psyco_abilities": "Often have BP cost - represent advanced psychic abilities"
+  }
+}

@@ -1,0 +1,497 @@
+datasource db {
+    provider     = "mysql"
+    url          = env("DATABASE_URL")
+    relationMode = "prisma"
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+// ============================================
+// AUTHENTICATION MODELS (OpenDeck.io compatible)
+// ============================================
+
+model Session {
+    id           String   @id @default(cuid())
+    sessionToken String   @unique
+    expires      DateTime
+    user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId       String?
+}
+
+model Account {
+    id                       String   @id @default(cuid())
+    createdAt                DateTime @default(now())
+    updatedAt                DateTime @updatedAt
+    userId                   String
+    type                     String
+    provider                 String
+    providerAccountId        String
+    refresh_token            String?  @db.VarChar(500)
+    access_token             String?  @db.VarChar(500)
+    refresh_token_expires_in Int?
+    expires_at               Int?
+    token_type               String?
+    scope                    String?
+    id_token                 String?  @db.Text
+    session_state            String?
+    oauth_token_secret       String?
+    oauth_token              String?
+    user                     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    @@unique([provider, providerAccountId])
+}
+
+model VerificationToken {
+    identifier String
+    token      String   @unique
+    expires    DateTime
+    
+    @@unique([identifier, token])
+}
+
+// ============================================
+// USER MODEL (Enhanced)
+// ============================================
+
+model User {
+    id            String      @id @default(cuid())
+    name          String      @unique
+    email         String?     @unique
+    createdAt     DateTime    @default(now())
+    updatedAt     DateTime    @updatedAt
+    password      String?
+    image         String?
+    emailVerified DateTime?
+    isAdmin       Boolean     @default(false)
+    isBanned      Boolean     @default(false)
+    lastLogin     DateTime?
+
+    // Relations
+    accounts      Account[]
+    sessions      Session[]
+    decks         Deck[]
+    deckLikes     DeckLike[]
+    deckComments  DeckComment[]
+    collections   UserCollection[]
+    adminLogs     AdminLog[]
+}
+
+// ============================================
+// CARD TYPE MODELS
+// ============================================
+
+model Weapon {
+    id                Int         @id @default(autoincrement())
+    cardNumber        String      @unique
+    cardName          String
+    buildPoint        Int?
+    attribute         String?
+    type              String?
+    minRange          String?
+    maxRange          String?
+    additionalType    String?
+    baseWeapon        String?
+    class1            String?
+    class2            String?
+    class3            String?
+    additionalClass   String?
+    modifier          String?
+    damage            Int?
+    durability        Int?
+    durabilityDamage  Int?
+    effectKeyword     String?     @db.Text
+    imagePath         String?
+    defaultQty        Int?
+    createdAt         DateTime    @default(now())
+    updatedAt         DateTime    @updatedAt
+
+    deckCards         DeckCard[]
+    collections       UserCollection[]
+
+    @@index([cardNumber])
+    @@index([attribute])
+    @@index([class1])
+}
+
+model Attack {
+    id                Int         @id @default(autoincrement())
+    cardNumber        String      @unique
+    cardName          String
+    cost              Int?        // Build point cost
+    baseWeapon        String?
+    attribute         String?
+    type1             String?
+    type2             String?
+    minRange          String?
+    maxRange          String?
+    primaryDamage     Int?
+    secondaryDamage   Int?
+    modifier          String?
+    attackType        String?
+    durabilityDamage  Int?
+    timing            String?
+    rank              String?
+    effect            String?     @db.Text
+    imagePath         String?
+    createdAt         DateTime    @default(now())
+    updatedAt         DateTime    @updatedAt
+
+    deckCards         DeckCard[]
+    collections       UserCollection[]
+
+    @@index([cardNumber])
+    @@index([baseWeapon])
+    @@index([timing])
+    @@index([rank])
+}
+
+model SubSystem {
+    id           Int         @id @default(autoincrement())
+    cardNumber   String      @unique
+    cardName     String
+    cost         Int?
+    type         String?
+    modifier     String?
+    durability   Int?
+    requirement  String?     @db.Text
+    uptime       String?
+    effect       String?     @db.Text
+    imagePath    String?
+    grantAmmo    String?
+    grantAmmoQty Int?
+    createdAt    DateTime    @default(now())
+    updatedAt    DateTime    @updatedAt
+
+    deckCards    DeckCard[]
+    collections  UserCollection[]
+
+    @@index([cardNumber])
+    @@index([type])
+}
+
+model Skill {
+    id           Int         @id @default(autoincrement())
+    cardNumber   String      @unique
+    cardName     String
+    cost         Int?        // Build point cost
+    rank         String?
+    type         String?
+    timing       String?
+    effect       String?     @db.Text
+    imagePath    String?
+    createdAt    DateTime    @default(now())
+    updatedAt    DateTime    @updatedAt
+
+    deckCards    DeckCard[]
+    collections  UserCollection[]
+
+    @@index([cardNumber])
+    @@index([rank])
+    @@index([timing])
+}
+
+model Terrain {
+    id             Int         @id @default(autoincrement())
+    cardNumber     String      @unique
+    cardName       String
+    tileAllotment  Int?
+    effect         String?     @db.Text
+    imagePath      String?
+    createdAt      DateTime    @default(now())
+    updatedAt      DateTime    @updatedAt
+    
+    deckCards      DeckCard[]
+    collections    UserCollection[]
+    
+    @@index([cardNumber])
+}
+
+model Extra {
+    id           Int         @id @default(autoincrement())
+    cardNumber   String      @unique
+    cardName     String
+    type         String?
+    deck         String?
+    durability   Int?
+    cost         Int?
+    doubleSided  Boolean?
+    effect       String?     @db.Text
+    imagePath    String?
+    createdAt    DateTime    @default(now())
+    updatedAt    DateTime    @updatedAt
+
+    deckCards    DeckCard[]
+    collections  UserCollection[]
+
+    @@index([cardNumber])
+    @@index([type])
+}
+
+// ============================================
+// DECK MODELS (Enhanced OpenDeck.io structure)
+// ============================================
+
+model Deck {
+    id              String        @id @default(cuid())
+    title           String
+    description     String?       @db.Text
+    format          String?
+    pilotRank       Int
+    buildPoints     Int
+    isPublic        Boolean       @default(false)
+    isLegal         Boolean       @default(true)
+    totalCards      Int           @default(0)
+    totalBuildPoints Int          @default(0)
+    views           Int           @default(0)
+    likes           Int           @default(0)
+    coverImage      String?
+    isHidden        Boolean       @default(false)
+    weaponSystems   Json?         @default("[]")
+    createdAt       DateTime      @default(now())
+    updatedAt       DateTime      @updatedAt
+    
+    userId          String
+    user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    deckCards       DeckCard[]
+    deckLikes       DeckLike[]
+    deckComments    DeckComment[]
+    deckTags        DeckTag[]
+    deckViews       DeckView[]
+    performance     DeckPerformance?
+    supportUnitSlots SupportUnitSlot[]
+    
+    @@index([userId])
+    @@index([isPublic])
+    @@index([format])
+}
+
+model DeckCard {
+    id          Int      @id @default(autoincrement())
+    deckId      String
+    cardType    String   // 'weapon', 'attack', 'sub_system', 'skill', 'terrain', 'extra'
+    cardId      Int
+    cardNumber  String
+    quantity    Int      @default(1)
+    isSideboard Boolean  @default(false)
+    position    Int?
+    notes       String?  @db.Text
+    addedAt     DateTime @default(now())
+    
+    deck        Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+
+    // Polymorphic relations (only one will be populated based on cardType)
+    weapon      Weapon?    @relation(fields: [cardId], references: [id], map: "DeckCard_weapon_fkey")
+    attack      Attack?    @relation(fields: [cardId], references: [id], map: "DeckCard_attack_fkey")
+    subSystem   SubSystem? @relation(fields: [cardId], references: [id], map: "DeckCard_subSystem_fkey")
+    skill       Skill?     @relation(fields: [cardId], references: [id], map: "DeckCard_skill_fkey")
+    terrain     Terrain?   @relation(fields: [cardId], references: [id], map: "DeckCard_terrain_fkey")
+    extra       Extra?     @relation(fields: [cardId], references: [id], map: "DeckCard_extra_fkey")
+    
+    @@unique([deckId, cardType, cardId, isSideboard])
+    @@index([deckId])
+    @@index([cardType])
+    @@index([cardNumber])
+}
+
+model SupportUnitSlot {
+    id         Int                      @id @default(autoincrement())
+    deckId     String
+    deck       Deck                     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    cardNumber String
+    slotIndex  Int
+    loadout    SupportUnitLoadoutCard[]
+
+    @@unique([deckId, cardNumber, slotIndex])
+    @@index([deckId])
+}
+
+model SupportUnitLoadoutCard {
+    id        Int             @id @default(autoincrement())
+    slotId    Int
+    slot      SupportUnitSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+    cardType  String
+    cardId    Int
+    quantity  Int             @default(1)
+
+    @@index([slotId])
+}
+
+// ============================================
+// COLLECTION MANAGEMENT
+// ============================================
+
+model UserCollection {
+    id           Int      @id @default(autoincrement())
+    userId       String
+    cardType     String   // 'weapon', 'attack', 'sub_system', 'skill', 'terrain', 'extra'
+    cardId       Int
+    cardNumber   String
+    quantity     Int      @default(1)
+    foil         Boolean  @default(false)
+    condition    String   @default("NM")
+    acquiredDate DateTime?
+    notes        String?  @db.Text
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+    
+    user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    // Polymorphic relations
+    weapon       Weapon?    @relation(fields: [cardId], references: [id], map: "UserCollection_weapon_fkey")
+    attack       Attack?    @relation(fields: [cardId], references: [id], map: "UserCollection_attack_fkey")
+    subSystem    SubSystem? @relation(fields: [cardId], references: [id], map: "UserCollection_subSystem_fkey")
+    skill        Skill?     @relation(fields: [cardId], references: [id], map: "UserCollection_skill_fkey")
+    terrain      Terrain?   @relation(fields: [cardId], references: [id], map: "UserCollection_terrain_fkey")
+    extra        Extra?     @relation(fields: [cardId], references: [id], map: "UserCollection_extra_fkey")
+    
+    @@unique([userId, cardType, cardId, foil])
+    @@index([userId])
+    @@index([cardType])
+    @@index([cardNumber])
+}
+
+// ============================================
+// SOCIAL FEATURES
+// ============================================
+
+model DeckLike {
+    id        Int      @id @default(autoincrement())
+    deckId    String
+    userId    String
+    createdAt DateTime @default(now())
+    
+    deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    @@unique([deckId, userId])
+    @@index([deckId])
+    @@index([userId])
+}
+
+model DeckComment {
+    id              Int      @id @default(autoincrement())
+    deckId          String
+    userId          String
+    comment         String   @db.Text
+    parentCommentId Int?
+    createdAt       DateTime @default(now())
+    updatedAt       DateTime @updatedAt
+
+    deck            Deck          @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    parentComment   DeckComment?  @relation("CommentReplies", fields: [parentCommentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+    replies         DeckComment[] @relation("CommentReplies")
+
+    @@index([deckId])
+    @@index([userId])
+    @@index([parentCommentId])
+}
+
+model AdminLog {
+    id         String   @id @default(uuid())
+    createdAt  DateTime @default(now())
+    adminId    String
+    admin      User     @relation(fields: [adminId], references: [id])
+    action     String
+    targetType String
+    targetId   String
+    reason     String?
+
+    @@index([adminId])
+    @@index([createdAt])
+}
+
+model Tag {
+    id        Int       @id @default(autoincrement())
+    tagName   String    @unique
+    createdAt DateTime  @default(now())
+    
+    deckTags  DeckTag[]
+    
+    @@index([tagName])
+}
+
+model DeckTag {
+    id        Int      @id @default(autoincrement())
+    deckId    String
+    tagId     Int
+    createdAt DateTime @default(now())
+    
+    deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+    
+    @@unique([deckId, tagId])
+    @@index([deckId])
+    @@index([tagId])
+}
+
+model DeckView {
+    id        Int      @id @default(autoincrement())
+    deckId    String
+    userId    String?
+    ipAddress String?  @db.VarChar(45)
+    viewedAt  DateTime @default(now())
+    
+    deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    
+    @@index([deckId])
+    @@index([viewedAt])
+}
+
+// ============================================
+// GAME FORMATS & RULES
+// ============================================
+
+model GameFormat {
+    id                Int      @id @default(autoincrement())
+    formatName        String   @unique
+    description       String?  @db.Text
+    minDeckSize       Int?
+    maxDeckSize       Int?
+    maxCopiesPerCard  Int      @default(4)
+    sideboardSize     Int?
+    bannedCards       Json?
+    restrictedCards   Json?
+    isActive          Boolean  @default(true)
+    createdAt         DateTime @default(now())
+    updatedAt         DateTime @updatedAt
+    
+    @@index([formatName])
+}
+
+// ============================================
+// STATISTICS & ANALYTICS
+// ============================================
+
+model CardStatistic {
+    id                 Int      @id @default(autoincrement())
+    cardType           String   // 'weapon', 'attack', 'sub_system', 'skill', 'terrain'
+    cardNumber         String
+    totalDecks         Int      @default(0)
+    totalCopies        Int      @default(0)
+    avgCopiesPerDeck   Float    @default(0)
+    lastUpdated        DateTime @default(now()) @updatedAt
+    
+    @@unique([cardType, cardNumber])
+    @@index([cardType])
+    @@index([totalDecks])
+}
+
+model DeckPerformance {
+    id          Int      @id @default(autoincrement())
+    deckId      String
+    wins        Int      @default(0)
+    losses      Int      @default(0)
+    draws       Int      @default(0)
+    lastPlayed  DateTime?
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    
+    deck        Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+    
+    @@unique([deckId])
+    @@index([deckId])
+}

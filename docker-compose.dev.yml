@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bots-aces-app
+    ports:
+      - "3000:3000"
+    environment:
+      # Internal MariaDB credentials (entrypoint builds DATABASE_URL from these)
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=botsandaces
+      - MYSQL_USER=dbuser
+      - MYSQL_PASSWORD=dbpassword
+
+      # NextAuth
+      - NEXTAUTH_SECRET=this-is-a-development-secret-key-minimum-32-characters-long
+      - NEXTAUTH_URL=http://localhost:3000
+
+      # GitHub OAuth (optional for testing)
+      - GITHUB_ID=
+      - GITHUB_SECRET=
+
+      # Twitter OAuth (optional for testing)
+      - TWITTER_CLIENT_ID=
+      - TWITTER_CLIENT_SECRET=
+
+      # Node Environment
+      - NODE_ENV=production
+
+      # Docker-specific settings
+      - RUN_MIGRATIONS=true
+      - SEED_DATABASE=true
+      - GENERATE_PRISMA=false
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  default:
+    name: bots-aces-network

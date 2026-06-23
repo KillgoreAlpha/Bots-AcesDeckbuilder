@@ -1,0 +1,3078 @@
+{
+  "A001": {
+    "cardName": "Beam Sword",
+    "type": "weapon"
+  },
+  "A002": {
+    "cardName": "Scatter Beam Grenade",
+    "type": "weapon"
+  },
+  "A003": {
+    "cardName": "Beam Dagger",
+    "type": "weapon"
+  },
+  "A004": {
+    "cardName": "Beam Whip",
+    "type": "weapon"
+  },
+  "A005": {
+    "cardName": "Laser Rifle",
+    "type": "weapon"
+  },
+  "A006": {
+    "cardName": "Beam Cannon",
+    "type": "weapon"
+  },
+  "A007": {
+    "cardName": "Beam Shooter",
+    "type": "weapon"
+  },
+  "A008": {
+    "cardName": "Beam Sniper",
+    "type": "weapon"
+  },
+  "A009": {
+    "cardName": "Hyperion Beam Cannon",
+    "type": "weapon"
+  },
+  "A010": {
+    "cardName": "Beam Funnel",
+    "type": "weapon"
+  },
+  "A011": {
+    "cardName": "Mega Beam Cannon",
+    "type": "weapon"
+  },
+  "A012": {
+    "cardName": "Wired Beam Shooter",
+    "type": "weapon"
+  },
+  "A013": {
+    "cardName": "Beam Blade Funnel",
+    "type": "weapon"
+  },
+  "A014": {
+    "cardName": "Wired Beam Claw",
+    "type": "weapon"
+  },
+  "A015": {
+    "cardName": "60mm Missile Launcher",
+    "type": "weapon"
+  },
+  "A016": {
+    "cardName": "Long Range Missile Pod",
+    "type": "weapon"
+  },
+  "A017": {
+    "cardName": "Electro Cannon",
+    "type": "weapon"
+  },
+  "A018": {
+    "cardName": "Flamethrower",
+    "type": "weapon"
+  },
+  "A019": {
+    "cardName": "Wired Flamethrower",
+    "type": "weapon"
+  },
+  "A020": {
+    "cardName": "Thermal Grenade",
+    "type": "weapon"
+  },
+  "A021": {
+    "cardName": "Heat Cleaver",
+    "type": "weapon"
+  },
+  "A022": {
+    "cardName": "Heat Dagger",
+    "type": "weapon"
+  },
+  "A023": {
+    "cardName": "Viper Whip",
+    "type": "weapon"
+  },
+  "A024": {
+    "cardName": "Super Bazooka",
+    "type": "weapon"
+  },
+  "A025": {
+    "cardName": "Missile Pod",
+    "type": "weapon"
+  },
+  "A026": {
+    "cardName": "40mm Missile Launcher",
+    "type": "weapon"
+  },
+  "A027": {
+    "cardName": "Coil Bit",
+    "type": "weapon"
+  },
+  "A028": {
+    "cardName": "Wired Viper",
+    "type": "weapon"
+  },
+  "A029": {
+    "cardName": "Frog Grenade",
+    "type": "weapon"
+  },
+  "A030": {
+    "cardName": "Tactical Dagger",
+    "type": "weapon"
+  },
+  "A031": {
+    "cardName": "60mm Vulcan",
+    "type": "weapon"
+  },
+  "A032": {
+    "cardName": "240mm Cannon",
+    "type": "weapon"
+  },
+  "A033": {
+    "cardName": "Ball & Chain",
+    "type": "weapon"
+  },
+  "A034": {
+    "cardName": "Mega Bow",
+    "type": "weapon"
+  },
+  "A035": {
+    "cardName": "Grenade Launcher",
+    "type": "weapon"
+  },
+  "A036": {
+    "cardName": "75mm Machine Gun",
+    "type": "weapon"
+  },
+  "A037": {
+    "cardName": "120mm LR Cannon",
+    "type": "weapon"
+  },
+  "A038": {
+    "cardName": "35mm Gatling Gun",
+    "type": "weapon"
+  },
+  "A039": {
+    "cardName": "Gatling Bit",
+    "type": "weapon"
+  },
+  "A040": {
+    "cardName": "Razor Funnel",
+    "type": "weapon"
+  },
+  "A041": {
+    "cardName": "Wired Iron Fist",
+    "type": "weapon"
+  },
+  "A042": {
+    "cardName": "Wired Sub-Machine Gun",
+    "type": "weapon"
+  },
+  "A043": {
+    "cardName": "Forearm Shield",
+    "type": "weapon"
+  },
+  "A044": {
+    "cardName": "Tower Shield",
+    "type": "weapon"
+  },
+  "A045": {
+    "cardName": "Shield Bit",
+    "type": "weapon"
+  },
+  "A046": {
+    "cardName": "Explosive Rocket",
+    "type": "weapon"
+  },
+  "A047": {
+    "cardName": "Beam Slug",
+    "type": "weapon"
+  },
+  "A048": {
+    "cardName": "Grapeshot",
+    "type": "weapon"
+  },
+  "A049": {
+    "cardName": "Heat Seeker",
+    "type": "weapon"
+  },
+  "A050": {
+    "cardName": "Armor Piercer",
+    "type": "weapon"
+  },
+  "A051": {
+    "cardName": "Grenade Launcher",
+    "type": "weapon"
+  },
+  "A052": {
+    "cardName": "Thermal Round",
+    "type": "weapon"
+  },
+  "A053": {
+    "cardName": "Grenade Launcher",
+    "type": "weapon"
+  },
+  "A054": {
+    "cardName": "Grenade Launcher",
+    "type": "weapon"
+  },
+  "A055": {
+    "cardName": "Grenade Launcher",
+    "type": "weapon"
+  },
+  "A056": {
+    "cardName": "Beam Riposte",
+    "type": "attack"
+  },
+  "A057": {
+    "cardName": "Daisy Cutter",
+    "type": "attack"
+  },
+  "A058": {
+    "cardName": "Pin Point Strike",
+    "type": "attack"
+  },
+  "A059": {
+    "cardName": "Energy Snare",
+    "type": "attack"
+  },
+  "A060": {
+    "cardName": "Charge Shot",
+    "type": "attack"
+  },
+  "A061": {
+    "cardName": "Overcharge",
+    "type": "attack"
+  },
+  "A062": {
+    "cardName": "Quick Draw",
+    "type": "attack"
+  },
+  "A063": {
+    "cardName": "Dead Eye Shot",
+    "type": "attack"
+  },
+  "A064": {
+    "cardName": "Laser Swarm",
+    "type": "attack"
+  },
+  "A065": {
+    "cardName": "Clear Shot",
+    "type": "attack"
+  },
+  "A066": {
+    "cardName": "Shield Shredder",
+    "type": "attack"
+  },
+  "A067": {
+    "cardName": "Formation Attack",
+    "type": "attack"
+  },
+  "A068": {
+    "cardName": "Claw Mark",
+    "type": "attack"
+  },
+  "A069": {
+    "cardName": "Hyper Blast",
+    "type": "attack"
+  },
+  "A070": {
+    "cardName": "Area of Denial",
+    "type": "attack"
+  },
+  "A071": {
+    "cardName": "Last Resort",
+    "type": "attack"
+  },
+  "A072": {
+    "cardName": "Electrical Discharge",
+    "type": "attack"
+  },
+  "A073": {
+    "cardName": "Ignition",
+    "type": "attack"
+  },
+  "A074": {
+    "cardName": "Overheat",
+    "type": "attack"
+  },
+  "A075": {
+    "cardName": "Controlled Demolition",
+    "type": "attack"
+  },
+  "A076": {
+    "cardName": "Beam Splitter",
+    "type": "attack"
+  },
+  "A077": {
+    "cardName": "Hidden Dagger",
+    "type": "attack"
+  },
+  "A078": {
+    "cardName": "Short Circuit",
+    "type": "attack"
+  },
+  "A079": {
+    "cardName": "Hot Shot",
+    "type": "attack"
+  },
+  "A080": {
+    "cardName": "Missile Volley",
+    "type": "attack"
+  },
+  "A081": {
+    "cardName": "Missile Fusilade",
+    "type": "attack"
+  },
+  "A082": {
+    "cardName": "Trinity Cannon",
+    "type": "attack"
+  },
+  "A083": {
+    "cardName": "Electric Web",
+    "type": "attack"
+  },
+  "A084": {
+    "cardName": "Grenade Stick",
+    "type": "attack"
+  },
+  "A085": {
+    "cardName": "Dagger Parry",
+    "type": "attack"
+  },
+  "A086": {
+    "cardName": "Vulcan Barrage",
+    "type": "attack"
+  },
+  "A087": {
+    "cardName": "Bombardment",
+    "type": "attack"
+  },
+  "A088": {
+    "cardName": "Crushing Hammer Throw",
+    "type": "attack"
+  },
+  "A089": {
+    "cardName": "Overdrawn Shot",
+    "type": "attack"
+  },
+  "A090": {
+    "cardName": "Ammo Swap",
+    "type": "attack"
+  },
+  "A091": {
+    "cardName": "Run & Gun",
+    "type": "attack"
+  },
+  "A092": {
+    "cardName": "Arch Shot",
+    "type": "attack"
+  },
+  "A093": {
+    "cardName": "Rapid Fire",
+    "type": "attack"
+  },
+  "A094": {
+    "cardName": "Flanking Fire",
+    "type": "attack"
+  },
+  "A095": {
+    "cardName": "Modular Strike",
+    "type": "attack"
+  },
+  "A096": {
+    "cardName": "Tethered Retrieval",
+    "type": "attack"
+  },
+  "A097": {
+    "cardName": "All Out Assault",
+    "type": "attack"
+  },
+  "A098": {
+    "cardName": "Shield Throw",
+    "type": "attack"
+  },
+  "A099": {
+    "cardName": "Shield Bash",
+    "type": "attack"
+  },
+  "A100": {
+    "cardName": "Energy Barrier",
+    "type": "attack"
+  },
+  "A101": {
+    "cardName": "Universal Attack",
+    "type": "attack"
+  },
+  "A102": {
+    "cardName": "Beam Attack",
+    "type": "attack"
+  },
+  "A103": {
+    "cardName": "Beam Shot",
+    "type": "attack"
+  },
+  "A104": {
+    "cardName": "Beam Strike",
+    "type": "attack"
+  },
+  "A105": {
+    "cardName": "Short Range Beam Shot",
+    "type": "attack"
+  },
+  "A106": {
+    "cardName": "Mid Range Beam Shot",
+    "type": "attack"
+  },
+  "A107": {
+    "cardName": "Long Range Beam Shot",
+    "type": "attack"
+  },
+  "A108": {
+    "cardName": "Heat Attack",
+    "type": "attack"
+  },
+  "A109": {
+    "cardName": "Heat Shot",
+    "type": "attack"
+  },
+  "A110": {
+    "cardName": "Heat Strike",
+    "type": "attack"
+  },
+  "A111": {
+    "cardName": "Short Range Heat Shot",
+    "type": "attack"
+  },
+  "A112": {
+    "cardName": "Mid Range Heat Shot",
+    "type": "attack"
+  },
+  "A113": {
+    "cardName": "Long Range Heat Shot",
+    "type": "attack"
+  },
+  "A114": {
+    "cardName": "Solid Attack",
+    "type": "attack"
+  },
+  "A115": {
+    "cardName": "Solid Shot",
+    "type": "attack"
+  },
+  "A116": {
+    "cardName": "Solid Strike",
+    "type": "attack"
+  },
+  "A117": {
+    "cardName": "Short Range Solid Shot",
+    "type": "attack"
+  },
+  "A118": {
+    "cardName": "Mid Range Solid Shot",
+    "type": "attack"
+  },
+  "A119": {
+    "cardName": "Long Range Solid Shot",
+    "type": "attack"
+  },
+  "A120": {
+    "cardName": "Simple Shot",
+    "type": "attack"
+  },
+  "A121": {
+    "cardName": "Standard Strike",
+    "type": "attack"
+  },
+  "A122": {
+    "cardName": "Short Range Shot",
+    "type": "attack"
+  },
+  "A123": {
+    "cardName": "Mid Range Shot",
+    "type": "attack"
+  },
+  "A124": {
+    "cardName": "Long Range Shot",
+    "type": "attack"
+  },
+  "A125": {
+    "cardName": "Glaring Grasp",
+    "type": "attack"
+  },
+  "A126": {
+    "cardName": "Blazing Kick",
+    "type": "attack"
+  },
+  "A127": {
+    "cardName": "Slash Hurricane",
+    "type": "attack"
+  },
+  "A128": {
+    "cardName": "Close Attack",
+    "type": "attack"
+  },
+  "A129": {
+    "cardName": "Energy Ball",
+    "type": "attack"
+  },
+  "A130": {
+    "cardName": "Burning Blast",
+    "type": "attack"
+  },
+  "A131": {
+    "cardName": "Goal Shot Kick",
+    "type": "attack"
+  },
+  "A132": {
+    "cardName": "Dive Kick",
+    "type": "attack"
+  },
+  "A133": {
+    "cardName": "Dragon Punch",
+    "type": "attack"
+  },
+  "A134": {
+    "cardName": "Energy Wave",
+    "type": "attack"
+  },
+  "A135": {
+    "cardName": "Shocking Fist",
+    "type": "attack"
+  },
+  "A136": {
+    "cardName": "Overhead Smash",
+    "type": "attack"
+  },
+  "A137": {
+    "cardName": "Takedown",
+    "type": "attack"
+  },
+  "A138": {
+    "cardName": "Afterimage",
+    "type": "attack"
+  },
+  "A139": {
+    "cardName": "Energy Crush",
+    "type": "attack"
+  },
+  "A140": {
+    "cardName": "Magnetic Coating",
+    "type": "subSystem"
+  },
+  "A141": {
+    "cardName": "Chobam Armor",
+    "type": "subSystem"
+  },
+  "A142": {
+    "cardName": "Psyco Interface",
+    "type": "subSystem"
+  },
+  "A143": {
+    "cardName": "Movement Thrusters",
+    "type": "subSystem"
+  },
+  "A144": {
+    "cardName": "Binders",
+    "type": "subSystem"
+  },
+  "A145": {
+    "cardName": "Support Fighter",
+    "type": "subSystem"
+  },
+  "A146": {
+    "cardName": "Core Fighter",
+    "type": "subSystem"
+  },
+  "A147": {
+    "cardName": "Psyco Resonance",
+    "type": "subSystem"
+  },
+  "A148": {
+    "cardName": "Psyco System",
+    "type": "subSystem"
+  },
+  "A149": {
+    "cardName": "Rocket Booster",
+    "type": "subSystem"
+  },
+  "A150": {
+    "cardName": "Flight Mode",
+    "type": "subSystem"
+  },
+  "A151": {
+    "cardName": "Anti-Beam Coating",
+    "type": "subSystem"
+  },
+  "A152": {
+    "cardName": "Super Steel Alloy",
+    "type": "subSystem"
+  },
+  "A153": {
+    "cardName": "Titanium Alloy",
+    "type": "subSystem"
+  },
+  "A154": {
+    "cardName": "Alpha Alloy",
+    "type": "subSystem"
+  },
+  "A155": {
+    "cardName": "Beta Alloy",
+    "type": "subSystem"
+  },
+  "A156": {
+    "cardName": "Radar Detector",
+    "type": "subSystem"
+  },
+  "A157": {
+    "cardName": "Reinforced Frame",
+    "type": "subSystem"
+  },
+  "A158": {
+    "cardName": "Super Frame",
+    "type": "subSystem"
+  },
+  "A159": {
+    "cardName": "Aquatic Adaptation",
+    "type": "subSystem"
+  },
+  "A160": {
+    "cardName": "Adaptive Camo",
+    "type": "subSystem"
+  },
+  "A161": {
+    "cardName": "Hyper State",
+    "type": "subSystem"
+  },
+  "A162": {
+    "cardName": "Overclock",
+    "type": "subSystem"
+  },
+  "A163": {
+    "cardName": "Breaker Chip",
+    "type": "subSystem"
+  },
+  "A164": {
+    "cardName": "Neural Link",
+    "type": "subSystem"
+  },
+  "A165": {
+    "cardName": "Nav Computer",
+    "type": "subSystem"
+  },
+  "A166": {
+    "cardName": "Copilot",
+    "type": "subSystem"
+  },
+  "A167": {
+    "cardName": "Seismic Sonar",
+    "type": "subSystem"
+  },
+  "A168": {
+    "cardName": "Tank Mode",
+    "type": "subSystem"
+  },
+  "A169": {
+    "cardName": "Drone Manager",
+    "type": "subSystem"
+  },
+  "A170": {
+    "cardName": "Cannon Mode",
+    "type": "subSystem"
+  },
+  "A171": {
+    "cardName": "Psyco Barrier",
+    "type": "subSystem"
+  },
+  "A172": {
+    "cardName": "Absolute Tension Field",
+    "type": "subSystem"
+  },
+  "A173": {
+    "cardName": "Sand Filter",
+    "type": "subSystem"
+  },
+  "A174": {
+    "cardName": "Missile Targeting System",
+    "type": "subSystem"
+  },
+  "A175": {
+    "cardName": "Smoke Launcher",
+    "type": "subSystem"
+  },
+  "A176": {
+    "cardName": "Three for One",
+    "type": "skill"
+  },
+  "A177": {
+    "cardName": "Two for One",
+    "type": "skill"
+  },
+  "A178": {
+    "cardName": "Retail Exchange",
+    "type": "skill"
+  },
+  "A179": {
+    "cardName": "From the Top",
+    "type": "skill"
+  },
+  "A180": {
+    "cardName": "Rebate",
+    "type": "skill"
+  },
+  "A181": {
+    "cardName": "Inside Knowledge",
+    "type": "skill"
+  },
+  "A182": {
+    "cardName": "Accurate Prediction",
+    "type": "skill"
+  },
+  "A183": {
+    "cardName": "Educated Guess",
+    "type": "skill"
+  },
+  "A184": {
+    "cardName": "Good Chance",
+    "type": "skill"
+  },
+  "A185": {
+    "cardName": "Forecast",
+    "type": "skill"
+  },
+  "A186": {
+    "cardName": "Improvised Assault",
+    "type": "skill"
+  },
+  "A187": {
+    "cardName": "Aggressive Adaptation",
+    "type": "skill"
+  },
+  "A188": {
+    "cardName": "Risky Opening",
+    "type": "skill"
+  },
+  "A189": {
+    "cardName": "Overhauled Plans",
+    "type": "skill"
+  },
+  "A190": {
+    "cardName": "Careful Consideration",
+    "type": "skill"
+  },
+  "A191": {
+    "cardName": "Second Thoughts",
+    "type": "skill"
+  },
+  "A192": {
+    "cardName": "Dig Deep",
+    "type": "skill"
+  },
+  "A193": {
+    "cardName": "Exchange of Words",
+    "type": "skill"
+  },
+  "A194": {
+    "cardName": "Refocused Effort",
+    "type": "skill"
+  },
+  "A195": {
+    "cardName": "Look Back",
+    "type": "skill"
+  },
+  "A196": {
+    "cardName": "Capitalized Momentum",
+    "type": "skill"
+  },
+  "A197": {
+    "cardName": "Reserved Defense",
+    "type": "skill"
+  },
+  "A198": {
+    "cardName": "Brief Opportunity",
+    "type": "skill"
+  },
+  "A199": {
+    "cardName": "Temporary Respite",
+    "type": "skill"
+  },
+  "A200": {
+    "cardName": "All or Nothing",
+    "type": "skill"
+  },
+  "A201": {
+    "cardName": "King of the Hill",
+    "type": "skill"
+  },
+  "A202": {
+    "cardName": "Advanced Scouting",
+    "type": "skill"
+  },
+  "A203": {
+    "cardName": "Recon and Reposition",
+    "type": "skill"
+  },
+  "A204": {
+    "cardName": "Relocate",
+    "type": "skill"
+  },
+  "A205": {
+    "cardName": "Abandon Position",
+    "type": "skill"
+  },
+  "A206": {
+    "cardName": "Dodge Roll",
+    "type": "skill"
+  },
+  "A207": {
+    "cardName": "Disarm",
+    "type": "skill"
+  },
+  "A208": {
+    "cardName": "Deflect",
+    "type": "skill"
+  },
+  "A209": {
+    "cardName": "Take Cover",
+    "type": "skill"
+  },
+  "A210": {
+    "cardName": "Quick Transformation",
+    "type": "skill"
+  },
+  "A211": {
+    "cardName": "Rifle Bash",
+    "type": "skill"
+  },
+  "A212": {
+    "cardName": "Instant Recharge",
+    "type": "skill"
+  },
+  "A213": {
+    "cardName": "Shaken Confidence",
+    "type": "skill"
+  },
+  "A214": {
+    "cardName": "Stifled Plans",
+    "type": "skill"
+  },
+  "A215": {
+    "cardName": "Give Pause",
+    "type": "skill"
+  },
+  "A216": {
+    "cardName": "Resupply",
+    "type": "skill"
+  },
+  "A217": {
+    "cardName": "Pickup",
+    "type": "skill"
+  },
+  "A218": {
+    "cardName": "Weapon Chuck",
+    "type": "skill"
+  },
+  "A219": {
+    "cardName": "Beam Counter",
+    "type": "skill"
+  },
+  "A220": {
+    "cardName": "Heat Counter",
+    "type": "skill"
+  },
+  "A221": {
+    "cardName": "Solid Counter",
+    "type": "skill"
+  },
+  "A222": {
+    "cardName": "Shift in Thinking",
+    "type": "skill"
+  },
+  "A223": {
+    "cardName": "Reconsider",
+    "type": "skill"
+  },
+  "A224": {
+    "cardName": "New Start",
+    "type": "skill"
+  },
+  "A225": {
+    "cardName": "Infiltrate",
+    "type": "skill"
+  },
+  "A226": {
+    "cardName": "Increased Reaction",
+    "type": "skill"
+  },
+  "A227": {
+    "cardName": "Danger Sense",
+    "type": "skill"
+  },
+  "A228": {
+    "cardName": "Sneak Attack",
+    "type": "skill"
+  },
+  "A229": {
+    "cardName": "Take the Lead",
+    "type": "skill"
+  },
+  "A230": {
+    "cardName": "Carefully Set Trap",
+    "type": "skill"
+  },
+  "A231": {
+    "cardName": "Ambush",
+    "type": "skill"
+  },
+  "A232": {
+    "cardName": "High Ground",
+    "type": "skill"
+  },
+  "A233": {
+    "cardName": "Heightened Alert",
+    "type": "skill"
+  },
+  "A234": {
+    "cardName": "Deja Vu",
+    "type": "skill"
+  },
+  "A235": {
+    "cardName": "Inner Strength",
+    "type": "skill"
+  },
+  "A236": {
+    "cardName": "Reckless Plan",
+    "type": "skill"
+  },
+  "A237": {
+    "cardName": "Field Repair",
+    "type": "skill"
+  },
+  "A238": {
+    "cardName": "Regroup",
+    "type": "skill"
+  },
+  "A239": {
+    "cardName": "Steady Aim",
+    "type": "skill"
+  },
+  "A240": {
+    "cardName": "Power Bash",
+    "type": "skill"
+  },
+  "A241": {
+    "cardName": "Drop Ballast",
+    "type": "skill"
+  },
+  "A242": {
+    "cardName": "Evasive Action",
+    "type": "skill"
+  },
+  "A243": {
+    "cardName": "Plan B",
+    "type": "skill"
+  },
+  "A244": {
+    "cardName": "Beam Defense",
+    "type": "skill"
+  },
+  "A245": {
+    "cardName": "Heat Defense",
+    "type": "skill"
+  },
+  "A246": {
+    "cardName": "Solid Defense",
+    "type": "skill"
+  },
+  "A247": {
+    "cardName": "Red Line",
+    "type": "skill"
+  },
+  "A248": {
+    "cardName": "Brace for Impact",
+    "type": "skill"
+  },
+  "A249": {
+    "cardName": "Pushed to the Brink",
+    "type": "skill"
+  },
+  "A250": {
+    "cardName": "Dive",
+    "type": "skill"
+  },
+  "A251": {
+    "cardName": "Jamming Signal",
+    "type": "skill"
+  },
+  "A252": {
+    "cardName": "Gamma Alloy",
+    "type": "subSystem"
+  },
+  "A253": {
+    "cardName": "Delta Alloy",
+    "type": "subSystem"
+  },
+  "A254": {
+    "cardName": "Carbide Plate",
+    "type": "subSystem"
+  },
+  "A255": {
+    "cardName": "Ceramide Plate",
+    "type": "subSystem"
+  },
+  "B001": {
+    "cardName": "Gleaming Ryusei",
+    "type": "weapon"
+  },
+  "B002": {
+    "cardName": "Beam Scythe",
+    "type": "weapon"
+  },
+  "B003": {
+    "cardName": "Laser Lance",
+    "type": "weapon"
+  },
+  "B004": {
+    "cardName": "Plasma Shredder",
+    "type": "weapon"
+  },
+  "B005": {
+    "cardName": "Beam Spear",
+    "type": "weapon"
+  },
+  "B006": {
+    "cardName": "Scatter-Beam Gun",
+    "type": "weapon"
+  },
+  "B007": {
+    "cardName": "Moon Bow",
+    "type": "weapon"
+  },
+  "B008": {
+    "cardName": "Photon Torpedo",
+    "type": "weapon"
+  },
+  "B009": {
+    "cardName": "High Output Beam Rifle",
+    "type": "weapon"
+  },
+  "B010": {
+    "cardName": "Laser Repeater",
+    "type": "weapon"
+  },
+  "B011": {
+    "cardName": "Beam Array",
+    "type": "weapon"
+  },
+  "B012": {
+    "cardName": "Psyco Laser GunDrone",
+    "type": "weapon"
+  },
+  "B013": {
+    "cardName": "Mirror Funnel",
+    "type": "weapon"
+  },
+  "B014": {
+    "cardName": "Beam Claw Bit",
+    "type": "weapon"
+  },
+  "B015": {
+    "cardName": "Viper Ikazuchi",
+    "type": "weapon"
+  },
+  "B016": {
+    "cardName": "Viper Sickles",
+    "type": "weapon"
+  },
+  "B017": {
+    "cardName": "Great Heat Cleaver",
+    "type": "weapon"
+  },
+  "B018": {
+    "cardName": "Cryo Spikes",
+    "type": "weapon"
+  },
+  "B019": {
+    "cardName": "Pyro Polegarm Axe",
+    "type": "weapon"
+  },
+  "B020": {
+    "cardName": "Flame Shot",
+    "type": "weapon"
+  },
+  "B021": {
+    "cardName": "Stinger Rocket Launcher",
+    "type": "weapon"
+  },
+  "B022": {
+    "cardName": "Coil Cannon",
+    "type": "weapon"
+  },
+  "B023": {
+    "cardName": "Freeze Ray",
+    "type": "weapon"
+  },
+  "B024": {
+    "cardName": "Solar Cannon",
+    "type": "weapon"
+  },
+  "B025": {
+    "cardName": "Cryo Rifle",
+    "type": "weapon"
+  },
+  "B026": {
+    "cardName": "Napalm Launcher",
+    "type": "weapon"
+  },
+  "B027": {
+    "cardName": "Detonator Funnel",
+    "type": "weapon"
+  },
+  "B028": {
+    "cardName": "Dragon Funnel",
+    "type": "weapon"
+  },
+  "B029": {
+    "cardName": "Sharpened Sword",
+    "type": "weapon"
+  },
+  "B030": {
+    "cardName": "Steel Boomerang",
+    "type": "weapon"
+  },
+  "B031": {
+    "cardName": "Rocket Hammer",
+    "type": "weapon"
+  },
+  "B032": {
+    "cardName": "Serrated Talons",
+    "type": "weapon"
+  },
+  "B033": {
+    "cardName": "Sharpened Polearm Sword",
+    "type": "weapon"
+  },
+  "B034": {
+    "cardName": "Six Iron",
+    "type": "weapon"
+  },
+  "B035": {
+    "cardName": "Rail Gun",
+    "type": "weapon"
+  },
+  "B036": {
+    "cardName": "LR Multi-Type Cannon",
+    "type": "weapon"
+  },
+  "B037": {
+    "cardName": "Battle Rifle",
+    "type": "weapon"
+  },
+  "B038": {
+    "cardName": "High Tension Crossbow",
+    "type": "weapon"
+  },
+  "B039": {
+    "cardName": "Fang Funnel",
+    "type": "weapon"
+  },
+  "B040": {
+    "cardName": "Mega Drill",
+    "type": "weapon"
+  },
+  "B041": {
+    "cardName": "Hardened Drill",
+    "type": "weapon"
+  },
+  "B042": {
+    "cardName": "Pile Driver",
+    "type": "weapon"
+  },
+  "B043": {
+    "cardName": "Spike Shield",
+    "type": "weapon"
+  },
+  "B044": {
+    "cardName": "Solid Shell",
+    "type": "weapon"
+  },
+  "B045": {
+    "cardName": "Incendiary Shell",
+    "type": "weapon"
+  },
+  "B046": {
+    "cardName": "Photon Shell",
+    "type": "weapon"
+  },
+  "B047": {
+    "cardName": "Cluster Shell",
+    "type": "weapon"
+  },
+  "B048": {
+    "cardName": "Chain Shell",
+    "type": "weapon"
+  },
+  "B049": {
+    "cardName": "Light Arrow",
+    "type": "weapon"
+  },
+  "B050": {
+    "cardName": "Heavy Arrow",
+    "type": "weapon"
+  },
+  "B051": {
+    "cardName": "Fire Arrow",
+    "type": "weapon"
+  },
+  "B052": {
+    "cardName": "Split Arrow",
+    "type": "weapon"
+  },
+  "B053": {
+    "cardName": "Charged Arrow",
+    "type": "weapon"
+  },
+  "B054": {
+    "cardName": "Surveillance Bit",
+    "type": "weapon"
+  },
+  "B055": {
+    "cardName": "Atomic Warhead",
+    "type": "weapon"
+  },
+  "B056": {
+    "cardName": "Inseki no Ame",
+    "type": "attack"
+  },
+  "B057": {
+    "cardName": "Gleaming Barrier",
+    "type": "attack"
+  },
+  "B058": {
+    "cardName": "Hyper Joust",
+    "type": "attack"
+  },
+  "B059": {
+    "cardName": "Plasma Cut",
+    "type": "attack"
+  },
+  "B060": {
+    "cardName": "Phalanx",
+    "type": "attack"
+  },
+  "B061": {
+    "cardName": "Glint Burst",
+    "type": "attack"
+  },
+  "B062": {
+    "cardName": "Moon Phase Shift",
+    "type": "attack"
+  },
+  "B063": {
+    "cardName": "Critical Heat",
+    "type": "attack"
+  },
+  "B064": {
+    "cardName": "Scoped Shot",
+    "type": "attack"
+  },
+  "B065": {
+    "cardName": "Sustained Fire",
+    "type": "attack"
+  },
+  "B066": {
+    "cardName": "Particle Storm",
+    "type": "attack"
+  },
+  "B067": {
+    "cardName": "Laser Meltdown",
+    "type": "attack"
+  },
+  "B068": {
+    "cardName": "Reflective Focus",
+    "type": "attack"
+  },
+  "B069": {
+    "cardName": "Pack Attack",
+    "type": "attack"
+  },
+  "B070": {
+    "cardName": "laijutsu",
+    "type": "attack"
+  },
+  "B071": {
+    "cardName": "Electrical Short",
+    "type": "attack"
+  },
+  "B072": {
+    "cardName": "Best Defense",
+    "type": "attack"
+  },
+  "B073": {
+    "cardName": "Insult to Injury",
+    "type": "attack"
+  },
+  "B074": {
+    "cardName": "Breakthrough",
+    "type": "attack"
+  },
+  "B075": {
+    "cardName": "Volcanic Eruption",
+    "type": "attack"
+  },
+  "B076": {
+    "cardName": "Collateral Damage",
+    "type": "attack"
+  },
+  "B077": {
+    "cardName": "Tesla Disruption",
+    "type": "attack"
+  },
+  "B078": {
+    "cardName": "Permafrost",
+    "type": "attack"
+  },
+  "B079": {
+    "cardName": "Sunburn",
+    "type": "attack"
+  },
+  "B080": {
+    "cardName": "Hydraulic Freeze",
+    "type": "attack"
+  },
+  "B081": {
+    "cardName": "Backdraft",
+    "type": "attack"
+  },
+  "B082": {
+    "cardName": "Premature Detonation",
+    "type": "attack"
+  },
+  "B083": {
+    "cardName": "Draco Constellation",
+    "type": "attack"
+  },
+  "B084": {
+    "cardName": "Surasshu no Toppu",
+    "type": "attack"
+  },
+  "B085": {
+    "cardName": "Rear-Frame Collision",
+    "type": "attack"
+  },
+  "B086": {
+    "cardName": "Hammer Spin",
+    "type": "attack"
+  },
+  "B087": {
+    "cardName": "Fury of Blows",
+    "type": "attack"
+  },
+  "B088": {
+    "cardName": "Taijutsu",
+    "type": "attack"
+  },
+  "B089": {
+    "cardName": "Standoff",
+    "type": "attack"
+  },
+  "B090": {
+    "cardName": "High Speed Nail",
+    "type": "attack"
+  },
+  "B091": {
+    "cardName": "Double Shot",
+    "type": "attack"
+  },
+  "B092": {
+    "cardName": "Dead Center",
+    "type": "attack"
+  },
+  "B093": {
+    "cardName": "Point Blank",
+    "type": "attack"
+  },
+  "B094": {
+    "cardName": "Tooth and Nail",
+    "type": "attack"
+  },
+  "B095": {
+    "cardName": "Pierce the Heavens",
+    "type": "attack"
+  },
+  "B096": {
+    "cardName": "Hollow Out",
+    "type": "attack"
+  },
+  "B097": {
+    "cardName": "Finishing Move",
+    "type": "attack"
+  },
+  "B098": {
+    "cardName": "Shield Rush",
+    "type": "attack"
+  },
+  "B099": {
+    "cardName": "All Seeing Eye",
+    "type": "attack"
+  },
+  "B100": {
+    "cardName": "Fallout",
+    "type": "attack"
+  },
+  "B125": {
+    "cardName": "Armor Purge",
+    "type": "subSystem"
+  },
+  "B126": {
+    "cardName": "Berserker Program",
+    "type": "subSystem"
+  },
+  "B127": {
+    "cardName": "Nano Machines",
+    "type": "subSystem"
+  },
+  "B128": {
+    "cardName": "Destroyer Protocol",
+    "type": "subSystem"
+  },
+  "B129": {
+    "cardName": "Aim Stabilizer",
+    "type": "subSystem"
+  },
+  "B130": {
+    "cardName": "Optical Sensor",
+    "type": "subSystem"
+  },
+  "B131": {
+    "cardName": "Fuel Tank",
+    "type": "subSystem"
+  },
+  "B132": {
+    "cardName": "Mini Frame",
+    "type": "subSystem"
+  },
+  "B133": {
+    "cardName": "Plate Armor",
+    "type": "subSystem"
+  },
+  "B134": {
+    "cardName": "Reactive Armor",
+    "type": "subSystem"
+  },
+  "B135": {
+    "cardName": "Flash Launcher",
+    "type": "subSystem"
+  },
+  "B136": {
+    "cardName": "Beast Mode",
+    "type": "subSystem"
+  },
+  "B137": {
+    "cardName": "Mount Support",
+    "type": "subSystem"
+  },
+  "B138": {
+    "cardName": "Radiation Shielding",
+    "type": "subSystem"
+  },
+  "B139": {
+    "cardName": "Smoke Filter",
+    "type": "subSystem"
+  },
+  "B140": {
+    "cardName": "Ground Shaker",
+    "type": "subSystem"
+  },
+  "B141": {
+    "cardName": "Joint Covering",
+    "type": "subSystem"
+  },
+  "B142": {
+    "cardName": "Sealant Dispenser",
+    "type": "subSystem"
+  },
+  "B143": {
+    "cardName": "Tempered Steel Plate",
+    "type": "subSystem"
+  },
+  "B144": {
+    "cardName": "Hardened Titanium",
+    "type": "subSystem"
+  },
+  "B145": {
+    "cardName": "Alpharium Alloy",
+    "type": "subSystem"
+  },
+  "B146": {
+    "cardName": "Betanium Alloy",
+    "type": "subSystem"
+  },
+  "B147": {
+    "cardName": "Gammaran Alloy",
+    "type": "subSystem"
+  },
+  "B148": {
+    "cardName": "Deltagen Alloy",
+    "type": "subSystem"
+  },
+  "B149": {
+    "cardName": "Carboride Steel",
+    "type": "subSystem"
+  },
+  "B150": {
+    "cardName": "Cubic Ceramide",
+    "type": "subSystem"
+  },
+  "B151": {
+    "cardName": "Trip Mines",
+    "type": "subSystem"
+  },
+  "B152": {
+    "cardName": "Wire Snare",
+    "type": "subSystem"
+  },
+  "B153": {
+    "cardName": "Pitfall Trap",
+    "type": "subSystem"
+  },
+  "B154": {
+    "cardName": "Spinal Tap",
+    "type": "subSystem"
+  },
+  "B155": {
+    "cardName": "Predictive Computer",
+    "type": "subSystem"
+  },
+  "B156": {
+    "cardName": "Afterburner",
+    "type": "subSystem"
+  },
+  "B157": {
+    "cardName": "AI Assistant",
+    "type": "subSystem"
+  },
+  "B158": {
+    "cardName": "Satelite Charge System",
+    "type": "subSystem"
+  },
+  "B159": {
+    "cardName": "Gun Turret",
+    "type": "subSystem"
+  },
+  "B160": {
+    "cardName": "Lightning Reflexes",
+    "type": "skill"
+  },
+  "B161": {
+    "cardName": "Quick Thinking",
+    "type": "skill"
+  },
+  "B162": {
+    "cardName": "Pilot's Intuition",
+    "type": "skill"
+  },
+  "B163": {
+    "cardName": "Replenish the Well",
+    "type": "skill"
+  },
+  "B164": {
+    "cardName": "Back in Stock",
+    "type": "skill"
+  },
+  "B165": {
+    "cardName": "Trash to Treasure",
+    "type": "skill"
+  },
+  "B166": {
+    "cardName": "Double Pick",
+    "type": "skill"
+  },
+  "B167": {
+    "cardName": "Scrap Heap Pick",
+    "type": "skill"
+  },
+  "B168": {
+    "cardName": "Wasted Potential",
+    "type": "skill"
+  },
+  "B169": {
+    "cardName": "Faulty Reasoning",
+    "type": "skill"
+  },
+  "B170": {
+    "cardName": "Clouded Thoughts",
+    "type": "skill"
+  },
+  "B171": {
+    "cardName": "Out to Lunch",
+    "type": "skill"
+  },
+  "B172": {
+    "cardName": "Reduce, Reuse, Recycle",
+    "type": "skill"
+  },
+  "B173": {
+    "cardName": "Salvage Operation",
+    "type": "skill"
+  },
+  "B174": {
+    "cardName": "Found in the Wastes",
+    "type": "skill"
+  },
+  "B175": {
+    "cardName": "Landfill Cleanup",
+    "type": "skill"
+  },
+  "B176": {
+    "cardName": "Trash Sort",
+    "type": "skill"
+  },
+  "B177": {
+    "cardName": "Countermeasure",
+    "type": "skill"
+  },
+  "B178": {
+    "cardName": "Rememberance",
+    "type": "skill"
+  },
+  "B179": {
+    "cardName": "Recall",
+    "type": "skill"
+  },
+  "B180": {
+    "cardName": "Sidestep",
+    "type": "skill"
+  },
+  "B181": {
+    "cardName": "Aimed Shot",
+    "type": "skill"
+  },
+  "B182": {
+    "cardName": "Supply Drop",
+    "type": "skill"
+  },
+  "B183": {
+    "cardName": "Stylish Combo",
+    "type": "skill"
+  },
+  "B184": {
+    "cardName": "Astonishing Combo",
+    "type": "skill"
+  },
+  "B185": {
+    "cardName": "Brilliant Combo",
+    "type": "skill"
+  },
+  "B186": {
+    "cardName": "Glancing Blow",
+    "type": "skill"
+  },
+  "B187": {
+    "cardName": "Rebound",
+    "type": "skill"
+  },
+  "B188": {
+    "cardName": "Taken on the Chin",
+    "type": "skill"
+  },
+  "B189": {
+    "cardName": "Bulwark of Insight",
+    "type": "skill"
+  },
+  "B190": {
+    "cardName": "Armored Mind",
+    "type": "skill"
+  },
+  "B191": {
+    "cardName": "Hardened Will",
+    "type": "skill"
+  },
+  "B192": {
+    "cardName": "Unexpected Results",
+    "type": "skill"
+  },
+  "B193": {
+    "cardName": "Predict and Adapt",
+    "type": "skill"
+  },
+  "B194": {
+    "cardName": "Slip Through",
+    "type": "skill"
+  },
+  "B195": {
+    "cardName": "Hand Transformation",
+    "type": "skill"
+  },
+  "B196": {
+    "cardName": "Armored Transformation",
+    "type": "skill"
+  },
+  "B197": {
+    "cardName": "Reset Button",
+    "type": "skill"
+  },
+  "B198": {
+    "cardName": "Hidden Arsenal",
+    "type": "skill"
+  },
+  "B199": {
+    "cardName": "Sudden Speed",
+    "type": "skill"
+  },
+  "B200": {
+    "cardName": "Jetstream",
+    "type": "skill"
+  },
+  "B201": {
+    "cardName": "From the Depths",
+    "type": "skill"
+  },
+  "B202": {
+    "cardName": "Blitzkrieg",
+    "type": "skill"
+  },
+  "B203": {
+    "cardName": "Overwatch",
+    "type": "skill"
+  },
+  "B204": {
+    "cardName": "Pounce",
+    "type": "attack"
+  },
+  "B205": {
+    "cardName": "Recollect",
+    "type": "skill"
+  },
+  "B206": {
+    "cardName": "Decoy",
+    "type": "skill"
+  },
+  "B207": {
+    "cardName": "Target Shot",
+    "type": "attack"
+  },
+  "B208": {
+    "cardName": "Far Shot",
+    "type": "attack"
+  },
+  "B209": {
+    "cardName": "Sensor Disruption",
+    "type": "attack"
+  },
+  "B210": {
+    "cardName": "Beam Onslaught",
+    "type": "attack"
+  },
+  "B211": {
+    "cardName": "Heat Onslaught",
+    "type": "attack"
+  },
+  "B212": {
+    "cardName": "Solid Onslaught",
+    "type": "attack"
+  },
+  "B213": {
+    "cardName": "Discombobulate",
+    "type": "attack"
+  },
+  "B214": {
+    "cardName": "Burn Up",
+    "type": "attack"
+  },
+  "B215": {
+    "cardName": "Energy Blast",
+    "type": "attack"
+  },
+  "B216": {
+    "cardName": "Dash Attack",
+    "type": "attack"
+  },
+  "B217": {
+    "cardName": "Follow Through",
+    "type": "attack"
+  },
+  "B218": {
+    "cardName": "Thruster Burn",
+    "type": "attack"
+  },
+  "B219": {
+    "cardName": "Flash",
+    "type": "attack"
+  },
+  "B220": {
+    "cardName": "Disruptor Blast",
+    "type": "attack"
+  },
+  "B221": {
+    "cardName": "Alt-Fire: Beam",
+    "type": "skill"
+  },
+  "B222": {
+    "cardName": "Alt-Fire: Heat",
+    "type": "skill"
+  },
+  "B223": {
+    "cardName": "Alt-Fire: Solid",
+    "type": "skill"
+  },
+  "B224": {
+    "cardName": "Duelist's Cunning",
+    "type": "skill"
+  },
+  "B225": {
+    "cardName": "Savage Technique",
+    "type": "skill"
+  },
+  "B226": {
+    "cardName": "Missile Method",
+    "type": "skill"
+  },
+  "B227": {
+    "cardName": "Remote Fire",
+    "type": "skill"
+  },
+  "B228": {
+    "cardName": "Return to Sender",
+    "type": "skill"
+  },
+  "B229": {
+    "cardName": "Weapon Detonation",
+    "type": "skill"
+  },
+  "B230": {
+    "cardName": "Weapon Overload",
+    "type": "skill"
+  },
+  "B231": {
+    "cardName": "Ammo Exchange",
+    "type": "skill"
+  },
+  "B232": {
+    "cardName": "Ammo Cache",
+    "type": "skill"
+  },
+  "B233": {
+    "cardName": "Scrap Exchange",
+    "type": "skill"
+  },
+  "B234": {
+    "cardName": "Scrap Pickup",
+    "type": "skill"
+  },
+  "B235": {
+    "cardName": "Break Time",
+    "type": "skill"
+  },
+  "B236": {
+    "cardName": "Tactical Supremacy",
+    "type": "skill"
+  },
+  "B237": {
+    "cardName": "Catch and Release",
+    "type": "skill"
+  },
+  "B238": {
+    "cardName": "Return and Exchange",
+    "type": "skill"
+  },
+  "B239": {
+    "cardName": "Even the Odds",
+    "type": "skill"
+  },
+  "B240": {
+    "cardName": "Signal Interference",
+    "type": "skill"
+  },
+  "B241": {
+    "cardName": "Clash",
+    "type": "skill"
+  },
+  "B242": {
+    "cardName": "Distraction",
+    "type": "skill"
+  },
+  "B243": {
+    "cardName": "Tricky Traversal",
+    "type": "skill"
+  },
+  "B244": {
+    "cardName": "Reckless Charge",
+    "type": "skill"
+  },
+  "B245": {
+    "cardName": "Near Miss",
+    "type": "skill"
+  },
+  "B246": {
+    "cardName": "Callout",
+    "type": "skill"
+  },
+  "B247": {
+    "cardName": "Steady Path",
+    "type": "skill"
+  },
+  "B248": {
+    "cardName": "Sheltered Route",
+    "type": "skill"
+  },
+  "B249": {
+    "cardName": "Emergency Transformation",
+    "type": "skill"
+  },
+  "B250": {
+    "cardName": "Stalemate",
+    "type": "skill"
+  },
+  "B251": {
+    "cardName": "Vantage Point",
+    "type": "skill"
+  },
+  "C001": {
+    "cardName": "Beam Staff",
+    "type": "weapon"
+  },
+  "C002": {
+    "cardName": "Laser Claymore",
+    "type": "weapon"
+  },
+  "C003": {
+    "cardName": "Beam Star",
+    "type": "weapon"
+  },
+  "C004": {
+    "cardName": "Long Barrel Beam Pistol",
+    "type": "weapon"
+  },
+  "C005": {
+    "cardName": "Heavy Beam Rifle",
+    "type": "weapon"
+  },
+  "C006": {
+    "cardName": "Beam Vulcan",
+    "type": "weapon"
+  },
+  "C007": {
+    "cardName": "MAT Assault Rifle",
+    "type": "weapon"
+  },
+  "C008": {
+    "cardName": "Strahl Pistol",
+    "type": "weapon"
+  },
+  "C009": {
+    "cardName": "Particle Shotgun",
+    "type": "weapon"
+  },
+  "C010": {
+    "cardName": "Plasma Grenade",
+    "type": "weapon"
+  },
+  "C011": {
+    "cardName": "Hexa Beam Rifle",
+    "type": "weapon"
+  },
+  "C012": {
+    "cardName": "Beam Flak Cannon",
+    "type": "weapon"
+  },
+  "C013": {
+    "cardName": "Anti-Ship Rifle",
+    "type": "weapon"
+  },
+  "C014": {
+    "cardName": "Beam Silencer",
+    "type": "weapon"
+  },
+  "C015": {
+    "cardName": "Gyro Pistol",
+    "type": "weapon"
+  },
+  "C016": {
+    "cardName": "Radiation Cannon",
+    "type": "weapon"
+  },
+  "C017": {
+    "cardName": "Flame Sword",
+    "type": "weapon"
+  },
+  "C018": {
+    "cardName": "Viper Dao",
+    "type": "weapon"
+  },
+  "C019": {
+    "cardName": "Cryo Dagger",
+    "type": "weapon"
+  },
+  "C020": {
+    "cardName": "Flame Chainsaw",
+    "type": "weapon"
+  },
+  "C021": {
+    "cardName": "Cryo Jet",
+    "type": "weapon"
+  },
+  "C022": {
+    "cardName": "Cryo Grenade",
+    "type": "weapon"
+  },
+  "C023": {
+    "cardName": "Frost Carbine",
+    "type": "weapon"
+  },
+  "C024": {
+    "cardName": "Particle Agitation Cannon",
+    "type": "weapon"
+  },
+  "C025": {
+    "cardName": "Granada Rocket Launcher",
+    "type": "weapon"
+  },
+  "C026": {
+    "cardName": "Viper Disruptor Launcher",
+    "type": "weapon"
+  },
+  "C027": {
+    "cardName": "Viper Pile Rifle",
+    "type": "weapon"
+  },
+  "C028": {
+    "cardName": "E.M.P. Grenade",
+    "type": "weapon"
+  },
+  "C029": {
+    "cardName": "Particle Agitator Rifle",
+    "type": "weapon"
+  },
+  "C030": {
+    "cardName": "Anti-Tank Rifle",
+    "type": "weapon"
+  },
+  "C031": {
+    "cardName": "Rail Cannon",
+    "type": "weapon"
+  },
+  "C032": {
+    "cardName": "Express Repeater",
+    "type": "weapon"
+  },
+  "C033": {
+    "cardName": "Spike Launcher",
+    "type": "weapon"
+  },
+  "C034": {
+    "cardName": "Grav Grenade",
+    "type": "weapon"
+  },
+  "C035": {
+    "cardName": "Anti-Armor Pistol",
+    "type": "weapon"
+  },
+  "C036": {
+    "cardName": "Junk Cannon",
+    "type": "weapon"
+  },
+  "C037": {
+    "cardName": "Rocket Propelled Cover",
+    "type": "weapon"
+  },
+  "C038": {
+    "cardName": "Smart Gun",
+    "type": "weapon"
+  },
+  "C039": {
+    "cardName": "Hyper Ballista",
+    "type": "weapon"
+  },
+  "C040": {
+    "cardName": "Gravity Gun",
+    "type": "weapon"
+  },
+  "C041": {
+    "cardName": "Demolition Charge",
+    "type": "weapon"
+  },
+  "C042": {
+    "cardName": "Steel Crusher",
+    "type": "weapon"
+  },
+  "C043": {
+    "cardName": "Laser Disc Shield",
+    "type": "weapon"
+  },
+  "C044": {
+    "cardName": "Shot Cartridge",
+    "type": "weapon"
+  },
+  "C045": {
+    "cardName": "Dragon's Breath",
+    "type": "weapon"
+  },
+  "C046": {
+    "cardName": "Varia Shotgun",
+    "type": "weapon"
+  },
+  "C047": {
+    "cardName": "Magnum Cartridge",
+    "type": "weapon"
+  },
+  "C048": {
+    "cardName": "Varia Shotgun",
+    "type": "weapon"
+  },
+  "C049": {
+    "cardName": "MAT Assault Rifle",
+    "type": "weapon"
+  },
+  "C050": {
+    "cardName": "Ballistic Magazine",
+    "type": "weapon"
+  },
+  "C051": {
+    "cardName": "MAT Assault Rifle",
+    "type": "weapon"
+  },
+  "C052": {
+    "cardName": "Tungsten Magazine",
+    "type": "weapon"
+  },
+  "C053": {
+    "cardName": "MAT Assault Rifle",
+    "type": "weapon"
+  },
+  "C054": {
+    "cardName": "Varia Shotgun",
+    "type": "weapon"
+  },
+  "C055": {
+    "cardName": "Orbital Laser Targeter",
+    "type": "weapon"
+  },
+  "C056": {
+    "cardName": "Beam Sweep",
+    "type": "attack"
+  },
+  "C057": {
+    "cardName": "Final Cutter",
+    "type": "attack"
+  },
+  "C058": {
+    "cardName": "Shooting Star",
+    "type": "attack"
+  },
+  "C059": {
+    "cardName": "Head Shot",
+    "type": "attack"
+  },
+  "C060": {
+    "cardName": "Volley Overload",
+    "type": "attack"
+  },
+  "C061": {
+    "cardName": "Light 'em Up",
+    "type": "attack"
+  },
+  "C062": {
+    "cardName": "Mag Dump",
+    "type": "attack"
+  },
+  "C063": {
+    "cardName": "Shoot First",
+    "type": "attack"
+  },
+  "C064": {
+    "cardName": "Double Barrel",
+    "type": "attack"
+  },
+  "C065": {
+    "cardName": "Plasma Geyser",
+    "type": "attack"
+  },
+  "C066": {
+    "cardName": "Full Charge",
+    "type": "attack"
+  },
+  "C067": {
+    "cardName": "Flak Torrent",
+    "type": "attack"
+  },
+  "C068": {
+    "cardName": "Pierce the Veil",
+    "type": "attack"
+  },
+  "C069": {
+    "cardName": "Aim Adjustment",
+    "type": "attack"
+  },
+  "C070": {
+    "cardName": "Curve the Bullet",
+    "type": "attack"
+  },
+  "C071": {
+    "cardName": "Irradiate",
+    "type": "attack"
+  },
+  "C072": {
+    "cardName": "Burn Through",
+    "type": "attack"
+  },
+  "C073": {
+    "cardName": "Hydra Strike",
+    "type": "attack"
+  },
+  "C074": {
+    "cardName": "Cold Steel Chain",
+    "type": "attack"
+  },
+  "C075": {
+    "cardName": "Excaliburn",
+    "type": "attack"
+  },
+  "C076": {
+    "cardName": "Blast Chill",
+    "type": "attack"
+  },
+  "C077": {
+    "cardName": "Snowball",
+    "type": "attack"
+  },
+  "C078": {
+    "cardName": "Cold Start",
+    "type": "attack"
+  },
+  "C079": {
+    "cardName": "Electron Scrambler",
+    "type": "attack"
+  },
+  "C080": {
+    "cardName": "No Man's Land",
+    "type": "attack"
+  },
+  "C081": {
+    "cardName": "Voltage Spike",
+    "type": "attack"
+  },
+  "C082": {
+    "cardName": "Lightning Rod",
+    "type": "attack"
+  },
+  "C083": {
+    "cardName": "Haywire",
+    "type": "attack"
+  },
+  "C084": {
+    "cardName": "System Fryer",
+    "type": "attack"
+  },
+  "C085": {
+    "cardName": "Pinning Barrage",
+    "type": "attack"
+  },
+  "C086": {
+    "cardName": "Sundering Shot",
+    "type": "attack"
+  },
+  "C087": {
+    "cardName": "Siege Tactics",
+    "type": "attack"
+  },
+  "C088": {
+    "cardName": "Shard Trap",
+    "type": "attack"
+  },
+  "C089": {
+    "cardName": "Collapsing Singularity",
+    "type": "attack"
+  },
+  "C090": {
+    "cardName": "Cracking Shot",
+    "type": "attack"
+  },
+  "C091": {
+    "cardName": "Junk Pile",
+    "type": "attack"
+  },
+  "C092": {
+    "cardName": "Instant Cover",
+    "type": "attack"
+  },
+  "C093": {
+    "cardName": "Tracking Bullet",
+    "type": "attack"
+  },
+  "C094": {
+    "cardName": "Explosive Shot",
+    "type": "attack"
+  },
+  "C095": {
+    "cardName": "Gravity Crush",
+    "type": "attack"
+  },
+  "C096": {
+    "cardName": "Structural Collapse",
+    "type": "attack"
+  },
+  "C097": {
+    "cardName": "Crushing Grip",
+    "type": "attack"
+  },
+  "C098": {
+    "cardName": "Shield Edge",
+    "type": "attack"
+  },
+  "C099": {
+    "cardName": "Shot Grouping",
+    "type": "attack"
+  },
+  "C100": {
+    "cardName": "Laser Redirect",
+    "type": "attack"
+  },
+  "C125": {
+    "cardName": "Agile Frame",
+    "type": "subSystem"
+  },
+  "C126": {
+    "cardName": "Fusion Overload System",
+    "type": "subSystem"
+  },
+  "C127": {
+    "cardName": "Cargo Hold",
+    "type": "subSystem"
+  },
+  "C128": {
+    "cardName": "Nano-Diamond Laminate",
+    "type": "subSystem"
+  },
+  "C129": {
+    "cardName": "Inferno Core Furnace",
+    "type": "subSystem"
+  },
+  "C130": {
+    "cardName": "Prismatic Amplifier",
+    "type": "subSystem"
+  },
+  "C131": {
+    "cardName": "Full Defense Mode",
+    "type": "subSystem"
+  },
+  "C132": {
+    "cardName": "Vehicle Mode",
+    "type": "subSystem"
+  },
+  "C133": {
+    "cardName": "Acid Bath Trap",
+    "type": "subSystem"
+  },
+  "C134": {
+    "cardName": "Kinetic Accelerator",
+    "type": "subSystem"
+  },
+  "C135": {
+    "cardName": "Mind Blanker",
+    "type": "subSystem"
+  },
+  "C136": {
+    "cardName": "Chaos Form",
+    "type": "subSystem"
+  },
+  "C137": {
+    "cardName": "Wings of Light",
+    "type": "subSystem"
+  },
+  "C138": {
+    "cardName": "Repair Pack",
+    "type": "subSystem"
+  },
+  "C139": {
+    "cardName": "High Altitude Optics",
+    "type": "subSystem"
+  },
+  "C140": {
+    "cardName": "Thermal Barrier",
+    "type": "subSystem"
+  },
+  "C141": {
+    "cardName": "Dummy Launcher",
+    "type": "subSystem"
+  },
+  "C142": {
+    "cardName": "Flux Inverter",
+    "type": "subSystem"
+  },
+  "C143": {
+    "cardName": "Echolocator",
+    "type": "subSystem"
+  },
+  "C144": {
+    "cardName": "Strengthened Sub-Frame",
+    "type": "subSystem"
+  },
+  "C145": {
+    "cardName": "Force Field",
+    "type": "subSystem"
+  },
+  "C146": {
+    "cardName": "Cooling Fins",
+    "type": "subSystem"
+  },
+  "C147": {
+    "cardName": "Enhanced Actuators",
+    "type": "subSystem"
+  },
+  "C148": {
+    "cardName": "Targetting Computer",
+    "type": "subSystem"
+  },
+  "C149": {
+    "cardName": "Arc Shield Generator",
+    "type": "subSystem"
+  },
+  "C150": {
+    "cardName": "Jump Jet",
+    "type": "subSystem"
+  },
+  "C151": {
+    "cardName": "Anti-Beam Cloak",
+    "type": "subSystem"
+  },
+  "C152": {
+    "cardName": "Overshield",
+    "type": "subSystem"
+  },
+  "C153": {
+    "cardName": "Supply Drop Beacon",
+    "type": "subSystem"
+  },
+  "C154": {
+    "cardName": "Drop Shield",
+    "type": "subSystem"
+  },
+  "C155": {
+    "cardName": "Ground Propulsion",
+    "type": "subSystem"
+  },
+  "C156": {
+    "cardName": "Intercooler",
+    "type": "subSystem"
+  },
+  "C157": {
+    "cardName": "Electro Capacitor",
+    "type": "subSystem"
+  },
+  "C158": {
+    "cardName": "Temporal Accelerator",
+    "type": "subSystem"
+  },
+  "C159": {
+    "cardName": "Ace Counter",
+    "type": "skill"
+  },
+  "C160": {
+    "cardName": "Rushdown",
+    "type": "attack"
+  },
+  "C161": {
+    "cardName": "Mirage",
+    "type": "attack"
+  },
+  "C162": {
+    "cardName": "Mirror Breaker",
+    "type": "attack"
+  },
+  "C163": {
+    "cardName": "Repelling Ward",
+    "type": "attack"
+  },
+  "C164": {
+    "cardName": "Tempered Attack",
+    "type": "attack"
+  },
+  "C165": {
+    "cardName": "Shining Attack",
+    "type": "attack"
+  },
+  "C166": {
+    "cardName": "Radiant Attack",
+    "type": "attack"
+  },
+  "C167": {
+    "cardName": "Psionic Blast",
+    "type": "attack"
+  },
+  "C168": {
+    "cardName": "Astral Push",
+    "type": "attack"
+  },
+  "C169": {
+    "cardName": "Novashock",
+    "type": "attack"
+  },
+  "C170": {
+    "cardName": "Blinding Sacrifice",
+    "type": "attack"
+  },
+  "C171": {
+    "cardName": "Burning Sacrifice",
+    "type": "attack"
+  },
+  "C172": {
+    "cardName": "Shredding Sacrifice",
+    "type": "attack"
+  },
+  "C173": {
+    "cardName": "Laser Line",
+    "type": "attack"
+  },
+  "C174": {
+    "cardName": "Mastered Specialization",
+    "type": "skill"
+  },
+  "C175": {
+    "cardName": "Expert Specialization",
+    "type": "skill"
+  },
+  "C176": {
+    "cardName": "Novice Specialization",
+    "type": "skill"
+  },
+  "C177": {
+    "cardName": "Diversity of Tactics",
+    "type": "skill"
+  },
+  "C178": {
+    "cardName": "Flexible Tactics",
+    "type": "skill"
+  },
+  "C179": {
+    "cardName": "Combo Breaker",
+    "type": "skill"
+  },
+  "C180": {
+    "cardName": "Sacrificial Shield",
+    "type": "skill"
+  },
+  "C181": {
+    "cardName": "Trailblazer",
+    "type": "skill"
+  },
+  "C182": {
+    "cardName": "Explorer",
+    "type": "skill"
+  },
+  "C183": {
+    "cardName": "Overlander",
+    "type": "skill"
+  },
+  "C184": {
+    "cardName": "Pathfinder",
+    "type": "skill"
+  },
+  "C185": {
+    "cardName": "Through the Fire and the Flames",
+    "type": "skill"
+  },
+  "C186": {
+    "cardName": "Faster than Light",
+    "type": "skill"
+  },
+  "C187": {
+    "cardName": "Bullet Time",
+    "type": "skill"
+  },
+  "C188": {
+    "cardName": "I Didn't Hear the Bell",
+    "type": "skill"
+  },
+  "C189": {
+    "cardName": "I Can Do this All Day",
+    "type": "skill"
+  },
+  "C190": {
+    "cardName": "I'm not Done with You",
+    "type": "skill"
+  },
+  "C191": {
+    "cardName": "Skill - Maneuver",
+    "type": "skill"
+  },
+  "C192": {
+    "cardName": "Final Stand",
+    "type": "skill"
+  },
+  "C193": {
+    "cardName": "First Right of Refusal",
+    "type": "skill"
+  },
+  "C194": {
+    "cardName": "At the Ready",
+    "type": "skill"
+  },
+  "C195": {
+    "cardName": "Active Defense",
+    "type": "skill"
+  },
+  "C196": {
+    "cardName": "Defensive Instincts",
+    "type": "skill"
+  },
+  "C197": {
+    "cardName": "Urban Looting",
+    "type": "skill"
+  },
+  "C198": {
+    "cardName": "Quick Sand",
+    "type": "skill"
+  },
+  "C199": {
+    "cardName": "Riptide",
+    "type": "skill"
+  },
+  "C200": {
+    "cardName": "Come Get Me!!!",
+    "type": "skill"
+  },
+  "C201": {
+    "cardName": "Starfall",
+    "type": "skill"
+  },
+  "C202": {
+    "cardName": "Seaping Swamp",
+    "type": "skill"
+  },
+  "C203": {
+    "cardName": "Snow Storm",
+    "type": "skill"
+  },
+  "C204": {
+    "cardName": "Colony Cache",
+    "type": "skill"
+  },
+  "C205": {
+    "cardName": "Oil Field Explosion",
+    "type": "skill"
+  },
+  "C206": {
+    "cardName": "Radiation Scramble",
+    "type": "skill"
+  },
+  "C207": {
+    "cardName": "Clifftop Lookout",
+    "type": "skill"
+  },
+  "C208": {
+    "cardName": "Lava Flow",
+    "type": "skill"
+  },
+  "C209": {
+    "cardName": "Typhoon",
+    "type": "skill"
+  },
+  "C210": {
+    "cardName": "Folded Space",
+    "type": "skill"
+  },
+  "C211": {
+    "cardName": "Underground Passage",
+    "type": "skill"
+  },
+  "C212": {
+    "cardName": "Hidden Trap",
+    "type": "skill"
+  },
+  "C213": {
+    "cardName": "Caught in the Explosion",
+    "type": "skill"
+  },
+  "C214": {
+    "cardName": "Trash Talk",
+    "type": "skill"
+  },
+  "C215": {
+    "cardName": "Rile Up",
+    "type": "skill"
+  },
+  "C216": {
+    "cardName": "Fluster",
+    "type": "skill"
+  },
+  "C217": {
+    "cardName": "Postpone",
+    "type": "skill"
+  },
+  "C218": {
+    "cardName": "Interchange",
+    "type": "skill"
+  },
+  "C219": {
+    "cardName": "Readjust",
+    "type": "skill"
+  },
+  "C220": {
+    "cardName": "Sensor Glitch",
+    "type": "attack"
+  },
+  "C221": {
+    "cardName": "Costly Block",
+    "type": "attack"
+  },
+  "C222": {
+    "cardName": "Called Block",
+    "type": "attack"
+  },
+  "C223": {
+    "cardName": "Counter Reflect",
+    "type": "attack"
+  },
+  "C224": {
+    "cardName": "Partial Block",
+    "type": "attack"
+  },
+  "C225": {
+    "cardName": "Restored Faith",
+    "type": "attack"
+  },
+  "C226": {
+    "cardName": "Attack and Defend",
+    "type": "attack"
+  },
+  "C227": {
+    "cardName": "Bait and Switch",
+    "type": "attack"
+  },
+  "C228": {
+    "cardName": "Renewed Vigor",
+    "type": "attack"
+  },
+  "C229": {
+    "cardName": "Weapon Malfunction",
+    "type": "attack"
+  },
+  "C230": {
+    "cardName": "Grave Outcome",
+    "type": "attack"
+  },
+  "C231": {
+    "cardName": "Counter Activation",
+    "type": "attack"
+  },
+  "C232": {
+    "cardName": "Counter Change",
+    "type": "attack"
+  },
+  "C233": {
+    "cardName": "Alt-Switch Beam",
+    "type": "attack"
+  },
+  "C234": {
+    "cardName": "Alt-Switch Heat",
+    "type": "attack"
+  },
+  "C235": {
+    "cardName": "Alt-Switch Solid",
+    "type": "attack"
+  },
+  "C236": {
+    "cardName": "Switch Up",
+    "type": "attack"
+  },
+  "C237": {
+    "cardName": "Armor Up",
+    "type": "attack"
+  },
+  "C238": {
+    "cardName": "Weapon Boost",
+    "type": "attack"
+  },
+  "C239": {
+    "cardName": "Attack Boost",
+    "type": "attack"
+  },
+  "C240": {
+    "cardName": "Box In",
+    "type": "skill"
+  },
+  "C241": {
+    "cardName": "Dying Light",
+    "type": "skill"
+  },
+  "C242": {
+    "cardName": "Final Moments",
+    "type": "skill"
+  },
+  "C243": {
+    "cardName": "Push Past Your Limits",
+    "type": "skill"
+  },
+  "C244": {
+    "cardName": "Sink or Swim",
+    "type": "skill"
+  },
+  "C245": {
+    "cardName": "Instant Activation",
+    "type": "skill"
+  },
+  "C246": {
+    "cardName": "Change of Plans",
+    "type": "skill"
+  },
+  "C247": {
+    "cardName": "Disengage",
+    "type": "skill"
+  },
+  "C248": {
+    "cardName": "Reverse Priority",
+    "type": "skill"
+  },
+  "C249": {
+    "cardName": "Future Collapse",
+    "type": "skill"
+  },
+  "C250": {
+    "cardName": "Rover",
+    "type": "skill"
+  },
+  "C251": {
+    "cardName": "Shockwave",
+    "type": "attack"
+  },
+  "C252": {
+    "cardName": "Roll Out",
+    "type": "skill"
+  },
+  "C253": {
+    "cardName": "Strike and Fade",
+    "type": "skill"
+  },
+  "D125": {
+    "cardName": "Thruster Addon",
+    "type": "subSystem"
+  },
+  "D126": {
+    "cardName": "Armor Addon",
+    "type": "subSystem"
+  },
+  "SubSystemBack": {
+    "cardName": "BOTS AND ACES",
+    "type": "subSystem"
+  },
+  "T1": {
+    "cardName": "Urban Sprawl",
+    "type": "terrain"
+  },
+  "T10": {
+    "cardName": "Nuclear Wasteland",
+    "type": "terrain"
+  },
+  "T11": {
+    "cardName": "Plateau",
+    "type": "terrain"
+  },
+  "T12": {
+    "cardName": "Volcanic Landscape",
+    "type": "terrain"
+  },
+  "T13": {
+    "cardName": "Windy Hills",
+    "type": "terrain"
+  },
+  "T14": {
+    "cardName": "Wormhole",
+    "type": "terrain"
+  },
+  "T15": {
+    "cardName": "Cavern",
+    "type": "terrain"
+  },
+  "T2": {
+    "cardName": "Endless Desert",
+    "type": "terrain"
+  },
+  "T3": {
+    "cardName": "Deep Waters",
+    "type": "terrain"
+  },
+  "T4": {
+    "cardName": "Dense Jungle",
+    "type": "terrain"
+  },
+  "T5": {
+    "cardName": "Asteroid Field",
+    "type": "terrain"
+  },
+  "T6": {
+    "cardName": "Marshlands",
+    "type": "terrain"
+  },
+  "T7": {
+    "cardName": "Tundra",
+    "type": "terrain"
+  },
+  "T8": {
+    "cardName": "Colony Debris",
+    "type": "terrain"
+  },
+  "T9": {
+    "cardName": "Burning Oil Fields",
+    "type": "terrain"
+  },
+  "TerrainBack": {
+    "cardName": "Bots and Aces Terror",
+    "type": "terrain"
+  },
+  "WeaponsBack": {
+    "cardName": "Weapons",
+    "type": "weapon"
+  },
+  "X1": {
+    "cardName": "CARD NAME",
+    "type": "extra"
+  },
+  "X10": {
+    "cardName": "STRALING",
+    "type": "extra"
+  },
+  "X10Back": {
+    "cardName": "STRALING",
+    "type": "extra"
+  },
+  "X11": {
+    "cardName": "Bot Rush",
+    "type": "extra"
+  },
+  "X12-0": {
+    "cardName": "# Compound System",
+    "type": "extra"
+  },
+  "X12-1": {
+    "cardName": "Primary Weapon",
+    "type": "extra"
+  },
+  "X12-2": {
+    "cardName": "Primary Weapon",
+    "type": "extra"
+  },
+  "X12-3": {
+    "cardName": "Primary Weapon",
+    "type": "extra"
+  },
+  "X12-5": {
+    "cardName": "Primary Weapon",
+    "type": "extra"
+  },
+  "X14-10": {
+    "cardName": "JUGGERNAUT",
+    "type": "extra"
+  },
+  "X14-2": {
+    "cardName": "# Skill Ranks",
+    "type": "extra"
+  },
+  "X14-3": {
+    "cardName": "JUMPWELD",
+    "type": "extra"
+  },
+  "X14-4": {
+    "cardName": "JUNKYARD HAULER",
+    "type": "extra"
+  },
+  "X14-6": {
+    "cardName": "# JUNKYARD-P",
+    "type": "extra"
+  },
+  "X14-7": {
+    "cardName": "JUWSUL JOH -P",
+    "type": "extra"
+  },
+  "X14-8": {
+    "cardName": "JUNKYARD JUNIPER",
+    "type": "extra"
+  },
+  "X14-9": {
+    "cardName": "JUMPER JUNIOR",
+    "type": "extra"
+  },
+  "X15": {
+    "cardName": "Tungsten Bolt",
+    "type": "extra"
+  },
+  "X16": {
+    "cardName": "Viper Rod",
+    "type": "extra"
+  },
+  "X17-0": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X17-1": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X17-2": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X17-3": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X17-4": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X17-5": {
+    "cardName": "Sub-Weapons",
+    "type": "extra"
+  },
+  "X1Back": {
+    "cardName": "CARD NAME",
+    "type": "extra"
+  },
+  "X2": {
+    "cardName": "Duplicate",
+    "type": "extra"
+  },
+  "X21": {
+    "cardName": "LASER TARGET",
+    "type": "extra"
+  },
+  "X3": {
+    "cardName": "BLAZZING",
+    "type": "extra"
+  },
+  "X3Back": {
+    "cardName": "BLAZKING",
+    "type": "extra"
+  },
+  "X4": {
+    "cardName": "OVERRIDE",
+    "type": "extra"
+  },
+  "X5": {
+    "cardName": "ROZAWAY",
+    "type": "extra"
+  },
+  "X5Back": {
+    "cardName": "RUNAWAY",
+    "type": "extra"
+  },
+  "X6": {
+    "cardName": "Reserve Power",
+    "type": "extra"
+  },
+  "X7": {
+    "cardName": "Uptime",
+    "type": "extra"
+  },
+  "X7Back": {
+    "cardName": "Cooldown",
+    "type": "extra"
+  },
+  "X8": {
+    "cardName": "SUPPLY DROP",
+    "type": "extra"
+  },
+  "X9": {
+    "cardName": "WARHEAD",
+    "type": "extra"
+  }
+}

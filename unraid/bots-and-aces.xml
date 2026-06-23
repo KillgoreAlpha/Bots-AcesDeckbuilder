@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>BotsAndAces</Name>
+  <Repository>ghcr.io/killgorealpha/botsandacesdeckbuilder:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>dockernet</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Overview>Bots and Aces Deckbuilder — build, validate, and share decks for the Bots and Aces tactical mech combat card game. Includes real-time rule validation, 750 BP tracking, and deck sharing.</Overview>
+  <WebUI>http://[IP]:[PORT:3333]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/KillgoreAlpha/BotsandAcesDeckbuilder/main/public/android-chrome-192x192.png</Icon>
+  <ExtraParams></ExtraParams>
+
+  <!-- Port -->
+  <Config Name="Web UI Port" Target="3000" Default="3333" Mode="tcp"
+    Description="Host port for the web interface."
+    Type="Port" Display="always" Required="true" Mask="false">3333</Config>
+
+  <!-- Paths -->
+  <Config Name="MySQL Data" Target="/var/lib/mysql" Default="/mnt/user/appdata/botsandaces/mysql" Mode="rw"
+    Description="Persistent storage for the database. Must survive container updates."
+    Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/botsandaces/mysql</Config>
+
+  <Config Name="Uploads" Target="/app/public/uploads" Default="/mnt/user/appdata/botsandaces/uploads" Mode="rw"
+    Description="Persistent storage for user-uploaded deck covers and avatars."
+    Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/botsandaces/uploads</Config>
+
+  <!-- Required variables -->
+  <Config Name="NEXTAUTH_URL" Target="NEXTAUTH_URL" Default="http://YOUR_SERVER_IP:3333" Mode=""
+    Description="Full URL where the app is accessible, e.g. http://192.168.1.100:3333"
+    Type="Variable" Display="always" Required="true" Mask="false">http://YOUR_SERVER_IP:3333</Config>
+
+  <Config Name="NEXTAUTH_SECRET" Target="NEXTAUTH_SECRET" Default="" Mode=""
+    Description="Secret key for session encryption. Generate with: openssl rand -base64 32"
+    Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="MYSQL_ROOT_PASSWORD" Target="MYSQL_ROOT_PASSWORD" Default="" Mode=""
+    Description="MySQL root password. Set once and do not change."
+    Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="MYSQL_PASSWORD" Target="MYSQL_PASSWORD" Default="" Mode=""
+    Description="MySQL app user password. Set once and do not change."
+    Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="CRON_SECRET" Target="CRON_SECRET" Default="" Mode=""
+    Description="Secret for the analytics cron job. Generate with: openssl rand -base64 32"
+    Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="RESEND_API_KEY" Target="RESEND_API_KEY" Default="" Mode=""
+    Description="API key from resend.com for sending password reset emails."
+    Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <!-- Variables with sensible defaults (advanced) -->
+  <Config Name="MYSQL_DATABASE" Target="MYSQL_DATABASE" Default="botsandaces" Mode=""
+    Description="MySQL database name."
+    Type="Variable" Display="advanced" Required="true" Mask="false">botsandaces</Config>
+
+  <Config Name="MYSQL_USER" Target="MYSQL_USER" Default="dbuser" Mode=""
+    Description="MySQL app username."
+    Type="Variable" Display="advanced" Required="true" Mask="false">dbuser</Config>
+
+  <Config Name="RUN_MIGRATIONS" Target="RUN_MIGRATIONS" Default="true" Mode=""
+    Description="Run database migrations on startup. Leave true."
+    Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+</Container>

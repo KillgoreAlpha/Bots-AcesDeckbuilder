@@ -1,0 +1,40 @@
+import { NextApiRequest, NextApiResponse } from 'next';
+import { getToken } from 'next-auth/jwt';
+import fs from 'fs';
+import path from 'path';
+import prisma from '../../../lib/prisma';
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'DELETE') {
+    return res.status(405).json({ message: 'Method not allowed' });
+  }
+
+  const token = await getToken({ req });
+  if (!token?.id) {
+    return res.status(401).json({ message: 'Not authenticated' });
+  }
+
+  try {
+    const filePath = path.join(
+      process.cwd(),
+      'public',
+      'uploads',
+      'avatars',
+      path.basename(token.id as string) + '.jpg'
+    );
+
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+
+    await prisma.user.update({
+      where: { id: token.id as string },
+      data: { image: null },
+    });
+
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Something went wrong' });
+  }
+}

@@ -1,0 +1,191 @@
+# Bots and Aces Deckbuilder
+
+A deckbuilding platform for the **Bots and Aces** tabletop card game. Build, validate, and share decks with full enforcement of game rules.
+
+## Stack
+
+- **Next.js 15** / TypeScript 5
+- **Tailwind CSS 4**
+- **MySQL** (MariaDB) + **Prisma 6**
+- **NextAuth** (JWT, credentials)
+- **Docker** (single-container standalone build with embedded MariaDB)
+
+## Features
+
+- **6 card types**: Weapons, Attacks, Sub-Systems, Skills, Terrain, Extras (tokens/reference cards)
+- **Deck validation**: build points, pilot rank, format rules, card copy limits
+- **Deck cover art**: upload custom JPG/PNG per deck
+- **Profile photos**: upload and crop a personal avatar
+- **Social**: likes, comments, view tracking, activity feed
+- **Search**: full-text search across cards and decks, filterable by type
+- **Analytics**: card popularity and deck performance stats
+- **Export**: PDF (with smart extras selection), ZIP image pack, JSON, CSV, plain text
+- **Import**: deck import from JSON file or URL clone
+- **Precon decks**: starter decks auto-imported on container startup from `public/precons/*.json`
+- **Admin**: card and deck management for admin users
+- **Accounts**: unique usernames enforced; email private except on own account page
+
+## Local Development
+
+```bash
+npm install
+npm run dev        # dev server at http://localhost:3000
+npm test           # run test suite
+npm run build      # production build
+```
+
+Requires a MySQL database. Copy `.env.example` to `.env` and fill in your values before starting.
+
+## Docker Deployment
+
+The production image is published to GitHub Container Registry automatically on every push to `main`.
+
+### Pull and run (standard deploy)
+
+```bash
+# Copy and edit the env file
+cp .env.example .env
+# edit .env — set real values; generate secrets with: openssl rand -base64 32
+
+# Start
+docker compose pull
+docker compose up -d
+```
+
+The container handles everything on first boot: database initialization, schema migration, card seeding, and precon deck import. No manual seeding steps needed.
+
+**Subsequent deploys:**
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+### Build the image locally (no cache)
+
+Use this when you need to test a clean build or verify the Dockerfile from scratch:
+
+```bash
+docker build --no-cache \
+  --build-arg CARD_IMAGES_URL="" \
+  -t botsandacesdeckbuilder:local .
+```
+
+Omit `--build-arg CARD_IMAGES_URL=""` if you want the build to download card images from the release (requires the GitHub token to be available in the build environment).
+
+To run the locally built image:
+
+```bash
+docker run -d --name bots-and-aces -p 3333:3000 \
+  --env-file .env \
+  -v ./data/mysql:/var/lib/mysql \
+  -v ./data/uploads:/app/public/uploads \
+  botsandacesdeckbuilder:local
+```
+
+---
+
+## Environment Variables
+
+All configuration is passed via environment variables (or `.env` when using docker compose).
+
+| Variable | Required | Auto-generated | Description |
+|---|---|---|---|
+| `NEXTAUTH_URL` | Yes | No | Public URL of the app, e.g. `http://192.168.1.10:3333` |
+| `NEXTAUTH_SECRET` | Yes | Yes | Random secret for JWT signing — generate with `openssl rand -base64 32` |
+| `MYSQL_DATABASE` | Yes | No | Name of the MySQL database, e.g. `botsandaces` |
+| `MYSQL_USER` | Yes | No | MySQL app user, e.g. `dbuser` |
+| `MYSQL_PASSWORD` | Yes | Yes | Password for the app MySQL user |
+| `MYSQL_ROOT_PASSWORD` | Yes | Yes | MySQL root password |
+| `CRON_SECRET` | Yes | Yes | Bearer token used to authenticate the analytics cron endpoint |
+| `ADMIN_SECRET` | No | Yes | Password for the auto-created `CBG-Admin` account; skipped if not set |
+| `RESEND_API_KEY` | No | No | API key for transactional email via Resend; email features disabled if omitted |
+| `RUN_MIGRATIONS` | No | No | Set to `true` to run `prisma db push` on startup (default: off) |
+| `SEED_DATABASE` | No | No | `true` forces a full card seed; `false` skips it; omit to auto-seed only when no cards exist |
+| `DATA_PATH` | No | No | Host path for persistent MySQL data and uploads (used in docker compose) |
+| `APP_PORT` | No | No | Host port to expose the web UI on (docker compose only, default: `3333`) |
+
+**Auto-generated** secrets are written to `secrets.env` on first boot (path set by `SECRETS_FILE`, default `/app/secrets.env`). Mount a persistent volume at that path to preserve secrets across container restarts. Secrets already set via `-e` flags always take priority.
+
+---
+
+## Card Images
+
+Card images (~560 MB) are not stored in git. They are downloaded automatically from the `card-images-v1` GitHub release during the Docker image build — no manual steps needed for normal deploys.
+
+### Updating card images
+
+1. Download fresh images:
+   ```bash
+   bash scripts/download-cards.sh
+   ```
+   This downloads all images into `card-photos/` and creates a dated zip archive.
+
+2. Copy images into the public directory:
+   ```bash
+   cp -r card-photos/attacks card-photos/extras card-photos/skills \
+         card-photos/sub-systems card-photos/terrain card-photos/weapons \
+         public/card-images/
+   ```
+
+3. Create a proper tar archive:
+   ```bash
+   tar -czf /tmp/card-images.tar.gz -C public/ card-images
+   ```
+
+4. Replace the asset on the GitHub release:
+   ```bash
+   gh release delete-asset card-images-v1 card-images.tar.gz --yes
+   gh release upload card-images-v1 /tmp/card-images.tar.gz
+   ```
+
+The CI build will automatically use the updated asset on the next push to `main`.
+
+---
+
+## Precon Decks
+
+Place JSON files in `public/precons/` to have them automatically imported as public decks owned by `CBG-Admin` on container startup. The import is idempotent — existing decks are skipped by title.
+
+**Precon JSON format:**
+
+```json
+{
+  "title": "Starter Loadout",
+  "description": "A beginner-friendly deck.",
+  "pilotRank": 1,
+  "buildPoints": 50,
+  "isPublic": true,
+  "isLegal": true,
+  "coverImage": null,
+  "weaponSystems": [],
+  "cards": [
+    { "cardType": "weapon",  "cardNumber": "W001", "quantity": 1 },
+    { "cardType": "attack",  "cardNumber": "A001", "quantity": 3 },
+    { "cardType": "terrain", "cardNumber": "T001", "quantity": 1 }
+  ]
+}
+```
+
+Valid `cardType` values: `weapon`, `attack`, `sub_system`, `skill`, `terrain`, `extra`.
+
+---
+
+## Database
+
+The card database is maintained in `database.xlsx` (source of truth). To regenerate `prisma/seeds.json` from the spreadsheet:
+
+```bash
+node scripts/database-to-json.js
+```
+
+Then commit both files together.
+
+## Testing
+
+```bash
+npm test
+npm run test:watch
+```
+
+Test suites cover deck validation, card rendering, API endpoints, UI components, search, analytics, and account management.

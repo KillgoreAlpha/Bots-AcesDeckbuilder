@@ -1,0 +1,77 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.env
+.swc
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# Environment files
+.env.development
+.env.production
+.env.test
+
+# Kubernetes secrets (never commit)
+k8s/secrets.yaml
+
+# Large asset files — stored in GitHub release, not in git
+public/card-images/
+card-photos/
+*.zip
+*.tar.gz
+
+# Misc tooling
+roo/
+AGENTS.md
+
+# Local Docker/MySQL data (never commit)
+data/
+database.backup.xlsx
+"Data Base.xlsx"
+~$*.xlsx
+precons/
+
+# Untracked local assets
+scripts/import-precons.js
+scripts/docker.sh

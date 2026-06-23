@@ -1,0 +1,11 @@
+services:
+  license-server:
+    build: .
+    container_name: bots-aces-license
+    ports:
+      - "${LICENSE_PORT:-4000}:4000"
+    environment:
+      - ADMIN_KEY=${ADMIN_KEY}
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+    restart: unless-stopped

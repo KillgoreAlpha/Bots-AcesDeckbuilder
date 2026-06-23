@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    image: ghcr.io/killgorealpha/botsandacesdeckbuilder:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CARD_IMAGES_URL: https://github.com/KillgoreAlpha/BotsandAcesDeckbuilder/releases/download/card-images-v1/card-images.tar.gz
+    container_name: bots-and-aces
+    ports:
+      - "${APP_PORT:-3333}:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - RUN_MIGRATIONS=true
+      - GENERATE_PRISMA=false
+    volumes:
+      - ${DATA_PATH}/mysql:/var/lib/mysql
+      - ${DATA_PATH}/uploads:/app/public/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
