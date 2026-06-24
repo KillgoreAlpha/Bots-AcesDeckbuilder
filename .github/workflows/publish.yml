@@ -10,7 +10,10 @@ env:
   ECR_REGISTRY: 379755567089.dkr.ecr.us-west-1.amazonaws.com
   ECR_REPOSITORY: bots-and-aces-deckbuilder
   AWS_REGION: us-west-1
-  APP_RUNNER_SERVICE: bots-and-aces-deckbuilder
+  ECS_CLUSTER: bots-and-aces
+  ECS_SERVICE: bots-and-aces
+  ECS_TASK_FAMILY: bots-and-aces
+  CONTAINER_NAME: bots-and-aces
 
 jobs:
   build-and-push:
@@ -84,57 +87,32 @@ jobs:
             ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest
           docker push ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest
 
-      - name: Deploy to App Runner
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
-          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
-          LICENSE_SECRET: ${{ secrets.LICENSE_SECRET }}
+      - name: Deploy to ECS
         run: |
           IMAGE_URI="${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest"
-          ACCESS_ROLE="arn:aws:iam::379755567089:role/AppRunnerECRAccessRole"
 
-          SOURCE_CONFIG=$(jq -n \
+          # Get current task definition, swap in new image, re-register
+          TASK_DEF=$(aws ecs describe-task-definition \
+            --task-definition ${{ env.ECS_TASK_FAMILY }} \
+            --query 'taskDefinition' --output json)
+
+          NEW_TASK_DEF=$(echo "$TASK_DEF" | jq \
             --arg img "$IMAGE_URI" \
-            --arg role "$ACCESS_ROLE" \
-            --arg db "$DATABASE_URL" \
-            --arg ns "$NEXTAUTH_SECRET" \
-            --arg nu "$NEXTAUTH_URL" \
-            --arg ls "$LICENSE_SECRET" \
-            '{
-              ImageRepository: {
-                ImageIdentifier: $img,
-                ImageConfiguration: {
-                  Port: "3000",
-                  RuntimeEnvironmentVariables: {
-                    DATABASE_URL: $db,
-                    NEXTAUTH_SECRET: $ns,
-                    NEXTAUTH_URL: $nu,
-                    LICENSE_SERVER_URL: "https://license.killgorealpha.com",
-                    LICENSE_SECRET: $ls
-                  }
-                },
-                ImageRepositoryType: "ECR"
-              },
-              AuthenticationConfiguration: {
-                AccessRoleArn: $role
-              },
-              AutoDeploymentsEnabled: false
-            }')
+            --arg name "${{ env.CONTAINER_NAME }}" \
+            'del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)
+             | .containerDefinitions |= map(if .name == $name then .image = $img else . end)')
 
-          EXISTING=$(aws apprunner list-services \
-            --query "ServiceSummaryList[?ServiceName=='${{ env.APP_RUNNER_SERVICE }}'].ServiceArn" \
-            --output text)
+          NEW_TASK_ARN=$(aws ecs register-task-definition \
+            --cli-input-json "$NEW_TASK_DEF" \
+            --query 'taskDefinition.taskDefinitionArn' --output text)
 
-          if [ -z "$EXISTING" ]; then
-            echo "Creating App Runner service..."
-            aws apprunner create-service \
-              --service-name ${{ env.APP_RUNNER_SERVICE }} \
-              --source-configuration "$SOURCE_CONFIG" \
-              --instance-configuration "Cpu=1 vCPU,Memory=2 GB"
-          else
-            echo "Updating App Runner service $EXISTING..."
-            aws apprunner update-service \
-              --service-arn "$EXISTING" \
-              --source-configuration "$SOURCE_CONFIG"
-          fi
+          echo "Registered new task definition: $NEW_TASK_ARN"
+
+          aws ecs update-service \
+            --cluster ${{ env.ECS_CLUSTER }} \
+            --service ${{ env.ECS_SERVICE }} \
+            --task-definition "$NEW_TASK_ARN" \
+            --force-new-deployment \
+            --query 'service.serviceArn' --output text
+
+          echo "Deployment triggered"
