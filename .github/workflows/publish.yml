@@ -85,9 +85,42 @@ jobs:
           docker push ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest
 
       - name: Deploy to App Runner
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
+          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+          LICENSE_SECRET: ${{ secrets.LICENSE_SECRET }}
         run: |
           IMAGE_URI="${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest"
           ACCESS_ROLE="arn:aws:iam::379755567089:role/AppRunnerECRAccessRole"
+
+          SOURCE_CONFIG=$(jq -n \
+            --arg img "$IMAGE_URI" \
+            --arg role "$ACCESS_ROLE" \
+            --arg db "$DATABASE_URL" \
+            --arg ns "$NEXTAUTH_SECRET" \
+            --arg nu "$NEXTAUTH_URL" \
+            --arg ls "$LICENSE_SECRET" \
+            '{
+              ImageRepository: {
+                ImageIdentifier: $img,
+                ImageConfiguration: {
+                  Port: "3000",
+                  RuntimeEnvironmentVariables: {
+                    DATABASE_URL: $db,
+                    NEXTAUTH_SECRET: $ns,
+                    NEXTAUTH_URL: $nu,
+                    LICENSE_SERVER_URL: "https://license.killgorealpha.com",
+                    LICENSE_SECRET: $ls
+                  }
+                },
+                ImageRepositoryType: "ECR"
+              },
+              AuthenticationConfiguration: {
+                AccessRoleArn: $role
+              },
+              AutoDeploymentsEnabled: false
+            }')
 
           EXISTING=$(aws apprunner list-services \
             --query "ServiceSummaryList[?ServiceName=='${{ env.APP_RUNNER_SERVICE }}'].ServiceArn" \
@@ -97,48 +130,11 @@ jobs:
             echo "Creating App Runner service..."
             aws apprunner create-service \
               --service-name ${{ env.APP_RUNNER_SERVICE }} \
-              --source-configuration "{
-                \"ImageRepository\": {
-                  \"ImageIdentifier\": \"$IMAGE_URI\",
-                  \"ImageConfiguration\": {
-                    \"Port\": \"3000\",
-                    \"RuntimeEnvironmentVariables\": {
-                      \"DATABASE_URL\": \"${{ secrets.DATABASE_URL }}\",
-                      \"NEXTAUTH_SECRET\": \"${{ secrets.NEXTAUTH_SECRET }}\",
-                      \"NEXTAUTH_URL\": \"${{ secrets.NEXTAUTH_URL }}\",
-                      \"LICENSE_SERVER_URL\": \"${{ secrets.LICENSE_SERVER_URL }}\",
-                      \"LICENSE_SECRET\": \"${{ secrets.LICENSE_SECRET }}\"
-                    }
-                  },
-                  \"ImageRepositoryType\": \"ECR\"
-                },
-                \"AuthenticationConfiguration\": {
-                  \"AccessRoleArn\": \"$ACCESS_ROLE\"
-                },
-                \"AutoDeploymentsEnabled\": false
-              }" \
+              --source-configuration "$SOURCE_CONFIG" \
               --instance-configuration "Cpu=1 vCPU,Memory=2 GB"
           else
             echo "Updating App Runner service $EXISTING..."
             aws apprunner update-service \
               --service-arn "$EXISTING" \
-              --source-configuration "{
-                \"ImageRepository\": {
-                  \"ImageIdentifier\": \"$IMAGE_URI\",
-                  \"ImageConfiguration\": {
-                    \"Port\": \"3000\",
-                    \"RuntimeEnvironmentVariables\": {
-                      \"DATABASE_URL\": \"${{ secrets.DATABASE_URL }}\",
-                      \"NEXTAUTH_SECRET\": \"${{ secrets.NEXTAUTH_SECRET }}\",
-                      \"NEXTAUTH_URL\": \"${{ secrets.NEXTAUTH_URL }}\",
-                      \"LICENSE_SERVER_URL\": \"${{ secrets.LICENSE_SERVER_URL }}\",
-                      \"LICENSE_SECRET\": \"${{ secrets.LICENSE_SECRET }}\"
-                    }
-                  },
-                  \"ImageRepositoryType\": \"ECR\"
-                },
-                \"AuthenticationConfiguration\": {
-                  \"AccessRoleArn\": \"$ACCESS_ROLE\"
-                }
-              }"
+              --source-configuration "$SOURCE_CONFIG"
           fi
