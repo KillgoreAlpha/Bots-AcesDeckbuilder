@@ -13,7 +13,7 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith('/admin')) {
     const token = cookieValue
-      ? await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET }).catch(() => null)
+      ? await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET, cookieName: 'next-auth.session-token' }).catch(() => null)
       : null;
     if (!token?.isAdmin) {
       return NextResponse.redirect(new URL('/', request.url));
@@ -25,6 +25,7 @@ export async function middleware(request: NextRequest) {
     const token = await getToken({
       req: request,
       secret: process.env.NEXTAUTH_SECRET,
+      cookieName: 'next-auth.session-token',
     }).catch(() => null);
 
     if (!token) {
