@@ -3198,7 +3198,7 @@
       "buildPoint": 35,
       "attribute": null,
       "type": "Shield",
-      "minRange": null,
+      "minRange": "0",
       "maxRange": 0,
       "additionalType": null,
       "baseWeapon": null,
@@ -3210,7 +3210,7 @@
       "damage": null,
       "durability": 3,
       "durabilityDamage": null,
-      "effectKeyword": null,
+      "effectKeyword": "Shields can block any other type of Weapon but cannot form Attack Strings. Decrease this Weapon's Durability by 1 each time it blocks a Weapon.",
       "buildPoints": 35
     },
     {
@@ -3441,7 +3441,7 @@
       "damage": null,
       "durability": null,
       "durabilityDamage": null,
-      "effectKeyword": null,
+      "effectKeyword": "Limited Ammunition 3 (Add 3 Shot Cartridges to your Weapons Deck. This Weapon cannot be added to your Plan of Attack.)",
       "buildPoints": 45
     },
     {
@@ -8345,7 +8345,7 @@
       "uptime": null,
       "grantAmmo": "Smoke Round",
       "grantAmmoQty": 1,
-      "effect": "Add 1 Smoke Grenade to your Weapons Deck. This Bot may use a Smoke Grenade without having a Grenade Launcher. Destroy this Sub-System after this Bot uses a Smoke Grenade."
+      "effect": "Add 1 Smoke Round to your Weapons Deck. This Bot may use a Smoke Round without having a Grenade Launcher. Destroy this Sub-System after this Bot uses a Smoke Round."
     },
     {
       "cardNumber": "A252",
@@ -8512,7 +8512,7 @@
       "uptime": null,
       "grantAmmo": "Flash Round",
       "grantAmmoQty": 1,
-      "effect": "Add 1 Flash Grenade to your Weapons Deck. This Bot may use a Flash Grenade without having a Grenade Launcher. Destroy this Sub-System after this Bot uses a Flash Grenade."
+      "effect": "Add 1 Flash Round to your Weapons Deck. This Bot may use a Flash Round without having a Grenade Launcher. Destroy this Sub-System after this Bot uses a Flash Round."
     },
     {
       "cardNumber": "B136",
