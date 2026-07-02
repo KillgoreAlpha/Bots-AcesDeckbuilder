@@ -15,7 +15,8 @@ BASE_URLS=(
 OUTPUT_DIR="card-photos"
 ZIP_NAME="card-photos-$(date +%Y%m%d).zip"
 
-# Ensure output directory exists
+# Clear and recreate output directory to avoid stale images
+rm -rf "$OUTPUT_DIR"
 mkdir -p "$OUTPUT_DIR"
 
 TOTAL_DOWNLOADED=0
