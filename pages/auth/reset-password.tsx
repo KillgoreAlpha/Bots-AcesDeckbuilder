@@ -18,10 +18,11 @@ const ResetPasswordPage: NextPage = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
+    if (!router.isReady) return;
     if (!token || !email) {
       setErrors(['Invalid reset link. Please request a new password reset.']);
     }
-  }, [token, email]);
+  }, [router.isReady, token, email]);
 
   const getPasswordStrength = (password: string): { strength: string; color: string } => {
     if (password.length === 0) return { strength: '', color: '' };
@@ -205,7 +206,7 @@ const ResetPasswordPage: NextPage = () => {
                 <div>
                   <button
                     type="submit"
-                    disabled={isLoading || !token || !email}
+                    disabled={isLoading || !router.isReady || !token || !email}
                     className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:bg-cs-muted disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
