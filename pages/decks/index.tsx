@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Deck } from "../../components/ui/deck";
 import { IDeck } from "../../interfaces/app.interface";
 import { IDeckProps } from "../../interfaces/page.interface";
+import prisma, { DECK_CARD_RELATIONS } from "../../lib/prisma";
 
 const Decks: NextPage<IDeckProps> = ({ decks, count }) => {
   const { status } = useSession();
@@ -103,17 +104,18 @@ const Decks: NextPage<IDeckProps> = ({ decks, count }) => {
 export default Decks;
 
 export async function getServerSideProps() {
-  const response = await fetch(`http://localhost:${process.env.PORT || 3000}/api/decks`, {
-    method: "POST",
-    body: JSON.stringify({
-      take: 20,
-      orderBy: {
-        createdAt: "desc",
-      },
-    }),
+  const decks = await prisma.deck.findMany({
+    where: { user: { id: { not: '' } } },
+    include: {
+      user: { select: { name: true, image: true } },
+      deckCards: { include: DECK_CARD_RELATIONS },
+      _count: { select: { deckCards: true } },
+    },
+    take: 20,
+    orderBy: { createdAt: "desc" },
   });
 
-  const { decks, count } = await response.json();
+  const count = await prisma.deck.count();
 
   return {
     props: { decks, count },

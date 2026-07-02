@@ -2,6 +2,7 @@ import { GetServerSideProps } from 'next';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useState } from 'react';
+import prisma from '../../lib/prisma';
 
 interface ActivityItem {
   type: 'deck_created' | 'comment_created' | 'comment_reply' | 'deck_liked';
@@ -457,40 +458,106 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
 
 export const getServerSideProps: GetServerSideProps = async () => {
   try {
-    const response = await fetch(`http://localhost:${process.env.PORT || 3000}/api/activity?type=all&page=1&limit=20`);
-    
-    if (!response.ok) {
-      throw new Error('Failed to fetch activity feed');
-    }
+    const recentDecks = await prisma.deck.findMany({
+      where: { isPublic: true, isHidden: false, user: { id: { not: '' } } },
+      select: {
+        id: true, title: true, description: true, pilotRank: true, buildPoints: true,
+        views: true, likes: true, totalCards: true, coverImage: true, createdAt: true, updatedAt: true,
+        user: { select: { id: true, name: true, image: true } },
+        _count: { select: { deckComments: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
 
-    const data = await response.json();
+    const recentComments = await prisma.deckComment.findMany({
+      select: {
+        id: true, comment: true, parentCommentId: true, createdAt: true, updatedAt: true,
+        user: { select: { id: true, name: true, image: true } },
+        deck: { select: { id: true, title: true, user: { select: { id: true, name: true } } } },
+        parentComment: { select: { id: true, user: { select: { id: true, name: true } } } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
+
+    const recentLikes = await prisma.deckLike.findMany({
+      select: {
+        id: true, createdAt: true,
+        user: { select: { id: true, name: true, image: true } },
+        deck: { select: { id: true, title: true, likes: true, user: { select: { id: true, name: true } } } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
+
+    let activities: any[] = [
+      ...recentDecks.map((deck) => ({
+        type: 'deck_created',
+        timestamp: deck.createdAt,
+        data: { deck: { id: deck.id, title: deck.title, description: deck.description, pilotRank: deck.pilotRank, buildPoints: deck.buildPoints, views: deck.views, likes: deck.likes, totalCards: deck.totalCards, coverImage: deck.coverImage, commentCount: deck._count.deckComments }, user: deck.user },
+      })),
+      ...recentComments.map((c) => ({
+        type: c.parentCommentId ? 'comment_reply' : 'comment_created',
+        timestamp: c.createdAt,
+        data: { comment: { id: c.id, content: c.comment, isReply: !!c.parentCommentId }, user: c.user, deck: c.deck, parentComment: c.parentComment },
+      })),
+      ...recentLikes.map((like) => ({
+        type: 'deck_liked',
+        timestamp: like.createdAt,
+        data: { user: like.user, deck: like.deck },
+      })),
+    ];
+
+    activities.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+    activities = activities.slice(0, 20);
+
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+    const [trendingDecks, activeBuilders, totalPublicDecks, totalComments, totalLikes, totalUsers] = await Promise.all([
+      prisma.deck.findMany({
+        where: { isPublic: true, isHidden: false, updatedAt: { gte: sevenDaysAgo }, user: { id: { not: '' } } },
+        select: { id: true, title: true, likes: true, views: true, pilotRank: true, user: { select: { id: true, name: true, image: true } } },
+        orderBy: { likes: 'desc' },
+        take: 5,
+      }),
+      prisma.user.findMany({
+        where: { decks: { some: { createdAt: { gte: thirtyDaysAgo }, isPublic: true, isHidden: false } } },
+        select: { id: true, name: true, image: true, _count: { select: { decks: true } } },
+        take: 5,
+      }),
+      prisma.deck.count({ where: { isPublic: true, isHidden: false } }),
+      prisma.deckComment.count(),
+      prisma.deckLike.count(),
+      prisma.user.count(),
+    ]);
+
+    activeBuilders.sort((a, b) => b._count.decks - a._count.decks);
 
     return {
       props: {
-        initialData: data,
+        initialData: {
+          activities,
+          trending: trendingDecks,
+          activeBuilders,
+          statistics: { totalPublicDecks, totalComments, totalLikes, totalUsers },
+          pagination: { currentPage: 1, limit: 20, hasMore: activities.length === 20 },
+        },
       },
     };
   } catch (error) {
     console.error('Error fetching activity feed:', error);
-    
-    // Return empty data on error
     return {
       props: {
         initialData: {
           activities: [],
           trending: [],
           activeBuilders: [],
-          statistics: {
-            totalPublicDecks: 0,
-            totalComments: 0,
-            totalLikes: 0,
-            totalUsers: 0,
-          },
-          pagination: {
-            currentPage: 1,
-            limit: 20,
-            hasMore: false,
-          },
+          statistics: { totalPublicDecks: 0, totalComments: 0, totalLikes: 0, totalUsers: 0 },
+          pagination: { currentPage: 1, limit: 20, hasMore: false },
         },
       },
     };

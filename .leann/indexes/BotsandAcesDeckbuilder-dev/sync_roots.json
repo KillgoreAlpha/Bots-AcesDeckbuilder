@@ -1,0 +1,9 @@
+{
+  "roots": [
+    "/Users/jwinters/BotsandAcesDeckbuilder-dev"
+  ],
+  "include_extensions": null,
+  "ignore_patterns": [
+    "**/.*"
+  ]
+}

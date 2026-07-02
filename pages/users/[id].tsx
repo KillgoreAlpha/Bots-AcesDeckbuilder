@@ -3,6 +3,7 @@ import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import UserActions from '../../components/admin/UserActions';
+import prisma from '../../lib/prisma';
 
 interface UserProfile {
   user: {
@@ -268,13 +269,75 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 
   try {
-    const response = await fetch(`http://localhost:${process.env.PORT || 3000}/api/users/${id}`);
+    const user = await prisma.user.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        name: true,
+        image: true,
+        createdAt: true,
+        isBanned: true,
+        isAdmin: true,
+        decks: {
+          where: { isPublic: true, isHidden: false },
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            pilotRank: true,
+            buildPoints: true,
+            views: true,
+            likes: true,
+            totalCards: true,
+            coverImage: true,
+            createdAt: true,
+            updatedAt: true,
+            _count: { select: { deckComments: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+          take: 20,
+        },
+        _count: { select: { decks: true, deckLikes: true, deckComments: true } },
+      },
+    });
 
-    if (!response.ok) {
-      return { notFound: true };
-    }
+    if (!user) return { notFound: true };
 
-    const profile = await response.json();
+    const totalViews = user.decks.reduce((sum, d) => sum + d.views, 0);
+    const totalLikes = user.decks.reduce((sum, d) => sum + d.likes, 0);
+    const totalComments = user.decks.reduce((sum, d) => sum + d._count.deckComments, 0);
+    const mostLikedDeck = user.decks.length > 0
+      ? user.decks.reduce((max, d) => (d.likes > max.likes ? d : max))
+      : null;
+    const avgLikesPerDeck = user.decks.length > 0 ? totalLikes / user.decks.length : 0;
+    const avgViewsPerDeck = user.decks.length > 0 ? totalViews / user.decks.length : 0;
+
+    const profile = {
+      user: {
+        id: user.id,
+        name: user.name,
+        image: user.image,
+        joinedAt: user.createdAt,
+        isBanned: user.isBanned,
+        isAdmin: user.isAdmin,
+      },
+      statistics: {
+        totalDecks: user._count.decks,
+        publicDecks: user.decks.length,
+        totalViews,
+        totalLikes,
+        totalComments,
+        likesGiven: user._count.deckLikes,
+        commentsPosted: user._count.deckComments,
+        avgLikesPerDeck: parseFloat(avgLikesPerDeck.toFixed(1)),
+        avgViewsPerDeck: parseFloat(avgViewsPerDeck.toFixed(1)),
+      },
+      mostLikedDeck: mostLikedDeck
+        ? { id: mostLikedDeck.id, title: mostLikedDeck.title, likes: mostLikedDeck.likes, views: mostLikedDeck.views }
+        : null,
+      recentDecks: user.decks.slice(0, 10),
+    };
+
     return { props: { profile } };
   } catch (error) {
     console.error('Error fetching user profile:', error);

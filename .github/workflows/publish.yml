@@ -3,18 +3,10 @@ name: Build and Push
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  ECR_REGISTRY: 379755567089.dkr.ecr.us-west-1.amazonaws.com
-  ECR_REPOSITORY: bots-and-aces-deckbuilder
-  AWS_REGION: us-west-1
-  ECS_CLUSTER: bots-and-aces
-  ECS_SERVICE: bots-and-aces
-  ECS_TASK_FAMILY: bots-and-aces
-  CONTAINER_NAME: bots-and-aces
 
 jobs:
   build-and-push:
@@ -22,7 +14,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      id-token: write
 
     steps:
       - name: Checkout
@@ -49,7 +40,7 @@ jobs:
           ASSET_URL=$(curl -fsSL \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/KillgoreAlpha/Bots-AcesDeckbuilder/releases/tags/card-images-v1" \
+            "https://api.github.com/repos/KillgoreAlpha/BotsandAcesDeckbuilder/releases/tags/card-images-v1" \
             | jq -r '.assets[] | select(.name == "card-images.tar.gz") | .url')
           curl -fsSL \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
@@ -62,7 +53,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Build and push to GHCR
+      - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -72,48 +63,36 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Configure AWS credentials via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::379755567089:role/GitHubActions-BotsAndAces-Deploy
-          aws-region: ${{ env.AWS_REGION }}
+  sync-to-dev:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    permissions:
+      contents: read
 
-      - name: Log in to Amazon ECR
-        uses: aws-actions/amazon-ecr-login@v2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Push to ECR
+      - name: Sync filtered code to Bots-AcesDeckbuilder
+        env:
+          MIRROR_PAT: ${{ secrets.MIRROR_PAT }}
         run: |
-          GHCR_IMAGE=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" | tr '[:upper:]' '[:lower:]')
-          docker pull "$GHCR_IMAGE"
-          docker tag "$GHCR_IMAGE" ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest
-          docker push ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest
+          git clone https://x-access-token:${MIRROR_PAT}@github.com/KillgoreAlpha/Bots-AcesDeckbuilder.git /tmp/target
 
-      - name: Deploy to ECS
-        run: |
-          IMAGE_URI="${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest"
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='docs/' \
+            --exclude='.claude/' \
+            --exclude='node_modules/' \
+            --exclude='*.md' \
+            --exclude='AGENTS.md' \
+            . /tmp/target/
 
-          # Get current task definition, swap in new image, re-register
-          TASK_DEF=$(aws ecs describe-task-definition \
-            --task-definition ${{ env.ECS_TASK_FAMILY }} \
-            --query 'taskDefinition' --output json)
-
-          NEW_TASK_DEF=$(echo "$TASK_DEF" | jq \
-            --arg img "$IMAGE_URI" \
-            --arg name "${{ env.CONTAINER_NAME }}" \
-            'del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)
-             | .containerDefinitions |= map(if .name == $name then .image = $img else . end)')
-
-          NEW_TASK_ARN=$(aws ecs register-task-definition \
-            --cli-input-json "$NEW_TASK_DEF" \
-            --query 'taskDefinition.taskDefinitionArn' --output text)
-
-          echo "Registered new task definition: $NEW_TASK_ARN"
-
-          aws ecs update-service \
-            --cluster ${{ env.ECS_CLUSTER }} \
-            --service ${{ env.ECS_SERVICE }} \
-            --task-definition "$NEW_TASK_ARN" \
-            --force-new-deployment \
-            --query 'service.serviceArn' --output text
-
-          echo "Deployment triggered"
+          cd /tmp/target
+          git config user.name "KillgoreAlpha"
+          git config user.email "killgorealpha@protonmail.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "sync: ${{ github.sha }}"
+            git push origin main
+          fi

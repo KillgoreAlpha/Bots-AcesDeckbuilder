@@ -2,6 +2,7 @@ import type { NextPage } from "next";
 import { useSession } from "next-auth/react";
 import { getToken } from "next-auth/jwt";
 import { useRouter } from "next/router";
+import prisma, { DECK_CARD_RELATIONS } from "../../lib/prisma";
 import { useEffect, useState } from "react";
 import { BotsAndAcesCard } from "../../components/ui/BotsAndAcesCard";
 import CardImage from "../../components/ui/CardImage";
@@ -360,15 +361,27 @@ export async function getServerSideProps(context: any) {
   const deck_id = context.params.id;
   const token = await getToken({ req: context.req });
 
-  const response = await fetch(`http://localhost:${process.env.PORT || 3000}/api/decks/cards`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id: deck_id }),
+  const deck = await prisma.deck.findFirst({
+    where: { id: deck_id },
+    include: {
+      deckCards: {
+        include: DECK_CARD_RELATIONS,
+      },
+      supportUnitSlots: {
+        include: { loadout: true },
+        orderBy: [{ cardNumber: 'asc' }, { slotIndex: 'asc' }],
+      },
+      _count: {
+        select: { deckCards: true },
+      },
+    },
   });
 
-  const deck = await response.json();
+  if (!deck) {
+    return { notFound: true };
+  }
 
-  if (deck?.isHidden && !(token as any)?.isAdmin) {
+  if (deck.isHidden && !(token as any)?.isAdmin) {
     return { notFound: true };
   }
 
