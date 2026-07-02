@@ -143,5 +143,11 @@ init_mysql
 
 chown -R mysql:mysql /var/lib/mysql
 
+# Remove stale lock/pid/socket files left on EFS by a previous container.
+# Without this, MariaDB fails to acquire aria_log_control on restart.
+rm -f /var/lib/mysql/aria_log_control
+rm -f /var/run/mysqld/mysqld.pid
+rm -f /var/run/mysqld/mysqld.sock
+
 echo "Starting services via supervisord..."
 exec supervisord -c /etc/supervisor/conf.d/supervisord.conf
