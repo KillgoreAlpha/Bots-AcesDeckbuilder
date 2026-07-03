@@ -13,7 +13,7 @@ export default async function handler(
     return;
   }
 
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
   if (!token) {
     return res.status(401).json({ message: "Not Authenticated!" });

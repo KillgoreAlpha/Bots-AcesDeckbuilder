@@ -122,7 +122,7 @@ export default function AdminUserDetailPage({ user, decks, comments, currentAdmi
 
 export const getServerSideProps: GetServerSideProps = async ({ req, params }) => {
   const { default: prisma } = await import('../../../lib/prisma');
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
   const userId = params?.id as string;
 
   const user = await prisma.user.findUnique({

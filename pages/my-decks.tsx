@@ -230,7 +230,7 @@ const Decks: NextPage<IUserDeckProps> = ({ decks }) => {
 export default Decks;
 
 export async function getServerSideProps(context: any) {
-  const token = await getToken({ req: context.req });
+  const token = await getToken({ req: context.req, cookieName: 'next-auth.session-token' });
 
   if (!token?.id) {
     return {

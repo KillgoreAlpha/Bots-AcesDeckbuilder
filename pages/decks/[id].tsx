@@ -359,7 +359,7 @@ export default DeckListing;
 
 export async function getServerSideProps(context: any) {
   const deck_id = context.params.id;
-  const token = await getToken({ req: context.req });
+  const token = await getToken({ req: context.req, cookieName: 'next-auth.session-token' });
 
   const deck = await prisma.deck.findFirst({
     where: { id: deck_id },

@@ -7,7 +7,7 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
   const id = req.query.id as string;
 
   if (req.method === "GET") {

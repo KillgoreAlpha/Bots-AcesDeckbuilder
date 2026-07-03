@@ -391,7 +391,7 @@ const AccountPage: NextPage<AccountPageProps> = ({ user }) => {
 };
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const token = await getToken({ req: context.req });
+  const token = await getToken({ req: context.req, cookieName: 'next-auth.session-token' });
 
   if (!token?.id) {
     return {

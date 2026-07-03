@@ -24,7 +24,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (!deck.isPublic) {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
     if (!token || token.id !== deck.userId) {
       return res.status(403).json({ message: 'Access denied' });
     }

@@ -6,7 +6,7 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
   if (!token) {
     return res.status(401).json({ message: 'Authentication required' });

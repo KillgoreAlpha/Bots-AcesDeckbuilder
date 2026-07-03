@@ -10,7 +10,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
   if (!token?.id) {
     return res.status(401).json({ message: 'Not authenticated' });
   }

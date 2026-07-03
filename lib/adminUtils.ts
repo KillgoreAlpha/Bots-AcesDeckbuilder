@@ -6,7 +6,7 @@ export async function requireAdmin(
   req: NextApiRequest,
   res: NextApiResponse
 ): Promise<{ adminId: string } | null> {
-  const token = await getToken({ req });
+  const token = await getToken({ req, cookieName: 'next-auth.session-token' });
   if (!token?.isAdmin) {
     res.status(403).json({ error: 'Forbidden' });
     return null;

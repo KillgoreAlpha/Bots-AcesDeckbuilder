@@ -95,7 +95,7 @@ export default async function handler(
 
   // POST - Create new comment
   if (req.method === 'POST') {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
     if (!token) {
       return res.status(401).json({ message: 'Authentication required' });
@@ -161,7 +161,7 @@ export default async function handler(
 
   // PUT - Update comment
   if (req.method === 'PUT') {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
     if (!token) {
       return res.status(401).json({ message: 'Authentication required' });
@@ -218,7 +218,7 @@ export default async function handler(
 
   // DELETE - Delete comment
   if (req.method === 'DELETE') {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
     if (!token) {
       return res.status(401).json({ message: 'Authentication required' });

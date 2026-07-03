@@ -25,7 +25,7 @@ export default async function handler(
       return res.status(500).json({ msg: "Something went wrong" });
     }
   } else if (req.method === "PUT") {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
     if (!token) {
       return res.status(401).json({ message: "Not Authenticated!" });
@@ -87,7 +87,7 @@ export default async function handler(
       return res.status(500).json({ msg: "Something went wrong" });
     }
   } else if (req.method === "DELETE") {
-    const token = await getToken({ req });
+    const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
     if (!token) {
       return res.status(401).json({ message: "Not Authenticated!" });

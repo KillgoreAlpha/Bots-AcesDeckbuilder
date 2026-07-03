@@ -397,7 +397,7 @@ export default function AnalyticsPage({ user }: AnalyticsPageProps) {
 }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const token = await getToken({ req: context.req });
+  const token = await getToken({ req: context.req, cookieName: 'next-auth.session-token' });
 
   return {
     props: {
