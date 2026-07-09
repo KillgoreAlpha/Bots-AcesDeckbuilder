@@ -2,10 +2,8 @@
 import React, { useState, useMemo } from 'react';
 import { SupportUnitSlotState, WeaponSystem } from '../../interfaces/app.interface';
 import { IWeapon, ISubSystem } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getCardBuildPoints, getDeckCardCost } from '../../lib/clientDeckValidation';
 import { getEligibleCards, isSystemEligibleForSlot } from '../../lib/supportUnitConstraints';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; bpOverride?: number };
 
 interface SubunitTabProps {
   supportUnitSlots: SupportUnitSlotState[];
@@ -45,7 +43,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
 
   const getUnitName = (slot: SupportUnitSlotState) => {
     const suDeckCard = subSystemByCardNumber.get(slot.cardNumber);
-    return suDeckCard ? (suDeckCard.card as any).cardName : slot.cardNumber;
+    return suDeckCard ? suDeckCard.card.cardName : slot.cardNumber;
   };
 
   const selectedSlot = supportUnitSlots.find(s => getSlotKey(s) === selectedSlotKey) ?? null;
@@ -67,8 +65,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
 
   const getSlotBP = (slot: SupportUnitSlotState) => {
     const individualBP = slot.loadout.reduce((s, lc) => {
-      const cost = (lc.card as any).buildPoint ?? (lc.card as any).cost ?? 0;
-      return s + cost * lc.quantity;
+      return s + getCardBuildPoints(lc) * lc.quantity;
     }, 0);
     const systemBP = (slot.systemAssignments ?? []).reduce((s, sysId) => {
       const sys = weaponSystemById.get(sysId);
@@ -76,7 +73,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
       const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
       return s + allIds.reduce((sum, id) => {
         const dc = weaponById.get(id);
-        return sum + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
+        return sum + (dc ? getDeckCardCost(dc) : 0);
       }, 0);
     }, 0);
     return individualBP + systemBP;
@@ -155,7 +152,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
                 const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
                 const sysBP = allIds.reduce((s, id) => {
                   const dc = weaponById.get(id);
-                  return s + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
+                  return s + (dc ? getDeckCardCost(dc) : 0);
                 }, 0);
                 return (
                   <div key={sys.id} className="border border-cs-border rounded p-2 mb-1 bg-cs-surface">
@@ -173,8 +170,8 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
                     </div>
                     {allIds.map(id => {
                       const dc = weaponById.get(id);
-                      const name = (dc?.card as any)?.cardName ?? `#${id}`;
-                      const cost = dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0;
+                      const name = dc?.card.cardName ?? `#${id}`;
+                      const cost = dc ? getDeckCardCost(dc) : 0;
                       const isPrimary = sys.type === 'compound' && id === sys.primaryWeaponId;
                       return (
                         <div key={id} className="text-xs text-cs-ghost pl-2 border-l-2 border-cs-border ml-1">
@@ -188,10 +185,10 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
 
               {/* Individual loadout cards */}
               {selectedSlot.loadout.map(lc => {
-                const lcCost = (lc.card as any).buildPoint ?? (lc.card as any).cost ?? 0;
+                const lcCost = getCardBuildPoints(lc);
                 return (
                   <div key={`${lc.cardType}-${lc.cardId}`} className="flex items-center justify-between text-sm py-1 border-b last:border-b-0">
-                    <span>{(lc.card as any).cardName}</span>
+                    <span>{lc.card.cardName}</span>
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-cs-dim">{lcCost} BP</span>
                       <button onClick={() => onRemoveLoadoutCard(selectedSlot.cardNumber, selectedSlot.slotIndex, lc.cardType, lc.cardId)} className="text-red-500 hover:text-red-700 text-xs font-bold">×</button>
@@ -213,7 +210,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
                     const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
                     const sysBP = allIds.reduce((s, id) => {
                       const dc = weaponById.get(id);
-                      return s + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
+                      return s + (dc ? getDeckCardCost(dc) : 0);
                     }, 0);
                     return <option key={sys.id} value={sys.id}>{sys.name} [{sys.type}] ({sysBP} BP)</option>;
                   })}

@@ -5,7 +5,7 @@ import { PilotLevelSelector } from '../ui/PilotLevelSelector';
 import { SkillRankTracker } from '../ui/SkillRankTracker';
 import { useCardTooltip } from '../ui/CardTooltip';
 import { ICardWithType, IAttack, IWeapon, WeaponSystem } from '../../interfaces/app.interface';
-import { IClientDeckCard, ClientValidationResult } from '../../lib/clientDeckValidation';
+import { DeckCard, ClientValidationResult } from '../../lib/clientDeckValidation';
 import { CardType } from '../../lib/cardUtils';
 import { CardFilters } from '../../lib/cardFilters';
 import { CardFilterSidebar } from './CardFilterSidebar';
@@ -14,7 +14,6 @@ import { DeckCardRow } from './DeckCardRow';
 import { WeaponSystemGroup } from './WeaponSystemGroup';
 import { useExtrasCatalog } from './useExtrasCatalog';
 
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; grantedQty?: number };
 type ActiveView = 'all' | 'pilot' | 'weapons' | 'sub_systems' | 'extras';
 
 interface DeckStats {

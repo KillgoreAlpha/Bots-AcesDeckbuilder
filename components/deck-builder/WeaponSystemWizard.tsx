@@ -1,10 +1,8 @@
 // components/deck-builder/WeaponSystemWizard.tsx
 import React, { useState, useMemo } from 'react';
 import { WeaponSystem, SupportUnitSlotState } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getCardBuildPoints } from '../../lib/clientDeckValidation';
 import { compoundSubWeaponCost, variableSubWeaponDiscount, effectiveSystemBP } from '../../lib/weaponSystemBP';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string };
 
 interface WizardConfirmPayload {
   system: WeaponSystem;
@@ -102,7 +100,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
   }, [allWeaponDeckCards]);
 
   const primaryWeapon = (primaryWeaponId !== null ? availableWeaponById.get(primaryWeaponId) : undefined) ?? null;
-  const primaryBase = primaryWeapon ? ((primaryWeapon.card as any).buildPoint ?? 0) : Infinity;
+  const primaryBase = primaryWeapon ? (getCardBuildPoints(primaryWeapon)) : Infinity;
 
   // Compound systems available as variable system slots
   const availableCompounds = useMemo(() => {
@@ -129,7 +127,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       : selectedSubIds;
     const standaloneItems = ids.map(id => {
       const dc = availableWeaponById.get(id);
-      return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+      return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
     });
     if (systemType !== 'variable') return standaloneItems;
     // Include weapons from nested compound systems
@@ -138,7 +136,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       if (!sys) return [];
       return [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
         const dc = weaponDeckCardById.get(id);
-        return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+        return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
       });
     });
     return [...standaloneItems, ...compoundItems];
@@ -149,14 +147,14 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
     if (systemType !== 'variable') return [];
     const standalone = selectedSubIds.map((id, idx) => {
       const dc = availableWeaponById.get(id);
-      return { slotKey: `w-${idx}`, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+      return { slotKey: `w-${idx}`, baseCost: dc ? getCardBuildPoints(dc) : 0 };
     });
     const compound = selectedCompoundIds.map(cid => {
       const sys = existingSystemById.get(cid);
       if (!sys) return { slotKey: `s-${cid}`, baseCost: 0 };
       const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
         const dc = weaponDeckCardById.get(id);
-        return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+        return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
       });
       return { slotKey: `s-${cid}`, baseCost: effectiveSystemBP(sys, sysWeapons) };
     });
@@ -167,10 +165,10 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
     if (systemType === 'compound' && primaryWeaponId !== null) {
       const overrides: Record<number, number> = {};
       const primary = availableWeaponById.get(primaryWeaponId);
-      if (primary) overrides[primaryWeaponId] = (primary.card as any).buildPoint ?? 0;
+      if (primary) overrides[primaryWeaponId] = getCardBuildPoints(primary);
       selectedSubIds.forEach(id => {
         const dc = availableWeaponById.get(id);
-        const base = (dc?.card as any)?.buildPoint ?? 0;
+        const base = dc ? getCardBuildPoints(dc) : 0;
         overrides[id] = compoundSubWeaponCost(base);
       });
       return overrides;
@@ -180,7 +178,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
     // Standalone weapons: variable discount based on weapon base cost vs other slots
     selectedSubIds.forEach((id, idx) => {
       const dc = availableWeaponById.get(id);
-      const base = (dc?.card as any)?.buildPoint ?? 0;
+      const base = dc ? getCardBuildPoints(dc) : 0;
       const otherSlots = variableSlots.filter((_, i) => i !== idx);
       let discount = 0;
       if (base >= 40 && otherSlots.some(s => s.baseCost >= 25)) {
@@ -195,7 +193,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       if (!sys) return;
       const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
         const dc = weaponDeckCardById.get(id);
-        return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+        return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
       });
       const compoundEffectiveBP = effectiveSystemBP(sys, sysWeapons);
       // Variable discount for this compound slot
@@ -207,11 +205,11 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       }
       // Set per-weapon overrides: primary gets variable discount, subs get compound discount
       const primaryDc = weaponDeckCardById.get(sys.primaryWeaponId);
-      const primaryBase = (primaryDc?.card as any)?.buildPoint ?? 0;
+      const primaryBase = primaryDc ? getCardBuildPoints(primaryDc) : 0;
       overrides[sys.primaryWeaponId] = primaryBase - variableDiscount;
       sys.subWeaponIds.forEach(id => {
         const dc = weaponDeckCardById.get(id);
-        const base = (dc?.card as any)?.buildPoint ?? 0;
+        const base = dc ? getCardBuildPoints(dc) : 0;
         overrides[id] = compoundSubWeaponCost(base);
       });
     });
@@ -238,7 +236,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
   const compoundSubOptions = useMemo(() => availableWeapons.filter(w => {
     const copiesInSub = selectedSubIds.filter(x => x === w.cardId).length;
     const availForSub = (w.quantity ?? 1) - (w.cardId === primaryWeaponId ? 1 : 0);
-    return copiesInSub < availForSub && ((w.card as any).buildPoint ?? 0) <= primaryBase;
+    return copiesInSub < availForSub && (getCardBuildPoints(w)) <= primaryBase;
   }), [availableWeapons, selectedSubIds, primaryWeaponId, primaryBase]);
 
   // Options for variable: can add more as long as copies added < deck quantity
@@ -355,7 +353,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                       className="w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-cs-panel transition-colors text-left"
                     >
                       <span className="font-medium">{w.card.cardName}</span>
-                      <span className="text-cs-dim shrink-0 ml-2">{(w.card as any).buildPoint ?? 0} BP</span>
+                      <span className="text-cs-dim shrink-0 ml-2">{getCardBuildPoints(w)} BP</span>
                     </button>
                   ))}
                 </div>
@@ -370,7 +368,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                 <div className="flex items-center justify-between text-sm py-2 px-3 border border-cs-border rounded bg-cs-panel">
                   <span className="font-medium text-cs-fg">{primaryWeapon.card.cardName}</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-cs-blue-bright font-semibold">{(primaryWeapon.card as any).buildPoint ?? 0} BP</span>
+                    <span className="text-cs-blue-bright font-semibold">{getCardBuildPoints(primaryWeapon)} BP</span>
                     <button
                       onClick={() => { setPrimaryWeaponId(null); setSelectedSubIds([]); }}
                       className="text-red-500 hover:text-red-700 font-bold text-sm leading-none"
@@ -390,7 +388,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                   <div className="border border-cs-border rounded overflow-hidden divide-y mb-2">
                     {selectedSubIds.map((id, idx) => {
                       const dc = availableWeaponById.get(id);
-                      const base = (dc?.card as any)?.buildPoint ?? 0;
+                      const base = dc ? getCardBuildPoints(dc) : 0;
                       const cost = compoundSubWeaponCost(base);
                       return (
                         <div key={`${id}-${idx}`} className="flex items-center justify-between text-sm py-1.5 px-3 bg-cs-surface">
@@ -414,7 +412,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                 {compoundSubOptions.length > 0 ? (
                   <div className="border rounded overflow-hidden divide-y max-h-48 overflow-y-auto">
                     {compoundSubOptions.map(w => {
-                      const base = (w.card as any).buildPoint ?? 0;
+                      const base = getCardBuildPoints(w);
                       const cost = compoundSubWeaponCost(base);
                       return (
                         <button
@@ -453,7 +451,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                 if (!sys) return null;
                 const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
                   const dc = weaponDeckCardById.get(id);
-                  return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+                  return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
                 });
                 const effectiveBP = effectiveSystemBP(sys, sysWeapons);
                 const slotIdx = variableSlots.findIndex(s => s.slotKey === `s-${cid}`);
@@ -483,7 +481,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               {/* Selected standalone weapon slots */}
               {selectedSubIds.map((id, idx) => {
                 const dc = availableWeaponById.get(id);
-                const base = (dc?.card as any)?.buildPoint ?? 0;
+                const base = dc ? getCardBuildPoints(dc) : 0;
                 const override = bpOverrides[id] ?? base;
                 const discount = base - override;
                 return (
@@ -516,7 +514,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                 {availableCompounds.map(sys => {
                   const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
                     const dc = weaponDeckCardById.get(id);
-                    return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+                    return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
                   });
                   const bp = effectiveSystemBP(sys, sysWeapons);
                   return (
@@ -553,7 +551,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                   >
                     <span>{w.card.cardName}</span>
                     <div className="flex items-center gap-2 shrink-0 ml-2">
-                      <span className="text-cs-dim">{(w.card as any).buildPoint ?? 0} BP</span>
+                      <span className="text-cs-dim">{getCardBuildPoints(w)} BP</span>
                       <span className="text-green-600 font-bold text-base leading-none">+</span>
                     </div>
                   </button>
@@ -581,7 +579,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               if (!sys) return null;
               const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
                 const dc = weaponDeckCardById.get(id);
-                return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
+                return { id, baseCost: dc ? getCardBuildPoints(dc) : 0 };
               });
               const rawBP = effectiveSystemBP(sys, sysWeapons);
               const slotIdx = variableSlots.findIndex(s => s.slotKey === `s-${cid}`);
@@ -610,7 +608,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
             })()}
             {selectedSubIds.map((id, idx) => {
               const dc = availableWeaponById.get(id);
-              const base = (dc?.card as any)?.buildPoint ?? 0;
+              const base = dc ? getCardBuildPoints(dc) : 0;
               const cost = bpOverrides[id] ?? base;
               return (
                 <div key={`${id}-${idx}`} className="flex justify-between text-sm">

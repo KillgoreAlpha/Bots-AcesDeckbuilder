@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { computeRequiredExtras } from '../../lib/deckExtras';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard } from '../../lib/clientDeckValidation';
 import { IExtra } from '../../interfaces/app.interface';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string };
 
 export interface MergedExtra {
   extra: IExtra;

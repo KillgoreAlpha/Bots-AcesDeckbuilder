@@ -17,6 +17,17 @@ export interface IClientDeckCard extends ICardWithType {
   systemCopyCount?: number; // how many copies of this card are in a weapon system (rest cost full BP)
 }
 
+/**
+ * Canonical deck-builder card shape, shared across all deck-builder components
+ * so a new field only needs to be added here once.
+ */
+export type DeckCard = IClientDeckCard & {
+  cardId: number;
+  cardNumber: string;
+  systemId?: string;
+  grantedQty?: number; // total auto-granted quantity; only set for ammo cards
+};
+
 export interface ClientValidationResult {
   isValid: boolean;
   errors: string[];
@@ -57,6 +68,14 @@ export function getCardBuildPoints(cardData: ICardWithType): number {
     default:
       return 0;
   }
+}
+
+/**
+ * Effective BP cost of a deck card: a system/ammo override if present,
+ * otherwise the card's own base cost via getCardBuildPoints.
+ */
+export function getDeckCardCost(deckCard: DeckCard): number {
+  return deckCard.bpOverride ?? getCardBuildPoints(deckCard);
 }
 
 /**

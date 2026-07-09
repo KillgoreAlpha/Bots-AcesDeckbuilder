@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { ICardWithType, IAttack, IWeapon, ISubSystem, SupportUnitSlotState, WeaponSystem } from "../interfaces/app.interface";
-import { validateDeckClient, IClientDeckCard } from "../lib/clientDeckValidation";
+import { validateDeckClient, DeckCard } from "../lib/clientDeckValidation";
 import { CardType } from "../lib/cardUtils";
 import { parseQuery, matchesQuery } from "../lib/cardSearchUtils";
 import { CardFilters, DEFAULT_CARD_FILTERS, applyCardFilters } from "../lib/cardFilters";
@@ -17,14 +17,6 @@ import { SubunitTab } from '../components/deck-builder/SubunitTab';
 import { DeckInfoTab } from '../components/deck-builder/DeckInfoTab';
 import { CompoundVariableTab } from '../components/deck-builder/CompoundVariableTab';
 import { DeckStatsBar } from '../components/deck-builder/DeckStatsBar';
-
-// Deck card with quantity (client-side format)
-type DeckCard = IClientDeckCard & {
-  cardId: number;
-  cardNumber: string;
-  systemId?: string;
-  grantedQty?: number; // total auto-granted quantity; only set for ammo cards
-};
 
 // Pilot level cost lookup (30 BP per level above 1)
 const getPilotLevelCost = (level: number): number => {
@@ -778,9 +770,9 @@ const DeckBuilderPage: NextPage = () => {
         const maxAllowed = Math.max(0, weaponQty - totalSubCopies);
         if (dc.quantity <= maxAllowed) return dc;
         return maxAllowed > 0 ? { ...dc, quantity: maxAllowed } : null;
-      }).filter((dc): dc is IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; grantedQty?: number } => dc !== null);
+      }).filter((dc): dc is DeckCard => dc !== null);
       // Restore attacks that were previously removed but now have slots (e.g. weapon removed from sub list)
-      const attacksToRestore: (IClientDeckCard & { cardId: number; cardNumber: string })[] = [];
+      const attacksToRestore: DeckCard[] = [];
       for (const wdc of reduced.filter(dc => dc.cardType === 'weapon')) {
         const weaponName = wdc.card.cardName;
         const totalSubCopies = subCopiesByName.get(weaponName) ?? 0;
@@ -841,7 +833,7 @@ const DeckBuilderPage: NextPage = () => {
         }
       }
       let result: typeof withUpdatedWeapons = withUpdatedWeapons;
-      const attacksToRestore: (IClientDeckCard & { cardId: number; cardNumber: string })[] = [];
+      const attacksToRestore: DeckCard[] = [];
       for (const subId of disbanding.subWeaponIds) {
         const wdc = withUpdatedWeapons.find(dc => dc.cardType === 'weapon' && (dc as any).cardId === subId);
         if (!wdc) continue;

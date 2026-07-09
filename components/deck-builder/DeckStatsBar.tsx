@@ -1,9 +1,7 @@
 // components/deck-builder/DeckStatsBar.tsx
 import React, { useMemo } from 'react';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getCardBuildPoints, getDeckCardCost } from '../../lib/clientDeckValidation';
 import { IWeapon } from '../../interfaces/app.interface';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; grantedQty?: number };
 
 interface SkillRankAllocation {
   S: number; A: number; B: number; C: number; D: number;
@@ -50,22 +48,22 @@ function computeBPBreakdown(deckCards: DeckCard[], pilotLevelCost: number): BPBr
 
   for (const card of deckCards) {
     const { cardType, quantity } = card;
-    const c = card.card as any;
 
     if (cardType === 'weapon') {
       const grantedQty = card.grantedQty ?? 0;
       if (grantedQty > 0) {
+        // Paid (non-granted) copies always cost the raw base BP, never a system override.
         const paidQty = Math.max(0, quantity - grantedQty);
-        weaponsBP += (c.buildPoint ?? 0) * paidQty;
+        weaponsBP += getCardBuildPoints(card) * paidQty;
       } else {
-        weaponsBP += (card.bpOverride ?? (c.buildPoint ?? 0)) * quantity;
+        weaponsBP += getDeckCardCost(card) * quantity;
       }
     } else if (cardType === 'sub_system') {
-      subSystemsBP += (card.bpOverride ?? (c.cost ?? 0)) * quantity;
+      subSystemsBP += getDeckCardCost(card) * quantity;
     } else if (cardType === 'attack') {
-      skillsAttacksBP += (c.cost ?? 0) * quantity;
+      skillsAttacksBP += getCardBuildPoints(card) * quantity;
     } else if (cardType === 'skill') {
-      skillsAttacksBP += (c.cost ?? 0) * quantity;
+      skillsAttacksBP += getCardBuildPoints(card) * quantity;
     }
   }
 

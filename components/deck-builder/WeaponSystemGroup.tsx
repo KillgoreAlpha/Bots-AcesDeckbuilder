@@ -1,12 +1,10 @@
 // components/deck-builder/WeaponSystemGroup.tsx
 import React from 'react';
 import { IWeapon, WeaponSystem } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getDeckCardCost } from '../../lib/clientDeckValidation';
 import { CardType } from '../../lib/cardUtils';
 import { getSystemCardNumber } from '../../lib/weaponSystemBP';
 import { useCardTooltip } from '../ui/CardTooltip';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; grantedQty?: number };
 
 interface WeaponSystemGroupProps {
   system: WeaponSystem;
@@ -45,7 +43,7 @@ export function WeaponSystemGroup({
         .filter((dc): dc is DeckCard => dc !== undefined)
     ),
   ];
-  const totalBP = allSystemCards.reduce((s, dc) => s + (dc.bpOverride ?? (dc.card as IWeapon).buildPoint ?? 0), 0);
+  const totalBP = allSystemCards.reduce((s, dc) => s + (getDeckCardCost(dc)), 0);
   const durabilities = allSystemCards.map(dc => (dc.card as IWeapon).durability ?? 0);
   const systemCardNumber = getSystemCardNumber(system.type, durabilities);
 
@@ -65,7 +63,7 @@ export function WeaponSystemGroup({
         <span className="text-xs text-cs-dim">{totalBP} BP</span>
       </div>
       {standaloneCards.map((dc, idx) => {
-        const cost = dc.bpOverride ?? (dc.card as IWeapon).buildPoint ?? 0;
+        const cost = getDeckCardCost(dc);
         const isPrimary = system.type === 'compound' && idx === 0;
         return (
           <div key={`${dc.cardId}-${idx}`} className="flex items-center justify-between text-sm py-0.5 pl-2 border-l-2 border-cs-border ml-1">
@@ -85,7 +83,7 @@ export function WeaponSystemGroup({
         const compoundCards = [compound.primaryWeaponId, ...(compound.subWeaponIds ?? [])]
           .map(id => weaponDeckCardById.get(id))
           .filter((dc): dc is DeckCard => dc !== undefined);
-        const compoundBP = compoundCards.reduce((s, dc) => s + (dc.bpOverride ?? (dc.card as IWeapon).buildPoint ?? 0), 0);
+        const compoundBP = compoundCards.reduce((s, dc) => s + (getDeckCardCost(dc)), 0);
         return (
           <div key={compound.id} className="mt-1 border border-cs-border rounded bg-cs-panel p-1 ml-1">
             <div className="flex items-center justify-between mb-0.5">
@@ -96,7 +94,7 @@ export function WeaponSystemGroup({
               <span className="text-xs text-cs-dim">{compoundBP} BP</span>
             </div>
             {compoundCards.map((dc, idx) => {
-              const cost = dc.bpOverride ?? (dc.card as IWeapon).buildPoint ?? 0;
+              const cost = getDeckCardCost(dc);
               const isPrimary = idx === 0;
               return (
                 <div key={`${dc.cardId}-${idx}`} className="flex items-center justify-between text-sm py-0.5 pl-2 border-l-2 border-cs-border ml-1">

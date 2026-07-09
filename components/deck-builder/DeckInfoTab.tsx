@@ -1,9 +1,7 @@
 // components/deck-builder/DeckInfoTab.tsx
 import React, { useMemo } from 'react';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getCardBuildPoints } from '../../lib/clientDeckValidation';
 import { IWeapon, IAttack, WeaponSystem, SupportUnitSlotState } from '../../interfaces/app.interface';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string };
 
 interface DeckInfoTabProps {
   deckTitle: string;
@@ -193,7 +191,7 @@ export function DeckInfoTab({
                     slot.loadout.map((lc, j) => {
                       const dc = deckCardByTypeAndId.get(`${lc.cardType}-${lc.cardId}`);
                       const name = dc?.card.cardName ?? `#${lc.cardId}`;
-                      const cost = (dc?.card as any)?.buildPoint ?? (dc?.card as any)?.cost ?? 0;
+                      const cost = dc ? getCardBuildPoints(dc) : 0;
                       return (
                         <div key={`${lc.cardType}-${lc.cardId}`} className="text-xs text-cs-ghost ml-3">
                           #{dc?.cardNumber ?? lc.cardId} {name}{cost > 0 ? ` — ${cost} BP` : ''}

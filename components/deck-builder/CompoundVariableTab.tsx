@@ -1,12 +1,10 @@
 // components/deck-builder/CompoundVariableTab.tsx
 import React, { useMemo, useState } from 'react';
-import { WeaponSystem, SupportUnitSlotState } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { WeaponSystem, SupportUnitSlotState, IWeapon } from '../../interfaces/app.interface';
+import { DeckCard, getCardBuildPoints } from '../../lib/clientDeckValidation';
 import { WeaponSystemWizard } from './WeaponSystemWizard';
 import { effectiveSystemBP, getSystemCardNumber } from '../../lib/weaponSystemBP';
 import { useCardTooltip } from '../ui/CardTooltip';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string };
 
 interface CompoundVariableTabProps {
   deckCards: DeckCard[];
@@ -83,14 +81,14 @@ export function CompoundVariableTab({ deckCards, weaponSystems, supportUnitSlots
                 .filter(id => !nestedWeaponIdSet.has(id));
               const standaloneWeapons = standaloneIds.map(id => {
                 const dc = weaponById.get(id);
-                return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0, name: dc?.card.cardName ?? `#${id}` };
+                return { id, baseCost: dc ? getCardBuildPoints(dc) : 0, name: dc?.card.cardName ?? `#${id}` };
               });
               const effectiveBP = effectiveSystemBP(system, standaloneWeapons);
               // Compute card number for tooltip (use all weapons' durabilities)
               const allSystemWeaponIds = [system.primaryWeaponId, ...(system.subWeaponIds ?? [])];
               const allDurabilities = allSystemWeaponIds.map(id => {
                 const dc = weaponById.get(id);
-                return (dc?.card as any)?.durability ?? 0;
+                return (dc?.card as IWeapon)?.durability ?? 0;
               });
               const systemCardNumber = getSystemCardNumber(system.type, allDurabilities);
               const isNested = nestedCompoundIds.has(system.id);

@@ -1,11 +1,9 @@
 // components/deck-builder/DeckCardRow.tsx
 import React from 'react';
-import { IAttack, IWeapon, ISkill, ISubSystem, IExtra } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { IAttack, ISkill } from '../../interfaces/app.interface';
+import { DeckCard, getDeckCardCost } from '../../lib/clientDeckValidation';
 import { CardType } from '../../lib/cardUtils';
 import { useCardTooltip } from '../ui/CardTooltip';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string; grantedQty?: number };
 
 const RANK_BADGE_CLASSES: Record<string, string> = {
   S: 'bg-red-100 text-red-700 border-red-500',
@@ -38,11 +36,9 @@ export function DeckCardRow({
   const grantedQty = deckCard.grantedQty ?? 0;
   const atFloor = grantedQty > 0 && deckCard.quantity <= grantedQty;
 
-  // deckCard.card is one of several card shapes depending on cardType; only
-  // rank (attack/skill) and buildPoint/cost (weapon vs. everything else) are read here.
-  const c = deckCard.card as Partial<IWeapon & IAttack & ISkill & ISubSystem & IExtra>;
-  const rank = c.rank;
-  const cost: number | undefined = deckCard.bpOverride ?? c.buildPoint ?? c.cost;
+  // rank only applies to attack/skill cards
+  const rank = (deckCard.card as Partial<IAttack & ISkill>).rank;
+  const cost = getDeckCardCost(deckCard);
 
   return (
     <div className="flex items-center gap-2 p-2 border rounded hover:bg-cs-panel">
