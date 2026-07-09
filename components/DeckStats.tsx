@@ -51,28 +51,33 @@ const DeckStats: React.FC<DeckStatsProps> = ({ deckId }) => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!deckId) return;
+
+    let cancelled = false;
+
     const fetchAnalytics = async () => {
       try {
         setLoading(true);
         const response = await fetch(`/api/analytics/deck/${deckId}`);
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch deck analytics');
         }
-        
+
         const data = await response.json();
+        if (cancelled) return;
         setAnalytics(data);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    if (deckId) {
-      fetchAnalytics();
-    }
+    fetchAnalytics();
+    return () => { cancelled = true; };
   }, [deckId]);
 
   if (loading) {
