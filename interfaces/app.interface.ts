@@ -1,5 +1,3 @@
-import { Session } from "next-auth";
-
 // Bots and Aces Card Types
 export interface IWeapon {
   id: number;
@@ -170,41 +168,6 @@ export interface IDeck {
   _count?: {
     deckCards: number;
   };
-}
-
-export interface appSession extends Session {
-  id: string;
-}
-
-// Deck Building Rules and Validation
-export interface IDeckBuildingRules {
-  maxBuildPoints: number;
-  minDeckSize?: number;
-  maxDeckSize?: number;
-  maxCopiesPerCard: number;
-  allowSideboard: boolean;
-  maxSideboardSize?: number;
-}
-
-export interface IDeckValidationResult {
-  isValid: boolean;
-  errors: string[];
-  warnings: string[];
-  buildPoints: {
-    current: number;
-    maximum: number;
-    remaining: number;
-  };
-  cardCount: {
-    main: number;
-    sideboard: number;
-    total: number;
-  };
-}
-
-export interface ICanAddCardResult {
-  canAdd: boolean;
-  reason?: string;
 }
 
 export interface LoadoutCardState {

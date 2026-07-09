@@ -66,7 +66,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
   const [sortBy, setSortBy] = useState<SortKey>('recent');
 
   const isOwnProfile = session?.user?.id === profile.user.id;
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
 
   const sortedDecks = [...profile.recentDecks].sort((a, b) => {
     if (sortBy === 'recent') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
@@ -134,7 +134,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
       </section>
 
       {/* Admin Actions */}
-      {isAdmin && profile.user.id !== (session?.user as any)?.id && (
+      {isAdmin && profile.user.id !== session?.user?.id && (
         <div className="bg-cs-surface border border-cs-border rounded-xl p-6 space-y-3 mb-8">
           <h2 className="font-semibold text-cs-fg text-sm">Admin Actions</h2>
           <UserActions

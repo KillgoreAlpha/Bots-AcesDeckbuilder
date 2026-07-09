@@ -161,7 +161,7 @@ const DeckListing: NextPage<IDeckListingPageProps> = ({ deck }) => {
 
   // Check if current user owns this deck
   const isOwner = session?.user?.id === deck.userId;
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
 
   const loadMore = () => {
     const totalCards = paginatedDeck._count?.deckCards || 0;
