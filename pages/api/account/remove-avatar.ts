@@ -15,16 +15,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const filePath = path.join(
-      process.cwd(),
-      'public',
-      'uploads',
-      'avatars',
-      path.basename(token.id as string) + '.jpg'
-    );
-
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
+    // Uploads may have landed with either extension depending on the
+    // uploaded image's MIME type (see upload-avatar.ts), so try both rather
+    // than assuming .jpg.
+    const avatarsDir = path.join(process.cwd(), 'public', 'uploads', 'avatars');
+    const userId = path.basename(token.id as string);
+    for (const ext of ['.jpg', '.png']) {
+      const filePath = path.join(avatarsDir, userId + ext);
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
     }
 
     await prisma.user.update({
