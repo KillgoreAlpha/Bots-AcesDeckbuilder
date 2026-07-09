@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import Comment from './Comment';
 
@@ -47,19 +47,18 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
     pages: 0,
   });
 
-  useEffect(() => {
-    fetchComments();
-  }, [deckId, pagination.page]);
-
-  const fetchComments = async () => {
+  // Stable across re-renders unless deckId/page/limit actually change, so it
+  // doesn't defeat memoization on handlers that call it (see handleEditComment
+  // / handleDeleteComment below).
+  const fetchComments = useCallback(async () => {
     try {
       setLoading(true);
       const response = await fetch(`/api/decks/${deckId}/comments?page=${pagination.page}&limit=${pagination.limit}`);
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch comments');
       }
-      
+
       const data: CommentsResponse = await response.json();
       setComments(data.comments);
       setPagination(data.pagination);
@@ -69,7 +68,11 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [deckId, pagination.page, pagination.limit]);
+
+  useEffect(() => {
+    fetchComments();
+  }, [fetchComments]);
 
   const handleSubmitComment = async () => {
     if (!newComment.trim() || isSubmitting) return;
@@ -136,7 +139,11 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
     }
   };
 
-  const handleEditComment = async (commentId: number, newText: string) => {
+  // Memoized so their identity is stable across re-renders (e.g. typing in
+  // newComment/replyText) — passed into Comment, which is React.memo'd below,
+  // so a stable reference here is what lets memo actually skip re-rendering
+  // the (potentially deep) comment tree on unrelated CommentSection renders.
+  const handleEditComment = useCallback(async (commentId: number, newText: string) => {
     try {
       const response = await fetch(`/api/decks/${deckId}/comments`, {
         method: 'PUT',
@@ -159,9 +166,9 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
     } catch (err) {
       window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to edit comment' });
     }
-  };
+  }, [deckId, fetchComments]);
 
-  const handleDeleteComment = async (commentId: number) => {
+  const handleDeleteComment = useCallback(async (commentId: number) => {
     try {
       const response = await fetch(`/api/decks/${deckId}/comments`, {
         method: 'DELETE',
@@ -183,7 +190,9 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
     } catch (err) {
       window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to delete comment' });
     }
-  };
+  }, [deckId, fetchComments]);
+
+  const handleReply = useCallback((commentId: number) => setReplyingTo(commentId), []);
 
   if (loading && comments.length === 0) {
     return (
@@ -257,7 +266,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
             <div key={comment.id}>
               <Comment
                 comment={comment}
-                onReply={(commentId) => setReplyingTo(commentId)}
+                onReply={handleReply}
                 onEdit={handleEditComment}
                 onDelete={handleDeleteComment}
               />
