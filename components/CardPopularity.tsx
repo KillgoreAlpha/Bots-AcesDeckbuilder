@@ -1,5 +1,6 @@
 import React, { useState, useEffect, memo } from 'react';
 import CardImage from './ui/CardImage';
+import { StatBlock, StatBlockProps } from './ui/StatBlock';
 
 interface CardPopularityProps {
   initialCardType?: string;
@@ -54,23 +55,8 @@ function formatCardType(type: string): string {
   ).join(' ');
 }
 
-interface StatItem {
-  value: string | number;
-  label: string;
-  colorClass: string;
-}
-
-// Config-driven so adding another stat to the global summary or a card row
-// is one array entry instead of a copy-pasted "text-center" block.
-const StatBlock: React.FC<StatItem & { size?: 'lg' | 'sm' }> = ({ value, label, colorClass, size = 'lg' }) => (
-  <div className="text-center">
-    <div className={`${size === 'lg' ? 'text-2xl' : 'text-xl'} font-bold ${colorClass}`}>{value}</div>
-    <div className={`${size === 'lg' ? 'text-sm' : 'text-xs'} text-cs-ghost`}>{label}</div>
-  </div>
-);
-
 const PopularCardRow: React.FC<{ card: PopularCard; rank: number }> = memo(({ card, rank }) => {
-  const cardStats: StatItem[] = [
+  const cardStats: StatBlockProps[] = [
     { value: card.totalDecks, label: 'Decks', colorClass: 'text-cs-blue' },
     { value: card.totalCopies, label: 'Total Copies', colorClass: 'text-green-600' },
     { value: card.avgCopiesPerDeck.toFixed(2), label: 'Avg/Deck', colorClass: 'text-purple-600' },
@@ -130,7 +116,7 @@ const PopularCardRow: React.FC<{ card: PopularCard; rank: number }> = memo(({ ca
         {/* Statistics */}
         <div className="grid grid-cols-3 gap-4 mt-3 pt-3 border-t border-cs-border">
           {cardStats.map((stat) => (
-            <StatBlock key={stat.label} {...stat} size="sm" />
+            <StatBlock key={stat.label} {...stat} size="md" />
           ))}
         </div>
       </div>
@@ -267,7 +253,7 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
             { value: data.globalStats.totalDecks, label: 'Total Decks', colorClass: 'text-cs-blue' },
             { value: data.globalStats.totalCards, label: 'Unique Cards', colorClass: 'text-green-600' },
             { value: data.globalStats.avgCardsPerDeck.toFixed(1), label: 'Avg Cards/Deck', colorClass: 'text-purple-600' },
-          ] as StatItem[]).map((stat) => (
+          ] as StatBlockProps[]).map((stat) => (
             <StatBlock key={stat.label} {...stat} />
           ))}
         </div>
