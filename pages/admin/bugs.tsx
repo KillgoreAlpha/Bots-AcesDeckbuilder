@@ -1,6 +1,6 @@
 import { GetServerSideProps } from 'next';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import BugTicket from '../../components/admin/BugTicket';
 import { parseErrorMessage } from '../../lib/adminApi';
 
@@ -18,11 +18,11 @@ interface Props {
 export default function AdminBugsPage({ initialBugs }: Props) {
   const [bugs, setBugs] = useState(initialBugs);
 
-  async function handleResolve(id: string) {
+  const handleResolve = useCallback(async (id: string) => {
     const res = await fetch(`/api/admin/bugs/${id}`, { method: 'DELETE' });
     if (!res.ok) throw new Error(await parseErrorMessage(res));
     setBugs(prev => prev.filter(b => b.id !== id));
-  }
+  }, []);
 
   return (
     <div className="min-h-screen bg-cs-deep text-cs-fg">

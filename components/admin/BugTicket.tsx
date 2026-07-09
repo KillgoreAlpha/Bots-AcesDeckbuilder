@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 interface Bug {
   id: string;
@@ -12,7 +12,7 @@ interface Props {
   onResolve: (id: string) => Promise<void>;
 }
 
-export default function BugTicket({ bug, onResolve }: Props) {
+function BugTicket({ bug, onResolve }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -51,3 +51,5 @@ export default function BugTicket({ bug, onResolve }: Props) {
     </div>
   );
 }
+
+export default memo(BugTicket);
