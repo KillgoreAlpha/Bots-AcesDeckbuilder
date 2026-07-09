@@ -21,7 +21,7 @@ export const Header: FunctionComponent = () => {
 
   useEffect(() => {
     // Close open menu's when clicked outside
-    document.addEventListener("click", (e: Event) => {
+    const handleOutsideClick = (e: Event) => {
       const mobileMenu = document.getElementById(
         "mobile_menu"
       ) as HTMLButtonElement;
@@ -40,7 +40,10 @@ export const Header: FunctionComponent = () => {
           setIsUserMenuExpanded(false);
         }
       }
-    });
+    };
+
+    document.addEventListener("click", handleOutsideClick);
+    return () => document.removeEventListener("click", handleOutsideClick);
   }, []);
 
   const openBugModal = () => {
@@ -173,7 +176,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/about"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/about" ? "page" : "false"
+                        router.pathname === "/about" ? "page" : "false"
                       }
                     >
                       About
@@ -181,7 +184,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/search"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/search" ? "page" : "false"
+                        router.pathname === "/search" ? "page" : "false"
                       }
                     >
                       Search
@@ -189,7 +192,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/deck-builder"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/deck-builder" ? "page" : "false"
+                        router.pathname === "/deck-builder" ? "page" : "false"
                       }
                     >
                       Deck Builder
@@ -197,7 +200,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/analytics"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/analytics" ? "page" : "false"
+                        router.pathname === "/analytics" ? "page" : "false"
                       }
                     >
                       Analytics
@@ -205,7 +208,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/activity"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/activity" ? "page" : "false"
+                        router.pathname === "/activity" ? "page" : "false"
                       }
                     >
                       Activity
@@ -213,7 +216,7 @@ export const Header: FunctionComponent = () => {
                   <Link href="/compare"
                       className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                       aria-current={
-                        router.asPath === "/compare" ? "page" : "false"
+                        router.pathname === "/compare" ? "page" : "false"
                       }
                     >
                       Compare
@@ -272,7 +275,7 @@ export const Header: FunctionComponent = () => {
                         <Link href="/account" className="block px-4 py-2 text-sm text-cs-ghost">
                             Account Management
                         </Link>
-                        {(session?.user as any)?.isAdmin && (
+                        {session?.user?.isAdmin && (
                           <Link href="/admin" className="block px-4 py-2 text-sm text-cs-gold-warm font-medium">
                               Admin Panel
                           </Link>
@@ -298,37 +301,37 @@ export const Header: FunctionComponent = () => {
             <div className="px-2 pt-2 pb-3 space-y-1">
               <Link href="/about"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/about" ? "page" : "false"}
+                  aria-current={router.pathname === "/about" ? "page" : "false"}
                 >
                   About
               </Link>
               <Link href="/search"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/search" ? "page" : "false"}
+                  aria-current={router.pathname === "/search" ? "page" : "false"}
                 >
                   Search
               </Link>
               <Link href="/deck-builder"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/deck-builder" ? "page" : "false"}
+                  aria-current={router.pathname === "/deck-builder" ? "page" : "false"}
                 >
                   Deck Builder
               </Link>
               <Link href="/analytics"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/analytics" ? "page" : "false"}
+                  aria-current={router.pathname === "/analytics" ? "page" : "false"}
                 >
                   Analytics
               </Link>
               <Link href="/activity"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/activity" ? "page" : "false"}
+                  aria-current={router.pathname === "/activity" ? "page" : "false"}
                 >
                   Activity
               </Link>
               <Link href="/compare"
                   className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.asPath === "/compare" ? "page" : "false"}
+                  aria-current={router.pathname === "/compare" ? "page" : "false"}
                 >
                   Compare
               </Link>
