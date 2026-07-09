@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import CardImage from './ui/CardImage';
 
 interface CardPopularityProps {
@@ -53,6 +53,91 @@ function formatCardType(type: string): string {
     word.charAt(0).toUpperCase() + word.slice(1)
   ).join(' ');
 }
+
+interface StatItem {
+  value: string | number;
+  label: string;
+  colorClass: string;
+}
+
+// Config-driven so adding another stat to the global summary or a card row
+// is one array entry instead of a copy-pasted "text-center" block.
+const StatBlock: React.FC<StatItem & { size?: 'lg' | 'sm' }> = ({ value, label, colorClass, size = 'lg' }) => (
+  <div className="text-center">
+    <div className={`${size === 'lg' ? 'text-2xl' : 'text-xl'} font-bold ${colorClass}`}>{value}</div>
+    <div className={`${size === 'lg' ? 'text-sm' : 'text-xs'} text-cs-ghost`}>{label}</div>
+  </div>
+);
+
+const PopularCardRow: React.FC<{ card: PopularCard; rank: number }> = memo(({ card, rank }) => {
+  const cardStats: StatItem[] = [
+    { value: card.totalDecks, label: 'Decks', colorClass: 'text-cs-blue' },
+    { value: card.totalCopies, label: 'Total Copies', colorClass: 'text-green-600' },
+    { value: card.avgCopiesPerDeck.toFixed(2), label: 'Avg/Deck', colorClass: 'text-purple-600' },
+  ];
+
+  return (
+    <div className="flex gap-4 p-4 rounded-lg border border-cs-border hover:border-cs-blue hover:bg-cs-panel transition-colors">
+      {/* Card Image */}
+      <div className="shrink-0 w-20 h-28">
+        <CardImage
+          cardNumber={card.cardNumber}
+          cardName={card.card.name}
+          cardType={card.cardType}
+          size="thumbnail"
+          className="w-full"
+        />
+      </div>
+
+      {/* Card Info */}
+      <div className="flex-1 min-w-0">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-sm font-semibold text-cs-dim">
+                #{rank}
+              </span>
+              <h4 className="text-lg font-semibold text-cs-fg truncate">
+                {card.card.name}
+              </h4>
+            </div>
+            <div className="flex items-center gap-3 text-sm text-cs-ghost mb-2">
+              <span className="capitalize">{formatCardType(card.cardType)}</span>
+              <span>•</span>
+              <span className="font-mono">{card.cardNumber}</span>
+              {card.card.cost !== undefined && (
+                <>
+                  <span>•</span>
+                  <span>Cost: {card.card.cost}</span>
+                </>
+              )}
+              {card.card.buildPoint !== undefined && (
+                <>
+                  <span>•</span>
+                  <span>BP: {card.card.buildPoint}</span>
+                </>
+              )}
+            </div>
+            {card.card.type && (
+              <div className="text-sm text-cs-dim">
+                Type: {card.card.type}
+                {card.card.subType && ` - ${card.card.subType}`}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Statistics */}
+        <div className="grid grid-cols-3 gap-4 mt-3 pt-3 border-t border-cs-border">
+          {cardStats.map((stat) => (
+            <StatBlock key={stat.label} {...stat} size="sm" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+});
+PopularCardRow.displayName = 'PopularCardRow';
 
 const CardPopularity: React.FC<CardPopularityProps> = ({ 
   initialCardType = 'all',
@@ -178,24 +263,13 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
       <div className="bg-cs-surface rounded-lg shadow p-6">
         <h3 className="text-lg font-semibold text-cs-fg mb-4">Global Statistics</h3>
         <div className="grid grid-cols-3 gap-4">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-cs-blue">
-              {data.globalStats.totalDecks}
-            </div>
-            <div className="text-sm text-cs-ghost">Total Decks</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">
-              {data.globalStats.totalCards}
-            </div>
-            <div className="text-sm text-cs-ghost">Unique Cards</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-purple-600">
-              {data.globalStats.avgCardsPerDeck.toFixed(1)}
-            </div>
-            <div className="text-sm text-cs-ghost">Avg Cards/Deck</div>
-          </div>
+          {([
+            { value: data.globalStats.totalDecks, label: 'Total Decks', colorClass: 'text-cs-blue' },
+            { value: data.globalStats.totalCards, label: 'Unique Cards', colorClass: 'text-green-600' },
+            { value: data.globalStats.avgCardsPerDeck.toFixed(1), label: 'Avg Cards/Deck', colorClass: 'text-purple-600' },
+          ] as StatItem[]).map((stat) => (
+            <StatBlock key={stat.label} {...stat} />
+          ))}
         </div>
       </div>
 
@@ -236,82 +310,7 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
         </h3>
         <div className="space-y-4">
           {data.cards.map((card, index) => (
-            <div
-              key={card.cardNumber}
-              className="flex gap-4 p-4 rounded-lg border border-cs-border hover:border-cs-blue hover:bg-cs-panel transition-colors"
-            >
-              {/* Card Image */}
-              <div className="shrink-0 w-20 h-28">
-                <CardImage
-                  cardNumber={card.cardNumber}
-                  cardName={card.card.name}
-                  cardType={card.cardType}
-                  size="thumbnail"
-                  className="w-full"
-                />
-              </div>
-
-              {/* Card Info */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-semibold text-cs-dim">
-                        #{index + 1}
-                      </span>
-                      <h4 className="text-lg font-semibold text-cs-fg truncate">
-                        {card.card.name}
-                      </h4>
-                    </div>
-                    <div className="flex items-center gap-3 text-sm text-cs-ghost mb-2">
-                      <span className="capitalize">{formatCardType(card.cardType)}</span>
-                      <span>•</span>
-                      <span className="font-mono">{card.cardNumber}</span>
-                      {card.card.cost !== undefined && (
-                        <>
-                          <span>•</span>
-                          <span>Cost: {card.card.cost}</span>
-                        </>
-                      )}
-                      {card.card.buildPoint !== undefined && (
-                        <>
-                          <span>•</span>
-                          <span>BP: {card.card.buildPoint}</span>
-                        </>
-                      )}
-                    </div>
-                    {card.card.type && (
-                      <div className="text-sm text-cs-dim">
-                        Type: {card.card.type}
-                        {card.card.subType && ` - ${card.card.subType}`}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Statistics */}
-                <div className="grid grid-cols-3 gap-4 mt-3 pt-3 border-t border-cs-border">
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-cs-blue">
-                      {card.totalDecks}
-                    </div>
-                    <div className="text-xs text-cs-ghost">Decks</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-green-600">
-                      {card.totalCopies}
-                    </div>
-                    <div className="text-xs text-cs-ghost">Total Copies</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-purple-600">
-                      {card.avgCopiesPerDeck.toFixed(2)}
-                    </div>
-                    <div className="text-xs text-cs-ghost">Avg/Deck</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <PopularCardRow key={card.cardNumber} card={card} rank={index + 1} />
           ))}
         </div>
 
