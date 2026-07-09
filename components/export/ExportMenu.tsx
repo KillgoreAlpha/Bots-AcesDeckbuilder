@@ -104,7 +104,6 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ deck }) => {
               <div className="px-4 py-2 border-b border-cs-border">
                 <label
                   className="flex items-center gap-2 text-xs text-cs-ghost cursor-pointer select-none"
-                  onClick={e => e.stopPropagation()}
                 >
                   <input
                     type="checkbox"
@@ -143,29 +142,27 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ deck }) => {
               </button>
 
               {/* JSON */}
-              <div className="px-4 py-2 text-sm text-cs-ghost hover:bg-cs-surface hover:text-cs-fg bg-cs-panel">
-                <button
-                  onClick={() => handleExport('json')}
-                  className="w-full text-left flex items-center"
-                  role="menuitem"
-                  disabled={isExporting}
+              <button
+                onClick={() => handleExport('json')}
+                className="w-full text-left px-4 py-2 text-sm text-cs-ghost hover:bg-cs-surface hover:text-cs-fg flex items-center bg-cs-panel"
+                role="menuitem"
+                disabled={isExporting}
+              >
+                <svg
+                  className="mr-3 h-5 w-5 text-cs-dim shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
                 >
-                  <svg
-                    className="mr-3 h-5 w-5 text-cs-dim shrink-0"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
-                    <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
-                    <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
-                  </svg>
-                  <div>
-                    <div className="font-medium">JSON</div>
-                    <div className="text-xs text-cs-dim">Machine-readable format</div>
-                  </div>
-                </button>
-              </div>
+                  <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                  <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                  <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
+                </svg>
+                <div>
+                  <div className="font-medium">JSON</div>
+                  <div className="text-xs text-cs-dim">Machine-readable format</div>
+                </div>
+              </button>
 
               {/* CSV */}
               <button
@@ -191,31 +188,29 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ deck }) => {
               <div className="border-t border-cs-border my-1"></div>
 
               {/* Print-and-Play PDF */}
-              <div className="px-4 py-2 text-sm text-cs-ghost hover:bg-cs-surface hover:text-cs-fg bg-cs-panel">
-                <button
-                  onClick={() => handleExport('pdf')}
-                  className="w-full text-left flex items-center"
-                  role="menuitem"
-                  disabled={isExporting}
+              <button
+                onClick={() => handleExport('pdf')}
+                className="w-full text-left px-4 py-2 text-sm text-cs-ghost hover:bg-cs-surface hover:text-cs-fg flex items-center bg-cs-panel"
+                role="menuitem"
+                disabled={isExporting}
+              >
+                <svg
+                  className="mr-3 h-5 w-5 text-cs-dim shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
                 >
-                  <svg
-                    className="mr-3 h-5 w-5 text-cs-dim shrink-0"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <div>
-                    <div className="font-medium">Print-and-Play PDF</div>
-                    <div className="text-xs text-cs-dim">Cut-to-size card sheet(s)</div>
-                  </div>
-                </button>
-              </div>
+                  <path
+                    fillRule="evenodd"
+                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                <div>
+                  <div className="font-medium">Print-and-Play PDF</div>
+                  <div className="text-xs text-cs-dim">Cut-to-size card sheet(s)</div>
+                </div>
+              </button>
 
               {/* Card Images ZIP */}
               <button
