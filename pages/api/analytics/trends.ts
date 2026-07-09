@@ -211,15 +211,26 @@ export default async function handler(
     // other deck query on this page (and in pages/api/activity.ts) so these
     // headline counts don't include decks belonging to the placeholder
     // empty-string user.
-    const [totalDecks, totalPublicDecks, totalUsers] = await Promise.all([
+    const [totalDecks, totalPublicDecks, totalUsers, decksCreatedInPeriod] = await Promise.all([
       prisma.deck.count({ where: { user: { id: { not: '' } } } }),
       prisma.deck.count({ where: { isPublic: true, isHidden: false, user: { id: { not: '' } } } }),
       prisma.user.count(),
+      // recentDecks above is capped at the 10 most-recently-created decks
+      // overall (for display), so it can't be reused to count how many
+      // decks were created within the selected day range.
+      prisma.deck.count({
+        where: {
+          isPublic: true,
+          isHidden: false,
+          user: { id: { not: '' } },
+          createdAt: { gte: startDate },
+        },
+      }),
     ]);
 
     // Calculate activity metrics
     const recentActivity = {
-      decksCreated: recentDecks.length,
+      decksCreated: decksCreatedInPeriod,
       totalViews: trendingDecks.reduce((sum, deck) => sum + deck.views, 0),
       totalLikes: trendingDecks.reduce((sum, deck) => sum + deck.likes, 0),
       activeBuilders: topBuildersWithStats.length,

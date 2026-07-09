@@ -101,26 +101,37 @@ export default function AnalyticsPage({ user }: AnalyticsPageProps) {
   const [activeTab, setActiveTab] = useState<'trending' | 'popular'>('trending');
 
   useEffect(() => {
+    // Guards against a slower earlier request resolving after a later one
+    // (e.g. the user flips between time periods quickly) and overwriting
+    // fresh state with stale data.
+    let cancelled = false;
+
     const fetchTrends = async () => {
       try {
         setLoading(true);
         const response = await fetch(`/api/analytics/trends?days=${timePeriod}`);
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch trends data');
         }
-        
+
         const data = await response.json();
+        if (cancelled) return;
         setTrends(data);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchTrends();
+
+    return () => {
+      cancelled = true;
+    };
   }, [timePeriod]);
 
   const formatDate = (dateString: string) => {
