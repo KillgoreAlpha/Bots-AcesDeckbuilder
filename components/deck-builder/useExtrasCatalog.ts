@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { computeRequiredExtras } from '../../lib/deckExtras';
 import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { IExtra } from '../../interfaces/app.interface';
 
 type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string };
 
 export interface MergedExtra {
-  extra: any;
+  extra: IExtra;
   cardNumber: string;
   cardId: number | null;
   addedQty: number;
@@ -15,7 +16,7 @@ export interface MergedExtra {
 // Fetches the extras catalogue and merges game-mandated required extras
 // (computeRequiredExtras) with manually-added extra deck cards.
 export function useExtrasCatalog(deckCards: DeckCard[], pilotRank: number) {
-  const [allExtras, setAllExtras] = useState<any[]>([]);
+  const [allExtras, setAllExtras] = useState<IExtra[]>([]);
   const [extrasLoading, setExtrasLoading] = useState(true);
 
   useEffect(() => {
@@ -44,7 +45,9 @@ export function useExtrasCatalog(deckCards: DeckCard[], pilotRank: number) {
       const req = requiredMap.get(cardNumber);
       const dc = addedMap.get(cardNumber);
       return {
-        extra: req?.extra ?? dc?.card,
+        // cardNumber came from requiredMap or addedMap (filtered to cardType === 'extra'),
+        // so one of the two is always present and is always an IExtra.
+        extra: req?.extra ?? (dc?.card as IExtra),
         cardNumber,
         cardId: dc?.cardId ?? null,
         addedQty: dc?.quantity ?? 0,

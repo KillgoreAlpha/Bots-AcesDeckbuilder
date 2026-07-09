@@ -1,6 +1,6 @@
 // components/deck-builder/DeckCardRow.tsx
 import React from 'react';
-import { IAttack, IWeapon } from '../../interfaces/app.interface';
+import { IAttack, IWeapon, ISkill, ISubSystem, IExtra } from '../../interfaces/app.interface';
 import { IClientDeckCard } from '../../lib/clientDeckValidation';
 import { CardType } from '../../lib/cardUtils';
 import { useCardTooltip } from '../ui/CardTooltip';
@@ -38,8 +38,10 @@ export function DeckCardRow({
   const grantedQty = deckCard.grantedQty ?? 0;
   const atFloor = grantedQty > 0 && deckCard.quantity <= grantedQty;
 
-  const c = deckCard.card as any;
-  const rank: string | undefined = c.rank;
+  // deckCard.card is one of several card shapes depending on cardType; only
+  // rank (attack/skill) and buildPoint/cost (weapon vs. everything else) are read here.
+  const c = deckCard.card as Partial<IWeapon & IAttack & ISkill & ISubSystem & IExtra>;
+  const rank = c.rank;
   const cost: number | undefined = deckCard.bpOverride ?? c.buildPoint ?? c.cost;
 
   return (
