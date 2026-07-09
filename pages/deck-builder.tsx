@@ -1,5 +1,5 @@
-import { NextPage } from "next";
 import { useState, useEffect, useMemo, useRef } from "react";
+import { NextPageWithLayout } from "../interfaces/layout.interface";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { ICardWithType, IAttack, IWeapon, ISubSystem, SupportUnitSlotState, WeaponSystem } from "../interfaces/app.interface";
@@ -61,7 +61,7 @@ function transformDeckCards(
   return transformed;
 }
 
-const DeckBuilderPage: NextPage = () => {
+const DeckBuilderPage: NextPageWithLayout = () => {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { deckId, cloneFrom } = router.query;
@@ -1201,5 +1201,7 @@ const DeckBuilderPage: NextPage = () => {
     </div>
   );
 };
+
+DeckBuilderPage.layoutWidth = 'full';
 
 export default DeckBuilderPage;
