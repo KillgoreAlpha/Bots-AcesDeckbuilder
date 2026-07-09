@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { ICardWithType, IAttack, IWeapon, ISubSystem, SupportUnitSlotState, WeaponSystem } from "../interfaces/app.interface";
-import { validateDeckClient, DeckCard } from "../lib/clientDeckValidation";
+import { validateDeckClient, DeckCard, getCardBuildPoints, getDeckCardCost } from "../lib/clientDeckValidation";
 import { CardType } from "../lib/cardUtils";
 import { parseQuery, matchesQuery } from "../lib/cardSearchUtils";
 import { CardFilters, DEFAULT_CARD_FILTERS, applyCardFilters } from "../lib/cardFilters";
@@ -194,17 +194,17 @@ const DeckBuilderPage: NextPage = () => {
                 if (system.type === 'compound') {
                   const isSubWeapon = system.subWeaponIds.includes(dc.cardId);
                   if (isSubWeapon) {
-                    return { ...dc, systemId: system.id, bpOverride: compoundSubWeaponCost((dc.card as any).buildPoint ?? 0), systemCopyCount: copyCount };
+                    return { ...dc, systemId: system.id, bpOverride: compoundSubWeaponCost(getCardBuildPoints(dc)), systemCopyCount: copyCount };
                   }
                   return { ...dc, systemId: system.id, systemCopyCount: copyCount };
                 } else {
                   // Variable: index-based discount to handle duplicate weapon IDs correctly
                   const allWeapons = allSystemIds.map((id, idx) => {
                     const found = prev.find(d => d.cardType === 'weapon' && d.cardId === id);
-                    return { id, idx, baseCost: (found?.card as any)?.buildPoint ?? 0 };
+                    return { id, idx, baseCost: found ? getCardBuildPoints(found) : 0 };
                   });
                   // All copies of the same weapon get the same discount (same base cost, same partner structure)
-                  const base = (dc.card as any).buildPoint ?? 0;
+                  const base = getCardBuildPoints(dc);
                   const firstIdx = allWeapons.findIndex(w => w.id === dc.cardId);
                   const otherSlots = allWeapons.filter((_, i) => i !== firstIdx);
                   let discount = 0;
@@ -359,7 +359,7 @@ const DeckBuilderPage: NextPage = () => {
       .then(data => {
         const weapons = ((data.cards || []) as any[]).map(item => item.card || item) as IWeapon[];
         setAllWeaponCards(weapons);
-        setAllAmmoCards(weapons.filter(w => (w as any).additionalType === 'Ammo'));
+        setAllAmmoCards(weapons.filter(w => w.additionalType === 'Ammo'));
       })
       .catch(() => {});
   }, []);
@@ -428,26 +428,25 @@ const DeckBuilderPage: NextPage = () => {
         if (grantedQty > 0) {
           // Ammo card: free copies (up to grantedQty) cost 0; extra copies cost the real buildPoint
           const paidQty = Math.max(0, quantity - grantedQty);
-          const baseBP = (card as any).buildPoint || 0;
-          totalBuildPoints += baseBP * paidQty;
+          totalBuildPoints += getCardBuildPoints(deckCard) * paidQty;
         } else if (deckCard.bpOverride !== undefined && deckCard.systemCopyCount !== undefined && deckCard.systemCopyCount < quantity) {
-          const baseBP = (card as any).buildPoint || 0;
+          const baseBP = getCardBuildPoints(deckCard);
           totalBuildPoints += deckCard.bpOverride * deckCard.systemCopyCount + baseBP * (quantity - deckCard.systemCopyCount);
         } else {
-          totalBuildPoints += (deckCard.bpOverride ?? ((card as any).buildPoint || 0)) * quantity;
+          totalBuildPoints += getDeckCardCost(deckCard) * quantity;
         }
         weaponsDeckCount += quantity;
       } else if (cardType === 'sub_system') {
-        totalBuildPoints += (deckCard.bpOverride ?? ((card as any).cost || 0)) * quantity;
+        totalBuildPoints += getDeckCardCost(deckCard) * quantity;
         subSystemsDeckCount += quantity;
-        if (((card as any).type || '').toLowerCase().includes('support unit')) {
+        if (((card as ISubSystem).type || '').toLowerCase().includes('support unit')) {
           supportUnitCount += quantity;
         }
       } else if (cardType === 'attack') {
-        totalBuildPoints += ((card as any).cost || 0) * quantity;
+        totalBuildPoints += getCardBuildPoints(deckCard) * quantity;
         pilotDeckCount += quantity;
       } else if (cardType === 'skill') {
-        totalBuildPoints += ((card as any).cost || 0) * quantity;
+        totalBuildPoints += getCardBuildPoints(deckCard) * quantity;
         pilotDeckCount += quantity;
       }
     });
@@ -455,8 +454,7 @@ const DeckBuilderPage: NextPage = () => {
     // Add loadout card costs (weapons use buildPoint, sub-systems use cost)
     const loadoutCost = supportUnitSlots.reduce((total, slot) =>
       total + slot.loadout.reduce((s, lc) => {
-        const cost = (lc.card as any).buildPoint ?? (lc.card as any).cost ?? 0;
-        return s + cost * lc.quantity;
+        return s + getCardBuildPoints(lc) * lc.quantity;
       }, 0), 0
     );
     totalBuildPoints += loadoutCost;
@@ -557,8 +555,8 @@ const DeckBuilderPage: NextPage = () => {
 
       // Auto-add ammo granted by a sub-system
       if (cardType === 'sub_system') {
-        const grantAmmo = (card as any).grantAmmo as string | null | undefined;
-        const grantAmmoQty = (card as any).grantAmmoQty ?? 1;
+        const grantAmmo = (card as ISubSystem).grantAmmo;
+        const grantAmmoQty = (card as ISubSystem).grantAmmoQty ?? 1;
         if (grantAmmo) {
           const ammoCard = allAmmoCards.find(a => a.cardName === grantAmmo);
           if (ammoCard) {
@@ -642,8 +640,8 @@ const DeckBuilderPage: NextPage = () => {
 
       // Auto-remove ammo granted by a sub-system
       if (cardType === 'sub_system') {
-        const grantAmmo = (removedCard.card as any).grantAmmo as string | null | undefined;
-        const grantAmmoQty = (removedCard.card as any).grantAmmoQty ?? 1;
+        const grantAmmo = (removedCard.card as ISubSystem).grantAmmo;
+        const grantAmmoQty = (removedCard.card as ISubSystem).grantAmmoQty ?? 1;
         if (grantAmmo) {
           const ammoCard = allAmmoCards.find(a => a.cardName === grantAmmo);
           if (ammoCard) {
@@ -733,15 +731,15 @@ const DeckBuilderPage: NextPage = () => {
       const systemCopyCount = (cardId: number) => directIds.filter(id => id === cardId).length;
       const withSystemIds = prev.map(dc => {
         if (dc.cardType !== 'weapon') return dc;
-        const discounted = bpOverrides[(dc as any).cardId];
+        const discounted = bpOverrides[dc.cardId];
         if (discounted !== undefined) {
-          if (nestedCompoundWeaponIds.has((dc as any).cardId)) {
+          if (nestedCompoundWeaponIds.has(dc.cardId)) {
             return { ...dc, bpOverride: discounted };
           }
-          return { ...dc, systemId: system.id, bpOverride: discounted, systemCopyCount: systemCopyCount((dc as any).cardId) };
+          return { ...dc, systemId: system.id, bpOverride: discounted, systemCopyCount: systemCopyCount(dc.cardId) };
         }
         if (dc.systemId === system.id) {
-          const { systemId: _sid, bpOverride: _bp, systemCopyCount: _sc, ...rest } = dc as any;
+          const { systemId: _sid, bpOverride: _bp, systemCopyCount: _sc, ...rest } = dc;
           return rest;
         }
         return dc;
@@ -753,7 +751,7 @@ const DeckBuilderPage: NextPage = () => {
       const prevCompound = weaponSystems.filter(s => s.type === 'compound' && s.id !== system.id);
       for (const cs of [...prevCompound, system]) {
         for (const id of cs.subWeaponIds) {
-          const wc = withSystemIds.find(dc => dc.cardType === 'weapon' && (dc as any).cardId === id);
+          const wc = withSystemIds.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
           if (wc) {
             const n = wc.card.cardName;
             subCopiesByName.set(n, (subCopiesByName.get(n) ?? 0) + 1);
@@ -766,7 +764,7 @@ const DeckBuilderPage: NextPage = () => {
         const baseWeapon = (dc.card as IAttack).baseWeapon;
         if (!baseWeapon) return dc;
         const weaponDc = withSystemIds.find(w => w.cardType === 'weapon' && w.card.cardName === baseWeapon);
-        const weaponQty = (weaponDc as any)?.quantity ?? 0;
+        const weaponQty = weaponDc?.quantity ?? 0;
         const totalSubCopies = subCopiesByName.get(baseWeapon) ?? 0;
         const maxAllowed = Math.max(0, weaponQty - totalSubCopies);
         if (dc.quantity <= maxAllowed) return dc;
@@ -806,19 +804,19 @@ const DeckBuilderPage: NextPage = () => {
         if (dc.cardType !== 'weapon') return dc;
         if (dc.systemId !== systemId) {
           // For nested compound system weapons: restore compound-only override
-          if (nestedCompoundWeaponIds.has((dc as any).cardId)) {
+          if (nestedCompoundWeaponIds.has(dc.cardId)) {
             const cs = weaponSystems.find(s =>
-              s.type === 'compound' && [s.primaryWeaponId, ...s.subWeaponIds].includes((dc as any).cardId)
+              s.type === 'compound' && [s.primaryWeaponId, ...s.subWeaponIds].includes(dc.cardId)
             );
             if (cs) {
-              const base = (dc.card as any).buildPoint ?? 0;
-              const isSubWeapon = cs.subWeaponIds.includes((dc as any).cardId);
+              const base = getCardBuildPoints(dc);
+              const isSubWeapon = cs.subWeaponIds.includes(dc.cardId);
               return { ...dc, bpOverride: isSubWeapon ? compoundSubWeaponCost(base) : base };
             }
           }
           return dc;
         }
-        const { systemId: _sid, bpOverride: _bp, systemCopyCount: _sc, ...rest } = dc as any;
+        const { systemId: _sid, bpOverride: _bp, systemCopyCount: _sc, ...rest } = dc;
         return rest;
       });
 
@@ -829,14 +827,14 @@ const DeckBuilderPage: NextPage = () => {
       const remainingSubsByName = new Map<string, number>();
       for (const cs of remainingCompounds) {
         for (const id of cs.subWeaponIds) {
-          const wdc = withUpdatedWeapons.find(dc => dc.cardType === 'weapon' && (dc as any).cardId === id);
+          const wdc = withUpdatedWeapons.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
           if (wdc) remainingSubsByName.set(wdc.card.cardName, (remainingSubsByName.get(wdc.card.cardName) ?? 0) + 1);
         }
       }
       let result: typeof withUpdatedWeapons = withUpdatedWeapons;
       const attacksToRestore: DeckCard[] = [];
       for (const subId of disbanding.subWeaponIds) {
-        const wdc = withUpdatedWeapons.find(dc => dc.cardType === 'weapon' && (dc as any).cardId === subId);
+        const wdc = withUpdatedWeapons.find(dc => dc.cardType === 'weapon' && dc.cardId === subId);
         if (!wdc) continue;
         const weaponName = wdc.card.cardName;
         const maxAllowed = Math.max(0, wdc.quantity - (remainingSubsByName.get(weaponName) ?? 0));
