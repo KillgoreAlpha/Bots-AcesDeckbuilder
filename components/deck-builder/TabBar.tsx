@@ -1,7 +1,7 @@
 // components/deck-builder/TabBar.tsx
 import React from 'react';
 
-export type ActiveTab = 'deck-info' | 'build' | 'terrain' | 'subunit' | 'compound-variable';
+export type ActiveTab = 'deck-info' | 'build' | 'terrain' | 'subunit' | 'compound-variable' | 'extras';
 
 interface TabBarProps {
   activeTab: ActiveTab;
@@ -15,6 +15,7 @@ const TABS: { id: ActiveTab; label: string; alwaysShow: boolean }[] = [
   { id: 'build', label: 'Build', alwaysShow: true },
   { id: 'subunit', label: 'Subunit', alwaysShow: false },
   { id: 'compound-variable', label: 'Compound/Variable', alwaysShow: true },
+  { id: 'extras', label: 'Extras', alwaysShow: true },
 ];
 
 export function TabBar({ activeTab, setActiveTab, supportUnitCount }: TabBarProps) {

@@ -16,6 +16,7 @@ import { TerrainTab } from '../components/deck-builder/TerrainTab';
 import { SubunitTab } from '../components/deck-builder/SubunitTab';
 import { DeckInfoTab } from '../components/deck-builder/DeckInfoTab';
 import { CompoundVariableTab } from '../components/deck-builder/CompoundVariableTab';
+import { ExtrasTab } from '../components/deck-builder/ExtrasTab';
 import { DeckStatsBar } from '../components/deck-builder/DeckStatsBar';
 
 // Pilot level cost lookup (30 BP per level above 1)
@@ -1184,6 +1185,14 @@ const DeckBuilderPage: NextPage = () => {
           supportUnitSlots={supportUnitSlots}
           onSystemConfirm={handleSystemConfirm}
           onSystemDisband={handleSystemDisband}
+        />
+      )}
+      {activeTab === 'extras' && (
+        <ExtrasTab
+          deckCards={deckCards}
+          pilotRank={pilotRank}
+          onAddCard={handleAddCard}
+          onRemoveCard={handleRemoveCard}
         />
       )}
 

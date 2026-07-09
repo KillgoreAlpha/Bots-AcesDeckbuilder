@@ -54,5 +54,5 @@ export function useExtrasCatalog(deckCards: DeckCard[], pilotRank: number) {
     });
   }, [requiredExtras, deckCards]);
 
-  return { mergedExtras, extrasLoading };
+  return { allExtras, mergedExtras, extrasLoading };
 }
