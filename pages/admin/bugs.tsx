@@ -46,19 +46,18 @@ export default function AdminBugsPage({ initialBugs }: Props) {
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const fs = await import('fs');
-  const path = await import('path');
+  const { default: prisma } = await import('../../lib/prisma');
 
-  let bugs: Bug[] = [];
-  try {
-    const raw = fs.default.readFileSync(path.default.join(process.cwd(), 'public', 'bugs.json'), 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      bugs = parsed.sort(
-        (a: Bug, b: Bug) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-      );
-    }
-  } catch { /* empty */ }
+  const bugs = await prisma.bugReport.findMany({ orderBy: { createdAt: 'desc' } });
 
-  return { props: { initialBugs: bugs } };
+  return {
+    props: {
+      initialBugs: bugs.map(b => ({
+        id: b.id,
+        timestamp: b.createdAt.toISOString(),
+        description: b.description,
+        username: b.username,
+      })),
+    },
+  };
 };

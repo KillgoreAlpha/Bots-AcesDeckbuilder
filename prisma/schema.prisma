@@ -390,6 +390,15 @@ model DeckComment {
     @@index([parentCommentId])
 }
 
+model BugReport {
+    id          String   @id @default(uuid())
+    createdAt   DateTime @default(now())
+    description String   @db.Text
+    username    String?
+
+    @@index([createdAt])
+}
+
 model AdminLog {
     id         String   @id @default(uuid())
     createdAt  DateTime @default(now())
