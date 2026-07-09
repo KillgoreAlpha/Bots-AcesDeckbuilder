@@ -1,7 +1,6 @@
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { Layout as DefaultLayout } from '../../components/layout/default';
 
 interface ErrorInfo {
   message: string;
@@ -63,48 +62,46 @@ const AuthErrorPage: NextPage = () => {
   const info = errorMap[(error as string) ?? 'Default'] ?? errorMap.Default;
 
   return (
-    <DefaultLayout>
-      <div className="min-h-screen flex items-center justify-center bg-cs-panel py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8">
-          <div>
-            <h2 className="mt-6 text-center text-3xl font-extrabold text-cs-fg">
-              Sign in failed
-            </h2>
-          </div>
+    <div className="min-h-screen flex items-center justify-center bg-cs-panel py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        <div>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-cs-fg">
+            Sign in failed
+          </h2>
+        </div>
 
-          <div className="bg-red-50 border border-red-200 rounded-md p-4">
-            <div className="flex gap-3">
-              <svg className="h-5 w-5 text-red-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-              </svg>
-              <div>
-                <p className="text-sm font-medium text-red-800">{info.message}</p>
-                {info.hint && (
-                  <p className="mt-1 text-sm text-red-700">{info.hint}</p>
-                )}
-              </div>
+        <div className="bg-red-50 border border-red-200 rounded-md p-4">
+          <div className="flex gap-3">
+            <svg className="h-5 w-5 text-red-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+            </svg>
+            <div>
+              <p className="text-sm font-medium text-red-800">{info.message}</p>
+              {info.hint && (
+                <p className="mt-1 text-sm text-red-700">{info.hint}</p>
+              )}
             </div>
           </div>
+        </div>
 
-          <div className="flex flex-col space-y-3 text-center text-sm">
-            {info.action && (
-              <Link
-                href={info.action.href}
-                className="inline-block bg-primary text-white font-medium py-2 px-6 rounded-md hover:opacity-80"
-              >
-                {info.action.label}
-              </Link>
-            )}
-            <Link href="/auth/signin" className="font-medium text-primary hover:opacity-80">
-              Back to sign in
+        <div className="flex flex-col space-y-3 text-center text-sm">
+          {info.action && (
+            <Link
+              href={info.action.href}
+              className="inline-block bg-primary text-white font-medium py-2 px-6 rounded-md hover:opacity-80"
+            >
+              {info.action.label}
             </Link>
-            <Link href="/auth/signup" className="text-cs-dim hover:text-cs-ghost">
-              Create an account
-            </Link>
-          </div>
+          )}
+          <Link href="/auth/signin" className="font-medium text-primary hover:opacity-80">
+            Back to sign in
+          </Link>
+          <Link href="/auth/signup" className="text-cs-dim hover:text-cs-ghost">
+            Create an account
+          </Link>
         </div>
       </div>
-    </DefaultLayout>
+    </div>
   );
 };
 
