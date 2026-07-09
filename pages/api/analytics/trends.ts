@@ -106,7 +106,13 @@ export default async function handler(
       },
     });
 
-    // Get top builders (users with most public decks)
+    // Get top builders (users with most public decks). Likes/views totals
+    // are summed across each user's decks in JS, so we can't ask the DB to
+    // sort by them -- pull a generous candidate pool ordered by deck count,
+    // compute the per-user totals below, then sort and slice to the real
+    // top 10. (`take: 10` here directly would grab an arbitrary 10
+    // qualifying users and only sort within that unrepresentative sample.)
+    const TOP_BUILDER_CANDIDATE_POOL = 50;
     const topBuilders = await prisma.user.findMany({
       where: {
         decks: {
@@ -136,14 +142,17 @@ export default async function handler(
           },
         },
       },
-      take: 10,
+      orderBy: {
+        decks: { _count: 'desc' },
+      },
+      take: TOP_BUILDER_CANDIDATE_POOL,
     });
 
     // Calculate total likes and views for each builder
     const topBuildersWithStats = topBuilders.map(builder => {
       const totalLikes = builder.decks.reduce((sum, deck) => sum + deck.likes, 0);
       const totalViews = builder.decks.reduce((sum, deck) => sum + deck.views, 0);
-      
+
       return {
         id: builder.id,
         name: builder.name,
@@ -158,7 +167,7 @@ export default async function handler(
         return b.totalLikes - a.totalLikes;
       }
       return b.totalViews - a.totalViews;
-    });
+    }).slice(0, 10);
 
     // Get trending cards (cards added to decks recently)
     const recentDeckCards = await prisma.deckCard.findMany({
@@ -198,10 +207,13 @@ export default async function handler(
       .sort((a, b) => b.recentAdditions - a.recentAdditions)
       .slice(0, 10);
 
-    // Get global statistics
+    // Get global statistics. Matches the orphan-user filter used by every
+    // other deck query on this page (and in pages/api/activity.ts) so these
+    // headline counts don't include decks belonging to the placeholder
+    // empty-string user.
     const [totalDecks, totalPublicDecks, totalUsers] = await Promise.all([
-      prisma.deck.count(),
-      prisma.deck.count({ where: { isPublic: true, isHidden: false } }),
+      prisma.deck.count({ where: { user: { id: { not: '' } } } }),
+      prisma.deck.count({ where: { isPublic: true, isHidden: false, user: { id: { not: '' } } } }),
       prisma.user.count(),
     ]);
 
