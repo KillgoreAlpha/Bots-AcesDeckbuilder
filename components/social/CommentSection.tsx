@@ -74,11 +74,6 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
   const handleSubmitComment = async () => {
     if (!newComment.trim() || isSubmitting) return;
 
-    if (status === 'unauthenticated') {
-      alert('Please sign in to comment');
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
@@ -102,7 +97,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
       setNewComment('');
       setPagination({ ...pagination, total: pagination.total + 1 });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to post comment');
+      window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to post comment' });
     } finally {
       setIsSubmitting(false);
     }
@@ -110,11 +105,6 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
 
   const handleSubmitReply = async (parentCommentId: number) => {
     if (!replyText.trim() || isSubmitting) return;
-
-    if (status === 'unauthenticated') {
-      alert('Please sign in to reply');
-      return;
-    }
 
     setIsSubmitting(true);
 
@@ -140,7 +130,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
       setReplyText('');
       setReplyingTo(null);
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to post reply');
+      window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to post reply' });
     } finally {
       setIsSubmitting(false);
     }
@@ -167,7 +157,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
       // Refresh comments to show the edit
       await fetchComments();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to edit comment');
+      window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to edit comment' });
     }
   };
 
@@ -191,7 +181,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ deckId }) => {
       // Refresh comments to reflect deletion
       await fetchComments();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to delete comment');
+      window.bus.publish('alert', { type: 'error', message: err instanceof Error ? err.message : 'Failed to delete comment' });
     }
   };
 

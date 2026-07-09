@@ -28,7 +28,7 @@ const ShareDialog: React.FC<ShareDialogProps> = ({
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
       console.error('Failed to copy URL:', error);
-      alert('Failed to copy URL to clipboard');
+      window.bus.publish('alert', { type: 'error', message: 'Failed to copy URL to clipboard' });
     }
   };
 
@@ -44,11 +44,16 @@ const ShareDialog: React.FC<ShareDialogProps> = ({
     window.open(`https://reddit.com/submit?title=${title}&url=${url}`, '_blank');
   };
 
-  const shareToDiscord = () => {
+  const shareToDiscord = async () => {
     // Discord doesn't have a direct share URL, but we can copy a formatted message
     const message = `Check out my Bots and Aces deck: **${deckTitle}**\n${deckUrl}`;
-    navigator.clipboard.writeText(message);
-    alert('Discord message copied to clipboard! Paste it in your Discord channel.');
+    try {
+      await navigator.clipboard.writeText(message);
+      window.bus.publish('alert', { type: 'success', message: 'Discord message copied to clipboard! Paste it in your Discord channel.' });
+    } catch (error) {
+      console.error('Failed to copy Discord message:', error);
+      window.bus.publish('alert', { type: 'error', message: 'Failed to copy message to clipboard' });
+    }
   };
 
   return (
