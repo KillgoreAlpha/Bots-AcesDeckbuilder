@@ -1,6 +1,6 @@
 // components/deck-builder/DeckCardRow.tsx
 import React from 'react';
-import { IAttack, ISkill } from '../../interfaces/app.interface';
+import { IAttack, IWeapon, ISkill, ISubSystem, IExtra } from '../../interfaces/app.interface';
 import { DeckCard, getDeckCardCost } from '../../lib/clientDeckValidation';
 import { CardType } from '../../lib/cardUtils';
 import { useCardTooltip } from '../ui/CardTooltip';
@@ -38,7 +38,11 @@ export function DeckCardRow({
 
   // rank only applies to attack/skill cards
   const rank = (deckCard.card as Partial<IAttack & ISkill>).rank;
-  const cost = getDeckCardCost(deckCard);
+  // Hide the BP badge entirely for cards with no cost field set at all, rather
+  // than showing a misleading "0 BP" (getDeckCardCost always resolves to a number).
+  const rawCard = deckCard.card as Partial<IWeapon & IAttack & ISkill & ISubSystem & IExtra>;
+  const hasCost = deckCard.bpOverride !== undefined || rawCard.buildPoint !== undefined || rawCard.cost !== undefined;
+  const cost = hasCost ? getDeckCardCost(deckCard) : undefined;
 
   return (
     <div className="flex items-center gap-2 p-2 border rounded hover:bg-cs-panel">
