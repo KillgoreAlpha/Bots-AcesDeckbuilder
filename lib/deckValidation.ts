@@ -774,15 +774,15 @@ async function validateFrameSubFrameRules(deckId: string): Promise<{
  * - Variable Weapons: Switch between Sub-Weapons during Standby Phase
  * - Compound Weapons: Primary + Sub-Weapons at half cost, shared Durability
  */
-async function validateVariableAndCompoundWeapons(deckId: string): Promise<{
+function validateVariableAndCompoundWeapons(
+  subSystemCounts: Awaited<ReturnType<typeof countSubSystemsByType>>
+): {
   isValid: boolean;
   errors: string[];
   warnings: string[];
-}> {
+} {
   const errors: string[] = [];
   const warnings: string[] = [];
-
-  const subSystemCounts = await countSubSystemsByType(deckId);
 
   // Variable Weapons: Each sub-weapon gets 5 BP discount per 20 BP of base cost
   if (subSystemCounts.variableWeapons.length > 0) {
@@ -1046,7 +1046,7 @@ export async function validateDeck(
   }
 
   // Validate Variable and Compound Weapons
-  const variableCompoundValidation = await validateVariableAndCompoundWeapons(deckId);
+  const variableCompoundValidation = validateVariableAndCompoundWeapons(subSystemCounts);
   if (!variableCompoundValidation.isValid) {
     errors.push(...variableCompoundValidation.errors);
   }
