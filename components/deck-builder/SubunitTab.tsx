@@ -24,8 +24,27 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
 
   const getSlotKey = (slot: SupportUnitSlotState) => `${slot.cardNumber}-${slot.slotIndex}`;
 
+  // O(1) lookups instead of re-scanning deckCards/weaponSystems per slot per render.
+  const weaponById = useMemo(() => {
+    const m = new Map<number, DeckCard>();
+    for (const dc of deckCards) if (dc.cardType === 'weapon') m.set(dc.cardId, dc);
+    return m;
+  }, [deckCards]);
+
+  const subSystemByCardNumber = useMemo(() => {
+    const m = new Map<string, DeckCard>();
+    for (const dc of deckCards) if (dc.cardType === 'sub_system') m.set(dc.cardNumber, dc);
+    return m;
+  }, [deckCards]);
+
+  const weaponSystemById = useMemo(() => {
+    const m = new Map<string, WeaponSystem>();
+    for (const s of weaponSystems) m.set(s.id, s);
+    return m;
+  }, [weaponSystems]);
+
   const getUnitName = (slot: SupportUnitSlotState) => {
-    const suDeckCard = deckCards.find(dc => dc.cardType === 'sub_system' && dc.cardNumber === slot.cardNumber);
+    const suDeckCard = subSystemByCardNumber.get(slot.cardNumber);
     return suDeckCard ? (suDeckCard.card as any).cardName : slot.cardNumber;
   };
 
@@ -36,7 +55,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
     const ids = new Set<number>();
     for (const slot of supportUnitSlots) {
       for (const sysId of slot.systemAssignments ?? []) {
-        const sys = weaponSystems.find(s => s.id === sysId);
+        const sys = weaponSystemById.get(sysId);
         if (sys) {
           ids.add(sys.primaryWeaponId);
           sys.subWeaponIds.forEach(id => ids.add(id));
@@ -44,7 +63,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
       }
     }
     return ids;
-  }, [supportUnitSlots, weaponSystems]);
+  }, [supportUnitSlots, weaponSystemById]);
 
   const getSlotBP = (slot: SupportUnitSlotState) => {
     const individualBP = slot.loadout.reduce((s, lc) => {
@@ -52,11 +71,11 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
       return s + cost * lc.quantity;
     }, 0);
     const systemBP = (slot.systemAssignments ?? []).reduce((s, sysId) => {
-      const sys = weaponSystems.find(w => w.id === sysId);
+      const sys = weaponSystemById.get(sysId);
       if (!sys) return s;
       const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
       return s + allIds.reduce((sum, id) => {
-        const dc = deckCards.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
+        const dc = weaponById.get(id);
         return sum + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
       }, 0);
     }, 0);
@@ -119,7 +138,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
           });
 
           const assignedSystems = (selectedSlot.systemAssignments ?? [])
-            .map(sysId => weaponSystems.find(s => s.id === sysId))
+            .map(sysId => weaponSystemById.get(sysId))
             .filter((s): s is WeaponSystem => s !== undefined);
 
           const isEmpty = selectedSlot.loadout.length === 0 && assignedSystems.length === 0;
@@ -135,7 +154,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
               {assignedSystems.map(sys => {
                 const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
                 const sysBP = allIds.reduce((s, id) => {
-                  const dc = deckCards.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
+                  const dc = weaponById.get(id);
                   return s + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
                 }, 0);
                 return (
@@ -153,7 +172,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
                       </div>
                     </div>
                     {allIds.map(id => {
-                      const dc = deckCards.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
+                      const dc = weaponById.get(id);
                       const name = (dc?.card as any)?.cardName ?? `#${id}`;
                       const cost = dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0;
                       const isPrimary = sys.type === 'compound' && id === sys.primaryWeaponId;
@@ -193,7 +212,7 @@ export function SubunitTab({ supportUnitSlots, deckCards, weaponSystems, onAddLo
                   {eligibleSystems.map(sys => {
                     const allIds = [sys.primaryWeaponId, ...sys.subWeaponIds];
                     const sysBP = allIds.reduce((s, id) => {
-                      const dc = deckCards.find(dc => dc.cardType === 'weapon' && dc.cardId === id);
+                      const dc = weaponById.get(id);
                       return s + (dc?.bpOverride ?? (dc?.card as any)?.buildPoint ?? 0);
                     }, 0);
                     return <option key={sys.id} value={sys.id}>{sys.name} [{sys.type}] ({sysBP} BP)</option>;

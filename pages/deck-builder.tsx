@@ -319,21 +319,25 @@ const DeckBuilderPage: NextPage = () => {
     }
   }, [deckCards, pilotRank, selectedTerrainId, deckTitle, deckDescription]);
 
-  // Write draft to localStorage on every state change
+  // Write draft to localStorage on state change, debounced so rapid typing in
+  // title/description doesn't serialize the whole deck on every keystroke.
   useEffect(() => {
     if (!router.isReady || !draftRestoredRef.current) return;
     if (cloneFrom) return;
     const draftKey = loadedDeckId ? `bna_deck_draft_${loadedDeckId}` : 'bna_deck_draft';
-    localStorage.setItem(draftKey, JSON.stringify({
-      deckCards,
-      pilotRank,
-      selectedTerrainId,
-      deckTitle,
-      deckDescription,
-      supportUnitSlots,
-      weaponSystems,
-      savedAt: Date.now(),
-    }));
+    const timeoutId = setTimeout(() => {
+      localStorage.setItem(draftKey, JSON.stringify({
+        deckCards,
+        pilotRank,
+        selectedTerrainId,
+        deckTitle,
+        deckDescription,
+        supportUnitSlots,
+        weaponSystems,
+        savedAt: Date.now(),
+      }));
+    }, 400);
+    return () => clearTimeout(timeoutId);
   }, [router.isReady, cloneFrom, loadedDeckId, deckCards, pilotRank, selectedTerrainId, deckTitle, deckDescription, supportUnitSlots, weaponSystems]);
 
   // Load all attack cards once for signature-attack linking

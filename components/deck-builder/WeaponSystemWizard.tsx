@@ -47,39 +47,61 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
   });
   const [selectedCompoundIds, setSelectedCompoundIds] = useState<string[]>(editingSystem?.nestedCompoundIds ?? []);
 
+  // O(1) system lookups instead of re-scanning existingSystems per weapon id per render.
+  const existingSystemById = useMemo(() => {
+    const m = new Map<string, WeaponSystem>();
+    for (const s of existingSystems) m.set(s.id, s);
+    return m;
+  }, [existingSystems]);
+
   // Weapons assigned to any support unit loadout
-  const subunitWeaponIds = new Set(
+  const subunitWeaponIds = useMemo(() => new Set(
     supportUnitSlots.flatMap(slot =>
       slot.loadout.filter(lc => lc.cardType === 'weapon').map(lc => lc.cardId)
     )
-  );
+  ), [supportUnitSlots]);
 
   // Count copies of each weapon used by other systems (binary set becomes a frequency map so
   // weapons with multiple copies can still contribute free copies to new systems)
-  const usedCopiesMap = new Map<number, number>();
-  for (const s of existingSystems.filter(s => s.id !== editingSystem?.id)) {
-    const direct = [s.primaryWeaponId, ...(s.subWeaponIds ?? [])];
-    const nested = (s.nestedCompoundIds ?? []).flatMap(cid => {
-      const cs = existingSystems.find(c => c.id === cid);
-      return cs ? [cs.primaryWeaponId, ...(cs.subWeaponIds ?? [])] : [];
-    });
-    for (const id of [...direct, ...nested]) {
-      if (id != null) usedCopiesMap.set(id, (usedCopiesMap.get(id) ?? 0) + 1);
+  const usedCopiesMap = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const s of existingSystems.filter(s => s.id !== editingSystem?.id)) {
+      const direct = [s.primaryWeaponId, ...(s.subWeaponIds ?? [])];
+      const nested = (s.nestedCompoundIds ?? []).flatMap(cid => {
+        const cs = existingSystemById.get(cid);
+        return cs ? [cs.primaryWeaponId, ...(cs.subWeaponIds ?? [])] : [];
+      });
+      for (const id of [...direct, ...nested]) {
+        if (id != null) m.set(id, (m.get(id) ?? 0) + 1);
+      }
     }
-  }
+    return m;
+  }, [existingSystems, editingSystem?.id, existingSystemById]);
 
   // Available weapons: include those with at least one free copy, adjusted quantity = free copies
-  const availableWeapons = deckCards
+  const availableWeapons = useMemo(() => deckCards
     .filter(dc => dc.cardType === 'weapon' && !subunitWeaponIds.has(dc.cardId))
     .flatMap(dc => {
       const freeQty = (dc.quantity ?? 1) - (usedCopiesMap.get(dc.cardId) ?? 0);
       return freeQty > 0 ? [{ ...dc, quantity: freeQty }] : [];
-    });
+    }), [deckCards, subunitWeaponIds, usedCopiesMap]);
+
+  const availableWeaponById = useMemo(() => {
+    const m = new Map<number, DeckCard>();
+    for (const w of availableWeapons) m.set(w.cardId, w);
+    return m;
+  }, [availableWeapons]);
 
   // All deck weapon cards (for compound system BP lookups)
-  const allWeaponDeckCards = deckCards.filter(dc => dc.cardType === 'weapon');
+  const allWeaponDeckCards = useMemo(() => deckCards.filter(dc => dc.cardType === 'weapon'), [deckCards]);
 
-  const primaryWeapon = availableWeapons.find(w => w.cardId === primaryWeaponId) ?? null;
+  const weaponDeckCardById = useMemo(() => {
+    const m = new Map<number, DeckCard>();
+    for (const dc of allWeaponDeckCards) m.set(dc.cardId, dc);
+    return m;
+  }, [allWeaponDeckCards]);
+
+  const primaryWeapon = (primaryWeaponId !== null ? availableWeaponById.get(primaryWeaponId) : undefined) ?? null;
   const primaryBase = primaryWeapon ? ((primaryWeapon.card as any).buildPoint ?? 0) : Infinity;
 
   // Compound systems available as variable system slots
@@ -106,48 +128,48 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       ? [primaryWeaponId, ...selectedSubIds].filter(Boolean) as number[]
       : selectedSubIds;
     const standaloneItems = ids.map(id => {
-      const dc = availableWeapons.find(w => w.cardId === id);
+      const dc = availableWeaponById.get(id);
       return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
     });
     if (systemType !== 'variable') return standaloneItems;
     // Include weapons from nested compound systems
     const compoundItems = selectedCompoundIds.flatMap(cid => {
-      const sys = existingSystems.find(s => s.id === cid);
+      const sys = existingSystemById.get(cid);
       if (!sys) return [];
       return [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-        const dc = allWeaponDeckCards.find(w => w.cardId === id);
+        const dc = weaponDeckCardById.get(id);
         return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
       });
     });
     return [...standaloneItems, ...compoundItems];
-  }, [systemType, primaryWeaponId, selectedSubIds, selectedCompoundIds, availableWeapons, existingSystems, allWeaponDeckCards]);
+  }, [systemType, primaryWeaponId, selectedSubIds, selectedCompoundIds, availableWeaponById, existingSystemById, weaponDeckCardById]);
 
   // Variable system "slots" (each standalone weapon or compound system is one slot)
   const variableSlots = useMemo(() => {
     if (systemType !== 'variable') return [];
     const standalone = selectedSubIds.map((id, idx) => {
-      const dc = availableWeapons.find(w => w.cardId === id);
+      const dc = availableWeaponById.get(id);
       return { slotKey: `w-${idx}`, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
     });
     const compound = selectedCompoundIds.map(cid => {
-      const sys = existingSystems.find(s => s.id === cid);
+      const sys = existingSystemById.get(cid);
       if (!sys) return { slotKey: `s-${cid}`, baseCost: 0 };
       const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-        const dc = allWeaponDeckCards.find(w => w.cardId === id);
+        const dc = weaponDeckCardById.get(id);
         return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
       });
       return { slotKey: `s-${cid}`, baseCost: effectiveSystemBP(sys, sysWeapons) };
     });
     return [...standalone, ...compound];
-  }, [systemType, selectedSubIds, selectedCompoundIds, availableWeapons, existingSystems, allWeaponDeckCards]);
+  }, [systemType, selectedSubIds, selectedCompoundIds, availableWeaponById, existingSystemById, weaponDeckCardById]);
 
   const bpOverrides = useMemo((): Record<number, number> => {
     if (systemType === 'compound' && primaryWeaponId !== null) {
       const overrides: Record<number, number> = {};
-      const primary = availableWeapons.find(w => w.cardId === primaryWeaponId);
+      const primary = availableWeaponById.get(primaryWeaponId);
       if (primary) overrides[primaryWeaponId] = (primary.card as any).buildPoint ?? 0;
       selectedSubIds.forEach(id => {
-        const dc = availableWeapons.find(w => w.cardId === id);
+        const dc = availableWeaponById.get(id);
         const base = (dc?.card as any)?.buildPoint ?? 0;
         overrides[id] = compoundSubWeaponCost(base);
       });
@@ -157,7 +179,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
     const overrides: Record<number, number> = {};
     // Standalone weapons: variable discount based on weapon base cost vs other slots
     selectedSubIds.forEach((id, idx) => {
-      const dc = availableWeapons.find(w => w.cardId === id);
+      const dc = availableWeaponById.get(id);
       const base = (dc?.card as any)?.buildPoint ?? 0;
       const otherSlots = variableSlots.filter((_, i) => i !== idx);
       let discount = 0;
@@ -169,10 +191,10 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
     // Nested compound systems: apply variable discount to the compound system's total effective BP
     // The discount reduces the primary weapon's stored cost; sub-weapons keep compound-discounted cost
     selectedCompoundIds.forEach(cid => {
-      const sys = existingSystems.find(s => s.id === cid);
+      const sys = existingSystemById.get(cid);
       if (!sys) return;
       const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-        const dc = allWeaponDeckCards.find(w => w.cardId === id);
+        const dc = weaponDeckCardById.get(id);
         return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
       });
       const compoundEffectiveBP = effectiveSystemBP(sys, sysWeapons);
@@ -184,45 +206,45 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
         variableDiscount = Math.min(Math.floor(compoundEffectiveBP / 20) * 5, 20);
       }
       // Set per-weapon overrides: primary gets variable discount, subs get compound discount
-      const primaryDc = allWeaponDeckCards.find(w => w.cardId === sys.primaryWeaponId);
+      const primaryDc = weaponDeckCardById.get(sys.primaryWeaponId);
       const primaryBase = (primaryDc?.card as any)?.buildPoint ?? 0;
       overrides[sys.primaryWeaponId] = primaryBase - variableDiscount;
       sys.subWeaponIds.forEach(id => {
-        const dc = allWeaponDeckCards.find(w => w.cardId === id);
+        const dc = weaponDeckCardById.get(id);
         const base = (dc?.card as any)?.buildPoint ?? 0;
         overrides[id] = compoundSubWeaponCost(base);
       });
     });
     return overrides;
-  }, [systemType, primaryWeaponId, selectedSubIds, selectedCompoundIds, availableWeapons, allSystemWeapons, variableSlots, existingSystems, allWeaponDeckCards]);
+  }, [systemType, primaryWeaponId, selectedSubIds, selectedCompoundIds, availableWeaponById, variableSlots, existingSystemById, weaponDeckCardById]);
 
-  const totalEffectiveBP = (() => {
+  const totalEffectiveBP = useMemo(() => {
     let total = 0;
     if (systemType === 'compound' && primaryWeaponId !== null) total += bpOverrides[primaryWeaponId] ?? 0;
     total += selectedSubIds.reduce((s, id) => s + (bpOverrides[id] ?? 0), 0);
     if (systemType === 'variable') {
       selectedCompoundIds.forEach(cid => {
-        const sys = existingSystems.find(s => s.id === cid);
+        const sys = existingSystemById.get(cid);
         if (!sys) return;
         total += bpOverrides[sys.primaryWeaponId] ?? 0;
         sys.subWeaponIds.forEach(id => { total += bpOverrides[id] ?? 0; });
       });
     }
     return total;
-  })();
+  }, [systemType, primaryWeaponId, selectedSubIds, selectedCompoundIds, bpOverrides, existingSystemById]);
 
   // Sub-weapon options for compound: cost ≤ primary, and copies added < remaining available
   // (if this weapon is also the primary, one copy is already consumed by the primary slot)
-  const compoundSubOptions = availableWeapons.filter(w => {
+  const compoundSubOptions = useMemo(() => availableWeapons.filter(w => {
     const copiesInSub = selectedSubIds.filter(x => x === w.cardId).length;
     const availForSub = (w.quantity ?? 1) - (w.cardId === primaryWeaponId ? 1 : 0);
     return copiesInSub < availForSub && ((w.card as any).buildPoint ?? 0) <= primaryBase;
-  });
+  }), [availableWeapons, selectedSubIds, primaryWeaponId, primaryBase]);
 
   // Options for variable: can add more as long as copies added < deck quantity
-  const variableOptions = availableWeapons.filter(w =>
+  const variableOptions = useMemo(() => availableWeapons.filter(w =>
     selectedSubIds.filter(x => x === w.cardId).length < (w.quantity ?? 1)
-  );
+  ), [availableWeapons, selectedSubIds]);
 
   const removeSub = (idx: number) => setSelectedSubIds(ids => ids.filter((_, i) => i !== idx));
   const removeCompound = (cid: string) => setSelectedCompoundIds(ids => ids.filter(x => x !== cid));
@@ -247,7 +269,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
       // For variable: standalone weapons go into primaryWeaponId / subWeaponIds
       // If no standalone weapons, use first compound system's primary weapon as primaryWeaponId
       const firstCompound = selectedCompoundIds.length > 0
-        ? existingSystems.find(s => s.id === selectedCompoundIds[0])
+        ? existingSystemById.get(selectedCompoundIds[0])
         : null;
       finalPrimaryId = selectedSubIds[0] ?? firstCompound?.primaryWeaponId ?? 0;
       finalSubIds = selectedSubIds.length > 0 ? selectedSubIds.slice(1) : [];
@@ -367,7 +389,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
                 {selectedSubIds.length > 0 && (
                   <div className="border border-cs-border rounded overflow-hidden divide-y mb-2">
                     {selectedSubIds.map((id, idx) => {
-                      const dc = availableWeapons.find(w => w.cardId === id);
+                      const dc = availableWeaponById.get(id);
                       const base = (dc?.card as any)?.buildPoint ?? 0;
                       const cost = compoundSubWeaponCost(base);
                       return (
@@ -427,10 +449,10 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
             <div className="border rounded overflow-hidden divide-y">
               {/* Selected compound system slots */}
               {selectedCompoundIds.map(cid => {
-                const sys = existingSystems.find(s => s.id === cid);
+                const sys = existingSystemById.get(cid);
                 if (!sys) return null;
                 const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-                  const dc = allWeaponDeckCards.find(w => w.cardId === id);
+                  const dc = weaponDeckCardById.get(id);
                   return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
                 });
                 const effectiveBP = effectiveSystemBP(sys, sysWeapons);
@@ -460,7 +482,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               })}
               {/* Selected standalone weapon slots */}
               {selectedSubIds.map((id, idx) => {
-                const dc = availableWeapons.find(w => w.cardId === id);
+                const dc = availableWeaponById.get(id);
                 const base = (dc?.card as any)?.buildPoint ?? 0;
                 const override = bpOverrides[id] ?? base;
                 const discount = base - override;
@@ -493,7 +515,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               <div className="border rounded overflow-hidden divide-y max-h-40 overflow-y-auto">
                 {availableCompounds.map(sys => {
                   const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-                    const dc = allWeaponDeckCards.find(w => w.cardId === id);
+                    const dc = weaponDeckCardById.get(id);
                     return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
                   });
                   const bp = effectiveSystemBP(sys, sysWeapons);
@@ -555,10 +577,10 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
             <div className="flex justify-between"><span className="font-medium">Type</span><span className="capitalize">{systemType}</span></div>
             <hr />
             {systemType === 'variable' && selectedCompoundIds.map(cid => {
-              const sys = existingSystems.find(s => s.id === cid);
+              const sys = existingSystemById.get(cid);
               if (!sys) return null;
               const sysWeapons = [sys.primaryWeaponId, ...sys.subWeaponIds].map(id => {
-                const dc = allWeaponDeckCards.find(w => w.cardId === id);
+                const dc = weaponDeckCardById.get(id);
                 return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0 };
               });
               const rawBP = effectiveSystemBP(sys, sysWeapons);
@@ -578,7 +600,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               );
             })}
             {systemType === 'compound' && primaryWeaponId !== null && (() => {
-              const dc = availableWeapons.find(w => w.cardId === primaryWeaponId);
+              const dc = availableWeaponById.get(primaryWeaponId);
               return (
                 <div className="flex justify-between text-sm">
                   <span>{dc?.card.cardName ?? primaryWeaponId}<span className="text-xs text-cs-dim ml-1">(primary)</span></span>
@@ -587,7 +609,7 @@ export function WeaponSystemWizard({ deckCards, existingSystems, supportUnitSlot
               );
             })()}
             {selectedSubIds.map((id, idx) => {
-              const dc = availableWeapons.find(w => w.cardId === id);
+              const dc = availableWeaponById.get(id);
               const base = (dc?.card as any)?.buildPoint ?? 0;
               const cost = bpOverrides[id] ?? base;
               return (

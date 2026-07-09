@@ -158,7 +158,7 @@ export function DeckStatsBar({ deckCards, deckStats, maxBP, isValid, skillRanks 
 
       {/* Stacked bar */}
       <div className="h-4 w-full bg-cs-surface rounded overflow-hidden flex mb-1">
-        {SEGMENT_CONFIG.map(({ key, color }) => {
+        {SEGMENT_CONFIG.map(({ key, color, label }) => {
           const width = segmentWidths[key];
           if (width <= 0) return null;
           return (
@@ -166,7 +166,7 @@ export function DeckStatsBar({ deckCards, deckStats, maxBP, isValid, skillRanks 
               key={key}
               className={`${color} h-full transition-all duration-300`}
               style={{ width: `${width}%` }}
-              title={`${SEGMENT_CONFIG.find(s => s.key === key)?.label}: ${breakdown[key]} BP`}
+              title={`${label}: ${breakdown[key]} BP`}
             />
           );
         })}
