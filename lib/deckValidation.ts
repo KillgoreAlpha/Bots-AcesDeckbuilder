@@ -603,10 +603,12 @@ async function validateBitsAndFunnelRequirements(deckId: string): Promise<{
     const cardName = deckCard.weapon.cardName;
 
     // Check if this is a Bits or Funnel weapon
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');
@@ -1324,10 +1326,12 @@ export async function canAddCardToDeck(
     const weaponType = weapon.type?.toLowerCase() || '';
     const additionalType = weapon.additionalType?.toLowerCase() || '';
 
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');

@@ -407,14 +407,16 @@ export function validateBitsAndFunnelRequirements(deckCards: IClientDeckCard[]):
     const additionalType = (weaponCard.card as any).additionalType?.toLowerCase() || '';
     const cardName = weaponCard.card.cardName;
     
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');
-    
+
     if (isBitsOrFunnel && !hasRequiredSubSystem) {
       bitsAndFunnelCards.push(cardName);
     }
