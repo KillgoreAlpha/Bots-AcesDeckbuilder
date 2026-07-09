@@ -143,12 +143,12 @@ export const CopyLimitDisplay: React.FC<CopyLimitDisplayProps> = ({
       </div>
 
       <div className="space-y-2">
-        {displayLimits.map((limit, index) => {
+        {displayLimits.map((limit) => {
           const status = getCopyLimitStatus(limit.currentCopies, limit.maxCopies);
           const StatusIcon = status.icon;
-          
+
           return (
-            <div key={index} className={`flex items-center justify-between p-2 rounded-lg ${status.bgColor}`}>
+            <div key={`${limit.cardType}-${limit.cardName}`} className={`flex items-center justify-between p-2 rounded-lg ${status.bgColor}`}>
               <div className="flex items-center space-x-3">
                 <StatusIcon className={`h-4 w-4 ${status.iconColor}`} />
                 <div className="min-w-0 flex-1">

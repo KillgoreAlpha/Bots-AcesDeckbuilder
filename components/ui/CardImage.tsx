@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useState } from "react";
+import { memo, useState } from "react";
 import {
   getCardImagePath,
   getCardImagePathsWithFallbacks,
@@ -27,7 +27,7 @@ interface CardImageProps {
  * @example
  * <CardImage cardNumber="A001" cardName="Beam Sword" size="card" />
  */
-export default function CardImage({
+function CardImage({
   cardNumber,
   cardName,
   cardType,
@@ -140,6 +140,8 @@ export default function CardImage({
     </div>
   );
 }
+
+export default memo(CardImage);
 
 /**
  * Simple card image without loading states or error handling

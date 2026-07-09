@@ -81,9 +81,9 @@ export const DeckValidationStatus: FunctionComponent<IDeckValidationStatusProps>
             </span>
           </div>
           <div className="space-y-2">
-            {errors.map((error, index) => (
+            {errors.map((error) => (
               <div
-                key={index}
+                key={error}
                 className="flex items-start p-3 bg-red-950/40 border border-red-800 rounded"
               >
                 <span className="text-red-500 font-bold mr-2 shrink-0">•</span>
@@ -103,9 +103,9 @@ export const DeckValidationStatus: FunctionComponent<IDeckValidationStatusProps>
             </span>
           </div>
           <div className="space-y-2">
-            {warnings.map((warning, index) => (
+            {warnings.map((warning) => (
               <div
-                key={index}
+                key={warning}
                 className="flex items-start p-3 bg-yellow-950/40 border border-yellow-700 rounded"
               >
                 <span className="text-yellow-500 font-bold mr-2 shrink-0">•</span>
