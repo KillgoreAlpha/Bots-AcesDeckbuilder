@@ -1,4 +1,5 @@
-import { memo, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { DataTable, type Column } from './DataTable';
 
 interface AdminDeck {
   id: string;
@@ -75,71 +76,14 @@ function ConfirmDeleteModal({
   );
 }
 
-// Column config shared by every moderation table (decks, comments, and any
-// future entity type) so adding a table is column definitions + a row type,
-// not a copy-pasted <table> block.
-interface Column<T> {
-  header: string;
-  cell: (row: T) => ReactNode;
-  cellClassName?: string;
-}
-
-interface DataTableProps<T extends { id: string | number }> {
-  columns: Column<T>[];
-  rows: T[];
-  onDelete: (row: T) => void;
-}
-
-function DataTableRowInner<T extends { id: string | number }>({
-  row,
-  columns,
-  onDelete,
-}: {
-  row: T;
-  columns: Column<T>[];
-  onDelete: (row: T) => void;
-}) {
+function deleteButton(onClick: () => void) {
   return (
-    <tr className="hover:bg-cs-raised transition-colors">
-      {columns.map((col, i) => (
-        <td key={i} className={col.cellClassName ?? 'px-4 py-3'}>
-          {col.cell(row)}
-        </td>
-      ))}
-      <td className="px-4 py-3">
-        <button
-          onClick={() => onDelete(row)}
-          className="text-xs px-2 py-1 rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
-        >
-          Delete
-        </button>
-      </td>
-    </tr>
-  );
-}
-// Rows are memoized so opening/closing the delete modal (a state change in
-// the parent) doesn't re-render every other row in a 200-row table.
-const DataTableRow = memo(DataTableRowInner) as typeof DataTableRowInner;
-
-function DataTable<T extends { id: string | number }>({ columns, rows, onDelete }: DataTableProps<T>) {
-  return (
-    <div className="overflow-x-auto rounded-lg border border-cs-border">
-      <table className="w-full text-sm">
-        <thead className="bg-cs-raised text-cs-ghost">
-          <tr>
-            {columns.map((col, i) => (
-              <th key={i} className="px-4 py-3 text-left font-medium">{col.header}</th>
-            ))}
-            <th className="px-4 py-3 text-left font-medium" />
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-cs-border">
-          {rows.map(row => (
-            <DataTableRow key={row.id} row={row} columns={columns} onDelete={onDelete} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <button
+      onClick={onClick}
+      className="text-xs px-2 py-1 rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
+    >
+      Delete
+    </button>
   );
 }
 
@@ -164,6 +108,11 @@ export default function ContentTable({ decks, comments, onDeleteDeck, onDeleteCo
 
   const requestDeleteDeck = useCallback((deck: AdminDeck) => setPendingDeck(deck), []);
   const requestDeleteComment = useCallback((comment: AdminComment) => setPendingComment(comment), []);
+
+  // Stable across renders so DataTable's row memoization isn't defeated by a
+  // fresh renderActions identity every time the parent re-renders (e.g. tab switch).
+  const renderDeckActions = useCallback((d: AdminDeck) => deleteButton(() => requestDeleteDeck(d)), [requestDeleteDeck]);
+  const renderCommentActions = useCallback((c: AdminComment) => deleteButton(() => requestDeleteComment(c)), [requestDeleteComment]);
 
   const tabs = useMemo(
     () => (['decks', 'comments'] as const).map(t => ({
@@ -192,11 +141,11 @@ export default function ContentTable({ decks, comments, onDeleteDeck, onDeleteCo
       </div>
 
       {tab === 'decks' && (
-        <DataTable columns={DECK_COLUMNS} rows={decks} onDelete={requestDeleteDeck} />
+        <DataTable columns={DECK_COLUMNS} rows={decks} renderActions={renderDeckActions} />
       )}
 
       {tab === 'comments' && (
-        <DataTable columns={COMMENT_COLUMNS} rows={comments} onDelete={requestDeleteComment} />
+        <DataTable columns={COMMENT_COLUMNS} rows={comments} renderActions={renderCommentActions} />
       )}
 
       {pendingDeck && (

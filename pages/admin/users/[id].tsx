@@ -2,6 +2,7 @@ import { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import UserActions from '../../../components/admin/UserActions';
+import { DataTable, type Column } from '../../../components/admin/DataTable';
 import { getToken } from 'next-auth/jwt';
 
 interface UserDetail {
@@ -28,6 +29,13 @@ interface CommentRow {
   deckId: string;
   createdAt: string;
 }
+
+const DECK_COLUMNS: Column<DeckRow>[] = [
+  { header: 'Title', cell: d => <Link href={`/decks/${d.id}`} className="text-cs-blue hover:text-cs-blue-bright">{d.title}</Link> },
+  { header: 'Public', cell: d => <span className="text-cs-dim text-xs">{d.isPublic ? 'Yes' : 'No'}</span> },
+  { header: 'Hidden', cell: d => (d.isHidden ? <span className="text-cs-danger text-xs">Hidden</span> : <span className="text-cs-dim text-xs">No</span>) },
+  { header: 'Created', cell: d => <span className="text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</span> },
+];
 
 interface Props {
   user: UserDetail;
@@ -75,29 +83,7 @@ export default function AdminUserDetailPage({ user, decks, comments, totalDecks,
           {decks.length === 0 ? (
             <p className="text-cs-dim text-sm">No decks.</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-cs-border">
-              <table className="w-full text-sm">
-                <thead className="bg-cs-raised text-cs-ghost">
-                  <tr>
-                    {['Title', 'Public', 'Hidden', 'Created'].map(h => (
-                      <th key={h} className="px-4 py-3 text-left font-medium">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-cs-border">
-                  {decks.map(d => (
-                    <tr key={d.id} className="hover:bg-cs-raised transition-colors">
-                      <td className="px-4 py-3">
-                        <Link href={`/decks/${d.id}`} className="text-cs-blue hover:text-cs-blue-bright">{d.title}</Link>
-                      </td>
-                      <td className="px-4 py-3 text-cs-dim text-xs">{d.isPublic ? 'Yes' : 'No'}</td>
-                      <td className="px-4 py-3 text-xs">{d.isHidden ? <span className="text-cs-danger">Hidden</span> : <span className="text-cs-dim">No</span>}</td>
-                      <td className="px-4 py-3 text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable columns={DECK_COLUMNS} rows={decks} />
           )}
         </div>
 
