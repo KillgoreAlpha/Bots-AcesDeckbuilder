@@ -13,16 +13,26 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       where: { id: targetId },
       select: {
         id: true, name: true, email: true, isAdmin: true, isBanned: true, image: true, createdAt: true,
-        decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
-        deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
+        decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+        deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+        _count: { select: { decks: true, deckComments: true } },
       },
     });
     if (!user) return res.status(404).json({ error: 'User not found' });
-    const { decks, deckComments, ...userFields } = user;
-    return res.status(200).json({ user: userFields, decks, comments: deckComments });
+    const { decks, deckComments, _count, ...userFields } = user;
+    return res.status(200).json({
+      user: userFields,
+      decks,
+      comments: deckComments,
+      totalDecks: _count.decks,
+      totalComments: _count.deckComments,
+    });
   }
 
   if (req.method === 'DELETE') {
+    if (targetId === auth.adminId) {
+      return res.status(400).json({ error: 'Cannot delete yourself' });
+    }
     const { reason } = req.body ?? {};
     const targetUser = await prisma.user.findUnique({ where: { id: targetId }, select: { name: true } });
     if (targetUser?.name === 'CBG-Admin') {

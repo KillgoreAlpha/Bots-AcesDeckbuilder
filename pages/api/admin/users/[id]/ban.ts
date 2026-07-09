@@ -8,6 +8,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (!auth) return;
 
   const targetId = req.query.id as string;
+  if (targetId === auth.adminId) {
+    return res.status(400).json({ error: 'Cannot ban yourself' });
+  }
   const { reason, hideContent } = req.body ?? {};
 
   await prisma.user.update({ where: { id: targetId }, data: { isBanned: true } });

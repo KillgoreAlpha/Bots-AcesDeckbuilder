@@ -33,10 +33,12 @@ interface Props {
   user: UserDetail;
   decks: DeckRow[];
   comments: CommentRow[];
+  totalDecks: number;
+  totalComments: number;
   currentAdminId: string;
 }
 
-export default function AdminUserDetailPage({ user, decks, comments, currentAdminId }: Props) {
+export default function AdminUserDetailPage({ user, decks, comments, totalDecks, totalComments, currentAdminId }: Props) {
   const router = useRouter();
 
   return (
@@ -67,7 +69,9 @@ export default function AdminUserDetailPage({ user, decks, comments, currentAdmi
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-semibold text-cs-fg">Decks ({decks.length})</h2>
+          <h2 className="font-semibold text-cs-fg">
+            Decks ({totalDecks > decks.length ? `${decks.length} of ${totalDecks}` : decks.length})
+          </h2>
           {decks.length === 0 ? (
             <p className="text-cs-dim text-sm">No decks.</p>
           ) : (
@@ -98,7 +102,9 @@ export default function AdminUserDetailPage({ user, decks, comments, currentAdmi
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-semibold text-cs-fg">Comments ({comments.length})</h2>
+          <h2 className="font-semibold text-cs-fg">
+            Comments ({totalComments > comments.length ? `${comments.length} of ${totalComments}` : comments.length})
+          </h2>
           {comments.length === 0 ? (
             <p className="text-cs-dim text-sm">No comments.</p>
           ) : (
@@ -129,20 +135,23 @@ export const getServerSideProps: GetServerSideProps = async ({ req, params }) =>
     where: { id: userId },
     select: {
       id: true, name: true, email: true, isAdmin: true, isBanned: true, image: true, createdAt: true,
-      decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
-      deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
+      decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+      deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+      _count: { select: { decks: true, deckComments: true } },
     },
   });
 
   if (!user) return { notFound: true };
 
-  const { decks, deckComments, ...userFields } = user;
+  const { decks, deckComments, _count, ...userFields } = user;
 
   return {
     props: {
       user: { ...userFields, createdAt: userFields.createdAt.toISOString() },
       decks: decks.map(d => ({ ...d, createdAt: d.createdAt.toISOString() })),
       comments: deckComments.map(c => ({ ...c, createdAt: c.createdAt.toISOString() })),
+      totalDecks: _count.decks,
+      totalComments: _count.deckComments,
       currentAdminId: (token?.id as string | undefined) ?? '',
     },
   };

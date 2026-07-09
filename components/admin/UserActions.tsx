@@ -65,12 +65,14 @@ export default function UserActions({ userId, isBanned, isAdmin, isCurrentAdmin,
           Unban
         </button>
       ) : (
-        <button
-          onClick={() => setModal('ban')}
-          className="px-3 py-1.5 text-sm rounded bg-cs-warning/20 border border-cs-warning/40 text-cs-warning hover:bg-cs-warning/30 transition-colors"
-        >
-          Ban
-        </button>
+        !isCurrentAdmin && (
+          <button
+            onClick={() => setModal('ban')}
+            className="px-3 py-1.5 text-sm rounded bg-cs-warning/20 border border-cs-warning/40 text-cs-warning hover:bg-cs-warning/30 transition-colors"
+          >
+            Ban
+          </button>
+        )
       )}
 
       {isAdmin ? (
@@ -93,12 +95,14 @@ export default function UserActions({ userId, isBanned, isAdmin, isCurrentAdmin,
         </button>
       )}
 
-      <button
-        onClick={() => setModal('delete')}
-        className="px-3 py-1.5 text-sm rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
-      >
-        Delete User
-      </button>
+      {!isCurrentAdmin && (
+        <button
+          onClick={() => setModal('delete')}
+          className="px-3 py-1.5 text-sm rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
+        >
+          Delete User
+        </button>
+      )}
 
       {error && <p className="text-cs-danger text-xs w-full mt-1">{error}</p>}
 
