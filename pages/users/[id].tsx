@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import UserActions from '../../components/admin/UserActions';
 import prisma from '../../lib/prisma';
+import { formatRelativeTime } from '../../lib/dateUtils';
 
 interface UserProfile {
   user: {
@@ -77,15 +78,6 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
   const formatDate = (dateString: string) =>
     new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 
-  const formatRelativeTime = (dateString: string) => {
-    const diffDays = Math.floor((Date.now() - new Date(dateString).getTime()) / 86400000);
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    if (diffDays < 7) return `${diffDays}d ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)}mo ago`;
-    return `${Math.floor(diffDays / 365)}y ago`;
-  };
 
   return (
     <>
@@ -232,7 +224,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
                         )}
                         <div className="flex justify-between text-xs text-cs-dim mb-1">
                           <span>{deck.totalCards} cards</span>
-                          <span>{formatRelativeTime(deck.createdAt)}</span>
+                          <span>{formatRelativeTime(deck.createdAt, { useTodayYesterday: true })}</span>
                         </div>
                         <div className="flex gap-3 text-xs text-cs-dim">
                           <span>{deck.likes} likes</span>

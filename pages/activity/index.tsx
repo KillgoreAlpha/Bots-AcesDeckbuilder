@@ -3,6 +3,7 @@ import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import prisma from '../../lib/prisma';
+import { formatRelativeTime } from '../../lib/dateUtils';
 
 interface ActivityItem {
   type: 'deck_created' | 'comment_created' | 'comment_reply' | 'deck_liked';
@@ -94,25 +95,6 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
     }
   };
 
-  // Format relative time
-  const formatRelativeTime = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffSec = Math.floor(diffMs / 1000);
-    const diffMin = Math.floor(diffSec / 60);
-    const diffHour = Math.floor(diffMin / 60);
-    const diffDays = Math.floor(diffHour / 24);
-
-    if (diffSec < 60) return 'just now';
-    if (diffMin < 60) return `${diffMin}m ago`;
-    if (diffHour < 24) return `${diffHour}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)}mo ago`;
-    return `${Math.floor(diffDays / 365)}y ago`;
-  };
-
   // Render activity item
   const renderActivity = (activity: ActivityItem) => {
     const { type, timestamp, data } = activity;
@@ -140,7 +122,7 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
                 </Link>
                 <span className="text-cs-ghost">created a new deck</span>
                 <span className="text-sm text-cs-dim">
-                  {formatRelativeTime(timestamp)}
+                  {formatRelativeTime(timestamp, { fineGrained: true })}
                 </span>
               </div>
               <Link href={`/decks/${data.deck.id}`} className="text-lg font-bold text-cs-blue hover:text-cs-blue-bright block">
@@ -193,7 +175,7 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
                   {data.deck.title}
                 </Link>
                 <span className="text-sm text-cs-dim ml-auto shrink-0">
-                  {formatRelativeTime(timestamp)}
+                  {formatRelativeTime(timestamp, { fineGrained: true })}
                 </span>
               </div>
               <div className="bg-cs-surface rounded p-3 mt-2">
@@ -225,7 +207,7 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
                   {data.deck.user.name}
                 </Link>
                 <span className="text-sm text-cs-dim ml-auto">
-                  {formatRelativeTime(timestamp)}
+                  {formatRelativeTime(timestamp, { fineGrained: true })}
                 </span>
               </div>
             </div>
@@ -467,7 +449,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
         _count: { select: { deckComments: true } },
       },
       orderBy: { createdAt: 'desc' },
-      take: 10,
+      take: 20, // match the /api/activity page-1 default limit
     });
 
     const recentComments = await prisma.deckComment.findMany({
@@ -478,7 +460,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
         parentComment: { select: { id: true, user: { select: { id: true, name: true } } } },
       },
       orderBy: { createdAt: 'desc' },
-      take: 10,
+      take: 20, // match the /api/activity page-1 default limit
     });
 
     const recentLikes = await prisma.deckLike.findMany({
@@ -488,7 +470,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
         deck: { select: { id: true, title: true, likes: true, user: { select: { id: true, name: true } } } },
       },
       orderBy: { createdAt: 'desc' },
-      take: 10,
+      take: 20, // match the /api/activity page-1 default limit
     });
 
     let activities: any[] = [
