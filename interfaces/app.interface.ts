@@ -1,8 +1,19 @@
 // Bots and Aces Card Types
-export interface IWeapon {
+//
+// Fields every card type carries regardless of type — extend this instead of
+// repeating id/cardNumber/cardName/imagePath/createdAt/updatedAt on each one,
+// so adding a new universal field (e.g. a future `rarity`) is one edit here
+// instead of six.
+export interface ICardBase {
   id: number;
   cardNumber: string;
   cardName: string;
+  imagePath?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IWeapon extends ICardBase {
   buildPoint?: number;
   attribute?: string;
   type?: string;
@@ -20,15 +31,9 @@ export interface IWeapon {
   durability?: number;
   durabilityDamage?: number;
   effectKeyword?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-export interface IAttack {
-  id: number;
-  cardNumber: string;
-  cardName: string;
+export interface IAttack extends ICardBase {
   cost?: number;
   baseWeapon?: string;
   attribute?: string;
@@ -44,15 +49,9 @@ export interface IAttack {
   timing?: string;
   rank?: string;
   effect?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-export interface ISubSystem {
-  id: number;
-  cardNumber: string;
-  cardName: string;
+export interface ISubSystem extends ICardBase {
   cost?: number;
   type?: string;
   modifier?: string;
@@ -62,49 +61,28 @@ export interface ISubSystem {
   grantAmmoQty?: number;
   uptime?: string;
   effect?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-export interface ISkill {
-  id: number;
-  cardNumber: string;
-  cardName: string;
+export interface ISkill extends ICardBase {
   cost?: number;
   rank?: string;
   type?: string;
   timing?: string;
   effect?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-export interface ITerrain {
-  id: number;
-  cardNumber: string;
-  cardName: string;
+export interface ITerrain extends ICardBase {
   tileAllotment?: number;
   effect?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-export interface IExtra {
-  id: number;
-  cardNumber: string;
-  cardName: string;
+export interface IExtra extends ICardBase {
   type?: string;
   deck?: string;
   durability?: number;
   cost?: number;
   doubleSided?: boolean;
   effect?: string;
-  imagePath?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 // Union type for all card types
@@ -138,12 +116,13 @@ export interface IDeckCard {
   position?: number;
   notes?: string;
   addedAt: Date;
-  // Polymorphic card relations
+  // Polymorphic card relations — mirrors lib/prisma.ts's DECK_CARD_RELATIONS
   weapon?: IWeapon;
   attack?: IAttack;
   subSystem?: ISubSystem;
   skill?: ISkill;
   terrain?: ITerrain;
+  extra?: IExtra;
 }
 
 export interface IDeck {
