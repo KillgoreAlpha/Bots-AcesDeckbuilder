@@ -4,7 +4,7 @@
  * DO NOT import prisma or any server-only dependencies here
  */
 
-import { ICard } from "../interfaces/app.interface";
+import { ICard, IWeapon, IAttack, ISubSystem, ISkill } from "../interfaces/app.interface";
 
 export type CardType = 'weapon' | 'attack' | 'sub_system' | 'skill' | 'terrain' | 'extra';
 
@@ -42,11 +42,11 @@ export function getCardFromDeckCard(deckCard: any): { cardType: CardType; card: 
 export function getCardCost(card: ICard, cardType: CardType): number {
   switch (cardType) {
     case 'weapon':
-      return (card as any).buildPoint || 0;
+      return (card as IWeapon).buildPoint || 0;
     case 'attack':
     case 'skill':
     case 'sub_system':
-      return (card as any).cost || 0;
+      return (card as IAttack | ISkill | ISubSystem).cost || 0;
     case 'terrain':
       return 0; // Terrain cards are always 0 BP
     default:
@@ -59,8 +59,8 @@ export function getCardCost(card: ICard, cardType: CardType): number {
  */
 export function isAceCard(card: ICard, cardType: CardType): boolean {
   if (cardType === 'skill' || cardType === 'attack') {
-    const rank = (card as any).rank;
-    return rank && rank.toLowerCase().includes('ace');
+    const rank = (card as IAttack | ISkill).rank;
+    return !!rank && rank.toLowerCase().includes('ace');
   }
   return false;
 }
