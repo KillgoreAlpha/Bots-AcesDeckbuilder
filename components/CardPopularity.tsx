@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { getCardImagePath } from '../lib/cardImages';
+import CardImage from './ui/CardImage';
 
 interface CardPopularityProps {
   initialCardType?: string;
@@ -49,6 +48,12 @@ const SORT_OPTIONS = [
   { value: 'avgCopiesPerDeck', label: 'Avg Copies per Deck' },
 ];
 
+function formatCardType(type: string): string {
+  return type.split('_').map(word =>
+    word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
+}
+
 const CardPopularity: React.FC<CardPopularityProps> = ({ 
   initialCardType = 'all',
   limit = 20 
@@ -60,6 +65,8 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
   const [sortBy, setSortBy] = useState('totalDecks');
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchPopularCards = async () => {
       try {
         setLoading(true);
@@ -67,37 +74,32 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
           limit: limit.toString(),
           sortBy,
         });
-        
+
         if (cardType !== 'all') {
           params.append('cardType', cardType);
         }
 
         const response = await fetch(`/api/analytics/cards/popular?${params}`);
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch popular cards');
         }
-        
+
         const result = await response.json();
+        if (cancelled) return;
         setData(result);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchPopularCards();
+    return () => { cancelled = true; };
   }, [cardType, sortBy, limit]);
-
-  const getCardImage = (card: PopularCard) => getCardImagePath(card.cardNumber, 'png', card.cardType);
-
-  const formatCardType = (type: string) => {
-    return type.split('_').map(word => 
-      word.charAt(0).toUpperCase() + word.slice(1)
-    ).join(' ');
-  };
 
   if (loading) {
     return (
@@ -239,19 +241,14 @@ const CardPopularity: React.FC<CardPopularityProps> = ({
               className="flex gap-4 p-4 rounded-lg border border-cs-border hover:border-cs-blue hover:bg-cs-panel transition-colors"
             >
               {/* Card Image */}
-              <div className="shrink-0">
-                <div className="relative w-20 h-28 bg-cs-surface rounded overflow-hidden">
-                  <Image
-                    src={getCardImage(card)}
-                    alt={card.card.name}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = '/placeholder.png';
-                    }}
-                  />
-                </div>
+              <div className="shrink-0 w-20 h-28">
+                <CardImage
+                  cardNumber={card.cardNumber}
+                  cardName={card.card.name}
+                  cardType={card.cardType}
+                  size="thumbnail"
+                  className="w-full"
+                />
               </div>
 
               {/* Card Info */}
