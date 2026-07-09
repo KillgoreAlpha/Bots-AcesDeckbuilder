@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { parseErrorMessage } from '../../lib/adminApi';
 
 interface Props {
   userId: string;
@@ -14,7 +15,7 @@ async function post(url: string, body?: object) {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) throw new Error(await parseErrorMessage(res));
 }
 
 async function del(url: string, body?: object) {
@@ -23,7 +24,7 @@ async function del(url: string, body?: object) {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) throw new Error(await parseErrorMessage(res));
 }
 
 type Modal = 'ban' | 'delete' | null;

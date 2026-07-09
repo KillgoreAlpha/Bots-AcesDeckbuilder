@@ -2,6 +2,7 @@ import { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import ContentTable from '../../components/admin/ContentTable';
+import { parseErrorMessage } from '../../lib/adminApi';
 
 interface AdminDeck {
   id: string;
@@ -34,7 +35,7 @@ export default function AdminContentPage({ decks, comments }: Props) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reason }),
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await parseErrorMessage(res));
     router.replace(router.asPath);
   }
 
@@ -44,7 +45,7 @@ export default function AdminContentPage({ decks, comments }: Props) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reason }),
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await parseErrorMessage(res));
     router.replace(router.asPath);
   }
 
