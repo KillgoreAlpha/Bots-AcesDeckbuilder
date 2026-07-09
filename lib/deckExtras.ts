@@ -1,5 +1,7 @@
+import { IExtra } from '../interfaces/app.interface';
+
 export interface RequiredExtra {
-  extra: any;
+  extra: IExtra;
   quantity: number;
 }
 
@@ -10,9 +12,9 @@ const BASE_CARD_NUMBERS = [
 export function computeRequiredExtras(
   cardNumbers: Set<string>,
   pilotRank: number,
-  allExtras: any[],
+  allExtras: IExtra[],
 ): RequiredExtra[] {
-  const byNumber = new Map<string, any>(allExtras.map(e => [e.cardNumber, e]));
+  const byNumber = new Map<string, IExtra>(allExtras.map(e => [e.cardNumber, e]));
   const result: RequiredExtra[] = [];
 
   const push = (cardNumber: string, quantity: number) => {

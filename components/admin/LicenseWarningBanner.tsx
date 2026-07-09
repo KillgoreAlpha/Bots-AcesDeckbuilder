@@ -9,7 +9,7 @@ export default function LicenseWarningBanner() {
   const [daysRemaining, setDaysRemaining] = useState<number | null>(null);
   const [dismissed, setDismissed] = useState(true);
 
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
 
   useEffect(() => {
     if (!isAdmin) return;

@@ -1,6 +1,4 @@
 jest.mock('next-auth/jwt', () => ({ getToken: jest.fn() }));
-jest.mock('fs');
-jest.mock('path', () => ({ join: (...args) => args.join('/') }));
 
 const mockPrisma = {
   adminLog: {
@@ -8,24 +6,31 @@ const mockPrisma = {
     findMany: jest.fn(),
     count: jest.fn(),
   },
+  bugReport: {
+    findMany: jest.fn(),
+    delete: jest.fn(),
+  },
 };
 jest.mock('../lib/prisma', () => mockPrisma);
 
 const { getToken } = require('next-auth/jwt');
-const fs = require('fs');
 const { createMocks } = require('node-mocks-http');
 
 const SAMPLE_BUGS = [
-  { id: 'bug-2', timestamp: '2026-06-22T10:00:00Z', description: 'newer', username: null },
-  { id: 'bug-1', timestamp: '2026-06-21T10:00:00Z', description: 'older', username: 'alice' },
+  { id: 'bug-2', createdAt: new Date('2026-06-22T10:00:00Z'), description: 'newer', username: null },
+  { id: 'bug-1', createdAt: new Date('2026-06-21T10:00:00Z'), description: 'older', username: 'alice' },
 ];
 
 beforeEach(() => {
   jest.clearAllMocks();
   getToken.mockResolvedValue({ id: 'admin-1', isAdmin: true });
   mockPrisma.adminLog.create.mockResolvedValue({});
-  fs.readFileSync.mockReturnValue(JSON.stringify(SAMPLE_BUGS));
-  fs.writeFileSync.mockImplementation(() => {});
+  mockPrisma.bugReport.findMany.mockResolvedValue(SAMPLE_BUGS);
+  mockPrisma.bugReport.delete.mockImplementation(({ where: { id } }) => {
+    const found = SAMPLE_BUGS.find(b => b.id === id);
+    if (!found) return Promise.reject(new Error('not found'));
+    return Promise.resolve(found);
+  });
 });
 
 describe('GET /api/admin/bugs', () => {
@@ -54,9 +59,7 @@ describe('DELETE /api/admin/bugs/[id]', () => {
     const { req, res } = createMocks({ method: 'DELETE', query: { id: 'bug-1' } });
     await handler()(req, res);
     expect(res._getStatusCode()).toBe(200);
-    const written = JSON.parse(fs.writeFileSync.mock.calls[0][1]);
-    expect(written).toHaveLength(1);
-    expect(written[0].id).toBe('bug-2');
+    expect(mockPrisma.bugReport.delete).toHaveBeenCalledWith({ where: { id: 'bug-1' } });
     expect(mockPrisma.adminLog.create).toHaveBeenCalled();
   });
 

@@ -87,6 +87,7 @@ describe('GET /api/admin/users/[id]', () => {
       id: 'u1', name: 'Alice', email: 'a@b.com', isAdmin: false, isBanned: false, image: null, createdAt: new Date(),
       decks: [{ id: 'd1', title: 'My Deck', isPublic: true, isHidden: false, createdAt: new Date() }],
       deckComments: [{ id: 1, comment: 'nice', deckId: 'd1', createdAt: new Date() }],
+      _count: { decks: 1, deckComments: 1 },
     });
     const { req, res } = createMocks({ method: 'GET', query: { id: 'u1' } });
     await handler()(req, res);
@@ -94,6 +95,8 @@ describe('GET /api/admin/users/[id]', () => {
     const data = res._getJSONData();
     expect(data.user.name).toBe('Alice');
     expect(data.decks).toHaveLength(1);
+    expect(data.totalDecks).toBe(1);
+    expect(data.totalComments).toBe(1);
   });
 });
 
@@ -105,6 +108,14 @@ describe('DELETE /api/admin/users/[id]', () => {
     const { req, res } = createMocks({ method: 'DELETE', query: { id: 'u1' } });
     await handler()(req, res);
     expect(res._getStatusCode()).toBe(403);
+  });
+
+  test('returns 400 when admin tries to delete themselves', async () => {
+    asAdmin();
+    const { req, res } = createMocks({ method: 'DELETE', query: { id: 'admin-1' } });
+    await handler()(req, res);
+    expect(res._getStatusCode()).toBe(400);
+    expect(mockPrisma.user.delete).not.toHaveBeenCalled();
   });
 
   test('deletes user and writes log', async () => {
@@ -134,6 +145,14 @@ describe('POST /api/admin/users/[id]/ban', () => {
     const { req, res } = createMocks({ method: 'POST', query: { id: 'u1' }, body: { hideContent: false } });
     await handler()(req, res);
     expect(res._getStatusCode()).toBe(403);
+  });
+
+  test('returns 400 when admin tries to ban themselves', async () => {
+    asAdmin();
+    const { req, res } = createMocks({ method: 'POST', query: { id: 'admin-1' }, body: {} });
+    await handler()(req, res);
+    expect(res._getStatusCode()).toBe(400);
+    expect(mockPrisma.user.update).not.toHaveBeenCalled();
   });
 
   test('bans user and hides decks when hideContent is true', async () => {

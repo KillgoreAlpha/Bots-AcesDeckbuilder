@@ -410,31 +410,25 @@ export function buildDeckExportData(
     }
   }
 
-  const rawSystems = (deck as any).weaponSystems;
-  if (rawSystems) {
-    let systems: any[] = [];
-    try {
-      systems = typeof rawSystems === 'string' ? JSON.parse(rawSystems) : (Array.isArray(rawSystems) ? rawSystems : []);
-    } catch { systems = []; }
-    if (systems.length > 0) {
-      deckData.deck.weaponSystems = systems.map((system: any) => {
-        const allIds: number[] = [system.primaryWeaponId, ...((system.subWeaponIds as any[]) ?? [])];
-        const durabilities = allIds.map(wid => {
-          const dc = deck.deckCards.find(d => (d as any).cardType === 'weapon' && (d as any).cardId === wid);
-          if (!dc) return 0;
-          const result = getCardFromDeckCard(dc);
-          return (result?.card as any)?.durability ?? 0;
-        });
-        const cardNumber = getSystemCardNumber(system.type, durabilities);
-        return {
-          id: system.id,
-          name: system.name,
-          type: system.type,
-          cardNumber,
-          imageUrl: getCardImagePath(cardNumber, 'png', 'extra'),
-        };
+  const systems = parseWeaponSystems((deck as any).weaponSystems);
+  if (systems.length > 0) {
+    deckData.deck.weaponSystems = systems.map((system: any) => {
+      const allIds: number[] = [system.primaryWeaponId, ...((system.subWeaponIds as any[]) ?? [])];
+      const durabilities = allIds.map(wid => {
+        const dc = deck.deckCards.find(d => (d as any).cardType === 'weapon' && (d as any).cardId === wid);
+        if (!dc) return 0;
+        const result = getCardFromDeckCard(dc);
+        return (result?.card as any)?.durability ?? 0;
       });
-    }
+      const cardNumber = getSystemCardNumber(system.type, durabilities);
+      return {
+        id: system.id,
+        name: system.name,
+        type: system.type,
+        cardNumber,
+        imageUrl: getCardImagePath(cardNumber, 'png', 'extra'),
+      };
+    });
   }
 
   if (options.includeExtras) {
@@ -673,23 +667,17 @@ export async function exportDeckAsPDF(deck: DeckWithCards, options: { includeExt
   }
 
   // Add one image card per weapon system
-  const rawSystemsForPdf = (deck as any).weaponSystems;
-  if (rawSystemsForPdf) {
-    let systems: any[] = [];
-    try {
-      systems = typeof rawSystemsForPdf === 'string' ? JSON.parse(rawSystemsForPdf) : (Array.isArray(rawSystemsForPdf) ? rawSystemsForPdf : []);
-    } catch { systems = []; }
-    for (const system of systems) {
-      const allIds: number[] = [system.primaryWeaponId, ...((system.subWeaponIds as any[]) ?? [])];
-      const durabilities = allIds.map(wid => {
-        const dc = deck.deckCards.find(d => (d as any).cardType === 'weapon' && (d as any).cardId === wid);
-        if (!dc) return 0;
-        const result = getCardFromDeckCard(dc);
-        return (result?.card as any)?.durability ?? 0;
-      });
-      const cardNumber = getSystemCardNumber(system.type, durabilities);
-      flatCards.push({ cardNumber, cardType: 'extra', cardName: system.name });
-    }
+  const systemsForPdf = parseWeaponSystems((deck as any).weaponSystems);
+  for (const system of systemsForPdf) {
+    const allIds: number[] = [system.primaryWeaponId, ...((system.subWeaponIds as any[]) ?? [])];
+    const durabilities = allIds.map(wid => {
+      const dc = deck.deckCards.find(d => (d as any).cardType === 'weapon' && (d as any).cardId === wid);
+      if (!dc) return 0;
+      const result = getCardFromDeckCard(dc);
+      return (result?.card as any)?.durability ?? 0;
+    });
+    const cardNumber = getSystemCardNumber(system.type, durabilities);
+    flatCards.push({ cardNumber, cardType: 'extra', cardName: system.name });
   }
 
   if (flatCards.length === 0) {
@@ -702,9 +690,11 @@ export async function exportDeckAsPDF(deck: DeckWithCards, options: { includeExt
   );
   const imageCache = new Map<string, CardImageData | null>();
   await Promise.all(uniqueCards.map(async ({ cardNumber: cn, cardType: ct }) => {
-    let data = await loadImageData(getCardImagePath(cn, 'webp', ct));
-    if (!data) data = await loadImageData(getCardImagePath(cn, 'png', ct));
+    // png first — that's the only format actually present in /public/card-images;
+    // webp/jpg fallbacks are wasted round-trips otherwise (see exportDeckAsImagesZip).
+    let data = await loadImageData(getCardImagePath(cn, 'png', ct));
     if (!data) data = await loadImageData(getCardImagePath(cn, 'jpg', ct));
+    if (!data) data = await loadImageData(getCardImagePath(cn, 'webp', ct));
     imageCache.set(`${cn}:${ct}`, data);
   }));
 

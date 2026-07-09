@@ -1,12 +1,10 @@
 // components/deck-builder/CompoundVariableTab.tsx
-import React, { useState } from 'react';
-import { WeaponSystem, SupportUnitSlotState } from '../../interfaces/app.interface';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import React, { useMemo, useState } from 'react';
+import { WeaponSystem, SupportUnitSlotState, IWeapon } from '../../interfaces/app.interface';
+import { DeckCard, getCardBuildPoints } from '../../lib/clientDeckValidation';
 import { WeaponSystemWizard } from './WeaponSystemWizard';
 import { effectiveSystemBP, getSystemCardNumber } from '../../lib/weaponSystemBP';
 import { useCardTooltip } from '../ui/CardTooltip';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string };
 
 interface CompoundVariableTabProps {
   deckCards: DeckCard[];
@@ -20,6 +18,19 @@ export function CompoundVariableTab({ deckCards, weaponSystems, supportUnitSlots
   const [showWizard, setShowWizard] = useState(false);
   const [editingSystem, setEditingSystem] = useState<WeaponSystem | null>(null);
   const { showTooltip, hideTooltip } = useCardTooltip();
+
+  // O(1) weapon lookups instead of re-scanning deckCards per weapon id per system per render.
+  const weaponById = useMemo(() => {
+    const m = new Map<number, DeckCard>();
+    for (const dc of deckCards) if (dc.cardType === 'weapon') m.set(dc.cardId, dc);
+    return m;
+  }, [deckCards]);
+
+  const weaponSystemById = useMemo(() => {
+    const m = new Map<string, WeaponSystem>();
+    for (const s of weaponSystems) m.set(s.id, s);
+    return m;
+  }, [weaponSystems]);
 
   // Compound system IDs that are nested inside a variable system — their disband button is disabled
   const nestedCompoundIds = new Set(
@@ -60,7 +71,7 @@ export function CompoundVariableTab({ deckCards, weaponSystems, supportUnitSlots
           <div className="space-y-4">
             {weaponSystems.map(system => {
               const nestedCompounds = (system.nestedCompoundIds ?? [])
-                .map(cid => weaponSystems.find(s => s.id === cid))
+                .map(cid => weaponSystemById.get(cid))
                 .filter(Boolean) as WeaponSystem[];
               const nestedWeaponIdSet = new Set(
                 nestedCompounds.flatMap(c => [c.primaryWeaponId, ...(c.subWeaponIds ?? [])])
@@ -69,15 +80,15 @@ export function CompoundVariableTab({ deckCards, weaponSystems, supportUnitSlots
               const standaloneIds = [system.primaryWeaponId, ...(system.subWeaponIds ?? [])]
                 .filter(id => !nestedWeaponIdSet.has(id));
               const standaloneWeapons = standaloneIds.map(id => {
-                const dc = deckCards.find(d => d.cardType === 'weapon' && d.cardId === id);
-                return { id, baseCost: (dc?.card as any)?.buildPoint ?? 0, name: dc?.card.cardName ?? `#${id}` };
+                const dc = weaponById.get(id);
+                return { id, baseCost: dc ? getCardBuildPoints(dc) : 0, name: dc?.card.cardName ?? `#${id}` };
               });
               const effectiveBP = effectiveSystemBP(system, standaloneWeapons);
               // Compute card number for tooltip (use all weapons' durabilities)
               const allSystemWeaponIds = [system.primaryWeaponId, ...(system.subWeaponIds ?? [])];
               const allDurabilities = allSystemWeaponIds.map(id => {
-                const dc = deckCards.find(d => d.cardType === 'weapon' && d.cardId === id);
-                return (dc?.card as any)?.durability ?? 0;
+                const dc = weaponById.get(id);
+                return (dc?.card as IWeapon)?.durability ?? 0;
               });
               const systemCardNumber = getSystemCardNumber(system.type, allDurabilities);
               const isNested = nestedCompoundIds.has(system.id);
@@ -104,7 +115,7 @@ export function CompoundVariableTab({ deckCards, weaponSystems, supportUnitSlots
                     <div key={cs.id} className="text-sm text-cs-ghost mb-1 pl-2 border-l-2 border-cs-border">
                       <span className="font-medium text-cs-blue-bright">[{cs.name}]</span>
                       {[cs.primaryWeaponId, ...(cs.subWeaponIds ?? [])].map((id, idx) => {
-                        const dc = deckCards.find(d => d.cardType === 'weapon' && d.cardId === id);
+                        const dc = weaponById.get(id);
                         return <div key={`${id}-${idx}`} className="ml-2">• {dc?.card.cardName ?? `#${id}`}</div>;
                       })}
                     </div>

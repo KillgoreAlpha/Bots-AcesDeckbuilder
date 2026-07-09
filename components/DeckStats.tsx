@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { StatBlock, StatBlockProps } from './ui/StatBlock';
 
 interface DeckStatsProps {
   deckId: string;
@@ -51,28 +52,33 @@ const DeckStats: React.FC<DeckStatsProps> = ({ deckId }) => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!deckId) return;
+
+    let cancelled = false;
+
     const fetchAnalytics = async () => {
       try {
         setLoading(true);
         const response = await fetch(`/api/analytics/deck/${deckId}`);
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch deck analytics');
         }
-        
+
         const data = await response.json();
+        if (cancelled) return;
         setAnalytics(data);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    if (deckId) {
-      fetchAnalytics();
-    }
+    fetchAnalytics();
+    return () => { cancelled = true; };
   }, [deckId]);
 
   if (loading) {
@@ -108,24 +114,13 @@ const DeckStats: React.FC<DeckStatsProps> = ({ deckId }) => {
       <div className="bg-cs-surface rounded-lg shadow p-6">
         <h3 className="text-lg font-semibold text-cs-fg mb-4">Overview</h3>
         <div className="grid grid-cols-3 gap-4">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-cs-blue">
-              {analytics.overview.views}
-            </div>
-            <div className="text-sm text-cs-ghost">Views</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-pink-600">
-              {analytics.overview.likes}
-            </div>
-            <div className="text-sm text-cs-ghost">Likes</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-green-600">
-              {analytics.overview.comments}
-            </div>
-            <div className="text-sm text-cs-ghost">Comments</div>
-          </div>
+          {([
+            { value: analytics.overview.views, label: 'Views', colorClass: 'text-cs-blue' },
+            { value: analytics.overview.likes, label: 'Likes', colorClass: 'text-pink-600' },
+            { value: analytics.overview.comments, label: 'Comments', colorClass: 'text-green-600' },
+          ] as StatBlockProps[]).map((stat) => (
+            <StatBlock key={stat.label} {...stat} size="xl" />
+          ))}
         </div>
       </div>
 
@@ -140,25 +135,14 @@ const DeckStats: React.FC<DeckStatsProps> = ({ deckId }) => {
                 {analytics.performance.winRate.toFixed(1)}%
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-4 text-center text-sm">
-              <div>
-                <div className="font-semibold text-green-600">
-                  {analytics.performance.wins}
-                </div>
-                <div className="text-cs-ghost">Wins</div>
-              </div>
-              <div>
-                <div className="font-semibold text-red-600">
-                  {analytics.performance.losses}
-                </div>
-                <div className="text-cs-ghost">Losses</div>
-              </div>
-              <div>
-                <div className="font-semibold text-cs-ghost">
-                  {analytics.performance.draws}
-                </div>
-                <div className="text-cs-ghost">Draws</div>
-              </div>
+            <div className="grid grid-cols-3 gap-4">
+              {([
+                { value: analytics.performance.wins, label: 'Wins', colorClass: 'text-green-600' },
+                { value: analytics.performance.losses, label: 'Losses', colorClass: 'text-red-600' },
+                { value: analytics.performance.draws, label: 'Draws', colorClass: 'text-cs-ghost' },
+              ] as StatBlockProps[]).map((stat) => (
+                <StatBlock key={stat.label} {...stat} size="sm" />
+              ))}
             </div>
             {analytics.performance.lastPlayed && (
               <div className="text-sm text-cs-ghost pt-2 border-t">

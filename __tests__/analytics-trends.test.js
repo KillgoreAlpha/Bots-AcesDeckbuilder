@@ -169,6 +169,65 @@ describe('GET /api/analytics/trends', () => {
     const data = JSON.parse(res._getData());
     expect(data.period.days).toBe(7);
   });
+
+  test('global deck counts filter out the orphan placeholder user', async () => {
+    const { req, res } = createMocks({ method: 'GET', query: {} });
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(200);
+    const calls = mockPrisma.deck.count.mock.calls;
+    expect(calls.length).toBe(3);
+    calls.forEach(([args]) => {
+      expect(args.where.user).toEqual({ id: { not: '' } });
+    });
+  });
+
+  test('recentActivity.decksCreated counts decks created within the selected period, not the display-capped recentDecks list', async () => {
+    // Regression test: previously decksCreated was recentDecks.length, which
+    // is capped at 10 and completely ignores the days filter.
+    mockPrisma.deck.findMany.mockResolvedValue(Array(10).fill(VALID_DECK));
+    mockPrisma.deck.count.mockResolvedValue(42);
+
+    const { req, res } = createMocks({ method: 'GET', query: { days: '30' } });
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(200);
+    const data = JSON.parse(res._getData());
+    expect(data.recentActivity.decksCreated).toBe(42);
+
+    const dateFilteredCall = mockPrisma.deck.count.mock.calls.find(
+      ([args]) => args.where?.createdAt?.gte instanceof Date
+    );
+    expect(dateFilteredCall).toBeDefined();
+  });
+
+  test('topBuilders pulls a candidate pool ordered by deck count, not just the first 10', async () => {
+    // Regression test: previously `take: 10` with no orderBy meant the top
+    // builders by likes could be excluded before the in-memory sort ever ran.
+    // 15 candidates here, with the highest-liked builder placed last in DB
+    // order, must still surface first after sorting.
+    const candidates = Array.from({ length: 15 }, (_, i) => ({
+      id: `user-${i}`,
+      name: `Builder ${i}`,
+      image: null,
+      _count: { decks: 1 },
+      decks: [{ likes: i === 14 ? 1000 : i, views: 0 }],
+    }));
+    mockPrisma.user.findMany.mockResolvedValueOnce(candidates);
+
+    const { req, res } = createMocks({ method: 'GET', query: {} });
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(200);
+    const [args] = mockPrisma.user.findMany.mock.calls[0];
+    expect(args.orderBy).toEqual({ decks: { _count: 'desc' } });
+    expect(args.take).toBeGreaterThanOrEqual(15);
+
+    const data = JSON.parse(res._getData());
+    expect(data.topBuilders).toHaveLength(10);
+    expect(data.topBuilders[0].id).toBe('user-14');
+    expect(data.topBuilders[0].totalLikes).toBe(1000);
+  });
 });
 
 // ─── update-stats cron auth ──────────────────────────────────────────────────

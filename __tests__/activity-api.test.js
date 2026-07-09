@@ -135,6 +135,23 @@ describe('GET /api/activity', () => {
     expect(deckActivities).toHaveLength(0);
   });
 
+  test('type=all requests enough rows per type to cover later pages', async () => {
+    // Regression test: each per-type query used to always take exactly 10
+    // rows when type=all, regardless of page, so "Load More" could never
+    // reach activity older than the 10 most-recent-per-type. Page 2 at the
+    // default limit (20) must now ask for at least 40 rows per type.
+    const { req, res } = createMocks({
+      method: 'GET',
+      query: { type: 'all', page: '2', limit: '20' },
+    });
+    await handler(req, res);
+
+    expect(res._getStatusCode()).toBe(200);
+    expect(mockPrisma.deck.findMany.mock.calls[0][0].take).toBeGreaterThanOrEqual(40);
+    expect(mockPrisma.deckComment.findMany.mock.calls[0][0].take).toBeGreaterThanOrEqual(40);
+    expect(mockPrisma.deckLike.findMany.mock.calls[0][0].take).toBeGreaterThanOrEqual(40);
+  });
+
   test('returns 500 on database error', async () => {
     mockPrisma.deck.findMany.mockRejectedValue(new Error('DB error'));
 

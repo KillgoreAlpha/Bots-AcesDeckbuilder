@@ -1,9 +1,7 @@
 // components/deck-builder/DeckInfoTab.tsx
 import React, { useMemo } from 'react';
-import { IClientDeckCard } from '../../lib/clientDeckValidation';
+import { DeckCard, getCardBuildPoints } from '../../lib/clientDeckValidation';
 import { IWeapon, IAttack, WeaponSystem, SupportUnitSlotState } from '../../interfaces/app.interface';
-
-type DeckCard = IClientDeckCard & { cardId: number; cardNumber: string; systemId?: string };
 
 interface DeckInfoTabProps {
   deckTitle: string;
@@ -49,6 +47,19 @@ export function DeckInfoTab({
   const subSystemCards = deckCards.filter(dc => dc.cardType === 'sub_system');
 
   const weaponIdsInSystems = new Set(weaponSystems.flatMap(s => [s.primaryWeaponId, ...s.subWeaponIds]));
+
+  // O(1) lookups instead of re-scanning deckCards per system/slot/loadout-card per render.
+  const subSystemByCardNumber = useMemo(() => {
+    const m = new Map<string, DeckCard>();
+    for (const dc of deckCards) if (dc.cardType === 'sub_system') m.set(dc.cardNumber, dc);
+    return m;
+  }, [deckCards]);
+
+  const deckCardByTypeAndId = useMemo(() => {
+    const m = new Map<string, DeckCard>();
+    for (const dc of deckCards) m.set(`${dc.cardType}-${dc.cardId}`, dc);
+    return m;
+  }, [deckCards]);
 
   // Determine whether any slot cardNumber appears more than once (multiple SU copies)
   const suSlotCounts = supportUnitSlots.reduce<Record<string, number>>((acc, slot) => {
@@ -149,7 +160,8 @@ export function DeckInfoTab({
             <h3 className="font-semibold text-sm text-cs-dim uppercase tracking-wide mb-2">Weapon Systems</h3>
             {weaponSystems.map(system => {
               const allIds = [system.primaryWeaponId, ...system.subWeaponIds];
-              const systemWeaponCards = deckCards.filter(dc => dc.cardType === 'weapon' && allIds.includes(dc.cardId));
+              const allIdsSet = new Set(allIds);
+              const systemWeaponCards = deckCards.filter(dc => dc.cardType === 'weapon' && allIdsSet.has(dc.cardId));
               return (
                 <div key={system.id} className="mb-2 p-2 bg-cs-surface rounded border border-cs-border">
                   <div className="font-medium text-sm">{system.name} <span className="text-xs text-primary">({system.type})</span></div>
@@ -166,7 +178,7 @@ export function DeckInfoTab({
           <section className="mb-4">
             <h3 className="font-semibold text-sm text-cs-dim uppercase tracking-wide mb-2">Sub-Units</h3>
             {supportUnitSlots.map((slot, i) => {
-              const suCard = deckCards.find(dc => dc.cardType === 'sub_system' && dc.cardNumber === slot.cardNumber);
+              const suCard = subSystemByCardNumber.get(slot.cardNumber);
               const suName = suCard?.card.cardName ?? slot.cardNumber;
               const hasMultiple = (suSlotCounts[slot.cardNumber] ?? 1) > 1;
               const heading = hasMultiple ? `${suName} #${slot.slotIndex + 1}` : suName;
@@ -177,9 +189,9 @@ export function DeckInfoTab({
                     <div className="text-xs text-cs-dim italic ml-3">No loadout assigned</div>
                   ) : (
                     slot.loadout.map((lc, j) => {
-                      const dc = deckCards.find(d => d.cardType === lc.cardType && d.cardId === lc.cardId);
+                      const dc = deckCardByTypeAndId.get(`${lc.cardType}-${lc.cardId}`);
                       const name = dc?.card.cardName ?? `#${lc.cardId}`;
-                      const cost = (dc?.card as any)?.buildPoint ?? (dc?.card as any)?.cost ?? 0;
+                      const cost = dc ? getCardBuildPoints(dc) : 0;
                       return (
                         <div key={`${lc.cardType}-${lc.cardId}`} className="text-xs text-cs-ghost ml-3">
                           #{dc?.cardNumber ?? lc.cardId} {name}{cost > 0 ? ` — ${cost} BP` : ''}

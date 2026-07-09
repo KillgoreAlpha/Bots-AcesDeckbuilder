@@ -75,19 +75,11 @@ export default function AdminDashboard({ stats, recentLogs }: Props) {
 export const getServerSideProps: GetServerSideProps = async () => {
   const { default: prisma } = await import('../../lib/prisma');
 
-  const [totalUsers, bannedUsers, totalDecks, openBugsData, logsData] = await Promise.all([
+  const [totalUsers, bannedUsers, totalDecks, openBugs, logsData] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { isBanned: true } }),
     prisma.deck.count(),
-    (async () => {
-      const fs = await import('fs');
-      const path = await import('path');
-      try {
-        const raw = fs.default.readFileSync(path.default.join(process.cwd(), 'public', 'bugs.json'), 'utf-8');
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed.length : 0;
-      } catch { return 0; }
-    })(),
+    prisma.bugReport.count(),
     prisma.adminLog.findMany({
       take: 10,
       orderBy: { createdAt: 'desc' },
@@ -97,7 +89,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
 
   return {
     props: {
-      stats: { totalUsers, bannedUsers, totalDecks, openBugs: openBugsData },
+      stats: { totalUsers, bannedUsers, totalDecks, openBugs },
       recentLogs: logsData.map(l => ({
         ...l,
         createdAt: l.createdAt.toISOString(),

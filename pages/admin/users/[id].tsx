@@ -2,6 +2,7 @@ import { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import UserActions from '../../../components/admin/UserActions';
+import { DataTable, type Column } from '../../../components/admin/DataTable';
 import { getToken } from 'next-auth/jwt';
 
 interface UserDetail {
@@ -29,14 +30,23 @@ interface CommentRow {
   createdAt: string;
 }
 
+const DECK_COLUMNS: Column<DeckRow>[] = [
+  { header: 'Title', cell: d => <Link href={`/decks/${d.id}`} className="text-cs-blue hover:text-cs-blue-bright">{d.title}</Link> },
+  { header: 'Public', cell: d => <span className="text-cs-dim text-xs">{d.isPublic ? 'Yes' : 'No'}</span> },
+  { header: 'Hidden', cell: d => (d.isHidden ? <span className="text-cs-danger text-xs">Hidden</span> : <span className="text-cs-dim text-xs">No</span>) },
+  { header: 'Created', cell: d => <span className="text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</span> },
+];
+
 interface Props {
   user: UserDetail;
   decks: DeckRow[];
   comments: CommentRow[];
+  totalDecks: number;
+  totalComments: number;
   currentAdminId: string;
 }
 
-export default function AdminUserDetailPage({ user, decks, comments, currentAdminId }: Props) {
+export default function AdminUserDetailPage({ user, decks, comments, totalDecks, totalComments, currentAdminId }: Props) {
   const router = useRouter();
 
   return (
@@ -67,38 +77,20 @@ export default function AdminUserDetailPage({ user, decks, comments, currentAdmi
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-semibold text-cs-fg">Decks ({decks.length})</h2>
+          <h2 className="font-semibold text-cs-fg">
+            Decks ({totalDecks > decks.length ? `${decks.length} of ${totalDecks}` : decks.length})
+          </h2>
           {decks.length === 0 ? (
             <p className="text-cs-dim text-sm">No decks.</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-cs-border">
-              <table className="w-full text-sm">
-                <thead className="bg-cs-raised text-cs-ghost">
-                  <tr>
-                    {['Title', 'Public', 'Hidden', 'Created'].map(h => (
-                      <th key={h} className="px-4 py-3 text-left font-medium">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-cs-border">
-                  {decks.map(d => (
-                    <tr key={d.id} className="hover:bg-cs-raised transition-colors">
-                      <td className="px-4 py-3">
-                        <Link href={`/decks/${d.id}`} className="text-cs-blue hover:text-cs-blue-bright">{d.title}</Link>
-                      </td>
-                      <td className="px-4 py-3 text-cs-dim text-xs">{d.isPublic ? 'Yes' : 'No'}</td>
-                      <td className="px-4 py-3 text-xs">{d.isHidden ? <span className="text-cs-danger">Hidden</span> : <span className="text-cs-dim">No</span>}</td>
-                      <td className="px-4 py-3 text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable columns={DECK_COLUMNS} rows={decks} />
           )}
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-semibold text-cs-fg">Comments ({comments.length})</h2>
+          <h2 className="font-semibold text-cs-fg">
+            Comments ({totalComments > comments.length ? `${comments.length} of ${totalComments}` : comments.length})
+          </h2>
           {comments.length === 0 ? (
             <p className="text-cs-dim text-sm">No comments.</p>
           ) : (
@@ -129,20 +121,23 @@ export const getServerSideProps: GetServerSideProps = async ({ req, params }) =>
     where: { id: userId },
     select: {
       id: true, name: true, email: true, isAdmin: true, isBanned: true, image: true, createdAt: true,
-      decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
-      deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
+      decks: { select: { id: true, title: true, isPublic: true, isHidden: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+      deckComments: { select: { id: true, comment: true, deckId: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 50 },
+      _count: { select: { decks: true, deckComments: true } },
     },
   });
 
   if (!user) return { notFound: true };
 
-  const { decks, deckComments, ...userFields } = user;
+  const { decks, deckComments, _count, ...userFields } = user;
 
   return {
     props: {
       user: { ...userFields, createdAt: userFields.createdAt.toISOString() },
       decks: decks.map(d => ({ ...d, createdAt: d.createdAt.toISOString() })),
       comments: deckComments.map(c => ({ ...c, createdAt: c.createdAt.toISOString() })),
+      totalDecks: _count.decks,
+      totalComments: _count.deckComments,
       currentAdminId: (token?.id as string | undefined) ?? '',
     },
   };

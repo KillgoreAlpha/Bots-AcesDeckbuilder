@@ -315,18 +315,3 @@ export function getOverlapColor(percentage: number): string {
   return 'text-green-600';
 }
 
-/**
- * Calculate similarity score between two decks (0-100)
- */
-export function calculateSimilarityScore(deck1: Deck, deck2: Deck): number {
-  // Create card sets
-  const cards1 = new Set(deck1.deckCards.map((c) => c.cardNumber));
-  const cards2 = new Set(deck2.deckCards.map((c) => c.cardNumber));
-
-  // Calculate Jaccard similarity
-  const intersection = new Set(Array.from(cards1).filter((x) => cards2.has(x)));
-  const union = new Set([...Array.from(cards1), ...Array.from(cards2)]);
-
-  const similarity = (intersection.size / union.size) * 100;
-  return parseFloat(similarity.toFixed(1));
-}

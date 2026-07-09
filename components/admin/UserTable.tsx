@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { memo } from 'react';
 
 interface AdminUser {
   id: string;
@@ -14,6 +15,37 @@ interface Props {
   users: AdminUser[];
 }
 
+const UserRow = memo(function UserRow({ user }: { user: AdminUser }) {
+  return (
+    <tr className="hover:bg-cs-raised transition-colors">
+      <td className="px-4 py-3">
+        <Link href={`/admin/users/${user.id}`} className="text-cs-blue hover:text-cs-blue-bright">
+          {user.name}
+        </Link>
+      </td>
+      <td className="px-4 py-3 text-cs-ghost">{user.email ?? '—'}</td>
+      <td className="px-4 py-3">
+        {user.isAdmin ? (
+          <span className="text-xs font-bold text-cs-gold-warm">Admin</span>
+        ) : (
+          <span className="text-cs-dim text-xs">User</span>
+        )}
+      </td>
+      <td className="px-4 py-3">
+        {user.isBanned ? (
+          <span className="text-xs font-bold text-cs-danger">Banned</span>
+        ) : (
+          <span className="text-xs text-cs-dim">Active</span>
+        )}
+      </td>
+      <td className="px-4 py-3 text-cs-ghost">{user._count.decks}</td>
+      <td className="px-4 py-3 text-cs-dim text-xs">
+        {new Date(user.createdAt).toLocaleDateString()}
+      </td>
+    </tr>
+  );
+});
+
 export default function UserTable({ users }: Props) {
   return (
     <div className="overflow-x-auto rounded-lg border border-cs-border">
@@ -27,32 +59,7 @@ export default function UserTable({ users }: Props) {
         </thead>
         <tbody className="divide-y divide-cs-border">
           {users.map(u => (
-            <tr key={u.id} className="hover:bg-cs-raised transition-colors">
-              <td className="px-4 py-3">
-                <Link href={`/admin/users/${u.id}`} className="text-cs-blue hover:text-cs-blue-bright">
-                  {u.name}
-                </Link>
-              </td>
-              <td className="px-4 py-3 text-cs-ghost">{u.email ?? '—'}</td>
-              <td className="px-4 py-3">
-                {u.isAdmin ? (
-                  <span className="text-xs font-bold text-cs-gold-warm">Admin</span>
-                ) : (
-                  <span className="text-cs-dim text-xs">User</span>
-                )}
-              </td>
-              <td className="px-4 py-3">
-                {u.isBanned ? (
-                  <span className="text-xs font-bold text-cs-danger">Banned</span>
-                ) : (
-                  <span className="text-xs text-cs-dim">Active</span>
-                )}
-              </td>
-              <td className="px-4 py-3 text-cs-ghost">{u._count.decks}</td>
-              <td className="px-4 py-3 text-cs-dim text-xs">
-                {new Date(u.createdAt).toLocaleDateString()}
-              </td>
-            </tr>
+            <UserRow key={u.id} user={u} />
           ))}
         </tbody>
       </table>

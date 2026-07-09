@@ -63,7 +63,7 @@ export function getEligibleCards(
     .map(dc => dc as DeckCardLike)
     .filter(dc => {
       const w = dc.card as IWeapon;
-      const id = (w as any).id;
+      const id = w.id;
       const qty = dc.quantity ?? 1;
       if ((weaponAssignedTotal.get(id) ?? 0) >= qty) return false; // all copies assigned
       if (constraints.noMeleeWeapons && w.type === 'Melee') return false;
@@ -81,7 +81,7 @@ export function getEligibleCards(
         .map(dc => dc as DeckCardLike)
         .filter(dc => {
           const ss = dc.card as ISubSystem;
-          const id = (ss as any).id;
+          const id = ss.id;
           if (assignedSubSystemIds.has(id)) return false; // already in this slot
           const qty = dc.quantity ?? 1;
           if ((ssClaimedElsewhere.get(id) ?? 0) >= qty) return false; // all copies claimed by other slots

@@ -6,6 +6,7 @@
 
 import { ICardWithType } from '../interfaces/app.interface';
 import { getSkillRanksForLevel, getPilotLevelCost, SkillRank, SkillRankAllocation } from './deckRules';
+import { getCardCost } from './cardUtils';
 
 /**
  * Client-side deck card type (simpler than database IDeckCard)
@@ -16,6 +17,17 @@ export interface IClientDeckCard extends ICardWithType {
   bpOverride?: number;
   systemCopyCount?: number; // how many copies of this card are in a weapon system (rest cost full BP)
 }
+
+/**
+ * Canonical deck-builder card shape, shared across all deck-builder components
+ * so a new field only needs to be added here once.
+ */
+export type DeckCard = IClientDeckCard & {
+  cardId: number;
+  cardNumber: string;
+  systemId?: string;
+  grantedQty?: number; // total auto-granted quantity; only set for ammo cards
+};
 
 export interface ClientValidationResult {
   isValid: boolean;
@@ -32,31 +44,20 @@ export interface ClientValidationResult {
 
 /**
  * Get build point cost for a single card
+ *
+ * Delegates to cardUtils.ts's getCardCost — the single source of truth for
+ * this rule, shared with the server-side mirror in lib/deckValidation.ts.
  */
 export function getCardBuildPoints(cardData: ICardWithType): number {
-  const { cardType, card } = cardData;
-  
-  switch (cardType) {
-    case 'weapon':
-      return (card as any).buildPoint || 0;
-    
-    case 'sub_system':
-      return (card as any).cost || 0;
-    
-    case 'attack':
-      // Some attacks may have build point costs
-      return (card as any).cost || 0;
-    
-    case 'skill':
-      // Some skills may have build point costs
-      return (card as any).cost || 0;
-    
-    case 'terrain':
-      return 0;
-    
-    default:
-      return 0;
-  }
+  return getCardCost(cardData.card, cardData.cardType);
+}
+
+/**
+ * Effective BP cost of a deck card: a system/ammo override if present,
+ * otherwise the card's own base cost via getCardBuildPoints.
+ */
+export function getDeckCardCost(deckCard: DeckCard): number {
+  return deckCard.bpOverride ?? getCardBuildPoints(deckCard);
 }
 
 /**
@@ -388,14 +389,16 @@ export function validateBitsAndFunnelRequirements(deckCards: IClientDeckCard[]):
     const additionalType = (weaponCard.card as any).additionalType?.toLowerCase() || '';
     const cardName = weaponCard.card.cardName;
     
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');
-    
+
     if (isBitsOrFunnel && !hasRequiredSubSystem) {
       bitsAndFunnelCards.push(cardName);
     }

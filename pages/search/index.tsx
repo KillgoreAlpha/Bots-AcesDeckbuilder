@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import CardImage from '../../components/ui/CardImage';
 import { getSubtypeTags, getSubtypeTagStyle } from '../../lib/cardTagUtils';
+import { formatRelativeTime } from '../../lib/dateUtils';
 import {
   debounce,
   buildQueryString,
@@ -253,20 +254,6 @@ export default function SearchPage() {
       page: 1,
       limit: 10,
     });
-  };
-
-  // Format relative time
-  const formatRelativeTime = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    if (diffDays < 7) return `${diffDays}d ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    return `${Math.floor(diffDays / 30)}mo ago`;
   };
 
   const activeFiltersCount = getActiveFiltersCount(filters);
@@ -925,7 +912,7 @@ export default function SearchPage() {
                                   <span>•</span>
                                   <span>{deck.totalCards} cards</span>
                                   <span>•</span>
-                                  <span>{formatRelativeTime(deck.createdAt)}</span>
+                                  <span>{formatRelativeTime(deck.createdAt, { useTodayYesterday: true })}</span>
                                 </div>
                                 <div className="flex items-center gap-4 mt-2 text-sm">
                                   <span className="text-red-500">❤️ {deck.likes}</span>

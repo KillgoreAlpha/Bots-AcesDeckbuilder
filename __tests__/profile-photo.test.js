@@ -77,19 +77,44 @@ describe('POST /api/account/upload-avatar', () => {
     expect(res.status).toHaveBeenCalledWith(400);
   });
 
-  test('returns 200 and image path on valid JPEG upload', async () => {
+  test('returns 200 and a cache-busted image path on valid JPEG upload', async () => {
     const fs = require('fs');
     const res = makeRes();
     await uploadHandler(makeReq({ image: validBase64 }), res);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(fs.writeFileSync).toHaveBeenCalled();
+
+    // Regression test: the path must include a cache-busting querystring so
+    // the immutable long-cache header in pages/api/uploads/[...path].ts
+    // doesn't cause a re-uploaded avatar to keep showing the old bytes.
+    const expectedPath = expect.stringMatching(/^\/uploads\/avatars\/user-1\.jpg\?v=\d+$/);
     expect(mockPrisma.user.update).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { id: 'user-1' },
-        data: { image: '/uploads/avatars/user-1.jpg' },
+        data: { image: expectedPath },
       })
     );
-    expect(res.json).toHaveBeenCalledWith({ image: '/uploads/avatars/user-1.jpg' });
+    expect(res.json).toHaveBeenCalledWith({ image: expect.stringMatching(/^\/uploads\/avatars\/user-1\.jpg\?v=\d+$/) });
+  });
+
+  test('saves a PNG upload with a .png extension and removes a stale .jpg', async () => {
+    const fs = require('fs');
+    const validPng = 'data:image/png;base64,' + Buffer.from('fakepngdata').toString('base64');
+    const res = makeRes();
+    await uploadHandler(makeReq({ image: validPng }), res);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    const [writtenPath] = fs.writeFileSync.mock.calls[0];
+    expect(writtenPath).toMatch(/user-1\.png$/);
+
+    const unlinkedPaths = fs.unlinkSync.mock.calls.map(([p]) => p);
+    expect(unlinkedPaths.some(p => p.endsWith('user-1.jpg'))).toBe(true);
+
+    expect(mockPrisma.user.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { image: expect.stringMatching(/^\/uploads\/avatars\/user-1\.png\?v=\d+$/) },
+      })
+    );
   });
 
   test('returns 413 when payload exceeds 2MB', async () => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 
 interface LikeButtonProps {
@@ -20,14 +20,7 @@ const LikeButton: React.FC<LikeButtonProps> = ({
   const [isAnimating, setIsAnimating] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Fetch like status when component mounts
-  useEffect(() => {
-    if (status === 'authenticated' && session) {
-      fetchLikeStatus();
-    }
-  }, [status, session, deckId]);
-
-  const fetchLikeStatus = async () => {
+  const fetchLikeStatus = useCallback(async () => {
     try {
       const response = await fetch(`/api/decks/${deckId}/like`);
       if (response.ok) {
@@ -37,7 +30,14 @@ const LikeButton: React.FC<LikeButtonProps> = ({
     } catch (error) {
       console.error('Error fetching like status:', error);
     }
-  };
+  }, [deckId]);
+
+  // Fetch like status when component mounts
+  useEffect(() => {
+    if (status === 'authenticated' && session) {
+      fetchLikeStatus();
+    }
+  }, [status, session, fetchLikeStatus]);
 
   const handleLike = async () => {
     if (status === 'unauthenticated') {

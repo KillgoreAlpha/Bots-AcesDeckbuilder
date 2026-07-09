@@ -1,7 +1,8 @@
 import { GetServerSideProps } from 'next';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import BugTicket from '../../components/admin/BugTicket';
+import { parseErrorMessage } from '../../lib/adminApi';
 
 interface Bug {
   id: string;
@@ -17,11 +18,11 @@ interface Props {
 export default function AdminBugsPage({ initialBugs }: Props) {
   const [bugs, setBugs] = useState(initialBugs);
 
-  async function handleResolve(id: string) {
+  const handleResolve = useCallback(async (id: string) => {
     const res = await fetch(`/api/admin/bugs/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await parseErrorMessage(res));
     setBugs(prev => prev.filter(b => b.id !== id));
-  }
+  }, []);
 
   return (
     <div className="min-h-screen bg-cs-deep text-cs-fg">
@@ -45,19 +46,18 @@ export default function AdminBugsPage({ initialBugs }: Props) {
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const fs = await import('fs');
-  const path = await import('path');
+  const { default: prisma } = await import('../../lib/prisma');
 
-  let bugs: Bug[] = [];
-  try {
-    const raw = fs.default.readFileSync(path.default.join(process.cwd(), 'public', 'bugs.json'), 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      bugs = parsed.sort(
-        (a: Bug, b: Bug) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-      );
-    }
-  } catch { /* empty */ }
+  const bugs = await prisma.bugReport.findMany({ orderBy: { createdAt: 'desc' } });
 
-  return { props: { initialBugs: bugs } };
+  return {
+    props: {
+      initialBugs: bugs.map(b => ({
+        id: b.id,
+        timestamp: b.createdAt.toISOString(),
+        description: b.description,
+        username: b.username,
+      })),
+    },
+  };
 };

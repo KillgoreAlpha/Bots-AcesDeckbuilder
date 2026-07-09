@@ -32,6 +32,11 @@ jest.mock('../components/ui/BotsAndAcesCard', () => ({
   BotsAndAcesCard: () => null,
 }));
 
+jest.mock('../components/DeckStats', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+
 global.window.bus = { publish: jest.fn() };
 
 const mockDeck = {

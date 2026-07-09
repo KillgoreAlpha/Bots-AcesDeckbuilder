@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Deck } from "../../components/ui/deck";
 import { IDeck } from "../../interfaces/app.interface";
-import { IDeckProps } from "../../interfaces/page.interface";
+import { IDeckListProps } from "../../interfaces/page.interface";
 import prisma, { DECK_CARD_RELATIONS } from "../../lib/prisma";
 
-const Decks: NextPage<IDeckProps> = ({ decks, count }) => {
+const Decks: NextPage<IDeckListProps> = ({ decks, count }) => {
   const { status } = useSession();
   const [paginatedDecks, setPaginatedDecks] = useState<IDeck[]>(decks);
   const [currentCount, setCurrentCount] = useState(decks.length);

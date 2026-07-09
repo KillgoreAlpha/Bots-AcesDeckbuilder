@@ -1,8 +1,8 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { getToken } from 'next-auth/jwt';
 import fs from 'fs';
-import path from 'path';
 import prisma from '../../../lib/prisma';
+import { AVATAR_EXTENSIONS, getAvatarPath } from '../../../lib/avatarStorage';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'DELETE') {
@@ -15,20 +15,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const filePath = path.join(
-      process.cwd(),
-      'public',
-      'uploads',
-      'avatars',
-      path.basename(token.id as string) + '.jpg'
-    );
-
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
+    const userId = token.id as string;
+    // Uploads may have landed with any supported extension depending on the
+    // uploaded image's MIME type (see upload-avatar.ts), so try them all
+    // rather than assuming one.
+    for (const ext of AVATAR_EXTENSIONS) {
+      const filePath = getAvatarPath(userId, ext);
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
     }
 
     await prisma.user.update({
-      where: { id: token.id as string },
+      where: { id: userId },
       data: { image: null },
     });
 
