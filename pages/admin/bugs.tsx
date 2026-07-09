@@ -2,6 +2,7 @@ import { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useState } from 'react';
 import BugTicket from '../../components/admin/BugTicket';
+import { parseErrorMessage } from '../../lib/adminApi';
 
 interface Bug {
   id: string;
@@ -19,7 +20,7 @@ export default function AdminBugsPage({ initialBugs }: Props) {
 
   async function handleResolve(id: string) {
     const res = await fetch(`/api/admin/bugs/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await parseErrorMessage(res));
     setBugs(prev => prev.filter(b => b.id !== id));
   }
 
