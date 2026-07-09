@@ -6,6 +6,7 @@
 
 import { ICardWithType } from '../interfaces/app.interface';
 import { getSkillRanksForLevel, getPilotLevelCost, SkillRank, SkillRankAllocation } from './deckRules';
+import { getCardCost } from './cardUtils';
 
 /**
  * Client-side deck card type (simpler than database IDeckCard)
@@ -43,31 +44,12 @@ export interface ClientValidationResult {
 
 /**
  * Get build point cost for a single card
+ *
+ * Delegates to cardUtils.ts's getCardCost — the single source of truth for
+ * this rule, shared with the server-side mirror in lib/deckValidation.ts.
  */
 export function getCardBuildPoints(cardData: ICardWithType): number {
-  const { cardType, card } = cardData;
-  
-  switch (cardType) {
-    case 'weapon':
-      return (card as any).buildPoint || 0;
-    
-    case 'sub_system':
-      return (card as any).cost || 0;
-    
-    case 'attack':
-      // Some attacks may have build point costs
-      return (card as any).cost || 0;
-    
-    case 'skill':
-      // Some skills may have build point costs
-      return (card as any).cost || 0;
-    
-    case 'terrain':
-      return 0;
-    
-    default:
-      return 0;
-  }
+  return getCardCost(cardData.card, cardData.cardType);
 }
 
 /**

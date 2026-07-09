@@ -1,5 +1,6 @@
 import prisma from "./prisma";
 import { getCardFromDeckCard } from "./cards";
+import { getCardCost, CardType } from "./cardUtils";
 import {
   DeckValidationResult,
   CardCopyCount,
@@ -23,30 +24,12 @@ import {
  * - Skills: use Skill Ranks
  * - Attacks: Standard attacks are free; Special Attacks use Skill Ranks
  * - Terrain: 0 BP (free)
+ *
+ * Delegates to cardUtils.ts's getCardCost — the single source of truth for
+ * this rule, shared with the client-side mirror in clientDeckValidation.ts.
  */
 export function getCardBuildPoints(card: any, cardType: string): number {
-  switch (cardType) {
-    case 'weapon':
-      return card.buildPoint || 0;
-
-    case 'sub_system':
-      return card.cost || 0;
-
-    case 'attack':
-      // Some attacks may have build point costs, others are free or use Skill Ranks
-      return card.cost || 0;
-
-    case 'skill':
-      // Some skills may have build point costs, others use only Skill Ranks
-      return card.cost || 0;
-
-    case 'terrain':
-      // Terrain cards have NO build point cost
-      return 0;
-
-    default:
-      return 0;
-  }
+  return getCardCost(card, cardType as CardType);
 }
 
 // Fetch every deck card once (all relations, both main deck and sideboard),
