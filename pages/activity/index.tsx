@@ -1,14 +1,169 @@
 import { GetServerSideProps } from 'next';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import prisma from '../../lib/prisma';
 import { formatRelativeTime } from '../../lib/dateUtils';
+import { StatBlock, StatBlockProps } from '../../components/ui/StatBlock';
+
+type ActivityType = 'deck_created' | 'comment_created' | 'comment_reply' | 'deck_liked';
 
 interface ActivityItem {
-  type: 'deck_created' | 'comment_created' | 'comment_reply' | 'deck_liked';
+  type: ActivityType;
   timestamp: string;
   data: any;
+}
+
+type FilterType = 'all' | 'decks' | 'comments' | 'likes';
+
+// Config-driven so adding a new filter tab is one entry instead of a
+// copy-pasted button block.
+const FILTER_TABS: { value: FilterType; label: string }[] = [
+  { value: 'all', label: 'All Activity' },
+  { value: 'decks', label: '🎴 Decks' },
+  { value: 'comments', label: '💬 Comments' },
+  { value: 'likes', label: '❤️ Likes' },
+];
+
+// One memoized component per activity type, dispatched via ACTIVITY_RENDERERS
+// below — adding a new activity type is one component + one registry entry,
+// and React.memo keeps unrelated feed re-renders (loading state, filter
+// changes elsewhere) from re-rendering every row.
+
+const DeckCreatedActivity = memo(function DeckCreatedActivity({ activity }: { activity: ActivityItem }) {
+  const { timestamp, data } = activity;
+  return (
+    <div className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
+      <div className="shrink-0 w-12 h-12 bg-cs-surface rounded-full flex items-center justify-center">
+        <span className="text-2xl">🎴</span>
+      </div>
+      {data.deck.coverImage && (
+        <div className="shrink-0 w-12 h-12 rounded overflow-hidden bg-cs-raised">
+          <img
+            src={data.deck.coverImage}
+            alt={`${data.deck.title} cover`}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      )}
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
+            {data.user.name}
+          </Link>
+          <span className="text-cs-ghost">created a new deck</span>
+          <span className="text-sm text-cs-dim">
+            {formatRelativeTime(timestamp, { fineGrained: true })}
+          </span>
+        </div>
+        <Link href={`/decks/${data.deck.id}`} className="text-lg font-bold text-cs-blue hover:text-cs-blue-bright block">
+          {data.deck.title}
+        </Link>
+        {data.deck.description && (
+          <p className="text-cs-ghost text-sm mt-1 line-clamp-2">
+            {data.deck.description}
+          </p>
+        )}
+        <div className="flex items-center gap-3 mt-2 text-sm text-cs-dim">
+          <span>Pilot Rank {data.deck.pilotRank}</span>
+          <span>•</span>
+          <span>{data.deck.buildPoints} BP</span>
+          <span>•</span>
+          <span>❤️ {data.deck.likes}</span>
+          <span>•</span>
+          <span>👁️ {data.deck.views}</span>
+          <span>•</span>
+          <span>💬 {data.deck.commentCount}</span>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const CommentActivity = memo(function CommentActivity({ activity }: { activity: ActivityItem }) {
+  const { type, timestamp, data } = activity;
+  return (
+    <div className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
+      <div className="shrink-0 w-12 h-12 bg-cs-surface rounded-full flex items-center justify-center">
+        <span className="text-2xl">💬</span>
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
+            {data.user.name}
+          </Link>
+          <span className="text-cs-ghost">
+            {type === 'comment_reply' ? 'replied to' : 'commented on'}
+          </span>
+          {type === 'comment_reply' && data.parentComment && (
+            <>
+              <Link href={`/users/${data.parentComment.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
+                {data.parentComment.user.name}
+              </Link>
+              <span className="text-cs-ghost">on</span>
+            </>
+          )}
+          <Link href={`/decks/${data.deck.id}`} className="font-semibold text-cs-blue hover:text-cs-blue-bright truncate">
+            {data.deck.title}
+          </Link>
+          <span className="text-sm text-cs-dim ml-auto shrink-0">
+            {formatRelativeTime(timestamp, { fineGrained: true })}
+          </span>
+        </div>
+        <div className="bg-cs-surface rounded p-3 mt-2">
+          <p className="text-cs-ghost text-sm line-clamp-3">
+            {data.comment.content}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const LikedActivity = memo(function LikedActivity({ activity }: { activity: ActivityItem }) {
+  const { timestamp, data } = activity;
+  return (
+    <div className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
+      <div className="shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+        <span className="text-2xl">❤️</span>
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2">
+          <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
+            {data.user.name}
+          </Link>
+          <span className="text-cs-ghost">liked</span>
+          <Link href={`/decks/${data.deck.id}`} className="font-semibold text-cs-blue hover:text-cs-blue-bright truncate">
+            {data.deck.title}
+          </Link>
+          <span className="text-cs-ghost">by</span>
+          <Link href={`/users/${data.deck.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
+            {data.deck.user.name}
+          </Link>
+          <span className="text-sm text-cs-dim ml-auto">
+            {formatRelativeTime(timestamp, { fineGrained: true })}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const ACTIVITY_RENDERERS: Record<ActivityType, React.ComponentType<{ activity: ActivityItem }>> = {
+  deck_created: DeckCreatedActivity,
+  comment_created: CommentActivity,
+  comment_reply: CommentActivity,
+  deck_liked: LikedActivity,
+};
+
+function activityKey(activity: ActivityItem): string {
+  const { type, timestamp, data } = activity;
+  switch (type) {
+    case 'deck_created': return `deck-${data.deck.id}-${timestamp}`;
+    case 'comment_created':
+    case 'comment_reply': return `comment-${data.comment.id}-${timestamp}`;
+    case 'deck_liked': return `like-${data.deck.id}-${data.user.id}-${timestamp}`;
+  }
 }
 
 interface TrendingDeck {
@@ -58,28 +213,28 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
   const [page, setPage] = useState(initialData.pagination.currentPage);
   const [hasMore, setHasMore] = useState(initialData.pagination.hasMore);
   const [loading, setLoading] = useState(false);
-  const [filter, setFilter] = useState<'all' | 'decks' | 'comments' | 'likes'>('all');
+  const [filter, setFilter] = useState<FilterType>('all');
 
   // Load more activities
-  const loadMore = async () => {
+  const loadMore = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch(
         `/api/activity?type=${filter}&page=${page + 1}&limit=20`
       );
       const data = await response.json();
-      setActivities([...activities, ...data.activities]);
-      setPage(page + 1);
+      setActivities(prev => [...prev, ...data.activities]);
+      setPage(prev => prev + 1);
       setHasMore(data.pagination.hasMore);
     } catch (error) {
       console.error('Error loading more activities:', error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter, page]);
 
   // Change filter
-  const changeFilter = async (newFilter: typeof filter) => {
+  const changeFilter = useCallback(async (newFilter: FilterType) => {
     setFilter(newFilter);
     setLoading(true);
     try {
@@ -93,131 +248,7 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
     } finally {
       setLoading(false);
     }
-  };
-
-  // Render activity item
-  const renderActivity = (activity: ActivityItem) => {
-    const { type, timestamp, data } = activity;
-
-    switch (type) {
-      case 'deck_created':
-        return (
-          <div key={`deck-${data.deck.id}-${timestamp}`} className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
-            <div className="shrink-0 w-12 h-12 bg-cs-surface rounded-full flex items-center justify-center">
-              <span className="text-2xl">🎴</span>
-            </div>
-            {data.deck.coverImage && (
-              <div className="shrink-0 w-12 h-12 rounded overflow-hidden bg-cs-raised">
-                <img
-                  src={data.deck.coverImage}
-                  alt={`${data.deck.title} cover`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
-                  {data.user.name}
-                </Link>
-                <span className="text-cs-ghost">created a new deck</span>
-                <span className="text-sm text-cs-dim">
-                  {formatRelativeTime(timestamp, { fineGrained: true })}
-                </span>
-              </div>
-              <Link href={`/decks/${data.deck.id}`} className="text-lg font-bold text-cs-blue hover:text-cs-blue-bright block">
-                {data.deck.title}
-              </Link>
-              {data.deck.description && (
-                <p className="text-cs-ghost text-sm mt-1 line-clamp-2">
-                  {data.deck.description}
-                </p>
-              )}
-              <div className="flex items-center gap-3 mt-2 text-sm text-cs-dim">
-                <span>Pilot Rank {data.deck.pilotRank}</span>
-                <span>•</span>
-                <span>{data.deck.buildPoints} BP</span>
-                <span>•</span>
-                <span>❤️ {data.deck.likes}</span>
-                <span>•</span>
-                <span>👁️ {data.deck.views}</span>
-                <span>•</span>
-                <span>💬 {data.deck.commentCount}</span>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 'comment_created':
-      case 'comment_reply':
-        return (
-          <div key={`comment-${data.comment.id}-${timestamp}`} className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
-            <div className="shrink-0 w-12 h-12 bg-cs-surface rounded-full flex items-center justify-center">
-              <span className="text-2xl">💬</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
-                  {data.user.name}
-                </Link>
-                <span className="text-cs-ghost">
-                  {type === 'comment_reply' ? 'replied to' : 'commented on'}
-                </span>
-                {type === 'comment_reply' && data.parentComment && (
-                  <>
-                    <Link href={`/users/${data.parentComment.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
-                      {data.parentComment.user.name}
-                    </Link>
-                    <span className="text-cs-ghost">on</span>
-                  </>
-                )}
-                <Link href={`/decks/${data.deck.id}`} className="font-semibold text-cs-blue hover:text-cs-blue-bright truncate">
-                  {data.deck.title}
-                </Link>
-                <span className="text-sm text-cs-dim ml-auto shrink-0">
-                  {formatRelativeTime(timestamp, { fineGrained: true })}
-                </span>
-              </div>
-              <div className="bg-cs-surface rounded p-3 mt-2">
-                <p className="text-cs-ghost text-sm line-clamp-3">
-                  {data.comment.content}
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 'deck_liked':
-        return (
-          <div key={`like-${data.deck.id}-${data.user.id}-${timestamp}`} className="flex gap-4 p-4 hover:bg-cs-panel rounded-lg transition-colors">
-            <div className="shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-              <span className="text-2xl">❤️</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <Link href={`/users/${data.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
-                  {data.user.name}
-                </Link>
-                <span className="text-cs-ghost">liked</span>
-                <Link href={`/decks/${data.deck.id}`} className="font-semibold text-cs-blue hover:text-cs-blue-bright truncate">
-                  {data.deck.title}
-                </Link>
-                <span className="text-cs-ghost">by</span>
-                <Link href={`/users/${data.deck.user.id}`} className="font-semibold text-cs-fg hover:text-cs-blue">
-                  {data.deck.user.name}
-                </Link>
-                <span className="text-sm text-cs-dim ml-auto">
-                  {formatRelativeTime(timestamp, { fineGrained: true })}
-                </span>
-              </div>
-            </div>
-          </div>
-        );
-
-      default:
-        return null;
-    }
-  };
+  }, []);
 
   return (
     <div className="min-h-screen bg-cs-panel">
@@ -234,30 +265,16 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
 
         {/* Statistics Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-cs-surface rounded-lg shadow p-4 text-center">
-            <div className="text-3xl font-bold text-cs-blue">
-              {initialData.statistics.totalPublicDecks.toLocaleString()}
+          {([
+            { value: initialData.statistics.totalPublicDecks.toLocaleString(), label: 'Public Decks', colorClass: 'text-cs-blue' },
+            { value: initialData.statistics.totalComments.toLocaleString(), label: 'Comments', colorClass: 'text-purple-600' },
+            { value: initialData.statistics.totalLikes.toLocaleString(), label: 'Likes', colorClass: 'text-red-600' },
+            { value: initialData.statistics.totalUsers.toLocaleString(), label: 'Builders', colorClass: 'text-green-600' },
+          ] as StatBlockProps[]).map((stat) => (
+            <div key={stat.label} className="bg-cs-surface rounded-lg shadow p-4">
+              <StatBlock {...stat} size="xl" />
             </div>
-            <div className="text-sm text-cs-ghost mt-1">Public Decks</div>
-          </div>
-          <div className="bg-cs-surface rounded-lg shadow p-4 text-center">
-            <div className="text-3xl font-bold text-purple-600">
-              {initialData.statistics.totalComments.toLocaleString()}
-            </div>
-            <div className="text-sm text-cs-ghost mt-1">Comments</div>
-          </div>
-          <div className="bg-cs-surface rounded-lg shadow p-4 text-center">
-            <div className="text-3xl font-bold text-red-600">
-              {initialData.statistics.totalLikes.toLocaleString()}
-            </div>
-            <div className="text-sm text-cs-ghost mt-1">Likes</div>
-          </div>
-          <div className="bg-cs-surface rounded-lg shadow p-4 text-center">
-            <div className="text-3xl font-bold text-green-600">
-              {initialData.statistics.totalUsers.toLocaleString()}
-            </div>
-            <div className="text-sm text-cs-ghost mt-1">Builders</div>
-          </div>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -266,46 +283,19 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
             {/* Filter Tabs */}
             <div className="bg-cs-surface rounded-lg shadow p-4">
               <div className="flex gap-2">
-                <button
-                  onClick={() => changeFilter('all')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    filter === 'all'
-                      ? 'bg-cs-blue text-white'
-                      : 'bg-cs-surface text-cs-ghost hover:bg-cs-raised'
-                  }`}
-                >
-                  All Activity
-                </button>
-                <button
-                  onClick={() => changeFilter('decks')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    filter === 'decks'
-                      ? 'bg-cs-blue text-white'
-                      : 'bg-cs-surface text-cs-ghost hover:bg-cs-raised'
-                  }`}
-                >
-                  🎴 Decks
-                </button>
-                <button
-                  onClick={() => changeFilter('comments')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    filter === 'comments'
-                      ? 'bg-cs-blue text-white'
-                      : 'bg-cs-surface text-cs-ghost hover:bg-cs-raised'
-                  }`}
-                >
-                  💬 Comments
-                </button>
-                <button
-                  onClick={() => changeFilter('likes')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    filter === 'likes'
-                      ? 'bg-cs-blue text-white'
-                      : 'bg-cs-surface text-cs-ghost hover:bg-cs-raised'
-                  }`}
-                >
-                  ❤️ Likes
-                </button>
+                {FILTER_TABS.map((tab) => (
+                  <button
+                    key={tab.value}
+                    onClick={() => changeFilter(tab.value)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      filter === tab.value
+                        ? 'bg-cs-blue text-white'
+                        : 'bg-cs-surface text-cs-ghost hover:bg-cs-raised'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -324,7 +314,10 @@ export default function ActivityFeedPage({ initialData }: ActivityFeedProps) {
                 </div>
               ) : (
                 <>
-                  {activities.map((activity) => renderActivity(activity))}
+                  {activities.map((activity) => {
+                    const ActivityComponent = ACTIVITY_RENDERERS[activity.type];
+                    return <ActivityComponent key={activityKey(activity)} activity={activity} />;
+                  })}
 
                   {/* Load More Button */}
                   {hasMore && (
