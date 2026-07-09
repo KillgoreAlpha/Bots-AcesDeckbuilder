@@ -14,6 +14,77 @@ interface IBotsAndAcesCardProps {
   quantity?: number;
 }
 
+const CARD_TYPE_COLORS: Record<string, string> = {
+  weapon: "bg-red-600",
+  attack: "bg-orange-600",
+  sub_system: "bg-cs-blue",
+  skill: "bg-green-600",
+  terrain: "bg-purple-600",
+  extra: "bg-cs-panel0",
+};
+
+const CARD_TYPE_LABELS: Record<string, string> = {
+  weapon: "Weapon",
+  attack: "Attack",
+  sub_system: "Sub-System",
+  skill: "Skill",
+  terrain: "Terrain",
+  extra: "Extra",
+};
+
+function getCardTypeColor(type: string): string {
+  return CARD_TYPE_COLORS[type] || "bg-cs-muted";
+}
+
+function getCardTypeLabel(type: string): string {
+  return CARD_TYPE_LABELS[type] || type;
+}
+
+function formatRange(minRange: string | null | undefined, maxRange: string | null | undefined, type: string | null | undefined): string {
+  // Shield weapons always have N/A range regardless of stored values
+  if (type?.toLowerCase() === 'shield') {
+    return 'N/A';
+  }
+
+  // Universal attacks with no stored range cover melee and 0-3
+  if (type?.toLowerCase() === 'universal' && !minRange && !maxRange) {
+    return 'M/0-3';
+  }
+
+  // Check if it's a melee type by type field or by range values
+  if (type?.toLowerCase() === 'melee' ||
+      minRange?.toLowerCase() === 'melee' ||
+      maxRange?.toLowerCase() === 'melee' ||
+      (minRange === '0' && maxRange === '0')) {
+    return 'M';
+  }
+
+  // If both are null/undefined, return N/A
+  if (!minRange && !maxRange) {
+    return 'N/A';
+  }
+
+  // Remove "Range" prefix if present and format as min-max
+  const cleanMin = minRange?.replace(/^Range\s*/i, '').trim();
+  const cleanMax = maxRange?.replace(/^Range\s*/i, '').trim();
+
+  // If min and max are the same value (e.g. "Range 3"-"Range 3"), display as single number
+  if (cleanMin && cleanMax && cleanMin === cleanMax) {
+    return cleanMin;
+  }
+
+  // Handle cases where one or both values exist
+  if (cleanMin && cleanMax) {
+    return `${cleanMin}-${cleanMax}`;
+  } else if (cleanMin && !cleanMax) {
+    return cleanMin;
+  } else if (!cleanMin && cleanMax) {
+    return cleanMax;
+  }
+
+  return 'N/A';
+}
+
 export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
   cardWithType,
   handleDelete,
@@ -42,30 +113,6 @@ export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
     status === "authenticated" &&
     !!handleAddToDeck;
 
-  const getCardTypeColor = (type: string): string => {
-    const colors = {
-      weapon: "bg-red-600",
-      attack: "bg-orange-600",
-      sub_system: "bg-cs-blue",
-      skill: "bg-green-600",
-      terrain: "bg-purple-600",
-      extra: "bg-cs-panel0",
-    };
-    return colors[type as keyof typeof colors] || "bg-cs-muted";
-  };
-
-  const getCardTypeLabel = (type: string): string => {
-    const labels = {
-      weapon: "Weapon",
-      attack: "Attack",
-      sub_system: "Sub-System",
-      skill: "Skill",
-      terrain: "Terrain",
-      extra: "Extra",
-    };
-    return labels[type as keyof typeof labels] || type;
-  };
-
   const getBuildPointCost = (): number => {
     switch (cardType) {
       case 'weapon':
@@ -79,51 +126,6 @@ export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
       default:
         return 0;
     }
-  };
-
-  const formatRange = (minRange: string | null | undefined, maxRange: string | null | undefined, type: string | null | undefined): string => {
-    // Shield weapons always have N/A range regardless of stored values
-    if (type?.toLowerCase() === 'shield') {
-      return 'N/A';
-    }
-
-    // Universal attacks with no stored range cover melee and 0-3
-    if (type?.toLowerCase() === 'universal' && !minRange && !maxRange) {
-      return 'M/0-3';
-    }
-
-    // Check if it's a melee type by type field or by range values
-    if (type?.toLowerCase() === 'melee' ||
-        minRange?.toLowerCase() === 'melee' ||
-        maxRange?.toLowerCase() === 'melee' ||
-        (minRange === '0' && maxRange === '0')) {
-      return 'M';
-    }
-    
-    // If both are null/undefined, return N/A
-    if (!minRange && !maxRange) {
-      return 'N/A';
-    }
-    
-    // Remove "Range" prefix if present and format as min-max
-    const cleanMin = minRange?.replace(/^Range\s*/i, '').trim();
-    const cleanMax = maxRange?.replace(/^Range\s*/i, '').trim();
-
-    // If min and max are the same value (e.g. "Range 3"-"Range 3"), display as single number
-    if (cleanMin && cleanMax && cleanMin === cleanMax) {
-      return cleanMin;
-    }
-    
-    // Handle cases where one or both values exist
-    if (cleanMin && cleanMax) {
-      return `${cleanMin}-${cleanMax}`;
-    } else if (cleanMin && !cleanMax) {
-      return cleanMin;
-    } else if (!cleanMin && cleanMax) {
-      return cleanMax;
-    }
-    
-    return 'N/A';
   };
 
   const renderCardSpecificInfo = () => {

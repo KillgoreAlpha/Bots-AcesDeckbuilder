@@ -36,6 +36,65 @@ interface CopyLimitDisplayProps {
   showOnlyViolations?: boolean;
 }
 
+function getCopyLimitStatus(current: number, max: number) {
+  if (current > max) {
+    return {
+      color: 'red',
+      icon: XCircle,
+      bgColor: 'bg-red-100',
+      textColor: 'text-red-800',
+      iconColor: 'text-red-600'
+    };
+  } else if (current === max) {
+    return {
+      color: 'yellow',
+      icon: AlertTriangle,
+      bgColor: 'bg-yellow-100',
+      textColor: 'text-yellow-800',
+      iconColor: 'text-yellow-600'
+    };
+  } else {
+    return {
+      color: 'green',
+      icon: CheckCircle,
+      bgColor: 'bg-green-100',
+      textColor: 'text-green-800',
+      iconColor: 'text-green-600'
+    };
+  }
+}
+
+function getCardTypeLabel(cardType: string) {
+  switch (cardType) {
+    case 'weapon': return 'Weapon';
+    case 'attack': return 'Attack';
+    case 'skill': return 'Skill';
+    case 'sub_system': return 'Sub-System';
+    case 'terrain': return 'Terrain';
+    default: return 'Card';
+  }
+}
+
+function getCopyLimitReason(limit: CopyLimitInfo) {
+  if (limit.cardType === 'terrain') {
+    return 'Exactly 1 terrain required';
+  } else if (limit.cardType === 'skill') {
+    return limit.isAceSpecial ? 'Ace Special limit' : 'Skill copy limit';
+  } else if (limit.cardType === 'attack' && limit.isSpecialAttack) {
+    return limit.weaponName
+      ? `Special Attack for ${limit.weaponName}`
+      : 'Special Attack copy limit';
+  } else if (limit.cardType === 'sub_system') {
+    if (limit.subSystemType === 'Support Unit' || limit.subSystemType === 'Hazard') {
+      return 'Multiple copies allowed';
+    }
+    return 'Sub-System copy limit';
+  } else if (limit.cardType === 'weapon') {
+    return 'Weapon copy limit';
+  }
+  return 'Copy limit';
+}
+
 export const CopyLimitDisplay: React.FC<CopyLimitDisplayProps> = ({
   copyLimits,
   className = "",
@@ -59,65 +118,6 @@ export const CopyLimitDisplay: React.FC<CopyLimitDisplayProps> = ({
     }
     return null;
   }
-
-  const getCopyLimitStatus = (current: number, max: number) => {
-    if (current > max) {
-      return {
-        color: 'red',
-        icon: XCircle,
-        bgColor: 'bg-red-100',
-        textColor: 'text-red-800',
-        iconColor: 'text-red-600'
-      };
-    } else if (current === max) {
-      return {
-        color: 'yellow',
-        icon: AlertTriangle,
-        bgColor: 'bg-yellow-100',
-        textColor: 'text-yellow-800',
-        iconColor: 'text-yellow-600'
-      };
-    } else {
-      return {
-        color: 'green',
-        icon: CheckCircle,
-        bgColor: 'bg-green-100',
-        textColor: 'text-green-800',
-        iconColor: 'text-green-600'
-      };
-    }
-  };
-
-  const getCardTypeLabel = (cardType: string) => {
-    switch (cardType) {
-      case 'weapon': return 'Weapon';
-      case 'attack': return 'Attack';
-      case 'skill': return 'Skill';
-      case 'sub_system': return 'Sub-System';
-      case 'terrain': return 'Terrain';
-      default: return 'Card';
-    }
-  };
-
-  const getCopyLimitReason = (limit: CopyLimitInfo) => {
-    if (limit.cardType === 'terrain') {
-      return 'Exactly 1 terrain required';
-    } else if (limit.cardType === 'skill') {
-      return limit.isAceSpecial ? 'Ace Special limit' : 'Skill copy limit';
-    } else if (limit.cardType === 'attack' && limit.isSpecialAttack) {
-      return limit.weaponName 
-        ? `Special Attack for ${limit.weaponName}`
-        : 'Special Attack copy limit';
-    } else if (limit.cardType === 'sub_system') {
-      if (limit.subSystemType === 'Support Unit' || limit.subSystemType === 'Hazard') {
-        return 'Multiple copies allowed';
-      }
-      return 'Sub-System copy limit';
-    } else if (limit.cardType === 'weapon') {
-      return 'Weapon copy limit';
-    }
-    return 'Copy limit';
-  };
 
   const violationCount = displayLimits.filter(limit => limit.currentCopies > limit.maxCopies).length;
   const warningCount = displayLimits.filter(limit => 

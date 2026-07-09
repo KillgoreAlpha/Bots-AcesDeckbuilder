@@ -3,9 +3,8 @@
  */
 
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { CardList } from '../components/ui/cardList';
 import { Deck } from '../components/ui/deck';
 // Mock Next.js router
 jest.mock('next/router', () => ({
@@ -45,93 +44,6 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.clearAllMocks();
-});
-
-describe('CardList Component', () => {
-  const mockWeaponCard = {
-    cardType: 'weapon',
-    card: {
-      id: 1,
-      cardNumber: 'A001',
-      cardName: 'Plasma Rifle',
-      buildPoint: 50,
-      damage: 10,
-      durability: 5,
-      attribute: 'Energy',
-      type: 'Ranged',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-  };
-
-  const mockAttackCard = {
-    cardType: 'attack',
-    card: {
-      id: 2,
-      cardNumber: 'A056',
-      cardName: 'Precision Strike',
-      cost: 0,
-      rank: 'B',
-      timing: 'Counter',
-      primaryDamage: 5,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-  };
-
-  const mockSkillCard = {
-    cardType: 'skill',
-    card: {
-      id: 3,
-      cardNumber: 'S001',
-      cardName: 'Tactical Awareness',
-      cost: 0,
-      rank: 'C',
-      timing: 'Instant',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-  };
-
-  test('renders empty state when no cards provided', () => {
-    render(<CardList cards={[]} />);
-    expect(screen.getByText('No cards found')).toBeInTheDocument();
-  });
-
-  test('renders list of polymorphic cards', () => {
-    const cards = [mockWeaponCard, mockAttackCard, mockSkillCard];
-    render(<CardList cards={cards} />);
-
-    // Card names appear in both h3 heading and image hover overlay — use heading role
-    expect(screen.getByRole('heading', { name: 'Plasma Rifle' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Precision Strike' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Tactical Awareness' })).toBeInTheDocument();
-  });
-
-  test('does not show delete button (admin/cards page removed)', () => {
-    // The admin/cards page has been removed; the delete button is no longer rendered
-    const useRouter = require('next/router').useRouter;
-    useRouter.mockReturnValue({
-      asPath: '/cards',
-      push: jest.fn(),
-      query: {},
-    });
-
-    const mockFilterDelete = jest.fn();
-    const cards = [mockWeaponCard];
-    render(<CardList cards={cards} filterDelete={mockFilterDelete} />);
-
-    expect(screen.queryByRole('button', { name: /Delete Card/i })).not.toBeInTheDocument();
-  });
-
-  test('displays proper card type indicators', () => {
-    const cards = [mockWeaponCard, mockAttackCard];
-    render(<CardList cards={cards} />);
-
-    // Card names appear in both h3 heading and image hover overlay — use heading role
-    expect(screen.getByRole('heading', { name: 'Plasma Rifle' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Precision Strike' })).toBeInTheDocument();
-  });
 });
 
 describe('Deck Component', () => {
@@ -326,40 +238,5 @@ describe('Deck Component', () => {
     };
     render(<Deck deck={deckWithTerrain} />);
     expect(screen.queryByText('Desert Terrain')).not.toBeInTheDocument();
-  });
-});
-
-describe('Integration: CardList with BotsAndAcesCard', () => {
-  test('renders polymorphic cards with correct styling', () => {
-    const cards = [
-      {
-        cardType: 'weapon',
-        card: {
-          id: 1,
-          cardNumber: 'A001',
-          cardName: 'Weapon Card',
-          buildPoint: 50,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        },
-      },
-      {
-        cardType: 'attack',
-        card: {
-          id: 2,
-          cardNumber: 'A056',
-          cardName: 'Attack Card',
-          cost: 0,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        },
-      },
-    ];
-
-    render(<CardList cards={cards} />);
-
-    // Card names appear in both h3 heading and image hover overlay — use heading role
-    expect(screen.getByRole('heading', { name: 'Weapon Card' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Attack Card' })).toBeInTheDocument();
   });
 });

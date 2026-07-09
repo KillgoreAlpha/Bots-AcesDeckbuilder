@@ -7,9 +7,10 @@ export const Login: FunctionComponent = () => {
     const dialogEl = document.getElementById("login-dialog") as HTMLElement;
     const dialog = new A11yDialog(dialogEl);
 
-    window.bus.subscribe("login:show", () => {
+    const unsubscribe = window.bus.subscribe("login:show", () => {
       dialog.show();
     });
+    return unsubscribe;
   }, []);
 
   return (
