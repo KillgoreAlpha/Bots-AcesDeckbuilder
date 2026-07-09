@@ -3,6 +3,35 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { FunctionComponent, useEffect, useRef, useState } from "react";
 
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+// Single source of truth for the primary nav — both the desktop bar and the
+// collapsed mobile menu render from this, so adding a link is one entry here
+// instead of two near-identical <Link> blocks kept in sync by hand.
+const NAV_LINKS: NavLink[] = [
+  { href: "/about", label: "About" },
+  { href: "/search", label: "Search" },
+  { href: "/deck-builder", label: "Deck Builder" },
+  { href: "/analytics", label: "Analytics" },
+  { href: "/activity", label: "Activity" },
+  { href: "/compare", label: "Compare" },
+];
+
+const HamburgerIcon = (
+  <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+  </svg>
+);
+
+const CloseIcon = (
+  <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
 export const Header: FunctionComponent = () => {
   const [isUserMenuExpanded, setIsUserMenuExpanded] = useState(false);
   const [isMobileMenuExpanded, setIsMobileMenuExpanded] = useState(false);
@@ -19,24 +48,24 @@ export const Header: FunctionComponent = () => {
     (session?.user?.image as string) ??
     `https://api.dicebear.com/9.x/adventurer/svg?seed=${session?.user?.id}`;
 
+  // Only listen for outside clicks while a menu is actually open, instead of
+  // querying the DOM on every click anywhere in the app regardless of state.
   useEffect(() => {
-    // Close open menu's when clicked outside
-    const handleOutsideClick = (e: Event) => {
-      const mobileMenu = document.getElementById(
-        "mobile_menu"
-      ) as HTMLButtonElement;
-      const profileMenu = document.getElementById(
-        "profile_menu"
-      ) as HTMLButtonElement;
+    if (!isMobileMenuExpanded && !isUserMenuExpanded) return;
 
-      if (mobileMenu) {
-        if (!mobileMenu?.contains(e?.target as HTMLElement)) {
+    const handleOutsideClick = (e: Event) => {
+      const target = e.target as HTMLElement;
+
+      if (isMobileMenuExpanded) {
+        const mobileMenu = document.getElementById("mobile_menu");
+        if (mobileMenu && !mobileMenu.contains(target)) {
           setIsMobileMenuExpanded(false);
         }
       }
 
-      if (profileMenu) {
-        if (!profileMenu?.contains(e?.target as HTMLElement)) {
+      if (isUserMenuExpanded) {
+        const profileMenu = document.getElementById("profile_menu");
+        if (profileMenu && !profileMenu.contains(target)) {
           setIsUserMenuExpanded(false);
         }
       }
@@ -44,7 +73,7 @@ export const Header: FunctionComponent = () => {
 
     document.addEventListener("click", handleOutsideClick);
     return () => document.removeEventListener("click", handleOutsideClick);
-  }, []);
+  }, [isMobileMenuExpanded, isUserMenuExpanded]);
 
   const openBugModal = () => {
     setBugDescription("");
@@ -75,6 +104,17 @@ export const Header: FunctionComponent = () => {
       setBugSubmitting(false);
     }
   };
+
+  const renderNavLink = (link: NavLink) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+      aria-current={router.pathname === link.href ? "page" : "false"}
+    >
+      {link.label}
+    </Link>
+  );
 
   return (
     <>
@@ -130,39 +170,7 @@ export const Header: FunctionComponent = () => {
                 onClick={() => setIsMobileMenuExpanded(!isMobileMenuExpanded)}
               >
                 <span className="sr-only">Open main menu</span>
-                {!isMobileMenuExpanded ? (
-                  <svg
-                    className="block h-6 w-6"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  </svg>
-                ) : (
-                  <svg
-                    className="block h-6 w-6"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                )}
+                {isMobileMenuExpanded ? CloseIcon : HamburgerIcon}
               </button>
             </div>
             <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
@@ -173,54 +181,7 @@ export const Header: FunctionComponent = () => {
               </div>
               <div className="hidden sm:block sm:ml-2 sm:pt-2">
                 <div className="flex space-x-4 items-center h-full">
-                  <Link href="/about"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/about" ? "page" : "false"
-                      }
-                    >
-                      About
-                  </Link>
-                  <Link href="/search"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/search" ? "page" : "false"
-                      }
-                    >
-                      Search
-                  </Link>
-                  <Link href="/deck-builder"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/deck-builder" ? "page" : "false"
-                      }
-                    >
-                      Deck Builder
-                  </Link>
-                  <Link href="/analytics"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/analytics" ? "page" : "false"
-                      }
-                    >
-                      Analytics
-                  </Link>
-                  <Link href="/activity"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/activity" ? "page" : "false"
-                      }
-                    >
-                      Activity
-                  </Link>
-                  <Link href="/compare"
-                      className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                      aria-current={
-                        router.pathname === "/compare" ? "page" : "false"
-                      }
-                    >
-                      Compare
-                  </Link>
+                  {NAV_LINKS.map(renderNavLink)}
                 </div>
               </div>
             </div>
@@ -299,42 +260,7 @@ export const Header: FunctionComponent = () => {
         {isMobileMenuExpanded && (
           <div className="sm:hidden" id="mobile-menu">
             <div className="px-2 pt-2 pb-3 space-y-1">
-              <Link href="/about"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/about" ? "page" : "false"}
-                >
-                  About
-              </Link>
-              <Link href="/search"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/search" ? "page" : "false"}
-                >
-                  Search
-              </Link>
-              <Link href="/deck-builder"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/deck-builder" ? "page" : "false"}
-                >
-                  Deck Builder
-              </Link>
-              <Link href="/analytics"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/analytics" ? "page" : "false"}
-                >
-                  Analytics
-              </Link>
-              <Link href="/activity"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/activity" ? "page" : "false"}
-                >
-                  Activity
-              </Link>
-              <Link href="/compare"
-                  className="text-cs-ghost hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  aria-current={router.pathname === "/compare" ? "page" : "false"}
-                >
-                  Compare
-              </Link>
+              {NAV_LINKS.map(renderNavLink)}
               <button
                 onClick={openBugModal}
                 className="text-cs-ghost hover:text-white block w-full text-left px-3 py-2 rounded-md text-base font-medium"
