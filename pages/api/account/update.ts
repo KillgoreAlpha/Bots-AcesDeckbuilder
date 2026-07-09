@@ -4,6 +4,8 @@ import bcrypt from 'bcryptjs';
 import prisma from '../../../lib/prisma';
 import { parseRequestBody } from '../../../lib/api';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'PUT') {
     return res.status(405).json({ message: 'Method not allowed' });
@@ -27,25 +29,44 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const updates: Record<string, unknown> = {};
+    const trimmedName: string | undefined = name !== undefined ? name.trim() : undefined;
+    const normalizedEmail: string | undefined = email !== undefined ? email.toLowerCase() : undefined;
 
-    if (name !== undefined) {
-      const trimmedName = name.trim();
-      if (!trimmedName) return res.status(400).json({ message: 'Username cannot be empty' });
-      const existing = await prisma.user.findUnique({ where: { name: trimmedName } });
-      if (existing && existing.id !== user.id) {
-        return res.status(409).json({ message: 'Username already taken' });
-      }
-      updates.name = trimmedName;
+    if (trimmedName !== undefined && !trimmedName) {
+      return res.status(400).json({ message: 'Username cannot be empty' });
+    }
+    if (normalizedEmail !== undefined && !EMAIL_REGEX.test(normalizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email address' });
     }
 
-    if (email !== undefined) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) return res.status(400).json({ message: 'Invalid email address' });
-      const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-      if (existing && existing.id !== user.id) {
+    // One query covers both uniqueness checks instead of a sequential
+    // findUnique per field, so changing name+email together costs a single
+    // DB round trip.
+    if (trimmedName !== undefined || normalizedEmail !== undefined) {
+      const conflicts = await prisma.user.findMany({
+        where: {
+          OR: [
+            ...(trimmedName !== undefined ? [{ name: trimmedName }] : []),
+            ...(normalizedEmail !== undefined ? [{ email: normalizedEmail }] : []),
+          ],
+        },
+        select: { id: true, name: true, email: true },
+      });
+
+      const nameTaken = trimmedName !== undefined
+        && conflicts.some(c => c.id !== user.id && c.name === trimmedName);
+      if (nameTaken) {
+        return res.status(409).json({ message: 'Username already taken' });
+      }
+
+      const emailTaken = normalizedEmail !== undefined
+        && conflicts.some(c => c.id !== user.id && c.email === normalizedEmail);
+      if (emailTaken) {
         return res.status(409).json({ message: 'Email already in use' });
       }
-      updates.email = email.toLowerCase();
+
+      if (trimmedName !== undefined) updates.name = trimmedName;
+      if (normalizedEmail !== undefined) updates.email = normalizedEmail;
     }
 
     if (newPassword) {

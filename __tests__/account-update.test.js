@@ -2,6 +2,7 @@ jest.mock('next-auth/jwt', () => ({ getToken: jest.fn() }));
 jest.mock('../lib/prisma', () => ({
   user: {
     findUnique: jest.fn(),
+    findMany: jest.fn(),
     update: jest.fn(),
   },
 }));
@@ -30,8 +31,10 @@ describe('PUT /api/account/update', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     getToken.mockResolvedValue({ id: 'u1' });
-    // First findUnique call (fetch current user by id) returns CURRENT_USER
+    // findUnique fetches the current user by id; findMany covers the
+    // combined name/email uniqueness check.
     prisma.user.findUnique.mockResolvedValue(CURRENT_USER);
+    prisma.user.findMany.mockResolvedValue([]);
     prisma.user.update.mockResolvedValue({ id: 'u1', name: 'newname' });
     bcrypt.compare.mockResolvedValue(true);
     bcrypt.hash.mockResolvedValue('newhashed');
@@ -64,10 +67,8 @@ describe('PUT /api/account/update', () => {
   });
 
   test('returns 409 with "Username already taken" if name is taken by a different user', async () => {
-    // First call returns CURRENT_USER (by id), second call (by name) returns a different user
-    prisma.user.findUnique
-      .mockResolvedValueOnce(CURRENT_USER)
-      .mockResolvedValueOnce({ id: 'u2', name: 'takenname' });
+    prisma.user.findUnique.mockResolvedValueOnce(CURRENT_USER);
+    prisma.user.findMany.mockResolvedValueOnce([{ id: 'u2', name: 'takenname', email: 'other@e.com' }]);
 
     const { req, res } = createMocks({
       method: 'PUT',
@@ -79,10 +80,8 @@ describe('PUT /api/account/update', () => {
   });
 
   test('returns 200 on successful name update with user.name but not user.email', async () => {
-    // name lookup returns null (not taken)
-    prisma.user.findUnique
-      .mockResolvedValueOnce(CURRENT_USER)
-      .mockResolvedValueOnce(null);
+    prisma.user.findUnique.mockResolvedValueOnce(CURRENT_USER);
+    prisma.user.findMany.mockResolvedValueOnce([]);
 
     const { req, res } = createMocks({
       method: 'PUT',
@@ -94,6 +93,32 @@ describe('PUT /api/account/update', () => {
     const body = res._getJSONData();
     expect(body.user).toHaveProperty('name');
     expect(body.user).not.toHaveProperty('email');
+  });
+
+  test('checks name+email uniqueness in a single query instead of one per field', async () => {
+    const { req, res } = createMocks({
+      method: 'PUT',
+      body: { name: 'newname', email: 'new@e.com' },
+    });
+    await handler(req, res);
+    expect(res._getStatusCode()).toBe(200);
+    expect(prisma.user.findMany).toHaveBeenCalledTimes(1);
+    const [args] = prisma.user.findMany.mock.calls[0];
+    expect(args.where.OR).toEqual(
+      expect.arrayContaining([{ name: 'newname' }, { email: 'new@e.com' }])
+    );
+  });
+
+  test('returns 409 with "Email already in use" if email is taken by a different user', async () => {
+    prisma.user.findMany.mockResolvedValueOnce([{ id: 'u2', name: 'other', email: 'taken@e.com' }]);
+
+    const { req, res } = createMocks({
+      method: 'PUT',
+      body: { email: 'taken@e.com' },
+    });
+    await handler(req, res);
+    expect(res._getStatusCode()).toBe(409);
+    expect(res._getJSONData().message).toBe('Email already in use');
   });
 
   test('returns 400 if newPassword is shorter than 8 chars', async () => {
