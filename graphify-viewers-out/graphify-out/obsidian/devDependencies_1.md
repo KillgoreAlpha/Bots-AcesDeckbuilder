@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/package.json"
 type: "code"
-community: "typescript.ts"
+community: "devDependencies"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/typescriptts
+  - community/devDependencies
 ---
 
 # devDependencies
@@ -18,4 +18,4 @@ tags:
 - [[typescript_1]] - `contains` [EXTRACTED]
 - [[vitest_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/typescriptts
+#graphify/code #graphify/EXTRACTED #community/devDependencies

@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "r"
+community: "Tn"
 location: "L104"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/r
+  - community/Tn
 ---
 
 # Dn()
@@ -24,4 +24,4 @@ tags:
 - [[tr()]] - `calls` [EXTRACTED]
 - [[wn()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/r
+#graphify/code #graphify/EXTRACTED #community/Tn

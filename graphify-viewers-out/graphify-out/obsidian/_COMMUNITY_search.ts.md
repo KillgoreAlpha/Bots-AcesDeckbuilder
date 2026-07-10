@@ -76,13 +76,13 @@ SORT file.name ASC
 - 11 edges to [[_COMMUNITY_vault.ts]]
 - 8 edges to [[_COMMUNITY_shares.ts]]
 - 6 edges to [[_COMMUNITY_n]]
-- 3 edges to [[_COMMUNITY_Community 52]]
+- 3 edges to [[_COMMUNITY_settings.ts]]
 - 2 edges to [[_COMMUNITY_r]]
 - 2 edges to [[_COMMUNITY_git.ts]]
 - 1 edge to [[_COMMUNITY_Community 1]]
 - 1 edge to [[_COMMUNITY_containers.ts]]
 - 1 edge to [[_COMMUNITY_compute-batches.mjs]]
-- 1 edge to [[_COMMUNITY_dependencies_1]]
+- 1 edge to [[_COMMUNITY_dependencies]]
 
 ## Top bridge nodes
 - [[search.ts_2]] - degree 26, connects to 5 communities

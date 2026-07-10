@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/highlight.ts"
 type: "code"
-community: "livePreview.ts"
+community: "Editor.tsx"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/livePreviewts
+  - community/Editortsx
 ---
 
 # highlight.ts
@@ -15,4 +15,4 @@ tags:
 - [[Editor.tsx]] - `imports_from` [EXTRACTED]
 - [[obsidianHighlightStyle]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/livePreviewts
+#graphify/code #graphify/EXTRACTED #community/Editortsx

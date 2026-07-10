@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "Community 14"
+community: "popperGenerator$1"
 location: "L3740"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/popperGenerator1
 ---
 
 # computeOffsets$1()
@@ -19,4 +19,4 @@ tags:
 - [[main.js]] - `contains` [EXTRACTED]
 - [[popperOffsets$2()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/popperGenerator1

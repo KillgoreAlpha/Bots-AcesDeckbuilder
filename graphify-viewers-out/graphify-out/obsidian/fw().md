@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "onOpen"
+community: "r"
 location: "L169"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/onOpen
+  - community/r
 ---
 
 # fw()
@@ -19,4 +19,4 @@ tags:
 - [[render()]] - `calls` [EXTRACTED]
 - [[t()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/onOpen
+#graphify/code #graphify/INFERRED #community/r

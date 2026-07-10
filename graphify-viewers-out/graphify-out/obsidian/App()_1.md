@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/App.tsx"
 type: "code"
-community: "Workspace.tsx"
+community: "FileTree.tsx"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/FileTreetsx
 ---
 
 # App()
@@ -19,4 +19,4 @@ tags:
 - [[useIsMobile()_1]] - `calls` [EXTRACTED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/FileTreetsx

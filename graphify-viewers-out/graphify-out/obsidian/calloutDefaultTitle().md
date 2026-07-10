@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/callouts.ts"
 type: "code"
-community: "markdown.ts"
+community: "livePreview.ts"
 location: "L46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/markdownts
+  - community/livePreviewts
 ---
 
 # calloutDefaultTitle()
@@ -18,4 +18,4 @@ tags:
 - [[markdown.ts_2]] - `imports` [EXTRACTED]
 - [[preprocess()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/markdownts
+#graphify/code #graphify/EXTRACTED #community/livePreviewts

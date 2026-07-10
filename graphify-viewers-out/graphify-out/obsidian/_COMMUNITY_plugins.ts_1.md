@@ -30,7 +30,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 52]]
+- 4 edges to [[_COMMUNITY_settings.ts]]
 - 3 edges to [[_COMMUNITY_vault.ts]]
 - 2 edges to [[_COMMUNITY_git.ts]]
 - 1 edge to [[_COMMUNITY_index.ts]]

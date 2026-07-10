@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/urlsync.ts"
 type: "code"
-community: "Workspace.tsx"
+community: "FileTree.tsx"
 location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/FileTreetsx
 ---
 
 # initUrlSync()
@@ -18,4 +18,4 @@ tags:
 - [[urlToPath()]] - `calls` [EXTRACTED]
 - [[urlsync.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/FileTreetsx

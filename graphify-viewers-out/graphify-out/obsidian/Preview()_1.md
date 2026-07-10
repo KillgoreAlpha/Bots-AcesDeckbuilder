@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/Preview.tsx"
 type: "code"
-community: "Preview.tsx"
+community: "markdown.ts"
 location: "L92"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Previewtsx
+  - community/markdownts
 ---
 
 # Preview()
@@ -26,4 +26,4 @@ tags:
 - [[setupHtmlPreview()]] - `calls` [EXTRACTED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Previewtsx
+#graphify/code #graphify/EXTRACTED #community/markdownts

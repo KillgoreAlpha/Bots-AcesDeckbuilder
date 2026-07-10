@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/src/onboard-builder.ts"
 type: "code"
-community: "Community 95"
+community: "index.ts"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/indexts
 ---
 
 # buildOnboardingGuide()
@@ -15,4 +15,4 @@ tags:
 - [[index.ts_9]] - `re_exports` [EXTRACTED]
 - [[onboard-builder.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/indexts

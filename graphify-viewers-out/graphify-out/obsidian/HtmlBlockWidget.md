@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "openLink"
+community: "HtmlBlockWidget"
 location: "L1241"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/openLink
+  - community/HtmlBlockWidget
 ---
 
 # HtmlBlockWidget
@@ -18,4 +18,4 @@ tags:
 - [[.toDOM()_13]] - `method` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/openLink
+#graphify/code #graphify/EXTRACTED #community/HtmlBlockWidget

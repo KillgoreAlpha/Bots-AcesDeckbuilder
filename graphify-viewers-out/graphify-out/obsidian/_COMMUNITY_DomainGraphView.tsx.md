@@ -66,7 +66,7 @@ SORT file.name ASC
 - 4 edges to [[_COMMUNITY_n]]
 - 4 edges to [[_COMMUNITY_store.ts]]
 - 2 edges to [[_COMMUNITY_layerStats.ts]]
-- 2 edges to [[_COMMUNITY_Community 94]]
+- 2 edges to [[_COMMUNITY_KnowledgeGraphView.tsx]]
 - 1 edge to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_App.tsx]]
 - 1 edge to [[_COMMUNITY_I18nContext.tsx]]

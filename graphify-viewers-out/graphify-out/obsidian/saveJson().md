@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "get"
+community: "main.js"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/get
+  - community/mainjs
 ---
 
 # saveJson()
@@ -16,4 +16,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[write()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/get
+#graphify/code #graphify/EXTRACTED #community/mainjs

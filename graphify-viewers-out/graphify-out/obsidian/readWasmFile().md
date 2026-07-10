@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "compute-batches.mjs"
+community: "downloadWasm"
 location: "L113"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/compute-batchesmjs
+  - community/downloadWasm
 ---
 
 # readWasmFile()
@@ -15,4 +15,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[wasmPath()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/compute-batchesmjs
+#graphify/code #graphify/EXTRACTED #community/downloadWasm

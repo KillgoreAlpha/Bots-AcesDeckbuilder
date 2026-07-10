@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "CalendarView"
+community: "format"
 location: "L8982"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/CalendarView
+  - community/format
 ---
 
 # CalendarView
@@ -27,4 +27,4 @@ tags:
 - [[.updateActiveFile()]] - `method` [EXTRACTED]
 - [[main.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/CalendarView
+#graphify/code #graphify/EXTRACTED #community/format

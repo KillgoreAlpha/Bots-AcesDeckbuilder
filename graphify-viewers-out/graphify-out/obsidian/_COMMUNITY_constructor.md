@@ -30,12 +30,11 @@ SORT file.name ASC
 ## Connections to other communities
 - 7 edges to [[_COMMUNITY_main.js_1]]
 - 5 edges to [[_COMMUNITY_n]]
-- 3 edges to [[_COMMUNITY_r]]
-- 1 edge to [[_COMMUNITY_ss]]
+- 4 edges to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_onload]]
 
 ## Top bridge nodes
-- [[constructor()]] - degree 8, connects to 4 communities
+- [[constructor()]] - degree 8, connects to 3 communities
 - [[decorate()]] - degree 6, connects to 3 communities
 - [[refreshViews()]] - degree 3, connects to 2 communities
 - [[update()_1]] - degree 3, connects to 2 communities

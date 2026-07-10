@@ -64,18 +64,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 18 edges to [[_COMMUNITY_index.ts_3]]
-- 13 edges to [[_COMMUNITY_FrameworkConfig]]
+- 22 edges to [[_COMMUNITY_index.ts_4]]
+- 14 edges to [[_COMMUNITY_FrameworkConfig]]
 - 5 edges to [[_COMMUNITY_index.ts_1]]
-- 5 edges to [[_COMMUNITY_PluginRegistry]]
-- 3 edges to [[_COMMUNITY_typescript.ts]]
+- 3 edges to [[_COMMUNITY_devDependencies]]
 - 2 edges to [[_COMMUNITY_language-lesson.ts]]
-- 1 edge to [[_COMMUNITY_dependencies_2]]
+- 1 edge to [[_COMMUNITY_dependencies_3]]
 - 1 edge to [[_COMMUNITY_index.ts_2]]
 
 ## Top bridge nodes
 - [[types.ts]] - degree 69, connects to 5 communities
-- [[LanguageConfig]] - degree 54, connects to 5 communities
+- [[LanguageConfig]] - degree 54, connects to 4 communities
 - [[index.ts_1]] - degree 48, connects to 3 communities
 - [[python.ts]] - degree 4, connects to 1 community
 - [[swift.ts]] - degree 4, connects to 1 community

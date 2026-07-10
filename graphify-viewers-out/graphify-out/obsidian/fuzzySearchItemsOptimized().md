@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "r"
 location: "L121"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/r
 ---
 
 # fuzzySearchItemsOptimized()
@@ -16,4 +16,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[n()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/r

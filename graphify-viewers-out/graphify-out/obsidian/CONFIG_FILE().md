@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/desktop/src/main.ts"
 type: "code"
-community: "Community 76"
+community: "main.ts"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_76
+  - community/maints
 ---
 
 # CONFIG_FILE()
@@ -18,4 +18,4 @@ tags:
 - [[saveConfig()]] - `indirect_call` [INFERRED]
 - [[writeConfig()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_76
+#graphify/code #graphify/EXTRACTED #community/maints

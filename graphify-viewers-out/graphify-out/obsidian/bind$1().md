@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "init$1"
+community: "assign"
 location: "L1023"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/init1
+  - community/assign
 ---
 
 # bind$1()
@@ -18,4 +18,4 @@ tags:
 - [[create_fragment$b()]] - `calls` [EXTRACTED]
 - [[main.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/init1
+#graphify/code #graphify/EXTRACTED #community/assign

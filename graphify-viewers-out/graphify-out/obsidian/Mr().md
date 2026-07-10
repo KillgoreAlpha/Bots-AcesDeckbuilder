@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "ss"
+community: "r"
 location: "L104"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/ss
+  - community/r
 ---
 
 # Mr()
@@ -19,4 +19,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[ug()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/ss
+#graphify/code #graphify/INFERRED #community/r

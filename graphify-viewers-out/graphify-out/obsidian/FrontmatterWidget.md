@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: ".toDOM"
+community: "livePreview.ts"
 location: "L1399"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/toDOM
+  - community/livePreviewts
 ---
 
 # FrontmatterWidget
@@ -18,4 +18,4 @@ tags:
 - [[.toDOM()_14]] - `method` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/toDOM
+#graphify/code #graphify/EXTRACTED #community/livePreviewts

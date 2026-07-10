@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/Editor.tsx"
 type: "code"
-community: "livePreview.ts"
+community: "Editor.tsx"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/livePreviewts
+  - community/Editortsx
 ---
 
 # Editor.tsx
@@ -60,4 +60,4 @@ tags:
 - [[titleOf()]] - `contains` [EXTRACTED]
 - [[useStore]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/livePreviewts
+#graphify/code #graphify/EXTRACTED #community/Editortsx

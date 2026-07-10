@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/StatusBar.tsx"
 type: "code"
-community: "Workspace.tsx"
+community: "useStore"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/useStore
 ---
 
 # StatusBar()
@@ -16,4 +16,4 @@ tags:
 - [[Workspace.tsx]] - `imports` [EXTRACTED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/useStore

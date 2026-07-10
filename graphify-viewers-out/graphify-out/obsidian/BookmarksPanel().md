@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/BookmarksPanel.tsx"
 type: "code"
-community: "Workspace.tsx"
+community: "FileTree.tsx"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/FileTreetsx
 ---
 
 # BookmarksPanel()
@@ -17,4 +17,4 @@ tags:
 - [[r()]] - `indirect_call` [INFERRED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/FileTreetsx

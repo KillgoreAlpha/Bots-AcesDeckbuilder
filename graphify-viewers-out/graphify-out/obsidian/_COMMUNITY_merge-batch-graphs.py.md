@@ -60,9 +60,3 @@ members: 43
 TABLE source_file, type FROM #community/merge-batch-graphspy
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 109]]
-
-## Top bridge nodes
-- [[normalize_node_id()]] - degree 5, connects to 1 community

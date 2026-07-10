@@ -63,10 +63,10 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 42 edges to [[_COMMUNITY_TreeSitterNode]]
-- 29 edges to [[_COMMUNITY_types.ts]]
+- 28 edges to [[_COMMUNITY_types.ts]]
 - 21 edges to [[_COMMUNITY_index.ts_1]]
 - 12 edges to [[_COMMUNITY_findChild]]
-- 11 edges to [[_COMMUNITY_Community 81]]
+- 11 edges to [[_COMMUNITY_CSharpExtractor]]
 - 9 edges to [[_COMMUNITY_dart-extractor.ts]]
 - 9 edges to [[_COMMUNITY_java-extractor.ts]]
 - 8 edges to [[_COMMUNITY_GoExtractor]]
@@ -75,8 +75,8 @@ SORT file.name ASC
 - 6 edges to [[_COMMUNITY_kotlin-extractor.ts]]
 - 6 edges to [[_COMMUNITY_PythonExtractor]]
 - 5 edges to [[_COMMUNITY_n]]
+- 3 edges to [[_COMMUNITY_GraphNode]]
 - 2 edges to [[_COMMUNITY_index.ts_2]]
-- 2 edges to [[_COMMUNITY_GraphNode]]
 - 1 edge to [[_COMMUNITY_ProtobufParser]]
 - 1 edge to [[_COMMUNITY_PluginRegistry]]
 

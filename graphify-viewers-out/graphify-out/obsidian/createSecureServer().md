@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "error"
+community: "start"
 location: "L336"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/error
+  - community/start
 ---
 
 # createSecureServer()
@@ -20,4 +20,4 @@ tags:
 - [[sendErrorResponse()]] - `calls` [EXTRACTED]
 - [[t()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/error
+#graphify/code #graphify/EXTRACTED #community/start

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/Workspace.tsx"
 type: "code"
-community: "Workspace.tsx"
+community: "useStore"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/useStore
 ---
 
 # EditorPane()
@@ -15,4 +15,4 @@ tags:
 - [[Workspace.tsx]] - `contains` [EXTRACTED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/useStore

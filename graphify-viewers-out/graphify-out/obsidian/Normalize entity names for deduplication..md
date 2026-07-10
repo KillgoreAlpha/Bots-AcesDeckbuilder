@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py"
 type: "rationale"
-community: "schema.ts"
+community: "merge"
 location: "L84"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/schemats
+  - community/merge
 ---
 
 # Normalize entity names for deduplication.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[normalize_entity_name()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/schemats
+#graphify/rationale #graphify/EXTRACTED #community/merge

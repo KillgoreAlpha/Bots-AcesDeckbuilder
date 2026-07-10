@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "onOpen"
+community: "n"
 location: "L169"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/onOpen
+  - community/n
 ---
 
 # pw()
@@ -20,4 +20,4 @@ tags:
 - [[p]] - `references` [EXTRACTED]
 - [[then()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/onOpen
+#graphify/code #graphify/EXTRACTED #community/n

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "openLink"
+community: ".toDOM"
 location: "L884"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/openLink
+  - community/toDOM
 ---
 
 # appendInline()
@@ -16,4 +16,4 @@ tags:
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 - [[openLink()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/openLink
+#graphify/code #graphify/EXTRACTED #community/toDOM

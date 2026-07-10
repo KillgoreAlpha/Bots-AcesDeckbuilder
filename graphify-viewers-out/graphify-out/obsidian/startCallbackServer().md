@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "error"
+community: "main.js"
 location: "L342"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/error
+  - community/mainjs
 ---
 
 # startCallbackServer()
@@ -22,4 +22,4 @@ tags:
 - [[n()]] - `indirect_call` [INFERRED]
 - [[on()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/error
+#graphify/code #graphify/EXTRACTED #community/mainjs

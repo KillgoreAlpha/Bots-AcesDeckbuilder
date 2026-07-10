@@ -43,14 +43,14 @@ SORT file.name ASC
 - 9 edges to [[_COMMUNITY_findChild]]
 - 8 edges to [[_COMMUNITY_StructuralAnalysis]]
 - 6 edges to [[_COMMUNITY_dart-extractor.ts]]
-- 4 edges to [[_COMMUNITY_Community 81]]
+- 4 edges to [[_COMMUNITY_CSharpExtractor]]
 - 4 edges to [[_COMMUNITY_GoExtractor]]
 - 4 edges to [[_COMMUNITY_java-extractor.ts]]
 - 4 edges to [[_COMMUNITY_kotlin-extractor.ts]]
 - 2 edges to [[_COMMUNITY_cpp-extractor.ts]]
 - 2 edges to [[_COMMUNITY_PythonExtractor]]
 - 1 edge to [[_COMMUNITY_n]]
-- 1 edge to [[_COMMUNITY_CanvasView.tsx]]
+- 1 edge to [[_COMMUNITY_fn]]
 - 1 edge to [[_COMMUNITY_types.ts]]
 
 ## Top bridge nodes

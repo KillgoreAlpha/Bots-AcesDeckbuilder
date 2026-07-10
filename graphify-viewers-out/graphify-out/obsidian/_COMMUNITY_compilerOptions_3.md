@@ -1,29 +1,32 @@
 ---
 type: community
-cohesion: 0.14
-members: 14
+cohesion: 0.12
+members: 17
 ---
 
 # compilerOptions
 
-**Cohesion:** 0.14 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.12 - loosely connected
+**Members:** 17 nodes
 
 ## Members
-- [[compilerOptions_3]] - code - webobsidian/desktop/tsconfig.json
-- [[esModuleInterop_2]] - code - webobsidian/desktop/tsconfig.json
-- [[forceConsistentCasingInFileNames_2]] - code - webobsidian/desktop/tsconfig.json
-- [[include_3]] - code - webobsidian/desktop/tsconfig.json
-- [[lib_3]] - code - webobsidian/desktop/tsconfig.json
-- [[module_3]] - code - webobsidian/desktop/tsconfig.json
-- [[moduleResolution_3]] - code - webobsidian/desktop/tsconfig.json
-- [[noEmit_1]] - code - webobsidian/desktop/tsconfig.json
-- [[resolveJsonModule_2]] - code - webobsidian/desktop/tsconfig.json
-- [[skipLibCheck_3]] - code - webobsidian/desktop/tsconfig.json
-- [[strict_3]] - code - webobsidian/desktop/tsconfig.json
-- [[target_6]] - code - webobsidian/desktop/tsconfig.json
-- [[tsconfig.json_3]] - code - webobsidian/desktop/tsconfig.json
-- [[types_6]] - code - webobsidian/desktop/tsconfig.json
+- [[compilerOptions]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[declaration]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[declarationMap]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[esModuleInterop]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[forceConsistentCasingInFileNames]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[include]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[lib]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[module]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[moduleResolution]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[outDir]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[resolveJsonModule]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[rootDir]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[skipLibCheck]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[sourceMap]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[strict]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[target]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[tsconfig.json]] - code - understand-anything-plugin/packages/core/tsconfig.json
 
 ## Live Query (requires Dataview plugin)
 

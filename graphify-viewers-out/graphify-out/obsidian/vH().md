@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "add"
+community: "onOpen"
 location: "L227"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/add
+  - community/onOpen
 ---
 
 # vH()
@@ -17,4 +17,4 @@ tags:
 - [[n()]] - `indirect_call` [INFERRED]
 - [[t()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/add
+#graphify/code #graphify/INFERRED #community/onOpen

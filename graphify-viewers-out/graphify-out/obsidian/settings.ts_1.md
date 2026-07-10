@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/services/settings.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # settings.ts
@@ -40,4 +40,4 @@ tags:
 - [[updateSettings()_1]] - `contains` [EXTRACTED]
 - [[vault.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

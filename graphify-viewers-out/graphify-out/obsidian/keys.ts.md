@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/routes/keys.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # keys.ts
@@ -24,4 +24,4 @@ tags:
 - [[requireAuth()]] - `indirect_call` [INFERRED]
 - [[revokeKey()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

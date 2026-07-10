@@ -62,7 +62,7 @@ SORT file.name ASC
 - 6 edges to [[_COMMUNITY_git.ts]]
 - 5 edges to [[_COMMUNITY_vault.ts]]
 - 3 edges to [[_COMMUNITY_auth.ts]]
-- 2 edges to [[_COMMUNITY_Community 52]]
+- 2 edges to [[_COMMUNITY_settings.ts]]
 - 1 edge to [[_COMMUNITY_n]]
 
 ## Top bridge nodes

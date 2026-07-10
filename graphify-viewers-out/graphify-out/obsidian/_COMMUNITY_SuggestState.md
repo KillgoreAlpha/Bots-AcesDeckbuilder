@@ -1,13 +1,13 @@
 ---
 type: community
-cohesion: 0.27
-members: 13
+cohesion: 0.35
+members: 11
 ---
 
 # SuggestState
 
-**Cohesion:** 0.27 - loosely connected
-**Members:** 13 nodes
+**Cohesion:** 0.35 - loosely connected
+**Members:** 11 nodes
 
 ## Members
 - [[.accept()]] - code - webobsidian/web/src/lib/suggest.ts
@@ -21,8 +21,6 @@ members: 13
 - [[.update()]] - code - webobsidian/web/src/lib/suggest.ts
 - [[FormatToolbar()]] - code - webobsidian/web/src/components/FormatToolbar.tsx
 - [[SuggestState]] - code - webobsidian/web/src/lib/suggest.ts
-- [[detect()]] - code - webobsidian/web/src/lib/suggest.ts
-- [[renderLabel()]] - code - webobsidian/web/src/lib/suggest.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -34,16 +32,15 @@ SORT file.name ASC
 ## Connections to other communities
 - 4 edges to [[_COMMUNITY_suggest.ts]]
 - 2 edges to [[_COMMUNITY_activeEditor.ts]]
-- 1 edge to [[_COMMUNITY_ss]]
+- 2 edges to [[_COMMUNITY_useStore]]
+- 1 edge to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_CanvasView.tsx]]
-- 1 edge to [[_COMMUNITY_Workspace.tsx]]
-- 1 edge to [[_COMMUNITY_useStore]]
 - 1 edge to [[_COMMUNITY_FileTree.tsx]]
-- 1 edge to [[_COMMUNITY_Preview.tsx]]
+- 1 edge to [[_COMMUNITY_openLightbox]]
 
 ## Top bridge nodes
 - [[.move()]] - degree 5, connects to 3 communities
 - [[SuggestState]] - degree 11, connects to 2 communities
 - [[.refresh()]] - degree 7, connects to 2 communities
+- [[.show()]] - degree 7, connects to 2 communities
 - [[FormatToolbar()]] - degree 3, connects to 2 communities
-- [[.show()]] - degree 7, connects to 1 community

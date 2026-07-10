@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/__tests__/normalize-graph.test.ts"
 type: "code"
-community: "Community 109"
+community: "normalize-graph.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_109
+  - community/normalize-graphts
 ---
 
 # normalize-graph.test.ts
@@ -19,4 +19,4 @@ tags:
 - [[schema.ts]] - `imports_from` [EXTRACTED]
 - [[validateGraph()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_109
+#graphify/code #graphify/EXTRACTED #community/normalize-graphts

@@ -1,25 +1,34 @@
 ---
 type: community
-cohesion: 0.29
-members: 10
+cohesion: 0.20
+members: 19
 ---
 
 # main
 
-**Cohesion:** 0.29 - loosely connected
-**Members:** 10 nodes
+**Cohesion:** 0.20 - loosely connected
+**Members:** 19 nodes
 
 ## Members
-- [[Parse the  id blocks into a list of query dicts.]] - rationale - claude-obsidian/scripts/benchmark-runner.py
-- [[Returns (top1_success, top5_success) per the scoring rules.]] - rationale - claude-obsidian/scripts/benchmark-runner.py
-- [[Returns ordered list of page_paths from v1.6 baseline-v16.py.]] - rationale - claude-obsidian/scripts/benchmark-runner.py
-- [[Returns ordered list of page_paths from v1.7 retrieve.py.]] - rationale - claude-obsidian/scripts/benchmark-runner.py
-- [[benchmark-runner.py]] - code - claude-obsidian/scripts/benchmark-runner.py
-- [[main()_1]] - code - claude-obsidian/scripts/benchmark-runner.py
-- [[parse_corpus()]] - code - claude-obsidian/scripts/benchmark-runner.py
-- [[run_v16()]] - code - claude-obsidian/scripts/benchmark-runner.py
-- [[run_v17()]] - code - claude-obsidian/scripts/benchmark-runner.py
-- [[score_query()]] - code - claude-obsidian/scripts/benchmark-runner.py
+- [[Any]] - code
+- [[Check if a relative path matches any gitignore pattern.]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Extract exports and imports from each file (lightweight).]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Parse .gitignore into a list of compiled regex patterns.]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Path_2]] - code
+- [[Pattern]] - code
+- [[Progressively trim context sections to stay under MAX_OUTPUT_BYTES.]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Read project metadata files.]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Return a flat list of relative file paths (source files only).]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[Scan source files for entry point patterns.]] - rationale - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[_truncate_to_fit()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[detect_entry_points()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[extract-domain-context.py]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[extract_file_signatures()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[extract_metadata()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[is_ignored()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[main()_13]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[parse_gitignore()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
+- [[scan_file_tree()]] - code - understand-anything-plugin/skills/understand-domain/extract-domain-context.py
 
 ## Live Query (requires Dataview plugin)
 

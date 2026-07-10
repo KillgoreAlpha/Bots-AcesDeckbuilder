@@ -64,8 +64,8 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_I18nContext.tsx]]
 - 1 edge to [[_COMMUNITY_error]]
 - 1 edge to [[_COMMUNITY_CodeViewer.tsx]]
-- 1 edge to [[_COMMUNITY_Community 94]]
-- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_KnowledgeGraphView.tsx]]
+- 1 edge to [[_COMMUNITY_index.ts_6]]
 
 ## Top bridge nodes
 - [[store.ts]] - degree 45, connects to 6 communities

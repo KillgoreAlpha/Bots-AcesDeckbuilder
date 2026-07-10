@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand/build-fingerprints.mjs"
 type: "code"
-community: "compute-batches.mjs"
+community: "PluginRegistry"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/compute-batchesmjs
+  - community/PluginRegistry
 ---
 
 # build-fingerprints.mjs
@@ -17,4 +17,4 @@ tags:
 - [[pluginRoot]] - `contains` [EXTRACTED]
 - [[require_13]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/compute-batchesmjs
+#graphify/code #graphify/EXTRACTED #community/PluginRegistry

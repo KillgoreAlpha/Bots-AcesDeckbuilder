@@ -68,7 +68,7 @@ SORT file.name ASC
 - 16 edges to [[_COMMUNITY_findChild]]
 - 13 edges to [[_COMMUNITY_findChildren]]
 - 13 edges to [[_COMMUNITY_types.ts]]
-- 10 edges to [[_COMMUNITY_Community 81]]
+- 10 edges to [[_COMMUNITY_CSharpExtractor]]
 - 10 edges to [[_COMMUNITY_dart-extractor.ts]]
 - 9 edges to [[_COMMUNITY_GoExtractor]]
 - 8 edges to [[_COMMUNITY_PythonExtractor]]
@@ -77,9 +77,8 @@ SORT file.name ASC
 - 8 edges to [[_COMMUNITY_kotlin-extractor.ts]]
 - 6 edges to [[_COMMUNITY_index.ts_2]]
 - 5 edges to [[_COMMUNITY_types.ts_1]]
+- 2 edges to [[_COMMUNITY_PluginRegistry]]
 - 1 edge to [[_COMMUNITY_n]]
-- 1 edge to [[_COMMUNITY_PluginRegistry]]
-- 1 edge to [[_COMMUNITY_compute-batches.mjs]]
 
 ## Top bridge nodes
 - [[index.ts_5]] - degree 36, connects to 12 communities

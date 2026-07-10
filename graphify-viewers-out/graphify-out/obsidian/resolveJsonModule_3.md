@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/tsconfig.json"
 type: "code"
-community: "Community 96"
+community: "compilerOptions"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/compilerOptions
 ---
 
 # resolveJsonModule
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[compilerOptions_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/compilerOptions

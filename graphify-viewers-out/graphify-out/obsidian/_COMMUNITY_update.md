@@ -57,7 +57,7 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_assign]]
 - 1 edge to [[_COMMUNITY_run_all$1]]
 - 1 edge to [[_COMMUNITY_popperGenerator]]
-- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_popperGenerator$1]]
 
 ## Top bridge nodes
 - [[update()]] - degree 19, connects to 9 communities

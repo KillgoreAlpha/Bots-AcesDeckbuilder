@@ -1,13 +1,13 @@
 ---
 type: community
-cohesion: 0.10
-members: 34
+cohesion: 0.13
+members: 26
 ---
 
 # schema.ts
 
-**Cohesion:** 0.10 - loosely connected
-**Members:** 34 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 26 nodes
 
 ## Members
 - [[COMPLEXITY_ALIASES]] - code - understand-anything-plugin/packages/core/src/schema.ts
@@ -22,8 +22,6 @@ members: 34
 - [[KnowledgeMetaSchema]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[LayerSchema]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[NODE_TYPE_ALIASES]] - code - understand-anything-plugin/packages/core/src/schema.ts
-- [[Normalize entity names for deduplication.]] - rationale - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
-- [[Path_3]] - code
 - [[ProjectMetaSchema]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[TourStepSchema]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[ValidationResult]] - code - understand-anything-plugin/packages/core/src/schema.ts
@@ -32,13 +30,7 @@ members: 34
 - [[buildInvalidCollectionIssue()]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[domain-types.test.ts]] - code - understand-anything-plugin/packages/core/src/__tests__/domain-types.test.ts
 - [[domainGraph_1]] - code - understand-anything-plugin/packages/core/src/__tests__/domain-types.test.ts
-- [[main()_14]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
-- [[merge()]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
-- [[merge-knowledge-graph.py]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
 - [[normalizeGraph()]] - code - understand-anything-plugin/packages/core/src/schema.ts
-- [[normalize_edge_type()]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
-- [[normalize_entity_name()]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
-- [[normalize_node_type()]] - code - understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py
 - [[sanitizeGraph()]] - code - understand-anything-plugin/packages/core/src/schema.ts
 - [[schema.test.ts]] - code - understand-anything-plugin/packages/core/src/__tests__/schema.test.ts
 - [[schema.ts]] - code - understand-anything-plugin/packages/core/src/schema.ts
@@ -54,10 +46,10 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 9 edges to [[_COMMUNITY_index.ts_2]]
-- 4 edges to [[_COMMUNITY_Community 76]]
+- 4 edges to [[_COMMUNITY_index.ts_5]]
 - 2 edges to [[_COMMUNITY_KnowledgeGraph]]
 - 2 edges to [[_COMMUNITY_types.ts]]
-- 2 edges to [[_COMMUNITY_Community 109]]
+- 2 edges to [[_COMMUNITY_normalize-graph.ts]]
 
 ## Top bridge nodes
 - [[schema.ts]] - degree 26, connects to 3 communities

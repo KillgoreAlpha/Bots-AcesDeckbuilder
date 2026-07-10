@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: ".toDOM"
+community: "livePreview.ts"
 location: "L54"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/toDOM
+  - community/livePreviewts
 ---
 
 # setLivePreviewPropertyTypes()
@@ -17,4 +17,4 @@ tags:
 - [[Editor.tsx]] - `imports` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/toDOM
+#graphify/code #graphify/EXTRACTED #community/livePreviewts

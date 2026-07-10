@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "Workspace.tsx"
+community: "FileTree.tsx"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/FileTreetsx
 ---
 
 # triggerAddProperty()
@@ -16,4 +16,4 @@ tags:
 - [[Workspace.tsx]] - `imports` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/FileTreetsx

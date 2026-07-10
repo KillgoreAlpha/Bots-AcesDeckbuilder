@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "r"
+community: "get"
 location: "L265"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/r
+  - community/get
 ---
 
 # cK()
@@ -19,4 +19,4 @@ tags:
 - [[t()]] - `indirect_call` [INFERRED]
 - [[uK()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/r
+#graphify/code #graphify/INFERRED #community/get

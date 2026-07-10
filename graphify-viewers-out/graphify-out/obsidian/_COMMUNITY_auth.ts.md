@@ -39,7 +39,7 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 11 edges to [[_COMMUNITY_index.ts]]
-- 6 edges to [[_COMMUNITY_Community 52]]
+- 6 edges to [[_COMMUNITY_settings.ts]]
 - 4 edges to [[_COMMUNITY_git.ts]]
 - 3 edges to [[_COMMUNITY_shares.ts]]
 - 1 edge to [[_COMMUNITY_n]]

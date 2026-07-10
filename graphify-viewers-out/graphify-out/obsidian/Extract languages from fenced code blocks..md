@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py"
 type: "rationale"
-community: "Community 59"
+community: "parse_wiki"
 location: "L109"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/parse_wiki
 ---
 
 # Extract languages from fenced code blocks.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[extract_code_blocks()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_59
+#graphify/rationale #graphify/EXTRACTED #community/parse_wiki

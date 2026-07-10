@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "n"
+community: "r"
 location: "L54"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/n
+  - community/r
 ---
 
 # wo()
@@ -26,4 +26,4 @@ tags:
 - [[vc()]] - `indirect_call` [INFERRED]
 - [[yc()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/n
+#graphify/code #graphify/INFERRED #community/r

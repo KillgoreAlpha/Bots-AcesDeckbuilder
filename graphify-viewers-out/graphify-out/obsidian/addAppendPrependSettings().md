@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "addHttpServerSettings"
+community: "Dv"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/addHttpServerSettings
+  - community/Dv
 ---
 
 # addAppendPrependSettings()
@@ -19,4 +19,4 @@ tags:
 - [[setName()]] - `calls` [EXTRACTED]
 - [[setTab()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/addHttpServerSettings
+#graphify/code #graphify/EXTRACTED #community/Dv

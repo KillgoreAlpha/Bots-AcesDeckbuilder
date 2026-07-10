@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "display"
+community: "setName"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/display
+  - community/setName
 ---
 
 # renderHeightSettings()
@@ -18,4 +18,4 @@ tags:
 - [[setName()]] - `calls` [EXTRACTED]
 - [[setTab()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/display
+#graphify/code #graphify/EXTRACTED #community/setName

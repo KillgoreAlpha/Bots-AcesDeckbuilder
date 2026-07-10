@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand/scan-project.mjs"
 type: "code"
-community: "Community 77"
+community: "scan-project.mjs"
 location: "L645"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_77
+  - community/scan-projectmjs
 ---
 
 # main()
@@ -21,4 +21,4 @@ tags:
 - [[hasUserIgnoreFile()]] - `calls` [EXTRACTED]
 - [[scan-project.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_77
+#graphify/code #graphify/EXTRACTED #community/scan-projectmjs

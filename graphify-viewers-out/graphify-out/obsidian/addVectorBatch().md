@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "f"
 location: "L107"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/f
 ---
 
 # addVectorBatch()
@@ -18,4 +18,4 @@ tags:
 - [[t()]] - `indirect_call` [INFERRED]
 - [[warn()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/f

@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/package.json"
 type: "code"
-community: "Community 110"
+community: "dependencies"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_110
+  - community/dependencies
 ---
 
 # dependencies
@@ -29,4 +29,4 @@ tags:
 - [[react-markdown]] - `contains` [EXTRACTED]
 - [[zustand]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_110
+#graphify/code #graphify/EXTRACTED #community/dependencies

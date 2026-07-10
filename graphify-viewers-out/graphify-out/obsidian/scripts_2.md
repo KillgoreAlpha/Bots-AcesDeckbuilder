@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/package.json"
 type: "code"
-community: "devDependencies"
+community: "dependencies"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/devDependencies
+  - community/dependencies
 ---
 
 # scripts
@@ -20,4 +20,4 @@ tags:
 - [[test_2]] - `contains` [EXTRACTED]
 - [[testwatch]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/devDependencies
+#graphify/code #graphify/EXTRACTED #community/dependencies

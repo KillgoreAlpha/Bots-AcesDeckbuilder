@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "CanvasView.tsx"
+community: "fn"
 location: "L104"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/CanvasViewtsx
+  - community/fn
 ---
 
 # fn()
@@ -26,4 +26,4 @@ tags:
 - [[s6()]] - `calls` [EXTRACTED]
 - [[u6()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/CanvasViewtsx
+#graphify/code #graphify/EXTRACTED #community/fn

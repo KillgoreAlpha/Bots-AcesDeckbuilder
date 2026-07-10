@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "livePreview.ts"
+community: "Editor.tsx"
 location: "L2568"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/livePreviewts
+  - community/Editortsx
 ---
 
 # tableField
@@ -15,4 +15,4 @@ tags:
 - [[Editor.tsx]] - `imports` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/livePreviewts
+#graphify/code #graphify/EXTRACTED #community/Editortsx

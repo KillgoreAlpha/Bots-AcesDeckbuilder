@@ -1,13 +1,13 @@
 ---
 type: community
-cohesion: 0.14
-members: 23
+cohesion: 0.16
+members: 21
 ---
 
 # onClick
 
-**Cohesion:** 0.14 - loosely connected
-**Members:** 23 nodes
+**Cohesion:** 0.16 - loosely connected
+**Members:** 21 nodes
 
 ## Members
 - [[addSettingToMasterSettingsList()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
@@ -21,9 +21,7 @@ members: 23
 - [[generateSettingsTitle()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[hide()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[onClick()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
-- [[openSuperSidebar()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[registerMobileNavbar()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
-- [[registerRibbon()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[renderFileNameSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[renderSyncService()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[saveSettings()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
@@ -43,21 +41,20 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 38 edges to [[_COMMUNITY_setName]]
-- 28 edges to [[_COMMUNITY_main.js]]
+- 25 edges to [[_COMMUNITY_main.js]]
 - 14 edges to [[_COMMUNITY_display]]
-- 5 edges to [[_COMMUNITY_addHttpServerSettings]]
-- 4 edges to [[_COMMUNITY_error]]
-- 3 edges to [[_COMMUNITY_r]]
-- 3 edges to [[_COMMUNITY_n]]
-- 2 edges to [[_COMMUNITY_Dv]]
-- 2 edges to [[_COMMUNITY_add]]
+- 6 edges to [[_COMMUNITY_Dv]]
+- 5 edges to [[_COMMUNITY_n]]
+- 2 edges to [[_COMMUNITY_r]]
+- 2 edges to [[_COMMUNITY_error]]
 - 1 edge to [[_COMMUNITY_onOpen]]
 - 1 edge to [[_COMMUNITY_f]]
-- 1 edge to [[_COMMUNITY_store.ts_1]]
+- 1 edge to [[_COMMUNITY_G3]]
+- 1 edge to [[_COMMUNITY_useStore]]
 
 ## Top bridge nodes
 - [[onClick()]] - degree 25, connects to 9 communities
-- [[setIcon()]] - degree 12, connects to 4 communities
+- [[setIcon()]] - degree 12, connects to 5 communities
 - [[customFileNameSettings()]] - degree 11, connects to 4 communities
 - [[showSyncStatus()]] - degree 11, connects to 4 communities
 - [[displayAgentGroup()]] - degree 10, connects to 4 communities

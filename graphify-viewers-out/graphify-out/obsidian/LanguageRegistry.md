@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/languages/language-registry.ts"
 type: "code"
-community: "PluginRegistry"
+community: "index.ts"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/PluginRegistry
+  - community/indexts
 ---
 
 # LanguageRegistry
@@ -28,4 +28,4 @@ tags:
 - [[language-registry.ts]] - `contains` [EXTRACTED]
 - [[registry.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/PluginRegistry
+#graphify/code #graphify/EXTRACTED #community/indexts

@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/src/context-builder.ts"
 type: "code"
-community: "Community 95"
+community: "index.ts"
 location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/indexts
 ---
 
 # formatContextForPrompt()
@@ -18,4 +18,4 @@ tags:
 - [[n()]] - `indirect_call` [INFERRED]
 - [[understand-chat.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/indexts

@@ -54,14 +54,15 @@ SORT file.name ASC
 ## Connections to other communities
 - 7 edges to [[_COMMUNITY_shares.ts]]
 - 4 edges to [[_COMMUNITY_index.ts]]
-- 2 edges to [[_COMMUNITY_n]]
 - 2 edges to [[_COMMUNITY_vault.ts]]
 - 1 edge to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_f]]
+- 1 edge to [[_COMMUNITY_n]]
+- 1 edge to [[_COMMUNITY_error]]
 
 ## Top bridge nodes
 - [[sharepage.ts]] - degree 23, connects to 3 communities
 - [[rendercanvas.ts]] - degree 24, connects to 2 communities
-- [[renderCanvasHtml()]] - degree 12, connects to 1 community
+- [[renderCanvasHtml()]] - degree 12, connects to 2 communities
 - [[renderhtml.ts]] - degree 11, connects to 1 community
 - [[preprocess()]] - degree 4, connects to 1 community

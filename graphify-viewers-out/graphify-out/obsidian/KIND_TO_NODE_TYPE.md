@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts"
 type: "code"
-community: "types.ts"
+community: "GraphNode"
 location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/typests
+  - community/GraphNode
 ---
 
 # KIND_TO_NODE_TYPE
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[graph-builder.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/typests
+#graphify/code #graphify/EXTRACTED #community/GraphNode

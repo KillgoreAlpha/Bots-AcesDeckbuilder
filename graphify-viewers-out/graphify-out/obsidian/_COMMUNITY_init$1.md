@@ -1,13 +1,13 @@
 ---
 type: community
-cohesion: 0.03
-members: 93
+cohesion: 0.04
+members: 83
 ---
 
 # init$1
 
-**Cohesion:** 0.03 - loosely connected
-**Members:** 93 nodes
+**Cohesion:** 0.04 - loosely connected
+**Members:** 83 nodes
 
 ## Members
 - [[.constructor()_17]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -43,7 +43,6 @@ members: 93
 - [[add_css$5()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[add_css()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[append$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[bind$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[blank_object$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[children$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[component_subscribe$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -53,22 +52,14 @@ members: 93
 - [[create_control_slot_1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_control_slot_2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_control_slot_3()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_default_slot()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_each_block_1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_fragment$3()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_fragment$4()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_fragment$5()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$6()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$7()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$8()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment$a()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_fragment$b()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[create_fragment()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[create_if_block()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[custom_event$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[debounce()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[detach$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[element$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[flush$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -76,7 +67,6 @@ members: 93
 - [[getPaletteName()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[getPaletteNames()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[get_current_component$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
-- [[get_each_context$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[get_each_context$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[get_each_context()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[get_store_value$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -112,17 +102,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 82 edges to [[_COMMUNITY_Community 1]]
+- 72 edges to [[_COMMUNITY_Community 1]]
 - 5 edges to [[_COMMUNITY_subscribe]]
 - 5 edges to [[_COMMUNITY_init]]
+- 5 edges to [[_COMMUNITY_assign]]
 - 4 edges to [[_COMMUNITY_update]]
 - 3 edges to [[_COMMUNITY_run_all$1]]
-- 3 edges to [[_COMMUNITY_assign]]
-- 3 edges to [[_COMMUNITY_popperGenerator]]
+- 2 edges to [[_COMMUNITY_popperGenerator]]
 - 1 edge to [[_COMMUNITY_n]]
 - 1 edge to [[_COMMUNITY_format]]
-- 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_main.js]]
+- 1 edge to [[_COMMUNITY_popperGenerator$1]]
+- 1 edge to [[_COMMUNITY_get]]
 - 1 edge to [[_COMMUNITY_CalendarSettingsTab]]
 
 ## Top bridge nodes
@@ -130,4 +120,4 @@ SORT file.name ASC
 - [[instance$3()]] - degree 8, connects to 4 communities
 - [[instance()]] - degree 7, connects to 4 communities
 - [[.constructor()_4]] - degree 10, connects to 3 communities
-- [[debounce()]] - degree 4, connects to 3 communities
+- [[create_fragment()]] - degree 8, connects to 2 communities

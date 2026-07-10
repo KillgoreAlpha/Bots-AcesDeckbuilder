@@ -17,6 +17,7 @@ members: 23
 - [[.getForLanguage()]] - code - understand-anything-plugin/packages/core/src/languages/framework-registry.ts
 - [[.register()]] - code - understand-anything-plugin/packages/core/src/languages/framework-registry.ts
 - [[FrameworkConfig]] - code - understand-anything-plugin/packages/core/src/languages/types.ts
+- [[FrameworkConfigSchema]] - code - understand-anything-plugin/packages/core/src/languages/types.ts
 - [[FrameworkRegistry]] - code - understand-anything-plugin/packages/core/src/languages/framework-registry.ts
 - [[builtinFrameworkConfigs]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/index.ts
 - [[django.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/django.ts
@@ -29,7 +30,6 @@ members: 23
 - [[index.ts_2]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/index.ts
 - [[nextjs.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/nextjs.ts
 - [[rails.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/rails.ts
-- [[react_1]] - code - webobsidian/web/package.json
 - [[react.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/react.ts
 - [[spring.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/spring.ts
 - [[vue.ts]] - code - understand-anything-plugin/packages/core/src/languages/frameworks/vue.ts
@@ -42,15 +42,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_types.ts_1]]
-- 9 edges to [[_COMMUNITY_index.ts_3]]
-- 1 edge to [[_COMMUNITY_dependencies_1]]
-- 1 edge to [[_COMMUNITY_Community 110]]
+- 14 edges to [[_COMMUNITY_types.ts_1]]
+- 9 edges to [[_COMMUNITY_index.ts_4]]
 - 1 edge to [[_COMMUNITY_dependencies]]
+- 1 edge to [[_COMMUNITY_dependencies_1]]
+- 1 edge to [[_COMMUNITY_dependencies_2]]
 
 ## Top bridge nodes
+- [[react.ts]] - degree 6, connects to 3 communities
 - [[FrameworkConfig]] - degree 19, connects to 2 communities
 - [[index.ts_2]] - degree 16, connects to 2 communities
 - [[framework-registry.ts]] - degree 8, connects to 2 communities
-- [[react.ts]] - degree 6, connects to 2 communities
-- [[express.ts]] - degree 4, connects to 2 communities
+- [[FrameworkConfigSchema]] - degree 5, connects to 2 communities

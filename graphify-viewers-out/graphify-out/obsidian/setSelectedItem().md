@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "onOpen"
 location: "L121"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/onOpen
 ---
 
 # setSelectedItem()
@@ -18,4 +18,4 @@ tags:
 - [[onSuggestionMouseover()]] - `calls` [EXTRACTED]
 - [[setSuggestions()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/onOpen

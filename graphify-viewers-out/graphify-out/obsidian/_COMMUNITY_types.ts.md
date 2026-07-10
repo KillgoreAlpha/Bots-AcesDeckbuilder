@@ -1,13 +1,13 @@
 ---
 type: community
 cohesion: 0.06
-members: 91
+members: 85
 ---
 
 # types.ts
 
 **Cohesion:** 0.06 - loosely connected
-**Members:** 91 nodes
+**Members:** 85 nodes
 
 ## Members
 - [[.analyzeFile()]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/dockerfile-parser.ts
@@ -45,7 +45,6 @@ members: 91
 - [[.extractVariables()]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/env-parser.ts
 - [[.extractVariablesAndOutputs()]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/terraform-parser.ts
 - [[.findClosingBrace()_1]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/terraform-parser.ts
-- [[.register()_2]] - code - understand-anything-plugin/packages/core/src/plugins/registry.ts
 - [[.resolveImports()_2]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[AnalyzerPlugin]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[DefinitionInfo]] - code - understand-anything-plugin/packages/core/src/types.ts
@@ -54,18 +53,14 @@ members: 91
 - [[EdgeType]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[EndpointInfo]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[EnvParser]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/env-parser.ts
-- [[FileAnalysisMeta]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
-- [[FileMeta]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
 - [[GraphQLParser]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/graphql-parser.ts
 - [[ImportResolution]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[JSONConfigParser]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/json-parser.ts
-- [[KIND_TO_NODE_TYPE]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
 - [[KnowledgeMeta]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[MakefileParser]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/makefile-parser.ts
 - [[MarkdownParser]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/markdown-parser.ts
 - [[NodeType]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[NonCodeFileAnalysisMeta]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
-- [[NonCodeFileMeta]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
 - [[ProjectMeta]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[ReferenceResolution]] - code - understand-anything-plugin/packages/core/src/types.ts
 - [[ResourceInfo]] - code - understand-anything-plugin/packages/core/src/types.ts
@@ -82,7 +77,6 @@ members: 91
 - [[dockerfile-parser.ts]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/dockerfile-parser.ts
 - [[emptyAnalysis]] - code - understand-anything-plugin/packages/core/src/__tests__/plugin-registry.test.ts
 - [[env-parser.ts]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/env-parser.ts
-- [[graph-builder.ts]] - code - understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts
 - [[graphql-parser.ts]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/graphql-parser.ts
 - [[index.ts_6]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/index.ts
 - [[json-parser.ts]] - code - understand-anything-plugin/packages/core/src/plugins/parsers/json-parser.ts
@@ -110,29 +104,28 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 29 edges to [[_COMMUNITY_StructuralAnalysis]]
-- 13 edges to [[_COMMUNITY_PluginRegistry]]
+- 28 edges to [[_COMMUNITY_StructuralAnalysis]]
+- 16 edges to [[_COMMUNITY_GraphNode]]
 - 13 edges to [[_COMMUNITY_index.ts_1]]
-- 11 edges to [[_COMMUNITY_GraphNode]]
-- 8 edges to [[_COMMUNITY_index.ts_2]]
-- 8 edges to [[_COMMUNITY_KnowledgeGraph]]
+- 11 edges to [[_COMMUNITY_PluginRegistry]]
+- 7 edges to [[_COMMUNITY_index.ts_2]]
+- 7 edges to [[_COMMUNITY_KnowledgeGraph]]
 - 6 edges to [[_COMMUNITY_ProtobufParser]]
-- 5 edges to [[_COMMUNITY_Community 76]]
-- 5 edges to [[_COMMUNITY_language-lesson.ts]]
+- 5 edges to [[_COMMUNITY_index.ts_5]]
+- 4 edges to [[_COMMUNITY_language-lesson.ts]]
 - 3 edges to [[_COMMUNITY_layer-detector.ts]]
 - 2 edges to [[_COMMUNITY_schema.ts]]
-- 2 edges to [[_COMMUNITY_index.ts_3]]
+- 2 edges to [[_COMMUNITY_index.ts_4]]
 - 1 edge to [[_COMMUNITY_cpp-extractor.ts]]
 - 1 edge to [[_COMMUNITY_dart-extractor.ts]]
 - 1 edge to [[_COMMUNITY_java-extractor.ts]]
 - 1 edge to [[_COMMUNITY_kotlin-extractor.ts]]
 - 1 edge to [[_COMMUNITY_findChild]]
 - 1 edge to [[_COMMUNITY_findChildren]]
-- 1 edge to [[_COMMUNITY_compute-batches.mjs]]
 
 ## Top bridge nodes
 - [[types.ts_2]] - degree 75, connects to 15 communities
-- [[graph-builder.ts]] - degree 21, connects to 7 communities
 - [[registry.ts]] - degree 13, connects to 5 communities
 - [[types.test.ts]] - degree 9, connects to 4 communities
 - [[AnalyzerPlugin]] - degree 39, connects to 3 communities
+- [[index.ts_6]] - degree 30, connects to 3 communities

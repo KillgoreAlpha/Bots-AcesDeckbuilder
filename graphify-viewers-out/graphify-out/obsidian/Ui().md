@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "r"
+community: "f"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/r
+  - community/f
 ---
 
 # Ui()
@@ -22,4 +22,4 @@ tags:
 - [[t()]] - `indirect_call` [INFERRED]
 - [[zo()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/r
+#graphify/code #graphify/EXTRACTED #community/f

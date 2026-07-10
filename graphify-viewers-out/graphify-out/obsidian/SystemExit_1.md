@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 80"
+community: "test_boundary_score.py"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/test_boundary_scorepy
 ---
 
 # SystemExit
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[Fail_1]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/test_boundary_scorepy

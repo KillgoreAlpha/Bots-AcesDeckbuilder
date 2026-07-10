@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/routes/keys.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # keysRouter
@@ -15,4 +15,4 @@ tags:
 - [[index.ts_10]] - `imports` [EXTRACTED]
 - [[keys.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/analyzer/graph-builder.ts"
 type: "code"
-community: "types.ts"
+community: "GraphNode"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/typests
+  - community/GraphNode
 ---
 
 # FileAnalysisMeta
@@ -15,4 +15,4 @@ tags:
 - [[FileMeta]] - `inherits` [EXTRACTED]
 - [[graph-builder.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/typests
+#graphify/code #graphify/EXTRACTED #community/GraphNode

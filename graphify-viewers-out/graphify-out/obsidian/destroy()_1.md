@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "add"
+community: "get"
 location: "L121"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/add
+  - community/get
 ---
 
 # destroy()
@@ -21,4 +21,4 @@ tags:
 - [[removeToolbar()]] - `calls` [EXTRACTED]
 - [[yt()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/add
+#graphify/code #graphify/EXTRACTED #community/get

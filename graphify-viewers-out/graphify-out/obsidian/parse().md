@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "parse"
+community: "start"
 location: "L100"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/parse
+  - community/start
 ---
 
 # parse()
@@ -23,4 +23,4 @@ tags:
 - [[r()]] - `indirect_call` [INFERRED]
 - [[run()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/parse
+#graphify/code #graphify/EXTRACTED #community/start

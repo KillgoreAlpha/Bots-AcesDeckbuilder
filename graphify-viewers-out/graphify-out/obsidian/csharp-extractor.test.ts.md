@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/plugins/extractors/__tests__/csharp-extractor.test.ts"
 type: "code"
-community: "Community 81"
+community: "CSharpExtractor"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_81
+  - community/CSharpExtractor
 ---
 
 # csharp-extractor.test.ts
@@ -17,4 +17,4 @@ tags:
 - [[parse()_2]] - `contains` [EXTRACTED]
 - [[require_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_81
+#graphify/code #graphify/EXTRACTED #community/CSharpExtractor

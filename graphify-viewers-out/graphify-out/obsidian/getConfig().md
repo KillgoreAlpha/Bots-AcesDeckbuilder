@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "n"
+community: "error"
 location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/n
+  - community/error
 ---
 
 # getConfig()
@@ -21,4 +21,4 @@ tags:
 - [[sendTypingIndicator()]] - `calls` [EXTRACTED]
 - [[to()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/n
+#graphify/code #graphify/EXTRACTED #community/error

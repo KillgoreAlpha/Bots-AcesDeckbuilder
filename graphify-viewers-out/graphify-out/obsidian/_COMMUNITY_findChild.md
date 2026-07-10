@@ -51,7 +51,7 @@ SORT file.name ASC
 - 5 edges to [[_COMMUNITY_GoExtractor]]
 - 5 edges to [[_COMMUNITY_PythonExtractor]]
 - 3 edges to [[_COMMUNITY_java-extractor.ts]]
-- 2 edges to [[_COMMUNITY_Community 81]]
+- 2 edges to [[_COMMUNITY_CSharpExtractor]]
 - 1 edge to [[_COMMUNITY_n]]
 - 1 edge to [[_COMMUNITY_types.ts]]
 

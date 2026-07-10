@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/scripts/wiki-lock.sh"
 type: "code"
-community: "Community 108"
+community: "wiki-lock.sh"
 location: "L86"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_108
+  - community/wiki-locksh
 ---
 
 # die()
@@ -18,4 +18,4 @@ tags:
 - [[wiki-lock.sh script]] - `calls` [EXTRACTED]
 - [[with_meta_lock()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_108
+#graphify/code #graphify/EXTRACTED #community/wiki-locksh

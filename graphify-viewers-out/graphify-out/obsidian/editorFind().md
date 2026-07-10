@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/activeEditor.ts"
 type: "code"
-community: "Workspace.tsx"
+community: "activeEditor.ts"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/activeEditorts
 ---
 
 # editorFind()
@@ -17,4 +17,4 @@ tags:
 - [[Workspace.tsx]] - `imports` [EXTRACTED]
 - [[activeEditor.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/activeEditorts
