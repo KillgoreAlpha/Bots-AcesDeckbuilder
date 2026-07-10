@@ -1,16 +1,16 @@
 # Graph Report - Bots-AcesDeckbuilder  (2026-07-10)
 
 ## Corpus Check
-- 243 files · ~378,164 words
+- 245 files · ~379,071 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1342 nodes · 2151 edges · 107 communities (95 shown, 12 thin omitted)
+- 1345 nodes · 2153 edges · 124 communities (108 shown, 16 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `94de42a1`
+- Built from commit: `e093e780`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,11 +47,15 @@
 - support-unit-loadout.test.js
 - index.tsx
 - index.tsx
+- DeckCard
 - extractCardNames.js
 - parseErrorMessage
 - DeckStats.tsx
+- app.interface.ts
+- deck-builder.tsx
 - server.js
 - deploy
+- BotsAndAcesCard.tsx
 - package.json
 - organizeCardImages.js
 - database-excel-integrity.test.js
@@ -62,6 +66,7 @@
 - seed-precons.js
 - applyExtractedText.js
 - check-license.js
+- WeaponSystemWizard.tsx
 - analytics-trends.test.js
 - clearGenericAttackEffects.js
 - admin-middleware.test.js
@@ -76,38 +81,50 @@
 - search-decks-api.test.js
 - admin-users-api.test.js
 - draft-persistence.test.js
+- WeaponSystemGroup.tsx
 - ShareDialog.tsx
 - account.tsx
 - signup-api.test.js
 - seed-admin.js
 - admin-bugs-logs-api.test.js
+- ExportMenu.tsx
 - jest.config.js
 - [...path].ts
 - error.tsx
 - admin-content-api.test.js
+- [id].tsx
+- extractPdfText.mjs
 - signup.tsx
 - analytics-cron.sh
 - .eslintrc.json
 - next.config.js
+- DeckStatsBar.tsx
 - sw.js
 - download-cards.sh script
 - start-app.sh
 - window.d.ts
+- scripts
+- deck-export-api.test.js
+- export-utils.test.js
+- weapon-system-wizard.test.js
+- admin-utils.test.js
+- package.json
+- 🔄 Maintenance Going Forward
+- forgot-password.ts
 - Docker Database Setup Guide
+- extras-pdf.test.js
+- install-viewers-graph-hook.sh
 - Bots and Aces Card Images Setup Guide
 - Docker Build and Database Seeding Test - Complete
 - Kubernetes Deployment
 - Bots and Aces Deckbuilder
 - Project Organization Complete ✅
 - ✅ Files Organized
-- account-update.test.js
 - 🏗️ Project Status After Organization
 - 🎯 Phase 5 Sprint 6 Achievements
 - 🎓 Using the New Structure
 - 📞 Next Steps
 - 🎯 Organization Summary
-- 💡 Key Improvements Made
-- 🚀 Deployment Readiness
 - 📚 Documentation Highlights
 
 ## God Nodes (most connected - your core abstractions)
@@ -123,6 +140,8 @@
 10. `getCardBuildPoints()` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `DeckStatsBarProps` --references--> `DeckCard`  [EXTRACTED]
+  components/deck-builder/DeckStatsBar.tsx → lib/clientDeckValidation.ts
 - `WizardConfirmPayload` --references--> `WeaponSystem`  [EXTRACTED]
   components/deck-builder/WeaponSystemWizard.tsx → interfaces/app.interface.ts
 - `IClientDeckCard` --inherits--> `ICardWithType`  [EXTRACTED]
@@ -131,57 +150,55 @@
   pages/admin/bugs.tsx → lib/adminApi.ts
 - `exportDeckAsPDF()` --references--> `jspdf`  [EXTRACTED]
   lib/exportUtils.ts → package.json
-- `exportDeckAsImagesZip()` --references--> `jszip`  [EXTRACTED]
-  lib/exportUtils.ts → package.json
 
 ## Import Cycles
 - None detected.
 
-## Communities (107 total, 12 thin omitted)
+## Communities (124 total, 16 thin omitted)
 
 ### Community 0 - "exportUtils.ts"
-Cohesion: 0.05
-Nodes (51): PersistentHeader(), PersistentHeaderProps, WeaponSystemWizard(), WizardConfirmPayload, WizardStep, EXPORT_FORMAT_BY_ID, EXPORT_FORMATS, ExportFormat (+43 more)
+Cohesion: 0.24
+Nodes (16): getCardFromDeckCard(), BASE_EXTRAS, buildDeckExportData(), buildExtraImageList(), CardImageData, downloadDeckAsCSV(), downloadDeckAsJSON(), downloadDeckAsText() (+8 more)
 
 ### Community 1 - "parseRequestBody"
 Cohesion: 0.06
-Nodes (39): parseRequestBody(), CARD_TABLE_FETCHERS, CardType, findCardByNumber(), getAllCards(), getCachedTable(), getCardByTypeAndId(), getCardCount() (+31 more)
+Nodes (43): parseRequestBody(), CARD_TABLE_FETCHERS, CardType, findCardByNumber(), getAllCards(), getCachedTable(), getCardByTypeAndId(), getCardCount() (+35 more)
 
 ### Community 2 - "CardImage.tsx"
-Cohesion: 0.07
-Nodes (28): TerrainTab(), TerrainTabProps, CardImage(), CardImageProps, Deck(), ITerrainCard, ITerrainSelectorProps, TerrainSelector() (+20 more)
+Cohesion: 0.09
+Nodes (25): TerrainTab(), TerrainTabProps, CardImage(), CardImageProps, Deck(), ITerrainCard, ITerrainSelectorProps, TerrainSelector() (+17 more)
 
 ### Community 3 - "devDependencies"
-Cohesion: 0.06
-Nodes (33): devDependencies, @anthropic-ai/sdk, eslint, eslint-config-next, jest, jest-environment-jsdom, node-mocks-http, postcss (+25 more)
+Cohesion: 0.09
+Nodes (22): devDependencies, @anthropic-ai/sdk, eslint, eslint-config-next, jest, jest-environment-jsdom, node-mocks-http, postcss (+14 more)
 
 ### Community 4 - "dependencies"
-Cohesion: 0.06
-Nodes (29): dependencies, bcryptjs, classnames, html-to-image, jspdf, jspdf-autotable, jszip, lodash (+21 more)
+Cohesion: 0.10
+Nodes (20): dependencies, bcryptjs, classnames, html-to-image, jspdf, jspdf-autotable, jszip, lodash (+12 more)
 
 ### Community 5 - "_app.tsx"
 Cohesion: 0.08
 Nodes (21): LicenseWarningBanner(), Layout(), WIDTH_CLASSES, Footer(), Header(), NAV_LINKS, NavLink, BeforeInstallPromptEvent (+13 more)
 
 ### Community 6 - "deck-builder.tsx"
-Cohesion: 0.05
-Nodes (86): ActiveView, BuildTab(), BuildTabProps, DeckStats, CardBrowserGrid(), CardBrowserGridProps, CardFilterSidebar(), CardFilterSidebarProps (+78 more)
+Cohesion: 0.15
+Nodes (21): ActiveView, BuildTab(), BuildTabProps, DeckStats, CardBrowserGrid(), CardBrowserGridProps, CardFilterSidebar(), CardFilterSidebarProps (+13 more)
 
 ### Community 7 - "index.tsx"
-Cohesion: 0.11
-Nodes (24): BotsAndAcesCardImpl(), getCardTypeColor(), getCardTypeLabel(), ParsedQuery, parseQuery(), SEARCH_HELP_ROWS, getSubtypeTags(), getSubtypeTagStyle() (+16 more)
+Cohesion: 0.13
+Nodes (19): ParsedQuery, parseQuery(), SEARCH_HELP_ROWS, formatRelativeTime(), RelativeTimeOptions, buildQueryString(), clearAllFilters(), clearFilter() (+11 more)
 
 ### Community 8 - "clientDeckValidation.ts"
-Cohesion: 0.12
-Nodes (16): calculateTotalBuildPoints(), countCardCopies(), countPilotDeckCards(), countSubSystemsByType(), countWeaponsDeckCards(), IClientDeckCard, validateAmmoRequirements(), validateArmorStacks() (+8 more)
+Cohesion: 0.11
+Nodes (17): calculateTotalBuildPoints(), countCardCopies(), countPilotDeckCards(), countSubSystemsByType(), countWeaponsDeckCards(), IClientDeckCard, validateAmmoRequirements(), validateArmorStacks() (+9 more)
 
 ### Community 9 - "deckValidation.ts"
-Cohesion: 0.16
-Nodes (26): getCardFromDeckCard, getDeckRulesForFormat(), getPilotLevelCost(), buildCardByNameLookup(), buildWeaponQuantityByNameLookup(), canAddCardToDeck(), countCardCopies(), countDeckCards() (+18 more)
+Cohesion: 0.15
+Nodes (26): getCardFromDeckCard, getDeckRulesForFormat(), buildCardByNameLookup(), buildWeaponQuantityByNameLookup(), canAddCardToDeck(), countCardCopies(), countDeckCards(), countPilotDeckCards() (+18 more)
 
 ### Community 10 - "requireAdmin"
-Cohesion: 0.16
-Nodes (17): requireAdmin(), writeAdminLog(), handler(), handler(), handler(), handler(), handler(), handler() (+9 more)
+Cohesion: 0.21
+Nodes (13): requireAdmin(), writeAdminLog(), handler(), handler(), handler(), handler(), handler(), handler() (+5 more)
 
 ### Community 11 - "app.interface.ts"
 Cohesion: 0.32
@@ -194,10 +211,6 @@ Nodes (18): AnalyticsPageProps, GLOBAL_STAT_CARDS, GlobalStatCard, GlobalStatCar
 ### Community 13 - "BuildTab.tsx"
 Cohesion: 0.33
 Nodes (6): getCardCost(), calculateDeckBuildPoints(), getCardBuildPoints(), { getCardBuildPoints, calculateDeckBuildPoints }, prisma, { PrismaClient }
-
-### Community 14 - "prisma.ts"
-Cohesion: 0.08
-Nodes (3): cardListSelect, globalForPrisma, resend
 
 ### Community 15 - "compareUtils.ts"
 Cohesion: 0.18
@@ -236,8 +249,8 @@ Cohesion: 0.16
 Nodes (10): Column, DataTable(), DataTableProps, DataTableRow, CommentRow, DECK_COLUMNS, DeckRow, getServerSideProps() (+2 more)
 
 ### Community 24 - "WeaponSystemGroup.tsx"
-Cohesion: 0.50
-Nodes (4): Graphify, Knowledge Graph, Obsidian, Understand-Anything
+Cohesion: 0.40
+Nodes (5): Graphify, Knowledge Graph, Obsidian, Understand-Anything, Wiki Vault (claude-obsidian)
 
 ### Community 25 - "docker-test.sh"
 Cohesion: 0.45
@@ -267,6 +280,10 @@ Nodes (8): ACTION_LABELS, LogEntry, Props, getServerSideProps(), LogEntry, NAV, 
 Cohesion: 0.18
 Nodes (9): AdminUser, Props, UserRow, AdminUser, AdminUsersPage(), getPageEntries(), getServerSideProps(), PageEntry (+1 more)
 
+### Community 32 - "DeckCard"
+Cohesion: 0.20
+Nodes (18): CompoundVariableTabProps, DeckInfoTab(), DeckInfoTabProps, SubunitTab(), SubunitTabProps, WeaponSystemGroupProps, WeaponSystemWizardProps, SupportUnitSlotState (+10 more)
+
 ### Community 33 - "extractCardNames.js"
 Cohesion: 0.21
 Nodes (11): Anthropic, CARD_DIRS, client, extractCardName(), fs, getCardImages(), IMAGE_BASE, main() (+3 more)
@@ -279,6 +296,14 @@ Nodes (7): del(), Modal, post(), Props, UserActions(), parseErrorMessage(), { pa
 Cohesion: 0.22
 Nodes (8): CardTypeStats, DeckAnalytics, DeckStatsProps, PopularCard, SimilarDeck, SIZE_CLASSES, StatBlock(), StatBlockProps
 
+### Community 36 - "app.interface.ts"
+Cohesion: 0.16
+Nodes (16): RANK_BADGE_CLASSES, MergedExtra, ICard, ICardBase, IDeckCard, IExtra, ISkill, ISubSystem (+8 more)
+
+### Community 37 - "deck-builder.tsx"
+Cohesion: 0.23
+Nodes (10): ActiveTab, TabBar(), TabBarProps, TABS, applyCardFilters(), DEFAULT_CARD_FILTERS, matchesQuery(), DeckBuilderPage() (+2 more)
+
 ### Community 38 - "server.js"
 Cohesion: 0.20
 Nodes (9): app, Database, daysRemaining(), db, express, formatLicense(), fs, path (+1 more)
@@ -286,6 +311,10 @@ Nodes (9): app, Database, daysRemaining(), db, express, formatLicense(), fs, pat
 ### Community 39 - "deploy"
 Cohesion: 0.18
 Nodes (10): build, builder, dockerfilePath, deploy, healthcheckPath, healthcheckTimeout, restartPolicyMaxRetries, restartPolicyType (+2 more)
+
+### Community 40 - "BotsAndAcesCard.tsx"
+Cohesion: 0.23
+Nodes (10): BotsAndAcesCard, BotsAndAcesCardImpl(), CARD_TYPE_CONFIG, CardTypeConfig, getCardTypeColor(), getCardTypeLabel(), IBotsAndAcesCardProps, TooltipCard (+2 more)
 
 ### Community 41 - "package.json"
 Cohesion: 0.20
@@ -322,6 +351,10 @@ Nodes (8): extracted, EXTRACTED_PATH, fs, path, SHEET_MAP, workbook, XLSX, XLSX_
 ### Community 50 - "check-license.js"
 Cohesion: 0.33
 Nodes (8): fetchValidation(), fs, http, https, main(), readCache(), writeCache(), writeStatus()
+
+### Community 51 - "WeaponSystemWizard.tsx"
+Cohesion: 0.31
+Nodes (10): WeaponSystemWizard(), WizardConfirmPayload, WizardStep, exportDeckAsText(), compoundSubWeaponCost(), effectiveSystemBP(), SystemForBP, variableSubWeaponDiscount() (+2 more)
 
 ### Community 52 - "analytics-trends.test.js"
 Cohesion: 0.25
@@ -379,6 +412,10 @@ Nodes (3): { createMocks }, { getToken }, mockPrisma
 Cohesion: 0.33
 Nodes (3): mockBusPublish, mockRouter, mockSession
 
+### Community 66 - "WeaponSystemGroup.tsx"
+Cohesion: 0.27
+Nodes (9): CompoundVariableTab(), DeckCardRow(), WeaponSystemGroup(), CardTooltipContext, CardTooltipContextValue, CardTooltipProvider(), useCardTooltip(), getDeckCardCost() (+1 more)
+
 ### Community 67 - "ShareDialog.tsx"
 Cohesion: 0.40
 Nodes (3): SHARE_PLATFORMS, ShareDialogProps, SharePlatform
@@ -395,6 +432,10 @@ Nodes (3): bcrypt, prisma, { PrismaClient }
 Cohesion: 0.40
 Nodes (4): { createMocks }, { getToken }, mockPrisma, SAMPLE_BUGS
 
+### Community 72 - "ExportMenu.tsx"
+Cohesion: 0.24
+Nodes (10): PersistentHeader(), PersistentHeaderProps, EXPORT_FORMAT_BY_ID, EXPORT_FORMATS, ExportFormat, ExportFormatConfig, ExportMenu(), ExportMenuProps (+2 more)
+
 ### Community 73 - "jest.config.js"
 Cohesion: 0.50
 Nodes (3): createJestConfig, customJestConfig, nextJest
@@ -402,6 +443,46 @@ Nodes (3): createJestConfig, customJestConfig, nextJest
 ### Community 76 - "admin-content-api.test.js"
 Cohesion: 0.50
 Nodes (3): { createMocks }, { getToken }, mockPrisma
+
+### Community 77 - "[id].tsx"
+Cohesion: 0.18
+Nodes (6): LikeButtonProps, getSystemCardNumber(), DeckListing(), WeaponSystemCardProps, mockDeck, ownDeck
+
+### Community 79 - "extractPdfText.mjs"
+Cohesion: 0.20
+Nodes (8): pdf-parse, args, __dirname, __filename, fs, extractPdfText(), extractPdfText(), path
+
+### Community 88 - "DeckStatsBar.tsx"
+Cohesion: 0.28
+Nodes (8): BPBreakdown, computeBPBreakdown(), computeWeaponAttributes(), DeckStatsBar(), DeckStatsBarProps, SEGMENT_CONFIG, SkillRankAllocation, WeaponAttributeCounts
+
+### Community 101 - "scripts"
+Cohesion: 0.25
+Nodes (8): scripts, build, dev, lint, seed, start, test, test:watch
+
+### Community 102 - "deck-export-api.test.js"
+Cohesion: 0.25
+Nodes (5): { buildDeckExportData }, { getToken }, mockPrisma, PRIVATE_DECK, PUBLIC_DECK
+
+### Community 103 - "export-utils.test.js"
+Cohesion: 0.25
+Nodes (3): exportModule, { getCardFromDeckCard }, { getCardImagePath }
+
+### Community 104 - "weapon-system-wizard.test.js"
+Cohesion: 0.29
+Nodes (3): { CompoundVariableTab }, deckCards, { WeaponSystemWizard }
+
+### Community 105 - "admin-utils.test.js"
+Cohesion: 0.40
+Nodes (4): { createMocks }, { getToken }, mockPrisma, { requireAdmin, writeAdminLog }
+
+### Community 106 - "package.json"
+Cohesion: 0.50
+Nodes (3): name, private, version
+
+### Community 107 - "🔄 Maintenance Going Forward"
+Cohesion: 0.67
+Nodes (3): Adding New Documentation, 🔄 Maintenance Going Forward, Update Checklist
 
 ### Community 109 - "Docker Database Setup Guide"
 Cohesion: 0.04
@@ -424,16 +505,12 @@ Cohesion: 0.13
 Nodes (13): Bots and Aces Deckbuilder, Build the image locally (no cache), Card Images, Database, Docker Deployment, Environment Variables, Features, Local Development (+5 more)
 
 ### Community 282 - "Project Organization Complete ✅"
-Cohesion: 0.20
-Nodes (10): Adding New Documentation, 🔄 Maintenance Going Forward, 📁 New Directory Structure, 🎉 Organization Complete!, Overview, Phase 5 Overall: 85.7% Complete, 📈 Progress Summary, 📊 Project Metrics (+2 more)
+Cohesion: 0.15
+Nodes (13): Code Quality, Deployment Checklist, 🚀 Deployment Readiness, Documentation, 💡 Key Improvements Made, 📁 New Directory Structure, 🎉 Organization Complete!, Overview (+5 more)
 
 ### Community 292 - "✅ Files Organized"
 Cohesion: 0.25
 Nodes (8): Created New, ✅ Files Organized, Moved to `/docs/archive` (10+ files), Moved to `/docs/deployment` (5 files), Moved to `/docs/guides` (8 files), Moved to `/docs/phases` (15 files), Moved to `/docs/sessions` (3 files), Moved to `/docs/sprints` (14 files)
-
-### Community 380 - "account-update.test.js"
-Cohesion: 0.33
-Nodes (5): bcrypt, { createMocks }, CURRENT_USER, { getToken }, prisma
 
 ### Community 407 - "🏗️ Project Status After Organization"
 Cohesion: 0.50
@@ -455,37 +532,29 @@ Nodes (4): Immediate (Complete Sprint 6), Medium Term (Phase 6), 📞 Next Steps
 Cohesion: 0.50
 Nodes (4): 🎯 Organization Summary, Phase 1: Cache Cleanup, Phase 2: Fresh Build & Testing, Phase 3: Documentation Organization
 
-### Community 418 - "💡 Key Improvements Made"
-Cohesion: 0.67
-Nodes (3): Code Quality, Documentation, 💡 Key Improvements Made
-
-### Community 419 - "🚀 Deployment Readiness"
-Cohesion: 0.67
-Nodes (3): Deployment Checklist, 🚀 Deployment Readiness, Ready for Production
-
 ### Community 420 - "📚 Documentation Highlights"
 Cohesion: 0.67
 Nodes (3): 📚 Documentation Highlights, New Documentation Index, Organization Benefits
 
 ## Knowledge Gaps
-- **601 isolated node(s):** `extends`, `{ createMocks }`, `{ getToken }`, `prisma`, `bcrypt` (+596 more)
+- **603 isolated node(s):** `Stack`, `Features`, `Local Development`, `Pull and run (standard deploy)`, `Build the image locally (no cache)` (+598 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `dependencies` to `devDependencies`, `_app.tsx`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `devDependencies` connect `devDependencies` to `package.json`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Why does `prisma` connect `devDependencies` to `prisma.ts`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `package.json`, `_app.tsx`, `deck-builder.tsx`, `extractPdfText.mjs`?**
   _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **What connects `extends`, `{ createMocks }`, `{ getToken }` to the rest of the system?**
-  _601 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `exportUtils.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05251141552511415 - nodes in this community are weakly interconnected._
+- **What connects `Stack`, `Features`, `Local Development` to the rest of the system?**
+  _603 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `parseRequestBody` be split into smaller, more focused modules?**
-  _Cohesion score 0.06487434248977206 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05734767025089606 - nodes in this community are weakly interconnected._
 - **Should `CardImage.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06862745098039216 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08668076109936575 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.058823529411764705 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
