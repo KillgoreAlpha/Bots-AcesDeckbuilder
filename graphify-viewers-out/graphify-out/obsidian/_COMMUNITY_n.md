@@ -1,0 +1,238 @@
+---
+type: community
+cohesion: 0.07
+members: 144
+---
+
+# n
+
+**Cohesion:** 0.07 - loosely connected
+**Members:** 144 nodes
+
+## Members
+- [[.allProperties()]] - code - webobsidian/server/src/services/search.ts
+- [[.isBetween()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.isLeapYear()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.isSameOrAfter()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.isSameOrBefore()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.onUpdate()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.updateBottomPadding()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[A()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[C()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[D()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Do()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Dx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[E()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Fa()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Fl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[FolderPicker()]] - code - webobsidian/web/src/components/FolderPicker.tsx
+- [[Gi()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Gl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Je()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Jt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Ll()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Lo()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Nn()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[O()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Ou()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Rr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[S()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[T()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Tx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Wi()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Zx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Zy()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[_()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ae()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ao()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[as()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[b()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[be()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[bx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[c()]] - code - claude-obsidian/.obsidian/plugins/obsidian-banners/main.js
+- [[ce()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[collectFolders()]] - code - webobsidian/web/src/components/FolderPicker.tsx
+- [[create()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cs()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ct()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[de()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ea()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ee()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[eo()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fe()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[finishDraft()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[g()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ge()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getConfig()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[gn()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[h]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[he()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[i()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ia()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ie()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[io()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[j()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jn()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[k()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ke()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ko()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[l()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[le()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[m]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ma()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[me()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ms()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[n()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[na()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ne()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[no()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oI()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oe()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[or()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[p]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pe()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[po()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qa()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qn()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[re()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[remove()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[repeat()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ro()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[se()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[so()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ta()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[tb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[te()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[then()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[to()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[toResult()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[u()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ub()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ue()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[uo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[upload()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[v()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vs()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[w()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[we()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[write()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wu()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[x()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xs()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[y()]] - code - claude-obsidian/.obsidian/plugins/obsidian-banners/main.js
+- [[y()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ys()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zn()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zs()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+
+## Live Query (requires Dataview plugin)
+
+```dataview
+TABLE source_file, type FROM #community/n
+SORT file.name ASC
+```
+
+## Connections to other communities
+- 204 edges to [[_COMMUNITY_r]]
+- 193 edges to [[_COMMUNITY_main.js]]
+- 130 edges to [[_COMMUNITY_add]]
+- 94 edges to [[_COMMUNITY_ss]]
+- 89 edges to [[_COMMUNITY_f]]
+- 83 edges to [[_COMMUNITY_error]]
+- 37 edges to [[_COMMUNITY_py]]
+- 33 edges to [[_COMMUNITY_get]]
+- 23 edges to [[_COMMUNITY_on]]
+- 19 edges to [[_COMMUNITY_Hq]]
+- 17 edges to [[_COMMUNITY_onOpen]]
+- 15 edges to [[_COMMUNITY_CanvasView.tsx]]
+- 8 edges to [[_COMMUNITY_next_state]]
+- 7 edges to [[_COMMUNITY_main.js_1]]
+- 7 edges to [[_COMMUNITY_display]]
+- 7 edges to [[_COMMUNITY_Dv]]
+- 6 edges to [[_COMMUNITY_eq]]
+- 6 edges to [[_COMMUNITY_useStore]]
+- 6 edges to [[_COMMUNITY_search.ts]]
+- 5 edges to [[_COMMUNITY_FileTree.tsx]]
+- 5 edges to [[_COMMUNITY_constructor]]
+- 5 edges to [[_COMMUNITY_parse]]
+- 5 edges to [[_COMMUNITY_GraphView.tsx_1]]
+- 5 edges to [[_COMMUNITY_StructuralAnalysis]]
+- 4 edges to [[_COMMUNITY_DomainGraphView.tsx]]
+- 4 edges to [[_COMMUNITY_livePreview.ts]]
+- 3 edges to [[_COMMUNITY_compute-batches.mjs]]
+- 3 edges to [[_COMMUNITY_dart-extractor.ts]]
+- 3 edges to [[_COMMUNITY_GraphView.tsx]]
+- 3 edges to [[_COMMUNITY_useDashboardStore]]
+- 3 edges to [[_COMMUNITY_Community 95]]
+- 3 edges to [[_COMMUNITY_onClick]]
+- 2 edges to [[_COMMUNITY_format]]
+- 2 edges to [[_COMMUNITY_handleDrop]]
+- 2 edges to [[_COMMUNITY_Community 94]]
+- 2 edges to [[_COMMUNITY_extract-import-map.mjs]]
+- 2 edges to [[_COMMUNITY_Community 74]]
+- 2 edges to [[_COMMUNITY_.toDOM]]
+- 2 edges to [[_COMMUNITY_KnowledgeGraph]]
+- 2 edges to [[_COMMUNITY_rendercanvas.ts]]
+- 2 edges to [[_COMMUNITY_TreeSitterNode]]
+- 1 edge to [[_COMMUNITY_init$1]]
+- 1 edge to [[_COMMUNITY_init]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_CalendarSettingsTab]]
+- 1 edge to [[_COMMUNITY_Me]]
+- 1 edge to [[_COMMUNITY_suggest.ts]]
+- 1 edge to [[_COMMUNITY_getImagesInFolder]]
+- 1 edge to [[_COMMUNITY_onload]]
+- 1 edge to [[_COMMUNITY_auth.ts]]
+- 1 edge to [[_COMMUNITY_shares.ts]]
+- 1 edge to [[_COMMUNITY_bench]]
+- 1 edge to [[_COMMUNITY_layerStats.ts]]
+- 1 edge to [[_COMMUNITY_cpp-extractor.ts]]
+- 1 edge to [[_COMMUNITY_index.ts_1]]
+- 1 edge to [[_COMMUNITY_GoExtractor]]
+- 1 edge to [[_COMMUNITY_java-extractor.ts]]
+- 1 edge to [[_COMMUNITY_kotlin-extractor.ts]]
+- 1 edge to [[_COMMUNITY_findChild]]
+- 1 edge to [[_COMMUNITY_PythonExtractor]]
+- 1 edge to [[_COMMUNITY_findChildren]]
+- 1 edge to [[_COMMUNITY_store.ts_1]]
+- 1 edge to [[_COMMUNITY_git.ts]]
+- 1 edge to [[_COMMUNITY_Workspace.tsx]]
+- 1 edge to [[_COMMUNITY_activeEditor.ts]]
+- 1 edge to [[_COMMUNITY_.toDOM_1]]
+
+## Top bridge nodes
+- [[i()]] - degree 189, connects to 40 communities
+- [[n()]] - degree 250, connects to 31 communities
+- [[c()]] - degree 84, connects to 24 communities
+- [[l()]] - degree 88, connects to 17 communities
+- [[u()]] - degree 55, connects to 12 communities

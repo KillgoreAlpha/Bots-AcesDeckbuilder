@@ -56984,8 +56984,8 @@
       "_origin": "ast",
       "community": 181,
       "norm_label": "tree.ts",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts",
-      "community_name": "tree.ts"
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts"
     },
     {
       "label": "findNode()",
@@ -56995,8 +56995,8 @@
       "_origin": "ast",
       "community": 181,
       "norm_label": "findnode()",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode",
-      "community_name": "tree.ts"
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode"
     },
     {
       "label": "isFolderPath()",
@@ -57006,8 +57006,8 @@
       "_origin": "ast",
       "community": 181,
       "norm_label": "isfolderpath()",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath",
-      "community_name": "tree.ts"
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath"
     },
     {
       "label": "pruneDescendants()",
@@ -57017,8 +57017,8 @@
       "_origin": "ast",
       "community": 181,
       "norm_label": "prunedescendants()",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants",
-      "community_name": "tree.ts"
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants"
     }
   ],
   "links": [
@@ -204811,5 +204811,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "2916ddb051c20c597f3686f8d3dc0e006ad489f8"
+  "built_at_commit": "dfe9da14a10dfc2bf8ee149b800ac1a475a03dc5"
 }

@@ -1,0 +1,20 @@
+---
+source_file: "understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts"
+type: "code"
+community: "Community 109"
+location: "L134"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_109
+---
+
+# normalizeComplexity()
+
+## Connections
+- [[index.ts]] - `re_exports` [EXTRACTED]
+- [[normalize-graph.test.ts]] - `imports` [EXTRACTED]
+- [[normalize-graph.ts]] - `contains` [EXTRACTED]
+- [[normalizeBatchOutput()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_109

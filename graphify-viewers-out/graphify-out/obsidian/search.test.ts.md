@@ -1,0 +1,22 @@
+---
+source_file: "understand-anything-plugin/packages/core/src/__tests__/search.test.ts"
+type: "code"
+community: "GraphNode"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/GraphNode
+---
+
+# search.test.ts
+
+## Connections
+- [[GraphNode]] - `imports` [EXTRACTED]
+- [[SearchEngine]] - `imports` [EXTRACTED]
+- [[makeNode()_1]] - `contains` [EXTRACTED]
+- [[sampleNodes]] - `contains` [EXTRACTED]
+- [[search.ts]] - `imports_from` [EXTRACTED]
+- [[types.ts_2]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/GraphNode

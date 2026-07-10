@@ -2830,8 +2830,8 @@
     "semantic_hash": ""
   },
   ".impeccable/hook.cache.json": {
-    "mtime": 1783676615.4903834,
-    "ast_hash": "30f1b49bcb705363d391979c13085cf5",
+    "mtime": 1783679157.0124183,
+    "ast_hash": "76933d5cae7f3e9510a05eeae2982525",
     "semantic_hash": ""
   },
   ".understand-anything/config.json": {
@@ -3790,8 +3790,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1783678820.076426,
-    "ast_hash": "c332b1001fb13b08017498e5fd8fae87",
+    "mtime": 1783679222.892417,
+    "ast_hash": "c5d3799431863ab470a16fff7a8101fa",
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
@@ -3960,13 +3960,18 @@
     "semantic_hash": ""
   },
   "scripts/build-viewers-graph.sh": {
-    "mtime": 1783678225.2724397,
-    "ast_hash": "aee54e26aaceb199142799d894d78ddd",
+    "mtime": 1783679202.7044172,
+    "ast_hash": "946e587345c976ed329e39266b20ba0e",
     "semantic_hash": ""
   },
   "scripts/install-viewers-graph-hook.sh": {
     "mtime": 1783678772.6724272,
     "ast_hash": "b7b898fa204a1f6ac6c5439a52a7d656",
+    "semantic_hash": ""
+  },
+  "scripts/build_vault_index.py": {
+    "mtime": 1783678981.9004223,
+    "ast_hash": "7fbcca961216ec6846ee8f0ae03ffee3",
     "semantic_hash": ""
   }
 }
