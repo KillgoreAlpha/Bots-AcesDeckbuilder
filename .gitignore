@@ -60,7 +60,6 @@ public/card-images/
 card-photos/
 *.zip
 *.tar.gz
-!.understand-anything/dashboard.html.zip
 
 # Misc tooling
 roo/
