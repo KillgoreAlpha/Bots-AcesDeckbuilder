@@ -87,3 +87,15 @@ scripts/docker.sh
 .claude/vendor/understand-anything-plugin/packages/*/node_modules/
 .claude/vendor/understand-anything-plugin/packages/core/dist/
 .claude/vendor/understand-anything-plugin/packages/dashboard/dist/
+
+# claude-obsidian wiki vault: user-specific Obsidian state and lockfiles,
+# not shareable vault content
+wiki-vault/.obsidian/workspace-mobile.json
+wiki-vault/.obsidian/workspace-visual.json
+wiki-vault/.obsidian/plugins/*/data.json
+!wiki-vault/.obsidian/plugins/calendar/data.json
+!wiki-vault/.obsidian/plugins/thino/data.json
+wiki-vault/.obsidian/plugins/obsidian-excalidraw-plugin/main.js
+wiki-vault/.vault-meta/locks/
+wiki-vault/.vault-meta/hook.log
+wiki-vault/.trash/

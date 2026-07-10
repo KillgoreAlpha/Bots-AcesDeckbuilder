@@ -2,3 +2,8 @@
 # keep them out of the knowledge graph and Obsidian vault.
 /.claude/
 /CLAUDE.md
+
+# claude-obsidian's PKM vault is a separate knowledge system with its own
+# note-per-topic model; keep it out of graphify's code graph to avoid two
+# knowledge representations of the same content.
+/wiki-vault/
