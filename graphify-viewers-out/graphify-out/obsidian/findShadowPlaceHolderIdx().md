@@ -1,0 +1,18 @@
+---
+source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
+type: "code"
+community: "handleDrop"
+location: "L10231"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/handleDrop
+---
+
+# findShadowPlaceHolderIdx()
+
+## Connections
+- [[handleDraggedEntered()]] - `calls` [EXTRACTED]
+- [[main.js]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/handleDrop

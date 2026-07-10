@@ -3790,8 +3790,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1783678331.4004374,
-    "ast_hash": "13bc49e95cb8d4ac2362523cc336acd2",
+    "mtime": 1783678820.076426,
+    "ast_hash": "c332b1001fb13b08017498e5fd8fae87",
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
@@ -3962,6 +3962,11 @@
   "scripts/build-viewers-graph.sh": {
     "mtime": 1783678225.2724397,
     "ast_hash": "aee54e26aaceb199142799d894d78ddd",
+    "semantic_hash": ""
+  },
+  "scripts/install-viewers-graph-hook.sh": {
+    "mtime": 1783678772.6724272,
+    "ast_hash": "b7b898fa204a1f6ac6c5439a52a7d656",
     "semantic_hash": ""
   }
 }

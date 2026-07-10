@@ -36,6 +36,13 @@ find "$SRC" -maxdepth 4 -type d \( -name node_modules -o -name dist -o -name dis
 graphify extract "$SRC" --out "$OUT" --code-only
 graphify cluster-only "$OUT" --no-label
 
+(cd "$OUT" && graphify export obsidian)
+
+python3 scripts/build_vault_index.py \
+  --vault-dir "$OUT/graphify-out/obsidian" \
+  --graph "$OUT/graphify-out/graph.json" \
+  --out "$OUT/graphify-out/obsidian/vault-index.json"
+
 echo ""
-echo "Wrote $OUT/graphify-out/graph.json + GRAPH_REPORT.md"
+echo "Wrote $OUT/graphify-out/graph.json + GRAPH_REPORT.md + obsidian/vault-index.json"
 echo "Query with: graphify query \"<question>\" --graph $OUT/graphify-out/graph.json"

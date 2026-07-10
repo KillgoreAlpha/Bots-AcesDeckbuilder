@@ -14,6 +14,7 @@
   var VAULTS = {
     wiki: { label: 'Wiki Vault', prefix: 'wiki-vault/wiki/', index: 'wiki-vault/wiki-vault-index.json' },
     graphify: { label: 'Code Graph', prefix: 'graphify-out/obsidian/', index: 'graphify-out/obsidian/vault-index.json' },
+    viewers: { label: 'Viewers Graph', prefix: 'graphify-viewers-out/graphify-out/obsidian/', index: 'graphify-viewers-out/graphify-out/obsidian/vault-index.json' },
   };
   var VAULT_KEY_DEFAULT = 'wiki';
   var vaultKey = VAULT_KEY_DEFAULT;
@@ -351,6 +352,7 @@
       '<div class="vault-choice">' +
       '<label class="vault-option" data-vault="wiki"><input type="radio" name="gh-vault" value="wiki" checked />' + VAULTS.wiki.label + '</label>' +
       '<label class="vault-option" data-vault="graphify"><input type="radio" name="gh-vault" value="graphify" />' + VAULTS.graphify.label + '</label>' +
+      '<label class="vault-option" data-vault="viewers"><input type="radio" name="gh-vault" value="viewers" />' + VAULTS.viewers.label + '</label>' +
       '</div>' +
       '<label>Owner</label><input id="gh-owner" value="' + OWNER + '" autocomplete="off" />' +
       '<label>Repo</label><input id="gh-repo" value="' + REPO + '" autocomplete="off" />' +

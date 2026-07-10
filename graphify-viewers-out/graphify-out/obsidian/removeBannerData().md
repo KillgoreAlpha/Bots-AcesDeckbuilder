@@ -1,0 +1,17 @@
+---
+source_file: "claude-obsidian/.obsidian/plugins/obsidian-banners/main.js"
+type: "code"
+community: "main.js"
+location: "L20"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/mainjs
+---
+
+# removeBannerData()
+
+## Connections
+- [[main.js_1]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/mainjs

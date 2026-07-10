@@ -56982,9 +56982,10 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts",
       "community": 181,
-      "norm_label": "tree.ts"
+      "norm_label": "tree.ts",
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts"
     },
     {
       "label": "findNode()",
@@ -56992,9 +56993,10 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L4",
       "_origin": "ast",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode",
       "community": 181,
-      "norm_label": "findnode()"
+      "norm_label": "findnode()",
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode"
     },
     {
       "label": "isFolderPath()",
@@ -57002,9 +57004,10 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L16",
       "_origin": "ast",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath",
       "community": 181,
-      "norm_label": "isfolderpath()"
+      "norm_label": "isfolderpath()",
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath"
     },
     {
       "label": "pruneDescendants()",
@@ -57012,9 +57015,10 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L25",
       "_origin": "ast",
-      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants",
       "community": 181,
-      "norm_label": "prunedescendants()"
+      "norm_label": "prunedescendants()",
+      "community_name": "tree.ts",
+      "id": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants"
     }
   ],
   "links": [
@@ -204770,9 +204774,9 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts",
-      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode",
-      "confidence_score": 1.0
+      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode"
     },
     {
       "relation": "contains",
@@ -204780,9 +204784,9 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts",
-      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath",
-      "confidence_score": 1.0
+      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath"
     },
     {
       "relation": "contains",
@@ -204790,9 +204794,9 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_ts",
-      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants",
-      "confidence_score": 1.0
+      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_prunedescendants"
     },
     {
       "relation": "calls",
@@ -204801,11 +204805,11 @@
       "source_file": "webobsidian/web/src/lib/tree.ts",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_isfolderpath",
-      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode",
-      "confidence_score": 1.0
+      "target": "tmp_graphify_viewers_src_oyhldb_webobsidian_web_src_lib_tree_findnode"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "2916ddb051c20c597f3686f8d3dc0e006ad489f8"
+  "built_at_commit": "dfe9da14a10dfc2bf8ee149b800ac1a475a03dc5"
 }

@@ -1,0 +1,235 @@
+---
+type: community
+cohesion: 0.01
+members: 186
+---
+
+# Community 1
+
+**Cohesion:** 0.01 - loosely connected
+**Members:** 186 nodes
+
+## Members
+- [[DEFAULT_DROP_TARGET_STYLE]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[DEFAULT_DROP_TARGET_STYLE$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[DISPLAYED_MONTH]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[DRAGGED_LEFT_TYPES]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[DailyNotesFolderMissingError]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[ID_TO_INSTRUCTION]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[INSTRUCTION_IDs]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[INSTRUCTION_IDs$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[IS_MOBILE]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[MonthlyNotesFolderMissingError]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[TODO I'm not checking the path!]] - rationale - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[TRIGGERS]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[WeeklyNotesFolderMissingError]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[_interopDefaultLegacy()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[activeFile]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[add_flush_callback$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[add_flush_callback()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[allDragTargets]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[areArraysShallowEqualSameOrder()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[areObjectsShallowEqual()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[assign$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[attr$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[attr()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[backlinksSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[binding_callbacks]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[binding_callbacks$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[bubble$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[bubble()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[cleanupPostDrop()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[clickOutside()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[colors]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[compare()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[compareIdentifiers$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[configureGlobalMomentLocale()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[createCommonjsModule()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_component$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_component()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_default_slot$3()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_default_slot$5()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_default_slot_1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block$1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block$2$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block_1$1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block_1$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_each_block_2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_else_block$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_fragment$1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_fragment$7$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_fragment$9$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_fragment$9()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_fragment$c()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_if_block$3()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_if_block$4()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_if_block$5()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_if_block_1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[create_slot$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[decorateShadowEl()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[defaultSettings]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[destroy_each$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[destroy_each()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dirty_components]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dirty_components$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dispatchDraggedElementEnteredContainer()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dispatchDraggedElementIsOverIndex()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dispatchDraggedElementLeftContainerForAnother()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dispatchDraggedElementLeftContainerForNone()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dispatchDraggedLeftDocument()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[distanceAndSkiddingToXY$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[distanceAndSkiddingToXY()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dzToConfig]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dzToConfig$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[dzToHandles]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[elToFocusListeners]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[elToKeyDownListeners]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[elToMouseDownListener]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[emojiTagsSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[empty$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[empty()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[emptyDot()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[emptyDots()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[filledDot()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[filledDots()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[flush_callbacks]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[flush_callbacks$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getEmojiTag()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getNoteTags()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getNumBacklinks()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getNumLinks()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getNumberOfTasks()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getSideOffsets$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[getSideOffsets()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_control_slot_changes()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_control_slot_context()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_default_slot_changes()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_default_slot_changes_1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_default_slot_changes_2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_each_context$1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_each_context$2$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_each_context_1$1$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_each_context_1$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_slot_changes$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_slot_context$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_spread_object()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_spread_update$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[get_spread_update()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[group_outros$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[group_outros()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[gte()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[hide$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[hide()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[hideOriginalDragTarget()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[initAria()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[initAriaOnBrowser()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[insert$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[insert()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[instructionToHiddenDiv()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[isAnySideFullyClipped$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[isAnySideFullyClipped()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[isWeekend()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[langToMomentLocale]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[linksSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[listen$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[listen()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[lt()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[main.js]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[makeScroller()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[migrations]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[offset$2()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[offset()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[opts]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[order$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[order()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[orderModifiers$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[orderModifiers()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[outro_and_destroy_block$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[outro_and_destroy_block()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[outroing]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[outroing$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[overrideGlobalMomentWeekStart()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[parseOptions()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[partition()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[preventShrinking()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[rcompareIdentifiers()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[render_callbacks]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[render_callbacks$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[resolved_promise]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[resolved_promise$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[seen_callbacks]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[seen_callbacks$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[select_option()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[select_value()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_attributes$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_attributes()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_data$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_data()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_input_value()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_store_value()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_style$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[set_style()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[settings]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[space$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[space()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[stop_propagation()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[styleDraggable()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[subscriber_queue]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[subscriber_queue$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[svg_element$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[svg_element()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[tasksSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[text$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[text()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[toggle_class$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[toggle_class()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[transition_out$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[transition_out()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[typeToDropZones]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[typeToDropZones$1]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[unDecorateShadowElement()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[update_keyed_each$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[update_keyed_each()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[update_slot$1()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[wordCountSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[zettelsSource]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[{scrollIfNeeded, resetScrolling}]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[{scrollIfNeeded scrollIfNeeded$1, resetScrolling resetScrolling$1}]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+
+## Live Query (requires Dataview plugin)
+
+```dataview
+TABLE source_file, type FROM #community/Community_1
+SORT file.name ASC
+```
+
+## Connections to other communities
+- 82 edges to [[_COMMUNITY_init$1]]
+- 66 edges to [[_COMMUNITY_popperGenerator]]
+- 63 edges to [[_COMMUNITY_Community 14]]
+- 50 edges to [[_COMMUNITY_init]]
+- 36 edges to [[_COMMUNITY_handleDrop]]
+- 32 edges to [[_COMMUNITY_assign]]
+- 30 edges to [[_COMMUNITY_format]]
+- 26 edges to [[_COMMUNITY_subscribe]]
+- 19 edges to [[_COMMUNITY_update]]
+- 18 edges to [[_COMMUNITY_findCenterOfElement]]
+- 16 edges to [[_COMMUNITY_getDateFromFilename]]
+- 11 edges to [[_COMMUNITY_run_all$1]]
+- 5 edges to [[_COMMUNITY_CalendarView]]
+- 3 edges to [[_COMMUNITY_CalendarSettingsTab]]
+- 1 edge to [[_COMMUNITY_ConfirmationModal]]
+- 1 edge to [[_COMMUNITY_App.tsx]]
+- 1 edge to [[_COMMUNITY_search.ts]]
+- 1 edge to [[_COMMUNITY_CanvasView.tsx]]
+- 1 edge to [[_COMMUNITY_livePreview.ts]]
+- 1 edge to [[_COMMUNITY_Preview.tsx]]
+- 1 edge to [[_COMMUNITY_n]]
+
+## Top bridge nodes
+- [[main.js]] - degree 627, connects to 15 communities
+- [[text()]] - degree 8, connects to 5 communities
+- [[create_fragment$c()]] - degree 7, connects to 1 community
+- [[create_if_block_1$1()]] - degree 6, connects to 1 community
+- [[create_slot$1()]] - degree 5, connects to 1 community
