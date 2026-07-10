@@ -49,12 +49,31 @@
     (node.children || []).forEach(function (c) { walkTree(c, cb); });
   }
 
+  // File nodes may carry a `diskPath` distinct from their tree `path`: the
+  // graphify vault is physically flat (one .md per graph node in a single
+  // directory) but its tree is virtually nested by each note's `source_file`
+  // frontmatter, purely for UI grouping -- see build_vault_index.py. Content
+  // must always be fetched from the note's real on-disk location.
+  var diskPathByPath = null;
+  function realPath(path) {
+    if (!diskPathByPath) {
+      diskPathByPath = {};
+      walkTree(DATA.tree, function (c) {
+        if (c.type === 'file' && c.diskPath) diskPathByPath[c.path] = c.diskPath;
+      });
+    }
+    return diskPathByPath[path] || path;
+  }
+
   function resolveTarget(target) {
     var bare = target.replace(/\.md$/i, '');
     var found = null;
     walkTree(DATA.tree, function (c) {
       if (found || c.type !== 'file') return;
-      if (c.path.replace(/\.md$/i, '') === bare || c.path === target) found = c.path;
+      // Wikilinks always reference a note by its bare filename, never a
+      // folder-qualified path (graphify guarantees filename uniqueness
+      // across the flat vault), so match on `name`, not the virtual `path`.
+      if (c.name.replace(/\.md$/i, '') === bare || c.path.replace(/\.md$/i, '') === bare || c.path === target) found = c.path;
     });
     return found;
   }
@@ -138,7 +157,7 @@
 
   async function fetchNoteContent(path) {
     if (contentCache[path] !== undefined) return contentCache[path];
-    var entry = config.treeByPath.get(VAULT_PREFIX + path);
+    var entry = config.treeByPath.get(VAULT_PREFIX + realPath(path));
     if (!entry) throw new Error('Note not found in repo tree: ' + path);
     var content = await ghBlobText(entry.sha, config.token);
     contentCache[path] = content;
@@ -305,6 +324,53 @@
       try { return real.apply(history, arguments); } catch (e) { /* file:// origin, ignore */ }
     };
   });
+
+  // ---------- Graph view: clicking a file in the sidebar tree flies to its
+  // node instead of opening it ----------
+  // Reuses the graph view's own "Find node…" box rather than reaching into
+  // the (minified, React-internal) graph canvas component: type the target's
+  // exact note id, then click the one search result whose id matches -- the
+  // same interaction a user gets from typing and clicking by hand.
+  function setNativeValue(el, value) {
+    var desc = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
+    desc.set.call(el, value);
+  }
+
+  function flyToNodeInGraph(targetId) {
+    var input = document.querySelector('.graph-node-search input');
+    if (!input) return;
+    setNativeValue(input, targetId);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    setTimeout(function () {
+      var buttons = document.querySelectorAll('.graph-node-result');
+      var match = null;
+      for (var i = 0; i < buttons.length; i++) {
+        var pathEl = buttons[i].querySelector('.gnr-path');
+        if (pathEl && pathEl.textContent === targetId) { match = buttons[i]; break; }
+      }
+      if (!match && buttons.length === 1) match = buttons[0];
+      if (match) {
+        match.click();
+      } else {
+        // No match -- e.g. the node is hidden by the graph's current filters
+        // (orphans/tags/existing-only). Clear the search box instead of
+        // leaving stale text with no visible result.
+        setNativeValue(input, '');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, 50);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // don't break multi-select
+    if (e.target.closest('.tree-rename')) return; // don't hijack the rename input
+    var row = e.target.closest('.tree-row[data-path]');
+    if (!row || row.classList.contains('folder')) return;
+    if (!document.querySelector('.graph-view')) return; // only while graph view is open
+    e.preventDefault();
+    e.stopPropagation();
+    flyToNodeInGraph(realPath(row.getAttribute('data-path')));
+  }, true);
 
   // ---------- GitHub connect gate ----------
   function ghSaved() {
