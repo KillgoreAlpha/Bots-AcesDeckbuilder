@@ -97,6 +97,10 @@ scripts/docker.sh
 .claude/vendor/webobsidian/dist-singlefile/
 .claude/vendor/webobsidian/dist-debug/
 
+# playwright-cli vendored source: build artifacts + runtime session/snapshot dir
+.claude/vendor/playwright-cli/node_modules/
+.playwright-cli/
+
 
 # claude-obsidian wiki vault: user-specific Obsidian state and lockfiles,
 # not shareable vault content

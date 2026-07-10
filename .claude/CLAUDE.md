@@ -42,3 +42,13 @@ Vendored from https://github.com/scaccogatto/okf-skills (`.claude/vendor/okf-ski
 - **visualize** — render a bundle as a single self-contained interactive HTML graph (`uv run .claude/skills/visualize/scripts/okf_visualize.py <bundle-dir>`). Trigger: `/visualize`
 
 Default bundle location is `.okf/` at a repo root — not used by this repo yet. See the root `CLAUDE.md` if/when a bundle is adopted here.
+
+# playwright-cli
+
+Vendored from https://github.com/microsoft/playwright-cli (`.claude/vendor/playwright-cli/`) into `.claude/skills/playwright-cli/`, same copy-in pattern as above, `npm install` already run so the binary resolves. This is the standard tool for all browser-driven verification in this repo going forward — supersedes ad-hoc `page.route()`/Playwright-library Node scripts (still fine to read as prior art, but don't write new ones).
+
+**This environment needs two adaptations from the upstream skill (documented in `.claude/skills/playwright-cli/SKILL.md` itself, read that first):**
+1. `playwright-cli open` doesn't work (its default browser needs a download blocked by the egress proxy) — use `bash .claude/skills/playwright-cli/attach-local.sh` instead, which attaches to the pre-installed Chromium via CDP.
+2. `playwright-cli goto file://...` is blocked by the tool itself — serve local HTML over loopback HTTP (`python3 -m http.server <port> --bind 127.0.0.1`) and `goto http://127.0.0.1:<port>/...` instead. Use the `route` command for any network mocking the page under test needs (same role `page.route()` played before).
+
+Command reference: `playwright-cli snapshot`/`click`/`fill`/`route`/etc. — see the SKILL.md for the full surface (storage, network, tabs, tracing, video, test generation).
