@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import UserActions from '../../components/admin/UserActions';
 import prisma from '../../lib/prisma';
+import { formatRelativeTime } from '../../lib/dateUtils';
 
 interface UserProfile {
   user: {
@@ -66,7 +67,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
   const [sortBy, setSortBy] = useState<SortKey>('recent');
 
   const isOwnProfile = session?.user?.id === profile.user.id;
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
 
   const sortedDecks = [...profile.recentDecks].sort((a, b) => {
     if (sortBy === 'recent') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
@@ -77,15 +78,6 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
   const formatDate = (dateString: string) =>
     new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 
-  const formatRelativeTime = (dateString: string) => {
-    const diffDays = Math.floor((Date.now() - new Date(dateString).getTime()) / 86400000);
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    if (diffDays < 7) return `${diffDays}d ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)}mo ago`;
-    return `${Math.floor(diffDays / 365)}y ago`;
-  };
 
   return (
     <>
@@ -134,7 +126,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
       </section>
 
       {/* Admin Actions */}
-      {isAdmin && profile.user.id !== (session?.user as any)?.id && (
+      {isAdmin && profile.user.id !== session?.user?.id && (
         <div className="bg-cs-surface border border-cs-border rounded-xl p-6 space-y-3 mb-8">
           <h2 className="font-semibold text-cs-fg text-sm">Admin Actions</h2>
           <UserActions
@@ -232,7 +224,7 @@ export default function UserProfilePage({ profile }: UserProfilePageProps) {
                         )}
                         <div className="flex justify-between text-xs text-cs-dim mb-1">
                           <span>{deck.totalCards} cards</span>
-                          <span>{formatRelativeTime(deck.createdAt)}</span>
+                          <span>{formatRelativeTime(deck.createdAt, { useTodayYesterday: true })}</span>
                         </div>
                         <div className="flex gap-3 text-xs text-cs-dim">
                           <span>{deck.likes} likes</span>
@@ -338,7 +330,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       recentDecks: user.decks.slice(0, 10),
     };
 
-    return { props: { profile } };
+    return { props: { profile: JSON.parse(JSON.stringify(profile)) } };
   } catch (error) {
     console.error('Error fetching user profile:', error);
     return { notFound: true };

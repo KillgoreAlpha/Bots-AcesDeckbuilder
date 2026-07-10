@@ -1,20 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getToken } from 'next-auth/jwt';
-import fs from 'fs';
-import path from 'path';
-import crypto from 'crypto';
-
-const BUGS_FILE = path.join(process.cwd(), 'public', 'bugs.json');
-
-function readBugs(): object[] {
-  try {
-    const raw = fs.readFileSync(BUGS_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
+import prisma from '../../lib/prisma';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -31,17 +17,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const token = await getToken({ req, cookieName: 'next-auth.session-token' });
 
-  const entry = {
-    id: crypto.randomUUID(),
-    timestamp: new Date().toISOString(),
-    description: description.trim(),
-    username: (token?.name as string) ?? null,
-  };
+  const bug = await prisma.bugReport.create({
+    data: {
+      description: description.trim(),
+      username: (token?.name as string) ?? null,
+    },
+  });
 
-  const bugs = readBugs();
-  bugs.push(entry);
-
-  fs.writeFileSync(BUGS_FILE, JSON.stringify(bugs, null, 2));
-
-  return res.status(201).json({ id: entry.id });
+  return res.status(201).json({ id: bug.id });
 }

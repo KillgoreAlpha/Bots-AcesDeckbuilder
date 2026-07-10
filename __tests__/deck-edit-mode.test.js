@@ -204,65 +204,6 @@ describe('Deck Builder Edit Mode', () => {
     });
   });
 
-  describe('Save Functionality', () => {
-    it('should call POST /api/decks/new in create mode', async () => {
-      mockRouter.query = {};
-      
-      global.fetch.mockImplementation((url) => {
-        if (url === '/api/decks/new') {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve({ id: 'new-deck-123' }),
-          });
-        }
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ cards: [] }),
-        });
-      });
-
-      render(<DeckBuilderPage />);
-      
-      const saveButton = screen.getByText('Save Deck');
-      fireEvent.click(saveButton);
-
-      // Note: This won't work in the test because validation will prevent save
-      // This is just to demonstrate the pattern
-    });
-
-    it('should call PUT /api/decks/[id] in edit mode', async () => {
-      mockRouter.query = { deckId: 'deck-123' };
-      
-      global.fetch.mockImplementation((url) => {
-        if (url.includes('/api/decks/cards')) {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockDeck),
-          });
-        }
-        if (url.includes('/api/decks/deck-123')) {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve({ id: 'deck-123' }),
-          });
-        }
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ cards: [] }),
-        });
-      });
-
-      render(<DeckBuilderPage />);
-      
-      await waitFor(() => {
-        expect(screen.getByText('Update Deck')).toBeInTheDocument();
-      });
-
-      // Note: This won't work in the test because validation will prevent save
-      // This is just to demonstrate the pattern
-    });
-  });
-
   describe('Cancel Functionality', () => {
     beforeEach(() => {
       mockRouter.query = { deckId: 'deck-123' };

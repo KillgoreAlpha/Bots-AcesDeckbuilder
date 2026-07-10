@@ -97,29 +97,6 @@ export const PILOT_LEVEL_COSTS: { [level: number]: number } = {
 };
 
 /**
- * Pilot rank/level names for reference
- */
-export const PILOT_LEVEL_NAMES: { [level: number]: string } = {
-  1: "Level 1",
-  2: "Level 2",
-  3: "Level 3",
-  4: "Level 4",
-  5: "Level 5",
-  6: "Level 6",
-  7: "Level 7",
-  8: "Level 8",
-  9: "Level 9",
-  10: "Level 10",
-};
-
-/**
- * Get maximum build points (always 750 for standard format)
- */
-export function getMaxBuildPoints(): number {
-  return MAX_BUILD_POINTS;
-}
-
-/**
  * Get build point cost for a specific Pilot Level
  */
 export function getPilotLevelCost(level: number): number {

@@ -4,6 +4,7 @@ const {
   validatePsycoRequirements,
   validateSubSystemRequirements,
   validateAmmoRequirements,
+  validateBitsAndFunnelRequirements,
 } = require('../lib/clientDeckValidation');
 
 function ss(cardName, type, quantity = 1) {
@@ -290,6 +291,51 @@ describe('validatePsycoRequirements — Drone Manager fix', () => {
       subSystemCard('Psyco System', 'Psyco', 1),
     ];
     const result = validatePsycoRequirements(deck);
+    expect(result.isValid).toBe(true);
+    expect(result.errors).toHaveLength(0);
+  });
+});
+
+describe('validateBitsAndFunnelRequirements', () => {
+  function weaponCard(cardName, additionalType, id = 99) {
+    return {
+      cardType: 'weapon',
+      cardId: id,
+      cardNumber: `W${id}`,
+      quantity: 1,
+      card: { id, cardName, cardNumber: `W${id}`, additionalType },
+    };
+  }
+
+  // Real Bit/Funnel weapons store additionalType as the singular 'Bit', not
+  // 'Bits' or the plural anywhere else — this must be detected without
+  // relying on the card being literally named "Bits".
+  it('errors for a real Bit-type weapon (additionalType) without Psyco Interface or Drone Manager', () => {
+    const deck = [weaponCard('Recon Drone', 'Bit', 1)];
+    const result = validateBitsAndFunnelRequirements(deck);
+    expect(result.isValid).toBe(false);
+    expect(result.errors[0]).toMatch(/Bits and Funnel equipment requires/);
+  });
+
+  it('errors for a real Funnel-type weapon (additionalType) without Psyco Interface or Drone Manager', () => {
+    const deck = [weaponCard('Wide Funnel', 'Funnel', 1)];
+    const result = validateBitsAndFunnelRequirements(deck);
+    expect(result.isValid).toBe(false);
+    expect(result.errors[0]).toMatch(/Bits and Funnel equipment requires/);
+  });
+
+  it('does not error for a Bit-type weapon when Psyco Interface is present', () => {
+    const deck = [
+      weaponCard('Recon Drone', 'Bit', 1),
+      {
+        cardType: 'sub_system',
+        cardId: 2,
+        cardNumber: 'S2',
+        quantity: 1,
+        card: { id: 2, cardName: 'Psyco Interface', cardNumber: 'S2' },
+      },
+    ];
+    const result = validateBitsAndFunnelRequirements(deck);
     expect(result.isValid).toBe(true);
     expect(result.errors).toHaveLength(0);
   });

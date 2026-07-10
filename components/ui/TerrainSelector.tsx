@@ -27,16 +27,18 @@ export const TerrainSelector: FunctionComponent<ITerrainSelectorProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchTerrainCards = async () => {
       try {
         setLoading(true);
         const response = await fetch('/api/cards?type=terrain');
-        
+
         // Handle case where fetch returns undefined (test environment)
         if (!response) {
           throw new Error('No response from server');
         }
-        
+
         if (!response.ok) {
           throw new Error('Failed to fetch terrain cards');
         }
@@ -45,20 +47,23 @@ export const TerrainSelector: FunctionComponent<ITerrainSelectorProps> = ({
         const rawCards = data.cards || [];
         // API returns wrapped { cardType, card } objects — extract the card
         const terrainList = rawCards.map((item: any) => item.card || item);
+        if (cancelled) return;
         setTerrainCards(terrainList);
         setError(null);
       } catch (err) {
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Failed to load terrain cards');
         // Only log errors in non-test environments
         if (process.env.NODE_ENV !== 'test') {
           console.error('Error fetching terrain cards:', err);
         }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchTerrainCards();
+    return () => { cancelled = true; };
   }, []);
 
   const selectedTerrain = terrainCards.find(t => t.id === selectedTerrainId);

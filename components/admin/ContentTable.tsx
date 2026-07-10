@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { DataTable, type Column } from './DataTable';
 
 interface AdminDeck {
   id: string;
@@ -75,104 +76,89 @@ function ConfirmDeleteModal({
   );
 }
 
+function deleteButton(onClick: () => void) {
+  return (
+    <button
+      onClick={onClick}
+      className="text-xs px-2 py-1 rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
+    >
+      Delete
+    </button>
+  );
+}
+
+const DECK_COLUMNS: Column<AdminDeck>[] = [
+  { header: 'Title', cell: d => <span className="text-cs-fg">{d.title}</span> },
+  { header: 'Owner', cell: d => <span className="text-cs-ghost">{d.user.name}</span> },
+  { header: 'Visibility', cell: d => <span className="text-cs-dim text-xs">{d.isPublic ? 'Public' : 'Private'}</span> },
+  { header: 'Created', cell: d => <span className="text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</span> },
+];
+
+const COMMENT_COLUMNS: Column<AdminComment>[] = [
+  { header: 'Comment', cell: c => c.comment, cellClassName: 'px-4 py-3 text-cs-fg max-w-xs truncate' },
+  { header: 'Author', cell: c => <span className="text-cs-ghost">{c.user.name}</span> },
+  { header: 'Deck', cell: c => c.deckTitle, cellClassName: 'px-4 py-3 text-cs-dim text-xs truncate max-w-[120px]' },
+  { header: 'Date', cell: c => <span className="text-cs-dim text-xs">{new Date(c.createdAt).toLocaleDateString()}</span> },
+];
+
 export default function ContentTable({ decks, comments, onDeleteDeck, onDeleteComment }: Props) {
   const [tab, setTab] = useState<'decks' | 'comments'>('decks');
-  const [pendingDeck, setPendingDeck] = useState<string | null>(null);
-  const [pendingComment, setPendingComment] = useState<number | null>(null);
+  const [pendingDeck, setPendingDeck] = useState<AdminDeck | null>(null);
+  const [pendingComment, setPendingComment] = useState<AdminComment | null>(null);
+
+  const requestDeleteDeck = useCallback((deck: AdminDeck) => setPendingDeck(deck), []);
+  const requestDeleteComment = useCallback((comment: AdminComment) => setPendingComment(comment), []);
+
+  // Stable across renders so DataTable's row memoization isn't defeated by a
+  // fresh renderActions identity every time the parent re-renders (e.g. tab switch).
+  const renderDeckActions = useCallback((d: AdminDeck) => deleteButton(() => requestDeleteDeck(d)), [requestDeleteDeck]);
+  const renderCommentActions = useCallback((c: AdminComment) => deleteButton(() => requestDeleteComment(c)), [requestDeleteComment]);
+
+  const tabs = useMemo(
+    () => (['decks', 'comments'] as const).map(t => ({
+      value: t,
+      count: t === 'decks' ? decks.length : comments.length,
+    })),
+    [decks.length, comments.length]
+  );
 
   return (
     <div>
       <div className="flex gap-1 mb-4 border-b border-cs-border">
-        {(['decks', 'comments'] as const).map(t => (
+        {tabs.map(t => (
           <button
-            key={t}
-            onClick={() => setTab(t)}
+            key={t.value}
+            onClick={() => setTab(t.value)}
             className={`px-4 py-2 text-sm font-medium capitalize transition-colors ${
-              tab === t
+              tab === t.value
                 ? 'text-cs-blue border-b-2 border-cs-blue'
                 : 'text-cs-ghost hover:text-cs-fg'
             }`}
           >
-            {t} ({t === 'decks' ? decks.length : comments.length})
+            {t.value} ({t.count})
           </button>
         ))}
       </div>
 
       {tab === 'decks' && (
-        <div className="overflow-x-auto rounded-lg border border-cs-border">
-          <table className="w-full text-sm">
-            <thead className="bg-cs-raised text-cs-ghost">
-              <tr>
-                {['Title', 'Owner', 'Visibility', 'Created', ''].map((h, i) => (
-                  <th key={i} className="px-4 py-3 text-left font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-cs-border">
-              {decks.map(d => (
-                <tr key={d.id} className="hover:bg-cs-raised transition-colors">
-                  <td className="px-4 py-3 text-cs-fg">{d.title}</td>
-                  <td className="px-4 py-3 text-cs-ghost">{d.user.name}</td>
-                  <td className="px-4 py-3 text-cs-dim text-xs">{d.isPublic ? 'Public' : 'Private'}</td>
-                  <td className="px-4 py-3 text-cs-dim text-xs">{new Date(d.createdAt).toLocaleDateString()}</td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => setPendingDeck(d.id)}
-                      className="text-xs px-2 py-1 rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable columns={DECK_COLUMNS} rows={decks} renderActions={renderDeckActions} />
       )}
 
       {tab === 'comments' && (
-        <div className="overflow-x-auto rounded-lg border border-cs-border">
-          <table className="w-full text-sm">
-            <thead className="bg-cs-raised text-cs-ghost">
-              <tr>
-                {['Comment', 'Author', 'Deck', 'Date', ''].map((h, i) => (
-                  <th key={i} className="px-4 py-3 text-left font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-cs-border">
-              {comments.map(c => (
-                <tr key={c.id} className="hover:bg-cs-raised transition-colors">
-                  <td className="px-4 py-3 text-cs-fg max-w-xs truncate">{c.comment}</td>
-                  <td className="px-4 py-3 text-cs-ghost">{c.user.name}</td>
-                  <td className="px-4 py-3 text-cs-dim text-xs truncate max-w-[120px]">{c.deckTitle}</td>
-                  <td className="px-4 py-3 text-cs-dim text-xs">{new Date(c.createdAt).toLocaleDateString()}</td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => setPendingComment(c.id)}
-                      className="text-xs px-2 py-1 rounded bg-cs-danger/20 border border-cs-danger/40 text-cs-danger hover:bg-cs-danger/30 transition-colors"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable columns={COMMENT_COLUMNS} rows={comments} renderActions={renderCommentActions} />
       )}
 
       {pendingDeck && (
         <ConfirmDeleteModal
           label="Deck"
-          onConfirm={r => onDeleteDeck(pendingDeck, r)}
+          onConfirm={r => onDeleteDeck(pendingDeck.id, r)}
           onClose={() => setPendingDeck(null)}
         />
       )}
-      {pendingComment !== null && (
+      {pendingComment && (
         <ConfirmDeleteModal
           label="Comment"
-          onConfirm={r => onDeleteComment(pendingComment, r)}
+          onConfirm={r => onDeleteComment(pendingComment.id, r)}
           onClose={() => setPendingComment(null)}
         />
       )}

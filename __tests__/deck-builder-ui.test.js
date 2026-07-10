@@ -505,13 +505,13 @@ describe('Card browser — card rendering', () => {
     });
   });
 
-  it('tab order is Deck Info → Terrain → Build → Compound/Variable', () => {
+  it('tab order is Deck Info → Terrain → Build → Compound/Variable → Extras', () => {
     render(<DeckBuilderPage />);
     const tabs = screen.getAllByRole('button').filter(b =>
-      ['Deck Info', 'Terrain', 'Build', 'Compound/Variable'].includes(b.textContent)
+      ['Deck Info', 'Terrain', 'Build', 'Compound/Variable', 'Extras'].includes(b.textContent)
     );
     const labels = tabs.map(t => t.textContent);
-    expect(labels).toEqual(['Deck Info', 'Terrain', 'Build', 'Compound/Variable']);
+    expect(labels).toEqual(['Deck Info', 'Terrain', 'Build', 'Compound/Variable', 'Extras']);
   });
 });
 
@@ -527,14 +527,15 @@ describe('Extras tab in deck panel', () => {
   it('shows an Extras view tab button in the current deck panel', () => {
     render(<DeckBuilderPage />);
     // The deck panel has view buttons: All, Pilot, Weapons, Sub-Systems, Extras
-    // Find by partial text match since the label includes a count e.g. "Extras (0)"
-    const extrasBtn = screen.getAllByRole('button').find(b => /^Extras/.test(b.textContent));
+    // Match on "Extras (" specifically — the page-level "Extras" tab (TabBar) has
+    // no count suffix, so this disambiguates from BuildTab's own sidebar button.
+    const extrasBtn = screen.getAllByRole('button').find(b => /^Extras \(/.test(b.textContent));
     expect(extrasBtn).toBeDefined();
   });
 
   it('clicking Extras tab shows the empty extras message', async () => {
     render(<DeckBuilderPage />);
-    const extrasBtn = screen.getAllByRole('button').find(b => /^Extras/.test(b.textContent));
+    const extrasBtn = screen.getAllByRole('button').find(b => /^Extras \(/.test(b.textContent));
     fireEvent.click(extrasBtn);
     // With no deck content and empty allExtras, the empty state renders
     await waitFor(() => {
@@ -550,5 +551,28 @@ describe('Extras tab in deck panel', () => {
     expect(() =>
       fireEvent.change(cardTypeSelect, { target: { value: 'extra' } })
     ).not.toThrow();
+  });
+});
+
+// ────────────────────────────────────────────────────────
+// Dedicated page-level Extras tab (ExtrasTab component)
+// ────────────────────────────────────────────────────────
+
+describe('Extras page tab', () => {
+  beforeEach(() => {
+    mockRouter.query = {};
+  });
+
+  it('switches to the dedicated Extras tab and shows its browse/current panels', async () => {
+    render(<DeckBuilderPage />);
+    const tabBtn = screen.getAllByRole('button').find(b => b.textContent === 'Extras');
+    expect(tabBtn).toBeDefined();
+    fireEvent.click(tabBtn);
+
+    expect(await screen.findByText('Extras in Deck')).toBeInTheDocument();
+    expect(screen.getByText('Add Extras')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('No extras for this deck yet.')).toBeInTheDocument();
+    });
   });
 });

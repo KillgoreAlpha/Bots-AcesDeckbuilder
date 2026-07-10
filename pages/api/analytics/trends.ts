@@ -15,135 +15,164 @@ export default async function handler(
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - daysNum);
 
-    // Get trending decks (most viewed/liked recently)
-    const trendingDecks = await prisma.deck.findMany({
-      where: {
-        isPublic: true,
-        isHidden: false,
-        updatedAt: {
-          gte: startDate,
-        },
-        user: { id: { not: '' } },
-      },
-      orderBy: [
-        { views: 'desc' },
-        { likes: 'desc' },
-      ],
-      take: 10,
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        pilotRank: true,
-        buildPoints: true,
-        views: true,
-        likes: true,
-        totalCards: true,
-        createdAt: true,
-        updatedAt: true,
-        user: {
-          select: {
-            id: true,
-            name: true,
-            image: true,
-          },
-        },
-        _count: {
-          select: {
-            deckComments: true,
-          },
-        },
-      },
-    });
+    const TOP_BUILDER_CANDIDATE_POOL = 50;
 
-    // Get most liked decks
-    const mostLikedDecks = await prisma.deck.findMany({
-      where: {
-        isPublic: true,
-        isHidden: false,
-        user: { id: { not: '' } },
-      },
-      orderBy: {
-        likes: 'desc',
-      },
-      take: 10,
-      select: {
-        id: true,
-        title: true,
-        pilotRank: true,
-        likes: true,
-        views: true,
-        user: {
-          select: {
-            name: true,
+    const [trendingDecks, mostLikedDecks, recentDecks, topBuilders, recentDeckCards] = await Promise.all([
+      // Get trending decks (most viewed/liked recently)
+      prisma.deck.findMany({
+        where: {
+          isPublic: true,
+          isHidden: false,
+          updatedAt: {
+            gte: startDate,
+          },
+          user: { id: { not: '' } },
+        },
+        orderBy: [
+          { views: 'desc' },
+          { likes: 'desc' },
+        ],
+        take: 10,
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          pilotRank: true,
+          buildPoints: true,
+          views: true,
+          likes: true,
+          totalCards: true,
+          createdAt: true,
+          updatedAt: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              image: true,
+            },
+          },
+          _count: {
+            select: {
+              deckComments: true,
+            },
           },
         },
-      },
-    });
+      }),
 
-    // Get recently created decks
-    const recentDecks = await prisma.deck.findMany({
-      where: {
-        isPublic: true,
-        isHidden: false,
-        user: { id: { not: '' } },
-      },
-      orderBy: {
-        createdAt: 'desc',
-      },
-      take: 10,
-      select: {
-        id: true,
-        title: true,
-        pilotRank: true,
-        buildPoints: true,
-        createdAt: true,
-        user: {
-          select: {
-            name: true,
+      // Get most liked decks
+      prisma.deck.findMany({
+        where: {
+          isPublic: true,
+          isHidden: false,
+          user: { id: { not: '' } },
+        },
+        orderBy: {
+          likes: 'desc',
+        },
+        take: 10,
+        select: {
+          id: true,
+          title: true,
+          pilotRank: true,
+          likes: true,
+          views: true,
+          user: {
+            select: {
+              name: true,
+            },
           },
         },
-      },
-    });
+      }),
 
-    // Get top builders (users with most public decks)
-    const topBuilders = await prisma.user.findMany({
-      where: {
-        decks: {
-          some: {
+      // Get recently created decks
+      prisma.deck.findMany({
+        where: {
+          isPublic: true,
+          isHidden: false,
+          user: { id: { not: '' } },
+        },
+        orderBy: {
+          createdAt: 'desc',
+        },
+        take: 10,
+        select: {
+          id: true,
+          title: true,
+          pilotRank: true,
+          buildPoints: true,
+          createdAt: true,
+          user: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      }),
+
+      // Get top builders (users with most public decks). Likes/views totals
+      // are summed across each user's decks in JS, so we can't ask the DB to
+      // sort by them -- pull a generous candidate pool ordered by deck count,
+      // compute the per-user totals below, then sort and slice to the real
+      // top 10. (`take: 10` here directly would grab an arbitrary 10
+      // qualifying users and only sort within that unrepresentative sample.)
+      prisma.user.findMany({
+        where: {
+          decks: {
+            some: {
+              isPublic: true,
+              isHidden: false,
+            },
+          },
+        },
+        select: {
+          id: true,
+          name: true,
+          image: true,
+          _count: {
+            select: {
+              decks: true,
+            },
+          },
+          decks: {
+            where: {
+              isPublic: true,
+              isHidden: false,
+            },
+            select: {
+              likes: true,
+              views: true,
+            },
+          },
+        },
+        orderBy: {
+          decks: { _count: 'desc' },
+        },
+        take: TOP_BUILDER_CANDIDATE_POOL,
+      }),
+
+      // Get trending cards (cards added to decks recently)
+      prisma.deckCard.findMany({
+        where: {
+          addedAt: {
+            gte: startDate,
+          },
+          deck: {
             isPublic: true,
             isHidden: false,
           },
         },
-      },
-      select: {
-        id: true,
-        name: true,
-        image: true,
-        _count: {
-          select: {
-            decks: true,
-          },
+        select: {
+          cardNumber: true,
+          cardType: true,
         },
-        decks: {
-          where: {
-            isPublic: true,
-            isHidden: false,
-          },
-          select: {
-            likes: true,
-            views: true,
-          },
-        },
-      },
-      take: 10,
-    });
+      }),
+    ]);
 
     // Calculate total likes and views for each builder
     const topBuildersWithStats = topBuilders.map(builder => {
       const totalLikes = builder.decks.reduce((sum, deck) => sum + deck.likes, 0);
       const totalViews = builder.decks.reduce((sum, deck) => sum + deck.views, 0);
-      
+
       return {
         id: builder.id,
         name: builder.name,
@@ -158,24 +187,7 @@ export default async function handler(
         return b.totalLikes - a.totalLikes;
       }
       return b.totalViews - a.totalViews;
-    });
-
-    // Get trending cards (cards added to decks recently)
-    const recentDeckCards = await prisma.deckCard.findMany({
-      where: {
-        addedAt: {
-          gte: startDate,
-        },
-        deck: {
-          isPublic: true,
-          isHidden: false,
-        },
-      },
-      select: {
-        cardNumber: true,
-        cardType: true,
-      },
-    });
+    }).slice(0, 10);
 
     // Count card occurrences
     const cardCounts: { [key: string]: { count: number; cardType: string } } = {};
@@ -198,16 +210,30 @@ export default async function handler(
       .sort((a, b) => b.recentAdditions - a.recentAdditions)
       .slice(0, 10);
 
-    // Get global statistics
-    const [totalDecks, totalPublicDecks, totalUsers] = await Promise.all([
-      prisma.deck.count(),
-      prisma.deck.count({ where: { isPublic: true, isHidden: false } }),
+    // Get global statistics. Matches the orphan-user filter used by every
+    // other deck query on this page (and in pages/api/activity.ts) so these
+    // headline counts don't include decks belonging to the placeholder
+    // empty-string user.
+    const [totalDecks, totalPublicDecks, totalUsers, decksCreatedInPeriod] = await Promise.all([
+      prisma.deck.count({ where: { user: { id: { not: '' } } } }),
+      prisma.deck.count({ where: { isPublic: true, isHidden: false, user: { id: { not: '' } } } }),
       prisma.user.count(),
+      // recentDecks above is capped at the 10 most-recently-created decks
+      // overall (for display), so it can't be reused to count how many
+      // decks were created within the selected day range.
+      prisma.deck.count({
+        where: {
+          isPublic: true,
+          isHidden: false,
+          user: { id: { not: '' } },
+          createdAt: { gte: startDate },
+        },
+      }),
     ]);
 
     // Calculate activity metrics
     const recentActivity = {
-      decksCreated: recentDecks.length,
+      decksCreated: decksCreatedInPeriod,
       totalViews: trendingDecks.reduce((sum, deck) => sum + deck.views, 0),
       totalLikes: trendingDecks.reduce((sum, deck) => sum + deck.likes, 0),
       activeBuilders: topBuildersWithStats.length,

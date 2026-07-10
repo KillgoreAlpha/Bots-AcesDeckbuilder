@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { getToken } from "next-auth/jwt";
-import { findCardByNumber, getCardByTypeAndId, CardType } from "../../../lib/cards";
+import { findCardByNumber, getCardByTypeAndId, invalidateCardCache, CardType } from "../../../lib/cards";
 import prisma from "../../../lib/prisma";
 import { parseRequestBody } from "../../../lib/api";
 
@@ -81,6 +81,7 @@ export default async function handler(
           return res.status(400).json({ msg: "Invalid card type" });
       }
 
+      invalidateCardCache();
       return res.status(200).json({ cardType, card: updatedCard });
     } catch (err) {
       console.error(err);
@@ -153,6 +154,7 @@ export default async function handler(
           return res.status(400).json({ msg: "Invalid card type" });
       }
 
+      invalidateCardCache();
       return res.status(200).json({ cardType, card: deletedCard });
     } catch (err) {
       console.error(err);

@@ -13,6 +13,7 @@ import { ExportMenu } from "../../components/export/ExportMenu";
 import type { DeckWithCards } from "../../lib/exportUtils";
 import LikeButton from "../../components/social/LikeButton";
 import { getSystemCardNumber } from "../../lib/weaponSystemBP";
+import DeckStats from "../../components/DeckStats";
 
 interface WeaponSystemCardProps {
   system: any;
@@ -160,7 +161,7 @@ const DeckListing: NextPage<IDeckListingPageProps> = ({ deck }) => {
 
   // Check if current user owns this deck
   const isOwner = session?.user?.id === deck.userId;
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
 
   const loadMore = () => {
     const totalCards = paginatedDeck._count?.deckCards || 0;
@@ -351,6 +352,10 @@ const DeckListing: NextPage<IDeckListingPageProps> = ({ deck }) => {
           </div>
         )}
       </section>
+      <section className="max-w-3xl mx-auto px-4 pb-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Deck Statistics</h2>
+        <DeckStats deckId={deck.id} />
+      </section>
     </>
   );
 };
@@ -386,6 +391,6 @@ export async function getServerSideProps(context: any) {
   }
 
   return {
-    props: { deck },
+    props: { deck: JSON.parse(JSON.stringify(deck)) },
   };
 }

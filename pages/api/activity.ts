@@ -18,6 +18,11 @@ export default async function handler(
   const pageNum = parseInt(page as string, 10);
   const limitNum = parseInt(limit as string, 10);
   const skip = (pageNum - 1) * limitNum;
+  // For the combined "all" feed, each per-type query needs to return enough
+  // of that type's most-recent rows to cover every page up to and including
+  // this one — otherwise later pages just re-slice the same fixed pool
+  // instead of reaching genuinely older activity.
+  const allTypeTake = skip + limitNum;
 
   try {
     let activities = [];
@@ -59,7 +64,7 @@ export default async function handler(
           createdAt: 'desc',
         },
         skip: type === 'decks' ? skip : 0,
-        take: type === 'decks' ? limitNum : 10,
+        take: type === 'decks' ? limitNum : allTypeTake,
       });
 
       activities.push(
@@ -129,7 +134,7 @@ export default async function handler(
           createdAt: 'desc',
         },
         skip: type === 'comments' ? skip : 0,
-        take: type === 'comments' ? limitNum : 10,
+        take: type === 'comments' ? limitNum : allTypeTake,
       });
 
       activities.push(
@@ -181,7 +186,7 @@ export default async function handler(
           createdAt: 'desc',
         },
         skip: type === 'likes' ? skip : 0,
-        take: type === 'likes' ? limitNum : 10,
+        take: type === 'likes' ? limitNum : allTypeTake,
       });
 
       activities.push(

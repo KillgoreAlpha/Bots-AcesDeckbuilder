@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Deck } from "../../components/ui/deck";
 import { IDeck } from "../../interfaces/app.interface";
-import { IDeckProps } from "../../interfaces/page.interface";
-import prisma, { DECK_CARD_RELATIONS } from "../../lib/prisma";
+import { IDeckListProps } from "../../interfaces/page.interface";
+import prisma, { DECK_CARD_LIST_RELATIONS } from "../../lib/prisma";
 
-const Decks: NextPage<IDeckProps> = ({ decks, count }) => {
+const Decks: NextPage<IDeckListProps> = ({ decks, count }) => {
   const { status } = useSession();
   const [paginatedDecks, setPaginatedDecks] = useState<IDeck[]>(decks);
   const [currentCount, setCurrentCount] = useState(decks.length);
@@ -104,20 +104,21 @@ const Decks: NextPage<IDeckProps> = ({ decks, count }) => {
 export default Decks;
 
 export async function getServerSideProps() {
-  const decks = await prisma.deck.findMany({
-    where: { user: { id: { not: '' } } },
-    include: {
-      user: { select: { name: true, image: true } },
-      deckCards: { include: DECK_CARD_RELATIONS },
-      _count: { select: { deckCards: true } },
-    },
-    take: 20,
-    orderBy: { createdAt: "desc" },
-  });
-
-  const count = await prisma.deck.count();
+  const [decks, count] = await Promise.all([
+    prisma.deck.findMany({
+      where: { user: { id: { not: '' } } },
+      include: {
+        user: { select: { name: true, image: true } },
+        deckCards: { include: DECK_CARD_LIST_RELATIONS },
+        _count: { select: { deckCards: true } },
+      },
+      take: 20,
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.deck.count(),
+  ]);
 
   return {
-    props: { decks, count },
+    props: { decks: JSON.parse(JSON.stringify(decks)), count },
   };
 }

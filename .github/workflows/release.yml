@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - ".understand-anything/dashboard.html"
+      - "graphify-out/obsidian/vault-dashboard.html"
+      - "graphify-out/obsidian/vault-viewer.html"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag/release to attach dashboard.html, vault-dashboard.html, and vault-viewer.html to (defaults to v1.0.0)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Create release and upload graphs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Manual dispatch: use the given tag, or default to v1.0.0.
+          # A real tag push (v*): use that tag.
+          # A push to main (one of the 3 asset files changed): also v1.0.0 --
+          # this repo only has the one "Knowledge Graph" release to keep in sync.
+          TAG="${{ github.event.inputs.tag || (github.ref_type == 'tag' && github.ref_name || 'v1.0.0') }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Remove the orphaned graph.html asset left over from before this
+            # graph outgrew the 5000-node HTML viz limit -- no-op once it's gone.
+            gh release delete-asset "$TAG" "graph.html" -y 2>/dev/null || true
+            gh release upload "$TAG" \
+              ".understand-anything/dashboard.html" \
+              "graphify-out/obsidian/vault-dashboard.html" \
+              "graphify-out/obsidian/vault-viewer.html" \
+              --clobber
+          else
+            gh release create "$TAG" \
+              --title "$TAG" \
+              --generate-notes \
+              ".understand-anything/dashboard.html" \
+              "graphify-out/obsidian/vault-dashboard.html" \
+              "graphify-out/obsidian/vault-viewer.html"
+          fi

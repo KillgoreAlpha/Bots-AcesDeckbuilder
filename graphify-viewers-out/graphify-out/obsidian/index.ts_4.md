@@ -1,0 +1,40 @@
+---
+source_file: "understand-anything-plugin/packages/core/src/persistence/index.ts"
+type: "code"
+community: "index.ts"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/indexts
+---
+
+# index.ts
+
+## Connections
+- [[AnalysisMeta]] - `imports` [EXTRACTED]
+- [[DEFAULT_CONFIG]] - `contains` [EXTRACTED]
+- [[FingerprintStore]] - `imports` [EXTRACTED]
+- [[KnowledgeGraph]] - `imports` [EXTRACTED]
+- [[ProjectConfig]] - `imports` [EXTRACTED]
+- [[domain-persistence.test.ts]] - `imports_from` [EXTRACTED]
+- [[ensureDir()_1]] - `contains` [EXTRACTED]
+- [[fingerprint.ts]] - `imports_from` [EXTRACTED]
+- [[index.ts]] - `re_exports` [EXTRACTED]
+- [[loadConfig()]] - `contains` [EXTRACTED]
+- [[loadDomainGraph()]] - `contains` [EXTRACTED]
+- [[loadFingerprints()]] - `contains` [EXTRACTED]
+- [[loadGraph()]] - `contains` [EXTRACTED]
+- [[loadMeta()]] - `contains` [EXTRACTED]
+- [[persistence.test.ts]] - `imports_from` [EXTRACTED]
+- [[sanitiseFilePaths()]] - `contains` [EXTRACTED]
+- [[saveConfig()]] - `contains` [EXTRACTED]
+- [[saveDomainGraph()]] - `contains` [EXTRACTED]
+- [[saveFingerprints()]] - `contains` [EXTRACTED]
+- [[saveGraph()]] - `contains` [EXTRACTED]
+- [[saveMeta()]] - `contains` [EXTRACTED]
+- [[schema.ts]] - `imports_from` [EXTRACTED]
+- [[types.ts_2]] - `imports_from` [EXTRACTED]
+- [[validateGraph()]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/indexts

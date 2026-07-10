@@ -6,17 +6,19 @@ import { Header } from "../components/navigation/header";
 import { Layout } from "../components/layout/default";
 import { Footer } from "../components/navigation/footer";
 import { Alert } from "../components/ui/alert";
+import { Login } from "../components/ui/login";
 import { InstallPrompt } from "../components/pwa/InstallPrompt";
 import Head from "next/head";
 import { useEffect } from "react";
-import { useRouter } from "next/router";
 import { CardTooltipProvider } from "../components/ui/CardTooltip";
 import LicenseWarningBanner from "../components/admin/LicenseWarningBanner";
+import { NextPageWithLayout } from "../interfaces/layout.interface";
 
-const FULL_WIDTH_ROUTES = ['/deck-builder'];
+type AppPropsWithLayout = AppProps & {
+  Component: NextPageWithLayout;
+};
 
-function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
-  const router = useRouter();
+function MyApp({ Component, pageProps: { session, ...pageProps } }: AppPropsWithLayout) {
   // Register service worker for PWA
   useEffect(() => {
     if (
@@ -89,11 +91,12 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
         </Head>
         <LicenseWarningBanner />
         <Header />
-        <Layout fullWidth={FULL_WIDTH_ROUTES.includes(router.pathname)}>
+        <Layout width={Component.layoutWidth}>
           <Component {...pageProps} />
         </Layout>
         <Footer />
         <Alert />
+        <Login />
         <InstallPrompt />
       </CardTooltipProvider>
     </SessionProvider>

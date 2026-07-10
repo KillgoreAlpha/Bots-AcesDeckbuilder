@@ -75,3 +75,41 @@ precons/
 # Untracked local assets
 scripts/import-precons.js
 scripts/docker.sh
+
+# understand-anything: local scratch, not the shareable graph
+.understand-anything/intermediate/
+.understand-anything/tmp/
+.understand-anything/.trash-*/
+.understand-anything/diff-overlay.json
+
+# understand-anything vendored plugin: build artifacts, not source
+.claude/vendor/understand-anything-plugin/node_modules/
+.claude/vendor/understand-anything-plugin/packages/*/node_modules/
+.claude/vendor/understand-anything-plugin/packages/core/dist/
+.claude/vendor/understand-anything-plugin/packages/dashboard/dist/
+
+# webobsidian vendored source (builds vault-viewer.html): build artifacts
+.claude/vendor/webobsidian/node_modules/
+.claude/vendor/webobsidian/web/node_modules/
+.claude/vendor/webobsidian/server/node_modules/
+.claude/vendor/webobsidian/desktop/node_modules/
+.claude/vendor/webobsidian/dist/
+.claude/vendor/webobsidian/dist-singlefile/
+.claude/vendor/webobsidian/dist-debug/
+
+# playwright-cli vendored source: build artifacts + runtime session/snapshot dir
+.claude/vendor/playwright-cli/node_modules/
+.playwright-cli/
+
+
+# claude-obsidian wiki vault: user-specific Obsidian state and lockfiles,
+# not shareable vault content
+wiki-vault/.obsidian/workspace-mobile.json
+wiki-vault/.obsidian/workspace-visual.json
+wiki-vault/.obsidian/plugins/*/data.json
+!wiki-vault/.obsidian/plugins/calendar/data.json
+!wiki-vault/.obsidian/plugins/thino/data.json
+wiki-vault/.obsidian/plugins/obsidian-excalidraw-plugin/main.js
+wiki-vault/.vault-meta/locks/
+wiki-vault/.vault-meta/hook.log
+wiki-vault/.trash/

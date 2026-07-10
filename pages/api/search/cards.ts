@@ -116,8 +116,23 @@ export default async function handler(
       sortBy === 'cardNumber' ||
       (cardType === 'weapon' && hasWeaponRangeFilter)
     );
+    // Multi-type search merges each type's results, then globally sorts and
+    // paginates the merged set (below). When the requested sort field is the
+    // one each per-type query already orders by ('name'/'cost' -> cardName/
+    // cost via getSortField), any row in the true global page must be in its
+    // own type's top `skip + limit` -- so bounding each type's fetch there
+    // (instead of fetching every matching row) is safe and cuts DB transfer
+    // roughly proportional to total match count. 'popularity' and
+    // 'cardNumber' re-sort by a field the DB query doesn't order by, so they
+    // stay unbounded (deferPagination already does this for single-type).
+    const canBoundMultiType = !isSingleType && (sortBy === 'name' || sortBy === 'cost');
+    const paginationArgs: { skip?: number; take?: number } = (!deferPagination && isSingleType)
+      ? { skip, take: limitNum }
+      : canBoundMultiType
+      ? { take: skip + limitNum }
+      : {};
 
-    for (const cardTypeName of cardTypes) {
+    async function fetchType(cardTypeName: string | string[]): Promise<{ typeResults: any[]; typeCount: number }> {
       let typeResults: any[] = [];
       let typeCount = 0;
 
@@ -214,7 +229,7 @@ export default async function handler(
               effectKeyword: true,
             },
             orderBy: { [getSortField('weapon')]: sortOrder },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           // In-memory range filter (maxRange is String in DB)
@@ -316,7 +331,7 @@ export default async function handler(
               effect: true,
             },
             orderBy: { [getSortField('attack')]: sortOrder },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           typeResults = typeResults.map((card) => ({
@@ -395,7 +410,7 @@ export default async function handler(
               effect: true,
             },
             orderBy: { [getSortField('sub_system')]: sortOrder },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           typeResults = typeResults.map((card) => ({
@@ -449,7 +464,7 @@ export default async function handler(
               effect: true,
             },
             orderBy: { [getSortField('skill')]: sortOrder },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           typeResults = typeResults.map((card) => ({
@@ -476,7 +491,7 @@ export default async function handler(
               effect: true,
             },
             orderBy: { [getSortField('terrain')]: sortOrder as 'asc' | 'desc' },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           typeResults = typeResults.map((card) => ({
@@ -516,7 +531,7 @@ export default async function handler(
               effect: true,
             },
             orderBy: { [getSortField('extra')]: sortOrder },
-            ...(!deferPagination && isSingleType ? { skip, take: limitNum } : {}),
+            ...paginationArgs,
           });
 
           typeResults = typeResults.map((card) => ({
@@ -527,6 +542,11 @@ export default async function handler(
         }
       }
 
+      return { typeResults, typeCount };
+    }
+
+    const perType = await Promise.all(cardTypes.map(fetchType));
+    for (const { typeResults, typeCount } of perType) {
       results.push(...typeResults);
       totalCount += typeCount;
     }

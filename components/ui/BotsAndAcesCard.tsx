@@ -1,7 +1,6 @@
-import { FunctionComponent, useState, useEffect } from "react";
+import { FunctionComponent, useState, useEffect, memo, ReactNode } from "react";
 import { ICardWithType, IWeapon, IAttack, ISubSystem, ISkill, ITerrain, IExtra } from "../../interfaces/app.interface";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/router";
 import CardImage from "./CardImage";
 import { getSubtypeTags, getSubtypeTagStyle } from "../../lib/cardTagUtils";
 import { useCardTooltip, TooltipCard } from "./CardTooltip";
@@ -14,15 +13,171 @@ interface IBotsAndAcesCardProps {
   quantity?: number;
 }
 
-export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
+function formatRange(minRange: string | null | undefined, maxRange: string | null | undefined, type: string | null | undefined): string {
+  // Shield weapons always have N/A range regardless of stored values
+  if (type?.toLowerCase() === 'shield') {
+    return 'N/A';
+  }
+
+  // Universal attacks with no stored range cover melee and 0-3
+  if (type?.toLowerCase() === 'universal' && !minRange && !maxRange) {
+    return 'M/0-3';
+  }
+
+  // Check if it's a melee type by type field or by range values
+  if (type?.toLowerCase() === 'melee' ||
+      minRange?.toLowerCase() === 'melee' ||
+      maxRange?.toLowerCase() === 'melee' ||
+      (minRange === '0' && maxRange === '0')) {
+    return 'M';
+  }
+
+  // If both are null/undefined, return N/A
+  if (!minRange && !maxRange) {
+    return 'N/A';
+  }
+
+  // Remove "Range" prefix if present and format as min-max
+  const cleanMin = minRange?.replace(/^Range\s*/i, '').trim();
+  const cleanMax = maxRange?.replace(/^Range\s*/i, '').trim();
+
+  // If min and max are the same value (e.g. "Range 3"-"Range 3"), display as single number
+  if (cleanMin && cleanMax && cleanMin === cleanMax) {
+    return cleanMin;
+  }
+
+  // Handle cases where one or both values exist
+  if (cleanMin && cleanMax) {
+    return `${cleanMin}-${cleanMax}`;
+  } else if (cleanMin && !cleanMax) {
+    return cleanMin;
+  } else if (!cleanMin && cleanMax) {
+    return cleanMax;
+  }
+
+  return 'N/A';
+}
+
+interface CardTypeConfig {
+  color: string;
+  label: string;
+  buildPointCost: (card: any) => number;
+  renderInfo: (card: any) => ReactNode;
+}
+
+// Single registry per card type — adding a new type means one entry here
+// covering its badge color, label, BP cost, and detail panel, instead of
+// four separate lookup tables/switches kept in sync by hand.
+const CARD_TYPE_CONFIG: Record<string, CardTypeConfig> = {
+  weapon: {
+    color: "bg-red-600",
+    label: "Weapon",
+    buildPointCost: (card: IWeapon) => card.buildPoint || 0,
+    renderInfo: (weapon: IWeapon) => {
+      // Strip "Range " prefix from stored range values to get clean numeric values
+      const cleanWeaponMin = weapon.minRange?.replace(/^Range\s*/i, '').trim();
+      const cleanWeaponMax = weapon.maxRange?.replace(/^Range\s*/i, '').trim();
+      // Determine weapon type from available data
+      const weaponType = weapon.type || weapon.additionalType ||
+        (cleanWeaponMin === '0' && cleanWeaponMax === '0' ? 'Melee' :
+         weapon.minRange?.toLowerCase() === 'melee' || weapon.maxRange?.toLowerCase() === 'melee' ? 'Melee' : 'Ranged');
+
+      return (
+        <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+          <div><strong>Attribute:</strong> {weapon.attribute || 'N/A'}</div>
+          <div><strong>Type:</strong> {weaponType}</div>
+          <div><strong>Range:</strong> {formatRange(weapon.minRange, weapon.maxRange, weaponType)}</div>
+          <div><strong>Damage:</strong> {weapon.damage || 'N/A'}</div>
+          <div><strong>Durability:</strong> {weapon.durability || 'N/A'}</div>
+          <div><strong>Classes:</strong> {[weapon.class1, weapon.class2, weapon.class3].filter(Boolean).join(', ') || 'N/A'}</div>
+        </div>
+      );
+    },
+  },
+  attack: {
+    color: "bg-orange-600",
+    label: "Attack",
+    buildPointCost: (card: IAttack) => card.cost || 0,
+    // type1 contains the attack class ('Melee' or 'Ranged') — use it for range display
+    // attackType contains the category ('Special Attack', 'Standard Attack', etc.)
+    renderInfo: (attack: IAttack) => (
+      <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+        <div><strong>Base Weapon:</strong> {attack.baseWeapon || 'N/A'}</div>
+        <div><strong>Category:</strong> {attack.attackType || 'N/A'}</div>
+        <div><strong>Class:</strong> {attack.type1 || (attack.type2 ? `${attack.type2}` : 'N/A')}</div>
+        <div><strong>Attribute:</strong> {attack.attribute || 'N/A'}</div>
+        <div><strong>Range:</strong> {formatRange(attack.minRange, attack.maxRange, attack.type1)}</div>
+        <div><strong>Damage:</strong> {attack.primaryDamage || 'N/A'}{attack.secondaryDamage ? `/${attack.secondaryDamage}` : ''}</div>
+        <div><strong>Timing:</strong> {attack.timing || 'N/A'}</div>
+        <div><strong>Rank:</strong> {attack.rank || 'N/A'}</div>
+      </div>
+    ),
+  },
+  sub_system: {
+    color: "bg-cs-blue",
+    label: "Sub-System",
+    buildPointCost: (card: ISubSystem) => card.cost || 0,
+    renderInfo: (subSystem: ISubSystem) => (
+      <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+        <div><strong>Type:</strong> {subSystem.type || 'N/A'}</div>
+        <div><strong>Durability:</strong> {subSystem.durability || 'N/A'}</div>
+        <div><strong>Uptime:</strong> {subSystem.uptime || 'N/A'}</div>
+        <div className="col-span-2"><strong>Requirement:</strong> {subSystem.requirement || 'None'}</div>
+      </div>
+    ),
+  },
+  skill: {
+    color: "bg-green-600",
+    label: "Skill",
+    buildPointCost: (card: ISkill) => card.cost || 0,
+    renderInfo: (skill: ISkill) => (
+      <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+        <div><strong>Rank:</strong> {skill.rank || 'N/A'}</div>
+        <div><strong>Type:</strong> {skill.type || 'N/A'}</div>
+        <div><strong>Timing:</strong> {skill.timing || 'N/A'}</div>
+      </div>
+    ),
+  },
+  terrain: {
+    color: "bg-purple-600",
+    label: "Terrain",
+    buildPointCost: () => 0,
+    renderInfo: (terrain: ITerrain) => (
+      <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+        <div><strong>Tile Allotment:</strong> {terrain.tileAllotment || 'N/A'}</div>
+      </div>
+    ),
+  },
+  extra: {
+    color: "bg-cs-panel0",
+    label: "Extra",
+    buildPointCost: () => 0,
+    renderInfo: (extra: IExtra) => (
+      <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
+        {extra.type && <div><strong>Type:</strong> {extra.type}</div>}
+        {extra.deck && <div><strong>Deck:</strong> {extra.deck}</div>}
+        {extra.durability != null && <div><strong>Durability:</strong> {extra.durability}</div>}
+      </div>
+    ),
+  },
+};
+
+function getCardTypeColor(type: string): string {
+  return CARD_TYPE_CONFIG[type]?.color || "bg-cs-muted";
+}
+
+function getCardTypeLabel(type: string): string {
+  return CARD_TYPE_CONFIG[type]?.label || type;
+}
+
+const BotsAndAcesCardImpl: FunctionComponent<IBotsAndAcesCardProps> = ({
   cardWithType,
   handleDelete,
   handleAddToDeck,
   relatedCard,
   quantity,
 }) => {
-  const { data: session, status } = useSession();
-  const router = useRouter();
+  const { status } = useSession();
   const { cardType, card } = cardWithType;
   const [isFlipped, setIsFlipped] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,176 +197,7 @@ export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
     status === "authenticated" &&
     !!handleAddToDeck;
 
-  const getCardTypeColor = (type: string): string => {
-    const colors = {
-      weapon: "bg-red-600",
-      attack: "bg-orange-600",
-      sub_system: "bg-cs-blue",
-      skill: "bg-green-600",
-      terrain: "bg-purple-600",
-      extra: "bg-cs-panel0",
-    };
-    return colors[type as keyof typeof colors] || "bg-cs-muted";
-  };
-
-  const getCardTypeLabel = (type: string): string => {
-    const labels = {
-      weapon: "Weapon",
-      attack: "Attack",
-      sub_system: "Sub-System",
-      skill: "Skill",
-      terrain: "Terrain",
-      extra: "Extra",
-    };
-    return labels[type as keyof typeof labels] || type;
-  };
-
-  const getBuildPointCost = (): number => {
-    switch (cardType) {
-      case 'weapon':
-        return (card as IWeapon).buildPoint || 0;
-      case 'sub_system':
-        return (card as ISubSystem).cost || 0;
-      case 'attack':
-        return (card as IAttack).cost || 0;
-      case 'skill':
-        return (card as ISkill).cost || 0;
-      default:
-        return 0;
-    }
-  };
-
-  const formatRange = (minRange: string | null | undefined, maxRange: string | null | undefined, type: string | null | undefined): string => {
-    // Shield weapons always have N/A range regardless of stored values
-    if (type?.toLowerCase() === 'shield') {
-      return 'N/A';
-    }
-
-    // Universal attacks with no stored range cover melee and 0-3
-    if (type?.toLowerCase() === 'universal' && !minRange && !maxRange) {
-      return 'M/0-3';
-    }
-
-    // Check if it's a melee type by type field or by range values
-    if (type?.toLowerCase() === 'melee' ||
-        minRange?.toLowerCase() === 'melee' ||
-        maxRange?.toLowerCase() === 'melee' ||
-        (minRange === '0' && maxRange === '0')) {
-      return 'M';
-    }
-    
-    // If both are null/undefined, return N/A
-    if (!minRange && !maxRange) {
-      return 'N/A';
-    }
-    
-    // Remove "Range" prefix if present and format as min-max
-    const cleanMin = minRange?.replace(/^Range\s*/i, '').trim();
-    const cleanMax = maxRange?.replace(/^Range\s*/i, '').trim();
-
-    // If min and max are the same value (e.g. "Range 3"-"Range 3"), display as single number
-    if (cleanMin && cleanMax && cleanMin === cleanMax) {
-      return cleanMin;
-    }
-    
-    // Handle cases where one or both values exist
-    if (cleanMin && cleanMax) {
-      return `${cleanMin}-${cleanMax}`;
-    } else if (cleanMin && !cleanMax) {
-      return cleanMin;
-    } else if (!cleanMin && cleanMax) {
-      return cleanMax;
-    }
-    
-    return 'N/A';
-  };
-
-  const renderCardSpecificInfo = () => {
-    switch (cardType) {
-      case 'weapon':
-        const weapon = card as IWeapon;
-        // Strip "Range " prefix from stored range values to get clean numeric values
-        const cleanWeaponMin = weapon.minRange?.replace(/^Range\s*/i, '').trim();
-        const cleanWeaponMax = weapon.maxRange?.replace(/^Range\s*/i, '').trim();
-        // Determine weapon type from available data
-        const weaponType = weapon.type || weapon.additionalType ||
-          (cleanWeaponMin === '0' && cleanWeaponMax === '0' ? 'Melee' :
-           weapon.minRange?.toLowerCase() === 'melee' || weapon.maxRange?.toLowerCase() === 'melee' ? 'Melee' : 'Ranged');
-        
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            <div><strong>Attribute:</strong> {weapon.attribute || 'N/A'}</div>
-            <div><strong>Type:</strong> {weaponType}</div>
-            <div><strong>Range:</strong> {formatRange(weapon.minRange, weapon.maxRange, weaponType)}</div>
-            <div><strong>Damage:</strong> {weapon.damage || 'N/A'}</div>
-            <div><strong>Durability:</strong> {weapon.durability || 'N/A'}</div>
-            <div><strong>Classes:</strong> {[weapon.class1, weapon.class2, weapon.class3].filter(Boolean).join(', ') || 'N/A'}</div>
-          </div>
-        );
-
-      case 'attack':
-        const attack = card as IAttack;
-        // type1 contains the attack class ('Melee' or 'Ranged') — use it for range display
-        // attackType contains the category ('Special Attack', 'Standard Attack', etc.)
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            <div><strong>Base Weapon:</strong> {attack.baseWeapon || 'N/A'}</div>
-            <div><strong>Category:</strong> {attack.attackType || 'N/A'}</div>
-            <div><strong>Class:</strong> {attack.type1 || (attack.type2 ? `${attack.type2}` : 'N/A')}</div>
-            <div><strong>Attribute:</strong> {attack.attribute || 'N/A'}</div>
-            <div><strong>Range:</strong> {formatRange(attack.minRange, attack.maxRange, attack.type1)}</div>
-            <div><strong>Damage:</strong> {attack.primaryDamage || 'N/A'}{attack.secondaryDamage ? `/${attack.secondaryDamage}` : ''}</div>
-            <div><strong>Timing:</strong> {attack.timing || 'N/A'}</div>
-            <div><strong>Rank:</strong> {attack.rank || 'N/A'}</div>
-          </div>
-        );
-
-      case 'sub_system':
-        const subSystem = card as ISubSystem;
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            <div><strong>Type:</strong> {subSystem.type || 'N/A'}</div>
-            <div><strong>Durability:</strong> {subSystem.durability || 'N/A'}</div>
-            <div><strong>Uptime:</strong> {subSystem.uptime || 'N/A'}</div>
-            <div className="col-span-2"><strong>Requirement:</strong> {subSystem.requirement || 'None'}</div>
-          </div>
-        );
-
-      case 'skill':
-        const skill = card as ISkill;
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            <div><strong>Rank:</strong> {skill.rank || 'N/A'}</div>
-            <div><strong>Type:</strong> {skill.type || 'N/A'}</div>
-            <div><strong>Timing:</strong> {skill.timing || 'N/A'}</div>
-          </div>
-        );
-
-      case 'terrain':
-        const terrain = card as ITerrain;
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            <div><strong>Tile Allotment:</strong> {terrain.tileAllotment || 'N/A'}</div>
-          </div>
-        );
-
-      case 'extra':
-        const extra = card as IExtra;
-        return (
-          <div className="grid grid-cols-2 gap-2 text-sm [&>div]:min-w-0 [&>div]:break-words">
-            {extra.type && <div><strong>Type:</strong> {extra.type}</div>}
-            {extra.deck && <div><strong>Deck:</strong> {extra.deck}</div>}
-            {extra.durability != null && <div><strong>Durability:</strong> {extra.durability}</div>}
-          </div>
-        );
-
-      default:
-        return null;
-    }
-  };
-
-
-  const buildPointCost = getBuildPointCost();
+  const buildPointCost = CARD_TYPE_CONFIG[cardType]?.buildPointCost(card) ?? 0;
   const subtypeTags = getSubtypeTags(cardType, card as Record<string, any>);
   const isDoubleSided = cardType === 'extra' && !!(card as IExtra).doubleSided;
   const displayCardNumber = isDoubleSided && isFlipped ? `${card.cardNumber}Back` : card.cardNumber;
@@ -288,7 +274,7 @@ export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
 
         {/* Card Details */}
         <div className="bg-cs-raised p-3 rounded overflow-hidden">
-          {renderCardSpecificInfo()}
+          {CARD_TYPE_CONFIG[cardType]?.renderInfo(card) ?? null}
           
           {/* Effect Text */}
           {(card as any).effect && (
@@ -351,3 +337,5 @@ export const BotsAndAcesCard: FunctionComponent<IBotsAndAcesCardProps> = ({
     </article>
   );
 };
+
+export const BotsAndAcesCard = memo(BotsAndAcesCardImpl);

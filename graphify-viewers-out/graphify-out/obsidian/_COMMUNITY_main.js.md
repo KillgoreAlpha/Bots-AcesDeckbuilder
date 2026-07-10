@@ -1,0 +1,501 @@
+---
+type: community
+cohesion: 0.01
+members: 444
+---
+
+# main.js
+
+**Cohesion:** 0.01 - loosely connected
+**Members:** 444 nodes
+
+## Members
+- [[$4()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Ci()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[E7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Eq()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[F5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Fq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[GP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Gb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Gq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Gr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Hq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[IY()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[In()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[JB()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[JP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Jk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[K5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[KP()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[KV()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Kk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[L5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Lq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[M5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[MB()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[MG()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[MJ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Ml()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Mq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Mw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[NM()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Oq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[PJ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[PM()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Pq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Qk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Qw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Qx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[RP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Ri()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Rq()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Sb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Si()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Tq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[U5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[U8()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[UP()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Uq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Vq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[W5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[W8()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[WP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Wq()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[X5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[XP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Xq()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Xw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Y5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[YP()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Yq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Z4()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ZF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ZP()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Zw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Zy()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[Symbol.hasInstance()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[a5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[aF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[aZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[accessToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[addBlockRefToMemo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[addSmallButton()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[aiToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[apply_fuzz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[authRequired()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[authenticate()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[autoOpenMemos()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[bI()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[bZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[bk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[broadcast()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[buildMessages()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[buildToolSystemPrompt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cacheFileContent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cacheMemos()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[calculateManualRecord()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[callSubagentText()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[canToggleBacklinks()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cancel()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cancelActivePrompt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cancelPrompt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[changeStatus()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[chat()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[chatClaude()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[chatCodex()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[chatGemini()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[checkInMemosView()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[checkSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[checkVersionAndShowChangeLog()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cj()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[cleanupWorkingFile()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[clearActiveAgent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[clearCredentials()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[clearSecrets()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[clearStrategy()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[closeCallbackServer()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[closed()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[collectToolCalls()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[command()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[compile()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[complete()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[completeStream()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[computeCodeChallenge()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[contentSplitByHeading()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createMemoDaily()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createMemoJournalFile()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createMemoSingleFile()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createObjectUrl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[createTempQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dJ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dR()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[decodeToWav()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[defaultAgent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[defineProperty()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[deleteProperty()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[detectFormat()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[downloadAssets()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[dq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[e3()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[e5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[editQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ensureUniqueFileNames()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[exchangeCodeForTokens()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[executeTool()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[extractTokenFromHeader()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ez()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fV()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fetchDeletedMemos()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fetchUserInfo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[forget()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[formatMemoResults()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[formatSessionList()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[formatSingleMemo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fr()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[fz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[g7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[gc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[generateRandom()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getActiveAgent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getActiveHelp()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getAgentInfo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getAllProviders()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getAssetManager()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getCanvas()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getClient()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getCompletionProvider()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getCredentials()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getCurrentLeaf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getDevice()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getDisplayText()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getEmbeddingProvider()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getIcon()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getItemText()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getItems()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getMode()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getNewPathAfterRename()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getOrCreateAgent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getOwnPropertyDescriptor()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getPrototypeOf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getProvider()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getScheduler()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getSessionMeta()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getShortName()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getStats()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getStatus()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getToolDefinitions()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getVectorStats()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getVectorUpdatedAt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[getWrapperEl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[get_retrievability()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[gg()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[gv()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[gz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[handleDailyNoteMemo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[handleManualRating()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[handleOAuthCallback()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hasSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hasVector()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[helpText()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hg()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hv()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[hz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[i5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[iF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[iH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[iV()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[iZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[importMemos()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[indented()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[info()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initApp()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initCaptureService()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initDailyNotes()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initFSRS()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initGlobalCopyEvents()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initGlobalManifest()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initMemos()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[initializeAll()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[internalError()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[interval_modifier()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[invalidParams()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[invalidRequest()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[invalidateFile()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isAvailable()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isOpen()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isPathPending()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isReady()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isRunning()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[isSamePosition()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[iu()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[j5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jsonPath()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[jx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[kZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[knownAgents()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[kq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[kw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[l7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[lD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[lF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[lb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[listConfig()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[listModels()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[listModes()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[listSessions()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[listUserSessions()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[lj()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadCredentials()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadModule()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadSecrets()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[loadSyncBuf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[login()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[logout()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[lz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[m7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[main.js_2]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mapMessages()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mapToolDefs()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[markPathPending()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[methodNotFound()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[migrateFromSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mv()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[mz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[n5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[newSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[next()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[nz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[o5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oD()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[off()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[oj()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[on()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onChooseItem()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onChooseSuggestion()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onDefault()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onFileCreated()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onFileDeleted()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onFileRenamed()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onLayoutReady()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onModalClose()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onTrigger()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[once()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onload()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[onunload()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[openThinoView()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[ownKeys()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[p5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[parameters()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[parseCommand()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[parseError()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[parseHtml()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pinQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[prepareMessages()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[prompt()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pu()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pushMemo()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[pz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[q5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qB()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qP()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qc()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qh()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[qq()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[r5()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rJ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[refreshQuota()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[refreshTokens()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerAllShortcuts()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerCodeBlocks()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerEditorContextMenu()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerEvents()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerHoverEvent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[registerLinkOpen()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[releasePathPending()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[reloadVerifyID()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[removeAllListeners()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[replay()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[reschedule()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resetActiveSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resetSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resolveAlias()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resourceNotFound()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[restoreMemoById()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resumeByIndex()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[resumeByName()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rollback()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[running()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[rz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sanitisedFileName()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[saveCredentials()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[saveJson()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[search()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[secrets()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[seed()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[selectSuggestion()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sendNotification()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sendRequest()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setAccessToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setActiveAgent()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setActiveConfig()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setActiveMode()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setActiveModel()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setAiToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setApp()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setAssetManager()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setBaseUrl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setBotId()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setBotToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setConfigOption()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setDropdownIcon()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setDropdownText()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setEditor()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setMode()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setModel()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setOptionsList()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setPath()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setPlugin()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setProgressCallback()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setPrototypeOf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setRefreshToken()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setSessionConfigOption()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setSessionMode()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setUserId()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setVerifyState()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[setView()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sg()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[showChangeLog()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[showThinoView()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[signal()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[startCallbackServer()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[stop()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[stopAll()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[stopEnableList()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[switchDefault()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[syncCompletionProvider()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[sz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[t3()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[tF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[throttleUpdateTagsState()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[tk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[toDOM()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[toDataUrl()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[toErrorResponse()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[tz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[uF()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[uH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unpinQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unregister()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unstable_closeSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unstable_forkSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unstable_logout()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unstable_resumeSession()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unstable_setSessionModel()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[unthrottle()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[updateCacheLimit()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[updateCb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[updateLayoutSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[updateOnSelect()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[updateQuery()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[update_parameters()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[useStrategy()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[uz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[v7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vg()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vx()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[vz()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wW()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[wZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[workspace()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[write()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[x7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xC()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[xk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[y7()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yH()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yf()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yg()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yk()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[yw()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[z()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[z5()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zZ()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zb()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[zq()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+
+## Live Query (requires Dataview plugin)
+
+```dataview
+TABLE source_file, type FROM #community/mainjs
+SORT file.name ASC
+```
+
+## Connections to other communities
+- 222 edges to [[_COMMUNITY_n]]
+- 194 edges to [[_COMMUNITY_r]]
+- 118 edges to [[_COMMUNITY_error]]
+- 117 edges to [[_COMMUNITY_f]]
+- 104 edges to [[_COMMUNITY_get]]
+- 60 edges to [[_COMMUNITY_onOpen]]
+- 50 edges to [[_COMMUNITY_py]]
+- 42 edges to [[_COMMUNITY_start]]
+- 40 edges to [[_COMMUNITY_setName]]
+- 35 edges to [[_COMMUNITY_display]]
+- 34 edges to [[_COMMUNITY_Tn]]
+- 29 edges to [[_COMMUNITY_fn]]
+- 27 edges to [[_COMMUNITY_Dv]]
+- 27 edges to [[_COMMUNITY_next_state]]
+- 25 edges to [[_COMMUNITY_onClick]]
+- 25 edges to [[_COMMUNITY_G3]]
+- 24 edges to [[_COMMUNITY_downloadWasm]]
+- 15 edges to [[_COMMUNITY_schedule]]
+- 9 edges to [[_COMMUNITY_kc]]
+- 5 edges to [[_COMMUNITY_Editor.tsx]]
+- 3 edges to [[_COMMUNITY_handleDrop]]
+- 2 edges to [[_COMMUNITY_main.js_1]]
+- 2 edges to [[_COMMUNITY_markdown.ts]]
+- 1 edge to [[_COMMUNITY_assign]]
+- 1 edge to [[_COMMUNITY_settings.ts]]
+- 1 edge to [[_COMMUNITY_popperGenerator]]
+- 1 edge to [[_COMMUNITY_GraphView.tsx_1]]
+- 1 edge to [[_COMMUNITY_livePreview.ts]]
+- 1 edge to [[_COMMUNITY_.toDOM]]
+
+## Top bridge nodes
+- [[main.js_2]] - degree 1432, connects to 27 communities
+- [[on()]] - degree 32, connects to 7 communities
+- [[onload()_1]] - degree 25, connects to 6 communities
+- [[Hq()]] - degree 33, connects to 5 communities
+- [[onLayoutReady()]] - degree 12, connects to 5 communities

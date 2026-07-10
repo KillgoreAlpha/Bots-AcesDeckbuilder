@@ -7,14 +7,15 @@ export const Alert: FunctionComponent = () => {
   const [alerts, setAlerts] = useState<IAlert[]>([]);
 
   useEffect(() => {
-    window.bus.subscribe("alert", (e: any) => {
+    const unsubscribe = window.bus.subscribe("alert", (e: any) => {
       const id = uid();
       const { type, message } = e;
       setAlerts((prev) => [...prev, { type, message, uid: id }]);
       setTimeout(() => {
-        setAlerts(alerts.filter((alert) => alert.uid !== id));
+        setAlerts((prev) => prev.filter((alert) => alert.uid !== id));
       }, 5000);
     });
+    return unsubscribe;
   }, []);
 
   return (

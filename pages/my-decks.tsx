@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { Deck } from "../components/ui/deck";
 import { IUserDeckProps } from "../interfaces/page.interface";
+import prisma, { DECK_CARD_LIST_RELATIONS } from "../lib/prisma";
 
 const Decks: NextPage<IUserDeckProps> = ({ decks }) => {
   const router = useRouter();
@@ -241,12 +242,11 @@ export async function getServerSideProps(context: any) {
     };
   }
 
-  const { default: prisma, DECK_CARD_RELATIONS } = await import('../lib/prisma');
   const decks = await prisma.deck.findMany({
     where: { userId: token.id as string },
     include: {
       user: { select: { name: true, image: true } },
-      deckCards: { include: DECK_CARD_RELATIONS },
+      deckCards: { include: DECK_CARD_LIST_RELATIONS },
       _count: { select: { deckCards: true } },
     },
     take: 20,

@@ -3,7 +3,6 @@ import { getToken } from 'next-auth/jwt';
 import { useCallback, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import type { Area } from 'react-easy-crop';
-import { Layout } from '../components/layout/default';
 
 async function getCroppedImg(
   imageSrc: string,
@@ -193,200 +192,198 @@ const AccountPage: NextPage<AccountPageProps> = ({ user }) => {
   );
 
   return (
-    <Layout>
-      <div className="max-w-lg mx-auto py-10 space-y-8">
-        <h1 className="text-2xl font-bold text-cs-fg">Account Management</h1>
+    <div className="max-w-lg mx-auto py-10 space-y-8">
+      <h1 className="text-2xl font-bold text-cs-fg">Account Management</h1>
 
-        {/* Profile Photo section */}
-        <section className="bg-cs-panel rounded-lg shadow p-6">
-          <h2 className="text-lg font-semibold text-cs-fg mb-4">Profile Photo</h2>
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-24 h-24 rounded-full overflow-hidden bg-cs-surface shrink-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={displayAvatar} alt="Your avatar" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2 text-sm font-medium text-white bg-primary rounded hover:opacity-80"
-              >
-                Change Photo
-              </button>
-              {avatarSrc && (
-                <button
-                  type="button"
-                  onClick={handleRemoveAvatar}
-                  className="px-4 py-2 text-sm font-medium text-red-500 bg-cs-surface rounded hover:bg-cs-raised"
-                >
-                  Remove Photo
-                </button>
-              )}
-            </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png"
-              className="hidden"
-              onChange={onFileChange}
-            />
+      {/* Profile Photo section */}
+      <section className="bg-cs-panel rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-cs-fg mb-4">Profile Photo</h2>
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-24 h-24 rounded-full overflow-hidden bg-cs-surface shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={displayAvatar} alt="Your avatar" className="w-full h-full object-cover" />
           </div>
-        </section>
-
-        {/* Crop modal */}
-        {cropModalOpen && rawImageSrc && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-            <div className="bg-cs-panel rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden">
-              <div className="p-4 border-b border-cs-border">
-                <h3 className="text-lg font-semibold text-cs-fg">Crop Photo</h3>
-              </div>
-              <div className="relative h-72 bg-cs-deep">
-                <Cropper
-                  image={rawImageSrc}
-                  crop={crop}
-                  zoom={zoom}
-                  aspect={1}
-                  onCropChange={setCrop}
-                  onZoomChange={setZoom}
-                  onCropComplete={onCropComplete}
-                />
-              </div>
-              <div className="px-6 py-4 flex items-center gap-3">
-                <span className="text-sm text-cs-dim">Zoom</span>
-                <input
-                  type="range"
-                  min={1}
-                  max={3}
-                  step={0.01}
-                  value={zoom}
-                  onChange={(e) => setZoom(Number(e.target.value))}
-                  className="flex-1"
-                />
-              </div>
-              <div className="px-6 pb-6 flex gap-3 justify-end">
-                <button
-                  type="button"
-                  onClick={() => setCropModalOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-cs-ghost bg-cs-surface rounded hover:bg-cs-raised"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmCrop}
-                  disabled={avatarUploading}
-                  className="px-4 py-2 text-sm font-medium text-white bg-primary rounded hover:opacity-80 disabled:opacity-50"
-                >
-                  {avatarUploading ? 'Uploading...' : 'Confirm'}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Profile section */}
-        <section className="bg-cs-panel rounded-lg shadow p-6">
-          <h2 className="text-lg font-semibold text-cs-fg mb-4">Profile</h2>
-          <form onSubmit={handleProfileSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-cs-ghost mb-1">
-                Display Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={inputClass}
-                placeholder="Your name"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-cs-ghost mb-1">
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={inputClass}
-                placeholder="your@email.com"
-              />
-            </div>
-            {profileStatus && <StatusBanner status={profileStatus} />}
-            <button
-              type="submit"
-              disabled={profileLoading}
-              className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-primary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:bg-cs-muted disabled:cursor-not-allowed"
-            >
-              {profileLoading ? 'Saving...' : 'Save Profile'}
-            </button>
-          </form>
-        </section>
-
-        {/* Password section */}
-        <section className="bg-cs-panel rounded-lg shadow p-6">
-          <h2 className="text-lg font-semibold text-cs-fg mb-4">Change Password</h2>
-          <form onSubmit={handlePasswordSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="currentPassword" className="block text-sm font-medium text-cs-ghost mb-1">
-                Current Password
-              </label>
-              <input
-                id="currentPassword"
-                type={showPasswords ? 'text' : 'password'}
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                className={inputClass}
-                placeholder="Enter current password"
-              />
-            </div>
-            <div>
-              <label htmlFor="newPassword" className="block text-sm font-medium text-cs-ghost mb-1">
-                New Password
-              </label>
-              <input
-                id="newPassword"
-                type={showPasswords ? 'text' : 'password'}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className={inputClass}
-                placeholder="At least 8 characters"
-              />
-            </div>
-            <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-cs-ghost mb-1">
-                Confirm New Password
-              </label>
-              <input
-                id="confirmPassword"
-                type={showPasswords ? 'text' : 'password'}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className={inputClass}
-                placeholder="Repeat new password"
-              />
-            </div>
+          <div className="flex gap-3">
             <button
               type="button"
-              onClick={() => setShowPasswords(!showPasswords)}
-              className="text-xs text-cs-dim hover:text-cs-ghost"
+              onClick={() => fileInputRef.current?.click()}
+              className="px-4 py-2 text-sm font-medium text-white bg-primary rounded hover:opacity-80"
             >
-              {showPasswords ? 'Hide' : 'Show'} passwords
+              Change Photo
             </button>
-            {passwordStatus && <StatusBanner status={passwordStatus} />}
-            <button
-              type="submit"
-              disabled={passwordLoading}
-              className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-primary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:bg-cs-muted disabled:cursor-not-allowed"
-            >
-              {passwordLoading ? 'Updating...' : 'Update Password'}
-            </button>
-          </form>
-        </section>
-      </div>
-    </Layout>
+            {avatarSrc && (
+              <button
+                type="button"
+                onClick={handleRemoveAvatar}
+                className="px-4 py-2 text-sm font-medium text-red-500 bg-cs-surface rounded hover:bg-cs-raised"
+              >
+                Remove Photo
+              </button>
+            )}
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png"
+            className="hidden"
+            onChange={onFileChange}
+          />
+        </div>
+      </section>
+
+      {/* Crop modal */}
+      {cropModalOpen && rawImageSrc && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+          <div className="bg-cs-panel rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden">
+            <div className="p-4 border-b border-cs-border">
+              <h3 className="text-lg font-semibold text-cs-fg">Crop Photo</h3>
+            </div>
+            <div className="relative h-72 bg-cs-deep">
+              <Cropper
+                image={rawImageSrc}
+                crop={crop}
+                zoom={zoom}
+                aspect={1}
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={onCropComplete}
+              />
+            </div>
+            <div className="px-6 py-4 flex items-center gap-3">
+              <span className="text-sm text-cs-dim">Zoom</span>
+              <input
+                type="range"
+                min={1}
+                max={3}
+                step={0.01}
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+                className="flex-1"
+              />
+            </div>
+            <div className="px-6 pb-6 flex gap-3 justify-end">
+              <button
+                type="button"
+                onClick={() => setCropModalOpen(false)}
+                className="px-4 py-2 text-sm font-medium text-cs-ghost bg-cs-surface rounded hover:bg-cs-raised"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmCrop}
+                disabled={avatarUploading}
+                className="px-4 py-2 text-sm font-medium text-white bg-primary rounded hover:opacity-80 disabled:opacity-50"
+              >
+                {avatarUploading ? 'Uploading...' : 'Confirm'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Profile section */}
+      <section className="bg-cs-panel rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-cs-fg mb-4">Profile</h2>
+        <form onSubmit={handleProfileSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="name" className="block text-sm font-medium text-cs-ghost mb-1">
+              Display Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={inputClass}
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-cs-ghost mb-1">
+              Email Address
+            </label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClass}
+              placeholder="your@email.com"
+            />
+          </div>
+          {profileStatus && <StatusBanner status={profileStatus} />}
+          <button
+            type="submit"
+            disabled={profileLoading}
+            className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-primary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:bg-cs-muted disabled:cursor-not-allowed"
+          >
+            {profileLoading ? 'Saving...' : 'Save Profile'}
+          </button>
+        </form>
+      </section>
+
+      {/* Password section */}
+      <section className="bg-cs-panel rounded-lg shadow p-6">
+        <h2 className="text-lg font-semibold text-cs-fg mb-4">Change Password</h2>
+        <form onSubmit={handlePasswordSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="currentPassword" className="block text-sm font-medium text-cs-ghost mb-1">
+              Current Password
+            </label>
+            <input
+              id="currentPassword"
+              type={showPasswords ? 'text' : 'password'}
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              className={inputClass}
+              placeholder="Enter current password"
+            />
+          </div>
+          <div>
+            <label htmlFor="newPassword" className="block text-sm font-medium text-cs-ghost mb-1">
+              New Password
+            </label>
+            <input
+              id="newPassword"
+              type={showPasswords ? 'text' : 'password'}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              className={inputClass}
+              placeholder="At least 8 characters"
+            />
+          </div>
+          <div>
+            <label htmlFor="confirmPassword" className="block text-sm font-medium text-cs-ghost mb-1">
+              Confirm New Password
+            </label>
+            <input
+              id="confirmPassword"
+              type={showPasswords ? 'text' : 'password'}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className={inputClass}
+              placeholder="Repeat new password"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowPasswords(!showPasswords)}
+            className="text-xs text-cs-dim hover:text-cs-ghost"
+          >
+            {showPasswords ? 'Hide' : 'Show'} passwords
+          </button>
+          {passwordStatus && <StatusBanner status={passwordStatus} />}
+          <button
+            type="submit"
+            disabled={passwordLoading}
+            className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-primary hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:bg-cs-muted disabled:cursor-not-allowed"
+          >
+            {passwordLoading ? 'Updating...' : 'Update Password'}
+          </button>
+        </form>
+      </section>
+    </div>
   );
 };
 

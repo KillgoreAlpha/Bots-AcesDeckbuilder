@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import {
@@ -28,7 +28,7 @@ export default function ComparePage() {
   const [activeTab, setActiveTab] = useState<'overview' | 'cards' | 'statistics'>('overview');
 
   // Initialize from URL
-  useState(() => {
+  useEffect(() => {
     if (router.query.decks) {
       const ids = (router.query.decks as string).split(',');
       setDeckIds(ids);
@@ -36,7 +36,8 @@ export default function ComparePage() {
         performComparison(ids);
       }
     }
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.query.decks]);
 
   // Add deck
   const addDeck = () => {
@@ -252,10 +253,8 @@ export default function ComparePage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     {comparison.decks.map((deck) => (
                       <div key={deck.id} className="bg-cs-panel rounded-lg p-4">
-                        <Link href={`/decks/${deck.id}`}>
-                          <a className="text-lg font-bold text-cs-blue hover:text-cs-blue-bright block mb-2">
-                            {deck.title}
-                          </a>
+                        <Link href={`/decks/${deck.id}`} className="text-lg font-bold text-cs-blue hover:text-cs-blue-bright block mb-2">
+                          {deck.title}
                         </Link>
                         <div className="space-y-1 text-sm text-cs-ghost">
                           <div>Pilot Rank: {deck.pilotRank}</div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
+import { parseErrorMessage } from '../../lib/adminApi';
 
 interface CommentUser {
   id: string;
@@ -25,6 +26,24 @@ interface CommentProps {
   level?: number;
 }
 
+const MAX_NESTING_LEVEL = 2; // Limit reply nesting
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return 'just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffDays < 7) return `${diffDays}d ago`;
+
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 const Comment: React.FC<CommentProps> = ({
   comment,
   onReply,
@@ -36,9 +55,11 @@ const Comment: React.FC<CommentProps> = ({
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(comment.comment);
   const [showReplies, setShowReplies] = useState(true);
+  const [confirmMode, setConfirmMode] = useState<'delete' | 'admin-delete' | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const isOwner = session?.user?.id === comment.user.id;
-  const isAdmin = (session?.user as any)?.isAdmin;
+  const isAdmin = session?.user?.isAdmin;
   const userImage = comment.user.image || `https://api.dicebear.com/9.x/adventurer/svg?seed=${comment.user.id}`;
 
   const handleSaveEdit = () => {
@@ -53,24 +74,27 @@ const Comment: React.FC<CommentProps> = ({
     setIsEditing(false);
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMs / 3600000);
-    const diffDays = Math.floor(diffMs / 86400000);
-
-    if (diffMins < 1) return 'just now';
-    if (diffMins < 60) return `${diffMins}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
-    
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const confirmDelete = () => {
+    onDelete?.(comment.id);
+    setConfirmMode(null);
   };
 
-  const maxNestingLevel = 2; // Limit reply nesting
-  const canReply = level < maxNestingLevel;
+  const confirmAdminDelete = async () => {
+    setIsDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/comments/${comment.id}`, { method: 'DELETE' });
+      if (!res.ok) {
+        window.bus.publish('alert', { type: 'error', message: await parseErrorMessage(res) });
+        return;
+      }
+      onDelete?.(comment.id);
+    } finally {
+      setIsDeleting(false);
+      setConfirmMode(null);
+    }
+  };
+
+  const canReply = level < MAX_NESTING_LEVEL;
 
   return (
     <div className={`${level > 0 ? 'ml-8 mt-3' : 'mt-4'}`}>
@@ -156,11 +180,7 @@ const Comment: React.FC<CommentProps> = ({
               )}
               {isOwner && onDelete && (
                 <button
-                  onClick={() => {
-                    if (confirm('Are you sure you want to delete this comment?')) {
-                      onDelete(comment.id);
-                    }
-                  }}
+                  onClick={() => setConfirmMode('delete')}
                   className="text-cs-dim text-sm font-medium hover:text-red-600"
                 >
                   Delete
@@ -168,12 +188,7 @@ const Comment: React.FC<CommentProps> = ({
               )}
               {isAdmin && (
                 <button
-                  onClick={async () => {
-                    if (!confirm('Admin: Delete this comment?')) return;
-                    const res = await fetch(`/api/admin/comments/${comment.id}`, { method: 'DELETE' });
-                    if (!res.ok) { alert('Admin delete failed'); return; }
-                    onDelete?.(comment.id);
-                  }}
+                  onClick={() => setConfirmMode('admin-delete')}
                   className="text-xs text-red-400 hover:text-red-300 transition-colors"
                   aria-label="Admin: delete comment"
                 >
@@ -210,8 +225,33 @@ const Comment: React.FC<CommentProps> = ({
           ))}
         </div>
       )}
+
+      {confirmMode && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center" onClick={() => setConfirmMode(null)}>
+          <div className="bg-cs-panel border border-cs-border rounded-xl p-6 w-full max-w-sm space-y-4" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-cs-fg font-bold">
+              {confirmMode === 'admin-delete' ? 'Admin: Delete this comment?' : 'Delete this comment?'}
+            </h3>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setConfirmMode(null)}
+                className="px-4 py-2 text-sm rounded bg-cs-raised border border-cs-border text-cs-ghost hover:bg-cs-muted transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmMode === 'admin-delete' ? confirmAdminDelete : confirmDelete}
+                disabled={isDeleting}
+                className="px-4 py-2 text-sm rounded bg-cs-danger hover:bg-cs-danger/80 text-cs-fg font-medium transition-colors disabled:opacity-50"
+              >
+                {isDeleting ? 'Deleting…' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
-export default Comment;
+export default React.memo(Comment);

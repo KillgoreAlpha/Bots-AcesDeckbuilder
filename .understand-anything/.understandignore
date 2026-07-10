@@ -1,0 +1,68 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+# Use ! prefix to force-include something excluded by defaults.
+#
+# Built-in defaults (always excluded unless negated):
+#   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
+#
+
+# --- Scope: full app source, unique to this repo. Everything Claude
+# Code / agent-tooling related is excluded regardless of whether other
+# project files link/import into it. ---
+
+.claude/
+CLAUDE.md
+wiki-vault/
+graphify-out/
+graphify-viewers-out/
+.graphifyignore
+.understand-anything/
+.impeccable/
+docs/agents/
+AGENTS.md
+
+# --- From .gitignore ---
+
+/node_modules
+/.pnp
+.pnp.js
+/coverage
+/.next/
+/out/
+/build
+.DS_Store
+*.pem
+.env
+.swc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+*.swp
+*.swo
+*~
+Thumbs.db
+.env.development
+.env.production
+.env.test
+k8s/secrets.yaml
+public/card-images/
+card-photos/
+*.tar.gz
+roo/
+data/
+database.backup.xlsx
+"Data Base.xlsx"
+database.xlsx
+~$*.xlsx
+precons/
+
+# --- Non-code data, not project source ---
+
+sample-data/
+weapon-attack-pairings.txt
+.leann/

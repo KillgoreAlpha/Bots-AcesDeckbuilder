@@ -20,7 +20,6 @@ export default async function handler(
     sortOrder = 'desc',
     page = '1',
     limit = '20',
-    isPublic,
   } = req.query;
 
   const pageNum = parseInt(page as string, 10);
@@ -36,15 +35,11 @@ export default async function handler(
       ],
     };
 
-    // Always exclude hidden decks from public search
+    // This is an unauthenticated public search endpoint -- always restrict to
+    // public, non-hidden decks. (There is no per-user "search my decks"
+    // feature; that would need its own auth-gated endpoint.)
     whereClause.AND.push({ isHidden: false });
-
-    // Public filter
-    if (isPublic === 'true') {
-      whereClause.AND.push({ isPublic: true });
-    } else if (isPublic === 'false') {
-      whereClause.AND.push({ isPublic: false });
-    }
+    whereClause.AND.push({ isPublic: true });
 
     // Text search (title or description)
     if (searchQuery) {

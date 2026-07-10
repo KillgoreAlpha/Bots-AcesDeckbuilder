@@ -1,0 +1,18 @@
+---
+source_file: "lib/avatarStorage.ts"
+type: "code"
+community: "upload-avatar.ts"
+location: "L6"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/upload-avatarts
+---
+
+# AVATAR_MIME_EXTENSIONS
+
+## Connections
+- [[avatarStorage.ts]] - `contains` [EXTRACTED]
+- [[upload-avatar.ts]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/upload-avatarts

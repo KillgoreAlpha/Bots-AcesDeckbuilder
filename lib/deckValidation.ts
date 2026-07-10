@@ -1,10 +1,9 @@
 import prisma from "./prisma";
 import { getCardFromDeckCard } from "./cards";
+import { getCardCost, CardType } from "./cardUtils";
 import {
-  DeckBuildingRules,
   DeckValidationResult,
   CardCopyCount,
-  getMaxBuildPoints,
   getDeckRulesForFormat,
   getSkillRanksForLevel,
   getPilotLevelCost,
@@ -25,42 +24,20 @@ import {
  * - Skills: use Skill Ranks
  * - Attacks: Standard attacks are free; Special Attacks use Skill Ranks
  * - Terrain: 0 BP (free)
+ *
+ * Delegates to cardUtils.ts's getCardCost — the single source of truth for
+ * this rule, shared with the client-side mirror in clientDeckValidation.ts.
  */
 export function getCardBuildPoints(card: any, cardType: string): number {
-  switch (cardType) {
-    case 'weapon':
-      return card.buildPoint || 0;
-
-    case 'sub_system':
-      return card.cost || 0;
-
-    case 'attack':
-      // Some attacks may have build point costs, others are free or use Skill Ranks
-      return card.cost || 0;
-
-    case 'skill':
-      // Some skills may have build point costs, others use only Skill Ranks
-      return card.cost || 0;
-
-    case 'terrain':
-      // Terrain cards have NO build point cost
-      return 0;
-
-    default:
-      return 0;
-  }
+  return getCardCost(card, cardType as CardType);
 }
 
-/**
- * Calculate total build points for a deck (weapons + sub-systems only)
- * Does NOT include Pilot Level cost (that's tracked separately in deck.pilotRank)
- */
-export async function calculateDeckBuildPoints(deckId: string): Promise<number> {
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-    },
+// Fetch every deck card once (all relations, both main deck and sideboard),
+// so a single validateDeck/canAddCardToDeck call reads the deck's cards from
+// the database exactly once instead of once per rule being checked.
+async function fetchDeckCards(deckId: string) {
+  return prisma.deckCard.findMany({
+    where: { deckId },
     include: {
       weapon: true,
       attack: true,
@@ -69,10 +46,19 @@ export async function calculateDeckBuildPoints(deckId: string): Promise<number> 
       terrain: true,
     },
   });
+}
 
+type DeckCardWithRelations = Awaited<ReturnType<typeof fetchDeckCards>>[number];
+
+/**
+ * Calculate total build points for a deck (weapons + sub-systems only)
+ * Does NOT include Pilot Level cost (that's tracked separately in deck.pilotRank)
+ */
+function calculateDeckBuildPoints(deckCards: DeckCardWithRelations[]): number {
   let totalBuildPoints = 0;
 
   for (const deckCard of deckCards) {
+    if (deckCard.isSideboard) continue;
     const cardData = getCardFromDeckCard(deckCard);
     if (cardData) {
       const cardBuildPoints = getCardBuildPoints(cardData.card, cardData.cardType);
@@ -87,75 +73,32 @@ export async function calculateDeckBuildPoints(deckId: string): Promise<number> 
  * Count cards in the Pilot Deck (Skills, Attacks only)
  * Excludes Weapons, Sub-Systems, and Terrain
  */
-export async function countPilotDeckCards(deckId: string): Promise<number> {
-  const result = await prisma.deckCard.aggregate({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: {
-        in: ['skill', 'attack'],
-      },
-    },
-    _sum: {
-      quantity: true,
-    },
-  });
-
-  return result._sum.quantity || 0;
+function countPilotDeckCards(deckCards: DeckCardWithRelations[]): number {
+  return deckCards
+    .filter(dc => !dc.isSideboard && (dc.cardType === 'skill' || dc.cardType === 'attack'))
+    .reduce((sum, dc) => sum + dc.quantity, 0);
 }
 
 /**
  * Count cards in deck (main deck and sideboard separately)
  */
-export async function countDeckCards(deckId: string) {
-  const mainDeckCount = await prisma.deckCard.aggregate({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-    },
-    _sum: {
-      quantity: true,
-    },
-  });
+function countDeckCards(deckCards: DeckCardWithRelations[]) {
+  let main = 0;
+  let sideboard = 0;
 
-  const sideboardCount = await prisma.deckCard.aggregate({
-    where: {
-      deckId: deckId,
-      isSideboard: true,
-    },
-    _sum: {
-      quantity: true,
-    },
-  });
+  for (const dc of deckCards) {
+    if (dc.isSideboard) sideboard += dc.quantity;
+    else main += dc.quantity;
+  }
 
-  const main = mainDeckCount._sum.quantity || 0;
-  const sideboard = sideboardCount._sum.quantity || 0;
-
-  return {
-    main,
-    sideboard,
-    total: main + sideboard,
-  };
+  return { main, sideboard, total: main + sideboard };
 }
 
 /**
  * Count copies of each card in the deck by card name
  * Groups by card name rather than card number for copy limits
  */
-export async function countCardCopies(deckId: string): Promise<CardCopyCount> {
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-    },
-    include: {
-      weapon: true,
-      attack: true,
-      subSystem: true,
-      skill: true,
-      terrain: true,
-    },
-  });
-
+function countCardCopies(deckCards: DeckCardWithRelations[]): CardCopyCount {
   const copyCount: CardCopyCount = {};
 
   for (const deckCard of deckCards) {
@@ -187,39 +130,56 @@ export async function countCardCopies(deckId: string): Promise<CardCopyCount> {
 }
 
 /**
+ * Build a lookup of card name -> actual card record, from whichever
+ * deck card first referenced it. Avoids a separate DB lookup per unique
+ * card name when we already have every card's data in memory.
+ */
+function buildCardByNameLookup(deckCards: DeckCardWithRelations[]): Map<string, any> {
+  const cardByName = new Map<string, any>();
+  for (const dc of deckCards) {
+    const result = getCardFromDeckCard(dc);
+    if (result && !cardByName.has(result.card.cardName)) {
+      cardByName.set(result.card.cardName, result.card);
+    }
+  }
+  return cardByName;
+}
+
+/**
+ * Build a lookup of weapon card name -> total quantity in the (non-sideboard)
+ * deck. Used for weapon-granted Special Attack copy limits.
+ */
+function buildWeaponQuantityByNameLookup(deckCards: DeckCardWithRelations[]): Map<string, number> {
+  const weaponQtyByName = new Map<string, number>();
+  for (const dc of deckCards) {
+    if (dc.isSideboard || dc.cardType !== 'weapon' || !dc.weapon) continue;
+    weaponQtyByName.set(dc.weapon.cardName, (weaponQtyByName.get(dc.weapon.cardName) ?? 0) + dc.quantity);
+  }
+  return weaponQtyByName;
+}
+
+/**
  * Validate Skill Ranks for a deck
  * Checks if the deck exceeds available Skill Ranks based on Pilot Level
  */
-export async function validateSkillRanks(
-  deckId: string,
+function validateSkillRanks(
+  deckCards: DeckCardWithRelations[],
   pilotLevel: number
-): Promise<{
+): {
   isValid: boolean;
   errors: string[];
   used: SkillRankAllocation;
   available: SkillRankAllocation;
-}> {
+} {
   const errors: string[] = [];
   const available = getSkillRanksForLevel(pilotLevel);
   const used: SkillRankAllocation = { S: 0, A: 0, B: 0, C: 0, D: 0 };
 
-  // Get all Skills and Attacks (Special Attacks) in Pilot Deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: {
-        in: ['skill', 'attack'],
-      },
-    },
-    include: {
-      skill: true,
-      attack: true,
-    },
-  });
-
-  // Count Skill Rank usage
+  // Count Skill Rank usage — Skills and Attacks (Special Attacks) in Pilot Deck
   for (const deckCard of deckCards) {
+    if (deckCard.isSideboard) continue;
+    if (deckCard.cardType !== 'skill' && deckCard.cardType !== 'attack') continue;
+
     let rank: string | null = null;
 
     if (deckCard.cardType === 'skill' && deckCard.skill) {
@@ -282,7 +242,7 @@ export async function validateSkillRanks(
 /**
  * Count Sub-Systems by type for validation
  */
-async function countSubSystemsByType(deckId: string): Promise<{
+function countSubSystemsByType(deckCards: DeckCardWithRelations[]): {
   overdrive: number;
   frame: number;
   subFrame: number;
@@ -293,7 +253,7 @@ async function countSubSystemsByType(deckId: string): Promise<{
   regular: Map<string, number>; // Regular sub-systems by name (1 copy each)
   variableWeapons: string[]; // Variable Weapons in deck
   compoundWeapons: string[]; // Compound Weapons in deck
-}> {
+} {
   const counts = {
     overdrive: 0,
     frame: 0,
@@ -307,19 +267,8 @@ async function countSubSystemsByType(deckId: string): Promise<{
     compoundWeapons: [] as string[],
   };
 
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'sub_system',
-    },
-    include: {
-      subSystem: true,
-    },
-  });
-
   for (const deckCard of deckCards) {
-    if (!deckCard.subSystem) continue;
+    if (deckCard.isSideboard || deckCard.cardType !== 'sub_system' || !deckCard.subSystem) continue;
 
     const type = deckCard.subSystem.type?.toLowerCase() || '';
     const name = deckCard.subSystem.cardName;
@@ -344,19 +293,8 @@ async function countSubSystemsByType(deckId: string): Promise<{
   }
 
   // Check for Variable and Compound Weapons
-  const weaponCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'weapon',
-    },
-    include: {
-      weapon: true,
-    },
-  });
-
-  for (const weaponCard of weaponCards) {
-    if (!weaponCard.weapon) continue;
+  for (const weaponCard of deckCards) {
+    if (weaponCard.isSideboard || weaponCard.cardType !== 'weapon' || !weaponCard.weapon) continue;
 
     const type = weaponCard.weapon.type?.toLowerCase() || '';
     const additionalType = weaponCard.weapon.additionalType?.toLowerCase() || '';
@@ -377,29 +315,17 @@ async function countSubSystemsByType(deckId: string): Promise<{
  * Validate armor stack requirements
  * Armor Stack 2 requires Armor Stack 1, Stack 3 requires Stack 2, etc.
  */
-async function validateArmorStacks(deckId: string): Promise<{
+function validateArmorStacks(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
-
-  // Get all Sub-Systems in the deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'sub_system',
-    },
-    include: {
-      subSystem: true,
-    },
-  });
 
   // Track which armor stacks are present
   const armorStacks = new Set<number>();
 
   for (const deckCard of deckCards) {
-    if (!deckCard.subSystem) continue;
+    if (deckCard.isSideboard || deckCard.cardType !== 'sub_system' || !deckCard.subSystem) continue;
 
     const type = deckCard.subSystem.type || '';
 
@@ -434,28 +360,16 @@ async function validateArmorStacks(deckId: string): Promise<{
  * Validate Psyco equipment requirements
  * All Psyco equipment requires the Psyco Interface Sub-System
  */
-async function validatePsycoRequirements(deckId: string): Promise<{
+function validatePsycoRequirements(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
 
-  // Get all cards in the deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-    },
-    include: {
-      weapon: true,
-      subSystem: true,
-      attack: true,
-      skill: true,
-    },
-  });
+  const mainDeckCards = deckCards.filter(dc => !dc.isSideboard);
 
   // Check if Psyco Interface is in the deck
-  const hasPsycoInterface = deckCards.some((dc) => {
+  const hasPsycoInterface = mainDeckCards.some((dc) => {
     if (dc.cardType === 'sub_system' && dc.subSystem) {
       return dc.subSystem.cardName === 'Psyco Interface';
     }
@@ -465,7 +379,7 @@ async function validatePsycoRequirements(deckId: string): Promise<{
   // Find all Psyco cards
   const psycoCards: string[] = [];
 
-  for (const deckCard of deckCards) {
+  for (const deckCard of mainDeckCards) {
     let isPsyco = false;
     let cardName = '';
 
@@ -508,25 +422,22 @@ async function validatePsycoRequirements(deckId: string): Promise<{
 /**
  * Validate Sub-System requirements (e.g. Rocket Booter requires Movement Thrusters)
  */
-export async function validateSubSystemRequirements(deckId: string): Promise<{
+function validateSubSystemRequirements(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
 
-  const deckCards = await prisma.deckCard.findMany({
-    where: { deckId, isSideboard: false },
-    include: { subSystem: true, weapon: true },
-  });
+  const mainDeckCards = deckCards.filter(dc => !dc.isSideboard);
 
   // Build set of all card names in the deck (sub-systems + weapons can satisfy requirements)
   const allCardNames = new Set<string>();
-  for (const dc of deckCards) {
+  for (const dc of mainDeckCards) {
     if (dc.subSystem) allCardNames.add(dc.subSystem.cardName);
     if (dc.weapon) allCardNames.add(dc.weapon.cardName);
   }
 
-  for (const deckCard of deckCards) {
+  for (const deckCard of mainDeckCards) {
     if (deckCard.cardType !== 'sub_system' || !deckCard.subSystem) continue;
     const requirement = deckCard.subSystem.requirement;
     if (!requirement) continue;
@@ -546,45 +457,23 @@ export async function validateSubSystemRequirements(deckId: string): Promise<{
  * Validate Bits and Funnel weapon requirements
  * All Bits and Funnel weapons require either Psyco Interface OR Drone Manager Sub-System
  */
-async function validateBitsAndFunnelRequirements(deckId: string): Promise<{
+function validateBitsAndFunnelRequirements(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
 
-  // Get all weapons in the deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'weapon',
-    },
-    include: {
-      weapon: true,
-    },
-  });
+  const mainDeckCards = deckCards.filter(dc => !dc.isSideboard);
 
-  // Check if Psyco Interface or Drone Manager is in the deck
-  const subSystemCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'sub_system',
-    },
-    include: {
-      subSystem: true,
-    },
-  });
-
-  const hasPsycoInterface = subSystemCards.some((dc) => {
-    if (dc.subSystem) {
+  const hasPsycoInterface = mainDeckCards.some((dc) => {
+    if (dc.cardType === 'sub_system' && dc.subSystem) {
       return dc.subSystem.cardName === 'Psyco Interface';
     }
     return false;
   });
 
-  const hasDroneManager = subSystemCards.some((dc) => {
-    if (dc.subSystem) {
+  const hasDroneManager = mainDeckCards.some((dc) => {
+    if (dc.cardType === 'sub_system' && dc.subSystem) {
       return dc.subSystem.cardName === 'Drone Manager';
     }
     return false;
@@ -595,18 +484,20 @@ async function validateBitsAndFunnelRequirements(deckId: string): Promise<{
   // Find all Bits and Funnel weapons
   const bitsAndFunnelCards: string[] = [];
 
-  for (const deckCard of deckCards) {
-    if (!deckCard.weapon) continue;
+  for (const deckCard of mainDeckCards) {
+    if (deckCard.cardType !== 'weapon' || !deckCard.weapon) continue;
 
     const weaponType = deckCard.weapon.type?.toLowerCase() || '';
     const additionalType = deckCard.weapon.additionalType?.toLowerCase() || '';
     const cardName = deckCard.weapon.cardName;
 
     // Check if this is a Bits or Funnel weapon
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');
@@ -633,30 +524,18 @@ async function validateBitsAndFunnelRequirements(deckId: string): Promise<{
  * Validate Ammo weapon requirements
  * All Ammo weapons require their base weapon to be in the deck
  */
-async function validateAmmoRequirements(deckId: string): Promise<{
+function validateAmmoRequirements(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
-
-  // Get all weapons in the deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'weapon',
-    },
-    include: {
-      weapon: true,
-    },
-  });
 
   // Build a map of base weapons in the deck (by name)
   const baseWeaponsInDeck = new Set<string>();
   const ammoCards: Array<{ name: string; baseWeapon: string }> = [];
 
   for (const deckCard of deckCards) {
-    if (!deckCard.weapon) continue;
+    if (deckCard.isSideboard || deckCard.cardType !== 'weapon' || !deckCard.weapon) continue;
 
     const additionalType = deckCard.weapon.additionalType?.toLowerCase() || '';
     const weaponName = deckCard.weapon.cardName;
@@ -696,23 +575,11 @@ async function validateAmmoRequirements(deckId: string): Promise<{
  * - Support Units cannot take Frame Sub-Systems
  * - Support Units can take 1 Sub-Frame Sub-System
  */
-async function validateFrameSubFrameRules(deckId: string): Promise<{
+function validateFrameSubFrameRules(deckCards: DeckCardWithRelations[]): {
   isValid: boolean;
   errors: string[];
-}> {
+} {
   const errors: string[] = [];
-
-  // Get all Sub-Systems in the deck
-  const deckCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'sub_system',
-    },
-    include: {
-      subSystem: true,
-    },
-  });
 
   let hasFrame = false;
   let subFrameCount = 0;
@@ -720,7 +587,7 @@ async function validateFrameSubFrameRules(deckId: string): Promise<{
   let gunTurretCount = 0;
 
   for (const deckCard of deckCards) {
-    if (!deckCard.subSystem) continue;
+    if (deckCard.isSideboard || deckCard.cardType !== 'sub_system' || !deckCard.subSystem) continue;
 
     const type = deckCard.subSystem.type?.toLowerCase() || '';
     const name = deckCard.subSystem.cardName;
@@ -772,15 +639,15 @@ async function validateFrameSubFrameRules(deckId: string): Promise<{
  * - Variable Weapons: Switch between Sub-Weapons during Standby Phase
  * - Compound Weapons: Primary + Sub-Weapons at half cost, shared Durability
  */
-async function validateVariableAndCompoundWeapons(deckId: string): Promise<{
+function validateVariableAndCompoundWeapons(
+  subSystemCounts: ReturnType<typeof countSubSystemsByType>
+): {
   isValid: boolean;
   errors: string[];
   warnings: string[];
-}> {
+} {
   const errors: string[] = [];
   const warnings: string[] = [];
-
-  const subSystemCounts = await countSubSystemsByType(deckId);
 
   // Variable Weapons: Each sub-weapon gets 5 BP discount per 20 BP of base cost
   if (subSystemCounts.variableWeapons.length > 0) {
@@ -804,120 +671,20 @@ async function validateVariableAndCompoundWeapons(deckId: string): Promise<{
 }
 
 /**
- * Generate Weapons Deck auto-included cards
- * Returns the cards that should be automatically included in Weapons Deck
- */
-export function generateWeaponsDeckAutoCards(): Array<{
-  cardName: string;
-  cardNumber: string;
-  quantity: number;
-  description: string;
-}> {
-  return [
-    {
-      cardName: "Duplicate",
-      cardNumber: "X-2",
-      quantity: 2,
-      description: "Automatically included Duplicate cards"
-    },
-    {
-      cardName: "Flanking",
-      cardNumber: "X-3",
-      quantity: 1,
-      description: "Status card - automatically included"
-    },
-    {
-      cardName: "Overrun",
-      cardNumber: "X-4",
-      quantity: 1,
-      description: "Status card - automatically included"
-    },
-    {
-      cardName: "Runaway",
-      cardNumber: "X-5",
-      quantity: 1,
-      description: "Status card - automatically included"
-    },
-    {
-      cardName: "Strafing",
-      cardNumber: "X-10",
-      quantity: 1,
-      description: "Status card - automatically included"
-    },
-    {
-      cardName: "Reserve Power",
-      cardNumber: "X-6",
-      quantity: 1,
-      description: "Status card - automatically included"
-    },
-    {
-      cardName: "Bot Rush/Withdraw",
-      cardNumber: "X-11",
-      quantity: 1,
-      description: "Status card - automatically included"
-    }
-  ];
-}
-
-/**
- * Get Special Attacks that should be granted by purchased Weapons
- * Each Weapon grants 1 corresponding Special Attack for the Pilot Deck
- */
-export async function getGrantedSpecialAttacks(deckId: string): Promise<Array<{
-  weaponName: string;
-  specialAttackName: string;
-  quantity: number;
-}>> {
-  const grantedAttacks: Array<{
-    weaponName: string;
-    specialAttackName: string;
-    quantity: number;
-  }> = [];
-
-  // Get all weapons in the deck
-  const weaponCards = await prisma.deckCard.findMany({
-    where: {
-      deckId: deckId,
-      isSideboard: false,
-      cardType: 'weapon',
-    },
-    include: {
-      weapon: true,
-    },
-  });
-
-  for (const weaponCard of weaponCards) {
-    if (!weaponCard.weapon) continue;
-
-    const weaponName = weaponCard.weapon.cardName;
-    const quantity = weaponCard.quantity;
-
-    // Generate Special Attack name (convention: "{Weapon Name} Special Attack")
-    const specialAttackName = `${weaponName} Special Attack`;
-
-    grantedAttacks.push({
-      weaponName,
-      specialAttackName,
-      quantity,
-    });
-  }
-
-  return grantedAttacks;
-}
-
-/**
  * Validate a deck against the deck building rules
  */
 export async function validateDeck(
   deckId: string,
   pilotLevel?: number,
-  format?: string
+  format?: string,
+  preloaded?: { deck: NonNullable<Awaited<ReturnType<typeof prisma.deck.findUnique>>>; deckCards: Awaited<ReturnType<typeof fetchDeckCards>> }
 ): Promise<DeckValidationResult> {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  // Get deck data
-  const deck = await prisma.deck.findUnique({
+  // Get deck data (skip the query if the caller already has it, e.g.
+  // updateDeckStatistics fetches the same deck+cards right before this call)
+  const deck = preloaded?.deck ?? await prisma.deck.findUnique({
     where: { id: deckId },
   });
 
@@ -943,25 +710,34 @@ export async function validateDeck(
   // Get rules for this deck's format
   const rules = getDeckRulesForFormat(format || deck.format || undefined);
 
+  // Fetch every deck card once — every check below reads from this same
+  // in-memory array instead of re-querying the database per rule.
+  const deckCards = preloaded?.deckCards ?? await fetchDeckCards(deckId);
+
   // Count sub-system types early — needed for Mini Frame BP bonus and other limits
-  const subSystemCounts = await countSubSystemsByType(deckId);
+  const subSystemCounts = countSubSystemsByType(deckCards);
 
   // Mini Frame adds +100 BP per copy to the effective maximum
   const maxBuildPoints = rules.maxBuildPoints + (subSystemCounts.miniFrame * 100);
 
   // Calculate current build points (weapons + sub-systems)
-  const weaponSubSystemBuildPoints = await calculateDeckBuildPoints(deckId);
+  const weaponSubSystemBuildPoints = calculateDeckBuildPoints(deckCards);
 
   // Add Pilot Level cost
   const pilotLevelCost = getPilotLevelCost(effectivePilotLevel);
   const currentBuildPoints = weaponSubSystemBuildPoints + pilotLevelCost;
 
   // Count cards
-  const cardCount = await countDeckCards(deckId);
-  const pilotDeckCount = await countPilotDeckCards(deckId);
+  const cardCount = countDeckCards(deckCards);
+  const pilotDeckCount = countPilotDeckCards(deckCards);
 
   // Count card copies
-  const cardCopies = await countCardCopies(deckId);
+  const cardCopies = countCardCopies(deckCards);
+
+  // Lookups reused by the copy-limit loop below — avoids a DB round-trip
+  // per unique card name / per weapon-granted attack.
+  const cardByName = buildCardByNameLookup(deckCards);
+  const weaponQtyByName = buildWeaponQuantityByNameLookup(deckCards);
 
   // Validate build points - can use LESS than max, but not MORE
   if (currentBuildPoints > maxBuildPoints) {
@@ -985,7 +761,6 @@ export async function validateDeck(
   // Validate card copy limits
   for (const [cardName, copies] of Object.entries(cardCopies)) {
     const cardType = copies.cardType;
-    const cardNumber = copies.cardNumber;
 
     // Terrain cards: only 1 copy allowed
     if (cardType === 'terrain') {
@@ -1008,7 +783,7 @@ export async function validateDeck(
 
     // Skills and Attacks: check copy limits
     if (cardType === 'skill' || cardType === 'attack') {
-      const card = await getCardByTypeAndNumber(cardType, cardNumber);
+      const card = cardByName.get(cardName);
       if (!card) continue;
 
       // Skills: 3-copy limit
@@ -1033,21 +808,7 @@ export async function validateDeck(
 
         // Special Attacks (weapon-granted): limit = number of base weapon instances, hard cap of 3
         if (baseWeapon) {
-          // Count how many of the base weapon are in the deck
-          const weaponCount = await prisma.deckCard.aggregate({
-            where: {
-              deckId: deckId,
-              isSideboard: false,
-              cardType: 'weapon',
-              weapon: {
-                cardName: baseWeapon,
-              },
-            },
-            _sum: {
-              quantity: true,
-            },
-          });
-          const baseWeaponCount = weaponCount._sum.quantity || 0;
+          const baseWeaponCount = weaponQtyByName.get(baseWeapon) ?? 0;
 
           // Weapon-granted attacks are capped only by weapon count, not a separate copy ceiling
           if (copies.total > baseWeaponCount) {
@@ -1070,7 +831,7 @@ export async function validateDeck(
 
   // Validate terrain requirement - must have exactly 1 terrain card
   const terrainCards = Object.entries(cardCopies).filter(
-    ([name, data]) => data.cardType === 'terrain'
+    ([, data]) => data.cardType === 'terrain'
   );
   if (terrainCards.length === 0) {
     errors.push("Deck must include exactly 1 terrain card");
@@ -1097,7 +858,7 @@ export async function validateDeck(
   }
 
   // Frame/Sub-Frame validation
-  const frameSubFrameValidation = await validateFrameSubFrameRules(deckId);
+  const frameSubFrameValidation = validateFrameSubFrameRules(deckCards);
   if (!frameSubFrameValidation.isValid) {
     errors.push(...frameSubFrameValidation.errors);
   }
@@ -1116,44 +877,44 @@ export async function validateDeck(
   }
 
   // Validate Armor Stack requirements
-  const armorStackValidation = await validateArmorStacks(deckId);
+  const armorStackValidation = validateArmorStacks(deckCards);
   if (!armorStackValidation.isValid) {
     errors.push(...armorStackValidation.errors);
   }
 
   // Validate Psyco equipment requirements
-  const psycoValidation = await validatePsycoRequirements(deckId);
+  const psycoValidation = validatePsycoRequirements(deckCards);
   if (!psycoValidation.isValid) {
     errors.push(...psycoValidation.errors);
   }
 
   // Validate Sub-System requirements (Movement Thrusters, Psyco Interface, etc.)
-  const subSystemReqValidation = await validateSubSystemRequirements(deckId);
+  const subSystemReqValidation = validateSubSystemRequirements(deckCards);
   if (!subSystemReqValidation.isValid) {
     errors.push(...subSystemReqValidation.errors);
   }
 
   // Validate Bits and Funnel weapon requirements
-  const bitsAndFunnelValidation = await validateBitsAndFunnelRequirements(deckId);
+  const bitsAndFunnelValidation = validateBitsAndFunnelRequirements(deckCards);
   if (!bitsAndFunnelValidation.isValid) {
     errors.push(...bitsAndFunnelValidation.errors);
   }
 
   // Validate Ammo weapon requirements
-  const ammoValidation = await validateAmmoRequirements(deckId);
+  const ammoValidation = validateAmmoRequirements(deckCards);
   if (!ammoValidation.isValid) {
     errors.push(...ammoValidation.errors);
   }
 
   // Validate Variable and Compound Weapons
-  const variableCompoundValidation = await validateVariableAndCompoundWeapons(deckId);
+  const variableCompoundValidation = validateVariableAndCompoundWeapons(subSystemCounts);
   if (!variableCompoundValidation.isValid) {
     errors.push(...variableCompoundValidation.errors);
   }
   warnings.push(...variableCompoundValidation.warnings);
 
   // Validate Skill Ranks
-  const skillRankValidation = await validateSkillRanks(deckId, effectivePilotLevel);
+  const skillRankValidation = validateSkillRanks(deckCards, effectivePilotLevel);
   if (!skillRankValidation.isValid) {
     errors.push(...skillRankValidation.errors);
   }
@@ -1247,10 +1008,15 @@ export async function canAddCardToDeck(
     return { canAdd: false, reason: "Card not found" };
   }
 
+  // Fetch the deck's cards once — every check below reads from this same
+  // in-memory array instead of a separate query per rule.
+  const deckCards = await fetchDeckCards(deckId);
+  const mainDeckCards = deckCards.filter(dc => !dc.isSideboard);
+
   // Check build points
   const cardBuildPoints = getCardBuildPoints(card, cardType);
   if (cardBuildPoints > 0) {
-    const weaponSubSystemBuildPoints = await calculateDeckBuildPoints(deckId);
+    const weaponSubSystemBuildPoints = calculateDeckBuildPoints(deckCards);
     const pilotLevelCost = getPilotLevelCost(deck.pilotRank || 1);
     const currentBuildPoints = weaponSubSystemBuildPoints + pilotLevelCost;
     const newBuildPoints = currentBuildPoints + (cardBuildPoints * quantity);
@@ -1265,7 +1031,7 @@ export async function canAddCardToDeck(
 
   // Check Pilot Deck size for Skills and Attacks
   if (cardType === 'skill' || cardType === 'attack') {
-    const currentPilotDeckCount = await countPilotDeckCards(deckId);
+    const currentPilotDeckCount = countPilotDeckCards(deckCards);
     const newPilotDeckCount = currentPilotDeckCount + quantity;
 
     if (newPilotDeckCount > PILOT_DECK_SIZE) {
@@ -1278,7 +1044,7 @@ export async function canAddCardToDeck(
 
   // Check card copy limits
   const cardName = card.cardName;
-  const cardCopies = await countCardCopies(deckId);
+  const cardCopies = countCardCopies(deckCards);
   const currentCopies = cardCopies[cardName]?.total || 0;
 
   // Terrain: only 1 copy total
@@ -1294,19 +1060,7 @@ export async function canAddCardToDeck(
   // Psyco equipment: requires Psyco Interface
   const isPsycoCard = (card as any).modifier?.toLowerCase() === 'psyco';
   if (isPsycoCard && cardName !== 'Psyco Interface') {
-    // Check if Psyco Interface is in the deck
-    const deckCards = await prisma.deckCard.findMany({
-      where: {
-        deckId: deckId,
-        isSideboard: false,
-        cardType: 'sub_system',
-      },
-      include: {
-        subSystem: true,
-      },
-    });
-
-    const hasPsycoInterface = deckCards.some((dc) => {
+    const hasPsycoInterface = mainDeckCards.some((dc) => {
       return dc.subSystem?.cardName === 'Psyco Interface';
     });
 
@@ -1324,32 +1078,22 @@ export async function canAddCardToDeck(
     const weaponType = weapon.type?.toLowerCase() || '';
     const additionalType = weapon.additionalType?.toLowerCase() || '';
 
+    // Note: additionalType stores the singular 'Bit', not 'Bits' — matching on
+    // the plural here would never match a real Bit-type weapon.
     const isBitsOrFunnel =
       weaponType.includes('bits') ||
       weaponType.includes('funnel') ||
-      additionalType.includes('bits') ||
+      additionalType.includes('bit') ||
       additionalType.includes('funnel') ||
       cardName.toLowerCase().includes('bits') ||
       cardName.toLowerCase().includes('funnel');
 
     if (isBitsOrFunnel) {
-      // Check if Psyco Interface or Drone Manager is in the deck
-      const deckSubSystems = await prisma.deckCard.findMany({
-        where: {
-          deckId: deckId,
-          isSideboard: false,
-          cardType: 'sub_system',
-        },
-        include: {
-          subSystem: true,
-        },
-      });
-
-      const hasPsycoInterface = deckSubSystems.some((dc) => {
+      const hasPsycoInterface = mainDeckCards.some((dc) => {
         return dc.subSystem?.cardName === 'Psyco Interface';
       });
 
-      const hasDroneManager = deckSubSystems.some((dc) => {
+      const hasDroneManager = mainDeckCards.some((dc) => {
         return dc.subSystem?.cardName === 'Drone Manager';
       });
 
@@ -1369,19 +1113,7 @@ export async function canAddCardToDeck(
     const baseWeapon = weapon.baseWeapon;
 
     if (additionalType.includes('ammo') && baseWeapon) {
-      // Check if the base weapon is in the deck
-      const deckWeapons = await prisma.deckCard.findMany({
-        where: {
-          deckId: deckId,
-          isSideboard: false,
-          cardType: 'weapon',
-        },
-        include: {
-          weapon: true,
-        },
-      });
-
-      const hasBaseWeapon = deckWeapons.some((dw) => {
+      const hasBaseWeapon = mainDeckCards.some((dw) => {
         return dw.weapon?.cardName === baseWeapon;
       });
 
@@ -1394,17 +1126,13 @@ export async function canAddCardToDeck(
     }
   }
 
-  // Weapons: unlimited copies
-  if (cardType === 'weapon') {
-    // No copy limit
-  }
-
   // Sub-Systems: check type-specific limits
   if (cardType === 'sub_system') {
     const subSystem = card as any;
     const type = subSystem.type?.toLowerCase() || '';
 
-    const subSystemCounts = await countSubSystemsByType(deckId);
+    const subSystemCounts = countSubSystemsByType(deckCards);
+    const qualifyingSupportUnits = subSystemCounts.supportUnit - subSystemCounts.gunTurret;
 
     // Overdrive: max 1
     if (type.includes('overdrive') && subSystemCounts.overdrive > 0) {
@@ -1414,12 +1142,44 @@ export async function canAddCardToDeck(
       };
     }
 
-    // Frame: max 1
-    if (type.includes('frame') && !type.includes('sub') && subSystemCounts.frame > 0) {
-      return {
-        canAdd: false,
-        reason: "Cannot have more than 1 Frame Sub-System",
-      };
+    // Frame: max 1, and incompatible with Sub-Frame Sub-Systems already in the deck
+    if (type.includes('frame') && !type.includes('sub')) {
+      if (subSystemCounts.frame > 0) {
+        return {
+          canAdd: false,
+          reason: "Cannot have more than 1 Frame Sub-System",
+        };
+      }
+      if (subSystemCounts.subFrame > 0) {
+        return {
+          canAdd: false,
+          reason: "Bots with Frame Sub-Systems cannot take Sub-Frame Sub-Systems",
+        };
+      }
+    }
+
+    // Sub-Frame: incompatible with a Frame already in the deck, and capped by
+    // qualifying (non-Gun-Turret) Support Units -- mirrors validateFrameSubFrameRules.
+    if (type.includes('sub-frame') || type.includes('subframe')) {
+      if (subSystemCounts.frame > 0) {
+        return {
+          canAdd: false,
+          reason: "Bots with Frame Sub-Systems cannot take Sub-Frame Sub-Systems",
+        };
+      }
+      const newSubFrameCount = subSystemCounts.subFrame + quantity;
+      if (qualifyingSupportUnits === 0) {
+        return {
+          canAdd: false,
+          reason: "Sub-Frame Sub-Systems can only be taken by Support Units",
+        };
+      }
+      if (newSubFrameCount > qualifyingSupportUnits) {
+        return {
+          canAdd: false,
+          reason: `Too many Sub-Frame Sub-Systems: would have ${newSubFrameCount}, but only ${qualifyingSupportUnits} qualifying Support Unit(s)`,
+        };
+      }
     }
 
     // Armor Stack: check prerequisites
@@ -1429,18 +1189,7 @@ export async function canAddCardToDeck(
       if (stackLevel > 1) {
         // Check if the previous stack level exists in the deck
         const requiredStack = stackLevel - 1;
-        const deckSubSystems = await prisma.deckCard.findMany({
-          where: {
-            deckId: deckId,
-            isSideboard: false,
-            cardType: 'sub_system',
-          },
-          include: {
-            subSystem: true,
-          },
-        });
-
-        const hasRequiredStack = deckSubSystems.some((dc) => {
+        const hasRequiredStack = mainDeckCards.some((dc) => {
           const dcType = dc.subSystem?.type || '';
           return dcType.toLowerCase().includes(`armor stack ${requiredStack}`);
         });
@@ -1454,12 +1203,17 @@ export async function canAddCardToDeck(
       }
     }
 
-    // Regular sub-systems (not Support Unit or Hazard): max 1 copy
+    // Regular sub-systems (not Support Unit or Hazard): capped at 1 copy, +1
+    // per qualifying (non-Gun-Turret) Support Unit -- mirrors the subsystemCopyCap
+    // check in validateDeck, which this incremental check must not fall behind.
     if (!type.includes('support unit') && !type.includes('hazard')) {
-      if (currentCopies > 0) {
+      const subsystemCopyCap = 1 + qualifyingSupportUnits;
+      const newCopies = currentCopies + quantity;
+      if (newCopies > subsystemCopyCap) {
+        const copyWord = subsystemCopyCap === 1 ? 'copy' : 'copies';
         return {
           canAdd: false,
-          reason: `Cannot have more than 1 copy of Sub-System: ${cardName}`,
+          reason: `Cannot have more than ${subsystemCopyCap} ${copyWord} of Sub-System: ${cardName}`,
         };
       }
     }
@@ -1488,20 +1242,9 @@ export async function canAddCardToDeck(
         // No limit, can add
       } else if (baseWeapon) {
         // Special Attacks (weapon-granted): limit = number of base weapon instances
-        const weaponCount = await prisma.deckCard.aggregate({
-          where: {
-            deckId: deckId,
-            isSideboard: false,
-            cardType: 'weapon',
-            weapon: {
-              cardName: baseWeapon,
-            },
-          },
-          _sum: {
-            quantity: true,
-          },
-        });
-        const baseWeaponCount = weaponCount._sum.quantity || 0;
+        const baseWeaponCount = mainDeckCards
+          .filter(dc => dc.cardType === 'weapon' && dc.weapon?.cardName === baseWeapon)
+          .reduce((sum, dc) => sum + dc.quantity, 0);
         const newCopies = currentCopies + quantity;
 
         if (newCopies > baseWeaponCount) {
@@ -1536,12 +1279,13 @@ export async function updateDeckStatistics(deckId: string): Promise<void> {
 
   if (!deck) return;
 
-  const buildPoints = await calculateDeckBuildPoints(deckId);
+  const deckCards = await fetchDeckCards(deckId);
+  const buildPoints = calculateDeckBuildPoints(deckCards);
   const pilotLevelCost = getPilotLevelCost(deck.pilotRank || 1);
   const totalBuildPoints = buildPoints + pilotLevelCost;
 
-  const pilotDeckCount = await countPilotDeckCards(deckId);
-  const validation = await validateDeck(deckId, deck.pilotRank);
+  const pilotDeckCount = countPilotDeckCards(deckCards);
+  const validation = await validateDeck(deckId, deck.pilotRank, undefined, { deck, deckCards });
 
   await prisma.deck.update({
     where: { id: deckId },

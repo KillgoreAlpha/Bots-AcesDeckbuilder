@@ -1,0 +1,15 @@
+# Claude Code config/skills/hooks and vendored plugins aren't project source —
+# keep them out of the knowledge graph and Obsidian vault.
+/.claude/
+/CLAUDE.md
+
+# claude-obsidian's PKM vault is a separate knowledge system with its own
+# note-per-topic model; keep it out of graphify's code graph to avoid two
+# knowledge representations of the same content.
+/wiki-vault/
+
+# graphify-viewers-out: a separate, standalone graphify graph over the
+# vendored viewer plugins (understand-anything-plugin, claude-obsidian,
+# webobsidian) lives here, kept out of the main app graph on purpose --
+# see scripts/build-viewers-graph.sh.
+/graphify-viewers-out/
