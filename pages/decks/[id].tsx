@@ -391,6 +391,6 @@ export async function getServerSideProps(context: any) {
   }
 
   return {
-    props: { deck },
+    props: { deck: JSON.parse(JSON.stringify(deck)) },
   };
 }

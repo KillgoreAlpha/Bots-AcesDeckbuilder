@@ -119,6 +119,6 @@ export async function getServerSideProps() {
   ]);
 
   return {
-    props: { decks, count },
+    props: { decks: JSON.parse(JSON.stringify(decks)), count },
   };
 }

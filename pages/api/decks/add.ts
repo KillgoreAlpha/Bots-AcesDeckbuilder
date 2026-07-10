@@ -38,6 +38,19 @@ export default async function handler(
   }
 
   try {
+    const deck = await prisma.deck.findUnique({
+      where: { id: deckId },
+      select: { userId: true },
+    });
+
+    if (!deck) {
+      return res.status(404).json({ msg: "Deck not found" });
+    }
+
+    if (deck.userId !== (token.id as string)) {
+      return res.status(403).json({ msg: "Not authorized to edit this deck" });
+    }
+
     // Check if the card can be added without violating rules
     const validation = await canAddCardToDeck(
       deckId,

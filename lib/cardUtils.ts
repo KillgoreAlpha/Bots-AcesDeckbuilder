@@ -53,14 +53,3 @@ export function getCardCost(card: ICard, cardType: CardType): number {
       return 0;
   }
 }
-
-/**
- * Check if a card is an "Ace" level card (typically indicated by rank or special designation)
- */
-export function isAceCard(card: ICard, cardType: CardType): boolean {
-  if (cardType === 'skill' || cardType === 'attack') {
-    const rank = (card as IAttack | ISkill).rank;
-    return !!rank && rank.toLowerCase().includes('ace');
-  }
-  return false;
-}

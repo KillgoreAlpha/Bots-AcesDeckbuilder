@@ -40,31 +40,22 @@ export default NextAuth({
       async authorize(credentials) {
         try {
           if (!credentials?.email || !credentials?.password) {
-            console.log('[NextAuth] Missing credentials');
             throw new Error("Email and password are required");
           }
-
-          console.log('[NextAuth] Attempting login for:', credentials.email);
 
           const user = await prisma.user.findUnique({
             where: { email: credentials.email.toLowerCase() }
           });
 
           if (!user || !user.password) {
-            console.log('[NextAuth] User not found:', credentials.email);
             throw new Error("No account found with this email");
           }
-
-          console.log('[NextAuth] User found, verifying password');
 
           const isValid = await bcrypt.compare(credentials.password, user.password);
 
           if (!isValid) {
-            console.log('[NextAuth] Invalid password for user:', credentials.email);
             throw new Error("Invalid password");
           }
-
-          console.log('[NextAuth] Login successful for:', user.email);
 
           // Update last login
           await prisma.user.update({
@@ -95,8 +86,6 @@ export default NextAuth({
       return true;
     },
     async redirect({ url, baseUrl }) {
-      console.log('[NextAuth] redirect callback - url:', url, 'baseUrl:', baseUrl);
-
       // Normalize to full URL so all checks work the same way
       const fullUrl = url.startsWith('/') ? `${baseUrl}${url}` : url;
 
@@ -124,14 +113,18 @@ export default NextAuth({
         token.name = user.name;
         token.image = user.image ?? null;
         token.isAdmin = (user as any).isAdmin ?? false;
+        token.isBanned = (user as any).isBanned ?? false;
       } else if (token.id) {
-        // Subsequent requests — re-read image and isAdmin from DB so changes are reflected
+        // Subsequent requests — re-read image/isAdmin/isBanned from DB so
+        // changes (e.g. an admin banning this user mid-session) are reflected
+        // within updateAge (1hr) instead of only at the next full sign-in.
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id as string },
-          select: { image: true, isAdmin: true },
+          select: { image: true, isAdmin: true, isBanned: true },
         });
         token.image = dbUser?.image ?? null;
         token.isAdmin = dbUser?.isAdmin ?? false;
+        token.isBanned = dbUser?.isBanned ?? false;
       }
       return token;
     },
@@ -149,5 +142,5 @@ export default NextAuth({
       return session;
     },
   },
-  debug: true,
+  debug: process.env.NODE_ENV !== 'production',
 });

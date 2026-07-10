@@ -330,7 +330,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       recentDecks: user.decks.slice(0, 10),
     };
 
-    return { props: { profile } };
+    return { props: { profile: JSON.parse(JSON.stringify(profile)) } };
   } catch (error) {
     console.error('Error fetching user profile:', error);
     return { notFound: true };

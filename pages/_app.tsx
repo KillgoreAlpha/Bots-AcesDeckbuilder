@@ -6,6 +6,7 @@ import { Header } from "../components/navigation/header";
 import { Layout } from "../components/layout/default";
 import { Footer } from "../components/navigation/footer";
 import { Alert } from "../components/ui/alert";
+import { Login } from "../components/ui/login";
 import { InstallPrompt } from "../components/pwa/InstallPrompt";
 import Head from "next/head";
 import { useEffect } from "react";
@@ -95,6 +96,7 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
         </Layout>
         <Footer />
         <Alert />
+        <Login />
         <InstallPrompt />
       </CardTooltipProvider>
     </SessionProvider>

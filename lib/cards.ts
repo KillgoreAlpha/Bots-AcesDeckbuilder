@@ -84,12 +84,13 @@ export async function getAllCards(options: {
 }) {
   const { take, skip, orderBy } = options;
 
-  const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
+  const [weapons, attacks, subSystems, skills, terrains, extras] = await Promise.all([
     getCachedTable('weapon'),
     getCachedTable('attack'),
     getCachedTable('sub_system'),
     getCachedTable('skill'),
     getCachedTable('terrain'),
+    getCachedTable('extra'),
   ]);
 
   // Combine and add card type discriminator
@@ -100,6 +101,7 @@ export async function getAllCards(options: {
     ...subSystems.map(card => ({ cardType: 'sub_system' as const, card })),
     ...skills.map(card => ({ cardType: 'skill' as const, card })),
     ...terrains.map(card => ({ cardType: 'terrain' as const, card })),
+    ...extras.map(card => ({ cardType: 'extra' as const, card })),
   ];
 
   return sortAndSlice(allCards, c => c.card, orderBy, skip, take) as ICardWithType[];
@@ -109,27 +111,29 @@ export async function getAllCards(options: {
  * Get total count of all cards across all types
  */
 export async function getCardCount() {
-  const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
+  const [weapons, attacks, subSystems, skills, terrains, extras] = await Promise.all([
     getCachedTable('weapon'),
     getCachedTable('attack'),
     getCachedTable('sub_system'),
     getCachedTable('skill'),
     getCachedTable('terrain'),
+    getCachedTable('extra'),
   ]);
 
-  return weapons.length + attacks.length + subSystems.length + skills.length + terrains.length;
+  return weapons.length + attacks.length + subSystems.length + skills.length + terrains.length + extras.length;
 }
 
 /**
  * Search cards by card number across all types
  */
 export async function findCardByNumber(cardNumber: string): Promise<ICardWithType | null> {
-  const [weapon, attack, subSystem, skill, terrain] = await Promise.all([
+  const [weapon, attack, subSystem, skill, terrain, extra] = await Promise.all([
     prisma.weapon.findUnique({ where: { cardNumber } }),
     prisma.attack.findUnique({ where: { cardNumber } }),
     prisma.subSystem.findUnique({ where: { cardNumber } }),
     prisma.skill.findUnique({ where: { cardNumber } }),
     prisma.terrain.findUnique({ where: { cardNumber } }),
+    prisma.extra.findUnique({ where: { cardNumber } }),
   ]);
 
   // Using type assertion to avoid Prisma null vs undefined conflicts
@@ -138,40 +142,9 @@ export async function findCardByNumber(cardNumber: string): Promise<ICardWithTyp
   if (subSystem) return { cardType: 'sub_system', card: subSystem as any };
   if (skill) return { cardType: 'skill', card: skill as any };
   if (terrain) return { cardType: 'terrain', card: terrain as any };
+  if (extra) return { cardType: 'extra', card: extra as any };
 
   return null;
-}
-
-/**
- * Search cards by name across all types
- */
-export async function searchCardsByName(name: string, options: {
-  take?: number;
-  skip?: number;
-}) {
-  const { take, skip } = options;
-  const needle = name.toLowerCase();
-  const orderBy = { cardName: 'asc' };
-
-  const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
-    getCachedTable('weapon'),
-    getCachedTable('attack'),
-    getCachedTable('sub_system'),
-    getCachedTable('skill'),
-    getCachedTable('terrain'),
-  ]);
-  const matches = (card: any) => card.cardName?.toLowerCase().includes(needle);
-
-  // Using any to avoid type conflicts between Prisma (null) and ICard (undefined)
-  const allCards: any[] = [
-    ...weapons.filter(matches).map(card => ({ cardType: 'weapon' as const, card })),
-    ...attacks.filter(matches).map(card => ({ cardType: 'attack' as const, card })),
-    ...subSystems.filter(matches).map(card => ({ cardType: 'sub_system' as const, card })),
-    ...skills.filter(matches).map(card => ({ cardType: 'skill' as const, card })),
-    ...terrains.filter(matches).map(card => ({ cardType: 'terrain' as const, card })),
-  ];
-
-  return sortAndSlice(allCards, c => c.card, orderBy, skip, take) as ICardWithType[];
 }
 
 /**
@@ -190,6 +163,8 @@ export async function getCardByTypeAndId(cardType: CardType, cardId: number): Pr
       return await prisma.skill.findUnique({ where: { id: cardId } });
     case 'terrain':
       return await prisma.terrain.findUnique({ where: { id: cardId } });
+    case 'extra':
+      return await prisma.extra.findUnique({ where: { id: cardId } });
     default:
       return null;
   }

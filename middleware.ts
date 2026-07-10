@@ -15,7 +15,7 @@ export async function middleware(request: NextRequest) {
     const token = cookieValue
       ? await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET, cookieName: 'next-auth.session-token' }).catch(() => null)
       : null;
-    if (!token?.isAdmin) {
+    if (!token?.isAdmin || token.isBanned) {
       return NextResponse.redirect(new URL('/', request.url));
     }
     return NextResponse.next();
@@ -28,7 +28,7 @@ export async function middleware(request: NextRequest) {
       cookieName: 'next-auth.session-token',
     }).catch(() => null);
 
-    if (!token) {
+    if (!token || token.isBanned) {
       const response = NextResponse.next();
       response.cookies.set('next-auth.session-token', '', {
         httpOnly: true,

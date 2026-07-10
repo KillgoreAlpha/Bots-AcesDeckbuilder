@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
+import { getToken } from "next-auth/jwt";
 import prisma, { DECK_CARD_RELATIONS } from "../../../lib/prisma";
 import { parseRequestBody } from "../../../lib/api";
 
@@ -31,21 +32,18 @@ export default async function handler(
         },
       });
 
-      return res.status(200).json(deck);
-    } catch (err) {
-      console.error(err);
-      return res.status(500).json({ msg: "Something went wrong" });
-    }
-  } else if (req.method === "DELETE") {
-    const { id } = parseRequestBody(req.body);
-    try {
-      const deletedDeckCard = await prisma.deckCard.delete({
-        where: {
-          id: id,
-        },
-      });
+      if (!deck) {
+        return res.status(404).json({ msg: "Deck not found" });
+      }
 
-      return res.status(200).json(deletedDeckCard);
+      if (deck.isHidden) {
+        const token = await getToken({ req, cookieName: 'next-auth.session-token' });
+        if (!(token as any)?.isAdmin) {
+          return res.status(404).json({ msg: "Deck not found" });
+        }
+      }
+
+      return res.status(200).json(deck);
     } catch (err) {
       console.error(err);
       return res.status(500).json({ msg: "Something went wrong" });

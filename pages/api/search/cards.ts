@@ -126,7 +126,7 @@ export default async function handler(
     // 'cardNumber' re-sort by a field the DB query doesn't order by, so they
     // stay unbounded (deferPagination already does this for single-type).
     const canBoundMultiType = !isSingleType && (sortBy === 'name' || sortBy === 'cost');
-    const paginationArgs = (!deferPagination && isSingleType)
+    const paginationArgs: { skip?: number; take?: number } = (!deferPagination && isSingleType)
       ? { skip, take: limitNum }
       : canBoundMultiType
       ? { take: skip + limitNum }

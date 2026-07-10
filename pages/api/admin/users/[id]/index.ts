@@ -38,28 +38,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (targetUser?.name === 'CBG-Admin') {
       return res.status(403).json({ error: 'CBG-Admin cannot be deleted' });
     }
-    const deckIds = (
-      await prisma.deck.findMany({ where: { userId: targetId }, select: { id: true } })
-    ).map((d) => d.id);
-
-    if (deckIds.length > 0) {
-      const slotIds = (
-        await prisma.supportUnitSlot.findMany({ where: { deckId: { in: deckIds } }, select: { id: true } })
-      ).map((s) => s.id);
-      if (slotIds.length > 0) {
-        await prisma.supportUnitLoadoutCard.deleteMany({ where: { slotId: { in: slotIds } } });
-      }
-      await prisma.supportUnitSlot.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckCard.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckView.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckLike.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckTag.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckPerformance.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deckComment.deleteMany({ where: { deckId: { in: deckIds } } });
-      await prisma.deck.deleteMany({ where: { id: { in: deckIds } } });
-    }
-    await prisma.deckLike.deleteMany({ where: { userId: targetId } });
-    await prisma.deckComment.deleteMany({ where: { userId: targetId } });
+    // User's relations to Deck, DeckLike, and DeckComment all declare
+    // onDelete: Cascade in schema.prisma (and Deck cascades further to its
+    // own child tables), so deleting the user removes everything at the
+    // DB level -- no need to manually walk deckIds/slotIds first.
     await prisma.user.delete({ where: { id: targetId } });
     await writeAdminLog({ adminId: auth.adminId, action: 'delete_user', targetType: 'user', targetId, reason });
     return res.status(200).json({ ok: true });

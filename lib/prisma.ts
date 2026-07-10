@@ -24,17 +24,18 @@ export const DECK_CARD_LIST_RELATIONS = {
   extra: cardListSelect,
 } as const;
 
-let prisma: PrismaClient;
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-if (process.env.NODE_ENV === "production") {
-  prisma = new PrismaClient({
-    errorFormat: "minimal",
+// Cache the client on globalThis in dev so Next.js hot-reload reuses the same
+// connection pool instead of leaking a new one on every module re-evaluation.
+const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    errorFormat: process.env.NODE_ENV === "production" ? "minimal" : "pretty",
   });
-} else {
-  // In development, always create a fresh instance to pick up env changes
-  prisma = new PrismaClient({
-    errorFormat: "pretty",
-  });
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
 }
 
 export default prisma;

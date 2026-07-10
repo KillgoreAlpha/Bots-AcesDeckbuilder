@@ -60,6 +60,7 @@ for (const { sheetName, key, cardCol, effectCol } of SHEET_MAP) {
     const effectAddr = XLSX.utils.encode_cell({ r, c: effectColIdx });
     const existing = sheet[effectAddr];
     const existingVal = existing ? String(existing.v ?? '').trim() : '';
+    if (existingVal) continue; // never overwrite existing effect text
 
     sheet[effectAddr] = { t: 's', v: newText };
     sheetUpdated++;

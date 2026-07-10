@@ -16,7 +16,7 @@ export default async function handler(
       sortBy = 'totalDecks',
     } = req.query;
 
-    const limitNum = parseInt(limit as string, 10);
+    const limitNum = Math.min(Math.max(parseInt(limit as string, 10) || 20, 1), 100);
     const validSortFields = ['totalDecks', 'totalCopies', 'avgCopiesPerDeck'];
     const sortField = validSortFields.includes(sortBy as string)
       ? (sortBy as string)
@@ -33,56 +33,42 @@ export default async function handler(
       take: limitNum,
     });
 
-    const enrichedCards = await Promise.all(
-      popularCards.map(async (stat) => {
-        let cardName = stat.cardNumber;
-        let cardDetails: any = {};
+    // Batch one findMany per card type present (instead of one findFirst per row)
+    const cardNumbersByType: Record<string, string[]> = {};
+    for (const stat of popularCards) {
+      (cardNumbersByType[stat.cardType] ??= []).push(stat.cardNumber);
+    }
 
-        try {
-          switch (stat.cardType) {
-            case 'weapon': {
-              const c = await prisma.weapon.findFirst({ where: { cardNumber: stat.cardNumber } });
-              if (c) { cardName = c.cardName; cardDetails = { buildPoint: c.buildPoint, type: c.attribute }; }
-              break;
-            }
-            case 'attack': {
-              const c = await prisma.attack.findFirst({ where: { cardNumber: stat.cardNumber } });
-              if (c) { cardName = c.cardName; cardDetails = { cost: c.cost, subType: c.baseWeapon }; }
-              break;
-            }
-            case 'sub_system': {
-              const c = await prisma.subSystem.findFirst({ where: { cardNumber: stat.cardNumber } });
-              if (c) { cardName = c.cardName; cardDetails = { cost: c.cost, type: c.type }; }
-              break;
-            }
-            case 'skill': {
-              const c = await prisma.skill.findFirst({ where: { cardNumber: stat.cardNumber } });
-              if (c) { cardName = c.cardName; cardDetails = { cost: c.cost }; }
-              break;
-            }
-            case 'terrain': {
-              const c = await prisma.terrain.findFirst({ where: { cardNumber: stat.cardNumber } });
-              if (c) { cardName = c.cardName; }
-              break;
-            }
-          }
-        } catch (err) {
-          console.error(`Error fetching card ${stat.cardNumber}:`, err);
-        }
+    const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
+      cardNumbersByType.weapon ? prisma.weapon.findMany({ where: { cardNumber: { in: cardNumbersByType.weapon } } }) : [],
+      cardNumbersByType.attack ? prisma.attack.findMany({ where: { cardNumber: { in: cardNumbersByType.attack } } }) : [],
+      cardNumbersByType.sub_system ? prisma.subSystem.findMany({ where: { cardNumber: { in: cardNumbersByType.sub_system } } }) : [],
+      cardNumbersByType.skill ? prisma.skill.findMany({ where: { cardNumber: { in: cardNumbersByType.skill } } }) : [],
+      cardNumbersByType.terrain ? prisma.terrain.findMany({ where: { cardNumber: { in: cardNumbersByType.terrain } } }) : [],
+    ]);
 
-        return {
-          cardNumber: stat.cardNumber,
-          cardType: stat.cardType,
-          totalDecks: stat.totalDecks,
-          totalCopies: stat.totalCopies,
-          avgCopiesPerDeck: Math.round(stat.avgCopiesPerDeck * 100) / 100,
-          card: {
-            name: cardName,
-            ...cardDetails,
-          },
-        };
-      })
-    );
+    const byCardNumber: Record<string, any> = {};
+    for (const c of weapons) byCardNumber[c.cardNumber] = { cardName: c.cardName, buildPoint: c.buildPoint, type: c.attribute };
+    for (const c of attacks) byCardNumber[c.cardNumber] = { cardName: c.cardName, cost: c.cost, subType: c.baseWeapon };
+    for (const c of subSystems) byCardNumber[c.cardNumber] = { cardName: c.cardName, cost: c.cost, type: c.type };
+    for (const c of skills) byCardNumber[c.cardNumber] = { cardName: c.cardName, cost: c.cost };
+    for (const c of terrains) byCardNumber[c.cardNumber] = { cardName: c.cardName };
+
+    const enrichedCards = popularCards.map((stat) => {
+      const found = byCardNumber[stat.cardNumber];
+      const { cardName, ...cardDetails } = found ?? { cardName: stat.cardNumber };
+      return {
+        cardNumber: stat.cardNumber,
+        cardType: stat.cardType,
+        totalDecks: stat.totalDecks,
+        totalCopies: stat.totalCopies,
+        avgCopiesPerDeck: Math.round(stat.avgCopiesPerDeck * 100) / 100,
+        card: {
+          name: cardName,
+          ...cardDetails,
+        },
+      };
+    });
 
     // Global stats
     const totalStatsAggregate = await prisma.cardStatistic.aggregate({

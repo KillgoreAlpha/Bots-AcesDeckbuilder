@@ -676,13 +676,15 @@ function validateVariableAndCompoundWeapons(
 export async function validateDeck(
   deckId: string,
   pilotLevel?: number,
-  format?: string
+  format?: string,
+  preloaded?: { deck: NonNullable<Awaited<ReturnType<typeof prisma.deck.findUnique>>>; deckCards: Awaited<ReturnType<typeof fetchDeckCards>> }
 ): Promise<DeckValidationResult> {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  // Get deck data
-  const deck = await prisma.deck.findUnique({
+  // Get deck data (skip the query if the caller already has it, e.g.
+  // updateDeckStatistics fetches the same deck+cards right before this call)
+  const deck = preloaded?.deck ?? await prisma.deck.findUnique({
     where: { id: deckId },
   });
 
@@ -710,7 +712,7 @@ export async function validateDeck(
 
   // Fetch every deck card once — every check below reads from this same
   // in-memory array instead of re-querying the database per rule.
-  const deckCards = await fetchDeckCards(deckId);
+  const deckCards = preloaded?.deckCards ?? await fetchDeckCards(deckId);
 
   // Count sub-system types early — needed for Mini Frame BP bonus and other limits
   const subSystemCounts = countSubSystemsByType(deckCards);
@@ -1130,6 +1132,7 @@ export async function canAddCardToDeck(
     const type = subSystem.type?.toLowerCase() || '';
 
     const subSystemCounts = countSubSystemsByType(deckCards);
+    const qualifyingSupportUnits = subSystemCounts.supportUnit - subSystemCounts.gunTurret;
 
     // Overdrive: max 1
     if (type.includes('overdrive') && subSystemCounts.overdrive > 0) {
@@ -1139,12 +1142,44 @@ export async function canAddCardToDeck(
       };
     }
 
-    // Frame: max 1
-    if (type.includes('frame') && !type.includes('sub') && subSystemCounts.frame > 0) {
-      return {
-        canAdd: false,
-        reason: "Cannot have more than 1 Frame Sub-System",
-      };
+    // Frame: max 1, and incompatible with Sub-Frame Sub-Systems already in the deck
+    if (type.includes('frame') && !type.includes('sub')) {
+      if (subSystemCounts.frame > 0) {
+        return {
+          canAdd: false,
+          reason: "Cannot have more than 1 Frame Sub-System",
+        };
+      }
+      if (subSystemCounts.subFrame > 0) {
+        return {
+          canAdd: false,
+          reason: "Bots with Frame Sub-Systems cannot take Sub-Frame Sub-Systems",
+        };
+      }
+    }
+
+    // Sub-Frame: incompatible with a Frame already in the deck, and capped by
+    // qualifying (non-Gun-Turret) Support Units -- mirrors validateFrameSubFrameRules.
+    if (type.includes('sub-frame') || type.includes('subframe')) {
+      if (subSystemCounts.frame > 0) {
+        return {
+          canAdd: false,
+          reason: "Bots with Frame Sub-Systems cannot take Sub-Frame Sub-Systems",
+        };
+      }
+      const newSubFrameCount = subSystemCounts.subFrame + quantity;
+      if (qualifyingSupportUnits === 0) {
+        return {
+          canAdd: false,
+          reason: "Sub-Frame Sub-Systems can only be taken by Support Units",
+        };
+      }
+      if (newSubFrameCount > qualifyingSupportUnits) {
+        return {
+          canAdd: false,
+          reason: `Too many Sub-Frame Sub-Systems: would have ${newSubFrameCount}, but only ${qualifyingSupportUnits} qualifying Support Unit(s)`,
+        };
+      }
     }
 
     // Armor Stack: check prerequisites
@@ -1168,12 +1203,17 @@ export async function canAddCardToDeck(
       }
     }
 
-    // Regular sub-systems (not Support Unit or Hazard): max 1 copy
+    // Regular sub-systems (not Support Unit or Hazard): capped at 1 copy, +1
+    // per qualifying (non-Gun-Turret) Support Unit -- mirrors the subsystemCopyCap
+    // check in validateDeck, which this incremental check must not fall behind.
     if (!type.includes('support unit') && !type.includes('hazard')) {
-      if (currentCopies > 0) {
+      const subsystemCopyCap = 1 + qualifyingSupportUnits;
+      const newCopies = currentCopies + quantity;
+      if (newCopies > subsystemCopyCap) {
+        const copyWord = subsystemCopyCap === 1 ? 'copy' : 'copies';
         return {
           canAdd: false,
-          reason: `Cannot have more than 1 copy of Sub-System: ${cardName}`,
+          reason: `Cannot have more than ${subsystemCopyCap} ${copyWord} of Sub-System: ${cardName}`,
         };
       }
     }
@@ -1245,7 +1285,7 @@ export async function updateDeckStatistics(deckId: string): Promise<void> {
   const totalBuildPoints = buildPoints + pilotLevelCost;
 
   const pilotDeckCount = countPilotDeckCards(deckCards);
-  const validation = await validateDeck(deckId, deck.pilotRank);
+  const validation = await validateDeck(deckId, deck.pilotRank, undefined, { deck, deckCards });
 
   await prisma.deck.update({
     where: { id: deckId },
