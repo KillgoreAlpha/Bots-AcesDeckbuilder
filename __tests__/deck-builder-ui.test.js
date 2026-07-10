@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { SkillRankTracker } from '../components/ui/SkillRankTracker';
@@ -24,6 +24,47 @@ global.window.bus = { publish: jest.fn() };
 const mockRouter = { push: jest.fn(), query: {}, isReady: true };
 const mockSession = { user: { id: 'user-1', name: 'Test User', email: 'test@example.com' } };
 
+// The mocked fetch chains (fetch().then(r => r.json()).then(setState).finally(...))
+// are several microtask hops deep — a single `act(async () => {...})` tick doesn't
+// always drain all of them before the surrounding await returns. Yielding to a
+// macrotask guarantees every pending microtask (all of those .then/.finally hops)
+// has run first, since Node drains the microtask queue before any macrotask.
+const flushPromises = () => new Promise(resolve => setTimeout(resolve, 0));
+
+// DeckBuilderPage kicks off several data-fetching effects on mount (card catalog,
+// extras catalog, deck load, …). Wrapping the initial render in an async act()
+// flushes those mocked-fetch promise chains before the test body continues, so
+// their resulting state updates land inside act() instead of firing later,
+// unwrapped, during whichever test happens to be running next.
+async function renderDeckBuilderPage() {
+  let utils;
+  await act(async () => {
+    utils = render(<DeckBuilderPage />);
+    await flushPromises();
+  });
+  return utils;
+}
+
+// Changing the card-type dropdown updates `selectedCardType`, which re-triggers
+// the [selectedCardType] "load available cards" effect in pages/deck-builder.tsx
+// (setIsLoading/setAvailableCards after an async fetch). Same act-flushing need
+// as renderDeckBuilderPage, just triggered by an interaction instead of mount.
+async function changeCardType(select, value) {
+  await act(async () => {
+    fireEvent.change(select, { target: { value } });
+    await flushPromises();
+  });
+}
+
+// Clicking a card name in the deck list also sets selectedCardType (to filter
+// the browser to that card's type), triggering the same effect as changeCardType.
+async function clickAndFlush(element) {
+  await act(async () => {
+    fireEvent.click(element);
+    await flushPromises();
+  });
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockShowTooltip.mockReset();
@@ -37,6 +78,17 @@ beforeEach(() => {
   jest.spyOn(Storage.prototype, 'getItem').mockReturnValue(null);
   jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {});
   jest.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {});
+});
+
+// A card-type change late in one test can still have its fetch chain in flight
+// when the test ends; RTL's own cleanup unmounts the tree, but that doesn't
+// cancel the in-flight promise. Flushing inside act() here — after RTL cleanup,
+// before the next test's render — lets any straggler resolve under act(), no
+// matter which earlier test started it.
+afterEach(async () => {
+  await act(async () => {
+    await flushPromises();
+  });
 });
 
 // ────────────────────────────────────────────────────────
@@ -100,7 +152,7 @@ describe('localStorage draft', () => {
     mockRouter.query = {};
     Storage.prototype.getItem.mockReturnValue(JSON.stringify(draft));
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.getByDisplayValue('My Saved Draft')).toBeInTheDocument();
@@ -122,7 +174,7 @@ describe('localStorage draft', () => {
       }),
     });
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.getByDisplayValue('Real Deck')).toBeInTheDocument();
@@ -145,7 +197,7 @@ describe('localStorage draft', () => {
       }),
     });
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.getByDisplayValue('Copy of Source Deck')).toBeInTheDocument();
@@ -156,7 +208,7 @@ describe('localStorage draft', () => {
   it('writes draft to localStorage when deck state changes in new-deck mode', async () => {
     mockRouter.query = {};
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(Storage.prototype.setItem).toHaveBeenCalledWith(
@@ -172,7 +224,7 @@ describe('localStorage draft', () => {
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ cards: [] }) })  // cards load
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ id: 'new-deck-1' }) }); // save
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     // Click Save Deck button
     const saveButton = await screen.findByRole('button', { name: /save deck/i });
@@ -193,8 +245,8 @@ describe('Card type filter', () => {
     mockRouter.query = {};
   });
 
-  it('lists card types in order: All, Weapons, Attacks, Sub-Systems, Skills, Extras', () => {
-    render(<DeckBuilderPage />);
+  it('lists card types in order: All, Weapons, Attacks, Sub-Systems, Skills, Extras', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
     const options = Array.from(cardTypeSelect.querySelectorAll('option'));
     expect(options.map(o => o.textContent)).toEqual([
@@ -207,51 +259,51 @@ describe('Card type filter', () => {
     ]);
   });
 
-  it('shows Weapon Type filter when Weapons is selected', () => {
-    render(<DeckBuilderPage />);
+  it('shows Weapon Type filter when Weapons is selected', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'weapon' } });
+    await changeCardType(cardTypeSelect, 'weapon');
     expect(screen.getByDisplayValue('All Attributes')).toBeInTheDocument();
   });
 
-  it('shows Attack Type filter when Attacks is selected', () => {
-    render(<DeckBuilderPage />);
+  it('shows Attack Type filter when Attacks is selected', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'attack' } });
+    await changeCardType(cardTypeSelect, 'attack');
     expect(screen.getByDisplayValue('All Attack Types')).toBeInTheDocument();
   });
 
-  it('shows Sub-System Type filter when Sub-Systems is selected', () => {
-    render(<DeckBuilderPage />);
+  it('shows Sub-System Type filter when Sub-Systems is selected', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'sub_system' } });
+    await changeCardType(cardTypeSelect, 'sub_system');
     expect(screen.getByDisplayValue('All Sub-System Types')).toBeInTheDocument();
   });
 
-  it('shows Rank filter when Skills is selected', () => {
-    render(<DeckBuilderPage />);
+  it('shows Rank filter when Skills is selected', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'skill' } });
+    await changeCardType(cardTypeSelect, 'skill');
     expect(screen.getByDisplayValue('All Ranks')).toBeInTheDocument();
   });
 
-  it('hides tag filter when All Card Types is selected', () => {
-    render(<DeckBuilderPage />);
+  it('hides tag filter when All Card Types is selected', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'weapon' } });
+    await changeCardType(cardTypeSelect, 'weapon');
     expect(screen.getByDisplayValue('All Attributes')).toBeInTheDocument();
-    fireEvent.change(cardTypeSelect, { target: { value: 'all' } });
+    await changeCardType(cardTypeSelect, 'all');
     expect(screen.queryByDisplayValue('All Attributes')).not.toBeInTheDocument();
   });
 
-  it('resets tag selection when card type changes', () => {
-    render(<DeckBuilderPage />);
+  it('resets tag selection when card type changes', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    fireEvent.change(cardTypeSelect, { target: { value: 'attack' } });
+    await changeCardType(cardTypeSelect, 'attack');
     const tagSelect = screen.getByDisplayValue('All Attack Types');
     fireEvent.change(tagSelect, { target: { value: 'Special Attack' } });
     expect(screen.getByDisplayValue('Special Attack')).toBeInTheDocument();
-    fireEvent.change(cardTypeSelect, { target: { value: 'weapon' } });
+    await changeCardType(cardTypeSelect, 'weapon');
     expect(screen.queryByDisplayValue('Special Attack')).not.toBeInTheDocument();
     expect(screen.getByDisplayValue('All Attributes')).toBeInTheDocument();
   });
@@ -297,13 +349,13 @@ describe('Deck list card display', () => {
   });
 
   it('shows BP cost badge for weapon cards', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Beam Rifle')).toBeInTheDocument());
     expect(screen.getByText('50 BP')).toBeInTheDocument();
   });
 
   it('shows rank badge for skill cards with a rank', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Ace Pilot')).toBeInTheDocument());
     // The rank badge shows just the letter; use getAllByText since 'A' may appear elsewhere
     const badges = screen.getAllByText('A');
@@ -311,24 +363,24 @@ describe('Deck list card display', () => {
   });
 
   it('clicking a card name sets the search query to that card name', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Beam Rifle')).toBeInTheDocument());
 
     // Click "Beam Rifle" in the deck list
     // getAllByText in case it appears in browser too — click the one in the deck list
     const names = screen.getAllByText('Beam Rifle');
-    fireEvent.click(names[names.length - 1]); // deck list entry is rendered after the browser
+    await clickAndFlush(names[names.length - 1]); // deck list entry is rendered after the browser
 
     const searchInput = screen.getByPlaceholderText('Search by name or number…');
     expect(searchInput.value).toBe('Beam Rifle');
   });
 
   it('clicking a card name sets the card type filter to match that card type', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Beam Rifle')).toBeInTheDocument());
 
     const names = screen.getAllByText('Beam Rifle');
-    fireEvent.click(names[names.length - 1]);
+    await clickAndFlush(names[names.length - 1]);
 
     const cardTypeSelect = screen.getByDisplayValue('Weapons');
     expect(cardTypeSelect).toBeInTheDocument();
@@ -340,9 +392,9 @@ describe('Deck list card display', () => {
 // ────────────────────────────────────────────────────────
 
 describe('Loadout tab visibility', () => {
-  it('does not show Loadout tab when no support unit is in the deck', () => {
+  it('does not show Loadout tab when no support unit is in the deck', async () => {
     mockRouter.query = {};
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     expect(screen.queryByRole('button', { name: /subunit/i })).not.toBeInTheDocument();
   });
 
@@ -383,7 +435,7 @@ describe('Loadout tab visibility', () => {
       return Promise.resolve({ ok: true, json: () => Promise.resolve({ cards: [] }) });
     });
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /subunit/i })).toBeInTheDocument();
@@ -423,7 +475,7 @@ describe('Card name hover tooltip in deck list', () => {
   });
 
   it('calls showTooltip with card data when hovering card name in deck list', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Beam Rifle')).toBeInTheDocument());
     fireEvent.mouseEnter(screen.getByText('Beam Rifle'));
     expect(mockShowTooltip).toHaveBeenCalledWith({
@@ -434,7 +486,7 @@ describe('Card name hover tooltip in deck list', () => {
   });
 
   it('calls hideTooltip when mousing out of card name', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     await waitFor(() => expect(screen.getByText('Beam Rifle')).toBeInTheDocument());
     fireEvent.mouseLeave(screen.getByText('Beam Rifle'));
     expect(mockHideTooltip).toHaveBeenCalled();
@@ -452,7 +504,7 @@ describe('Card browser — card rendering', () => {
 
   it('shows "No cards found" when /api/cards returns empty results', async () => {
     // Default fetch mock already returns { cards: [] } — verify the empty state renders
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.getByText('No cards found')).toBeInTheDocument();
@@ -474,7 +526,7 @@ describe('Card browser — card rendering', () => {
       return Promise.resolve({ ok: true, json: () => Promise.resolve({ cards: [] }) });
     });
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       // Once cards load the "No cards found" message disappears
@@ -498,15 +550,15 @@ describe('Card browser — card rendering', () => {
       return Promise.resolve({ ok: true, json: () => Promise.resolve({ cards: [] }) });
     });
 
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
 
     await waitFor(() => {
       expect(screen.queryByText('No cards found')).not.toBeInTheDocument();
     });
   });
 
-  it('tab order is Deck Info → Terrain → Build → Compound/Variable → Extras', () => {
-    render(<DeckBuilderPage />);
+  it('tab order is Deck Info → Terrain → Build → Compound/Variable → Extras', async () => {
+    await renderDeckBuilderPage();
     const tabs = screen.getAllByRole('button').filter(b =>
       ['Deck Info', 'Terrain', 'Build', 'Compound/Variable', 'Extras'].includes(b.textContent)
     );
@@ -524,8 +576,8 @@ describe('Extras tab in deck panel', () => {
     mockRouter.query = {};
   });
 
-  it('shows an Extras view tab button in the current deck panel', () => {
-    render(<DeckBuilderPage />);
+  it('shows an Extras view tab button in the current deck panel', async () => {
+    await renderDeckBuilderPage();
     // The deck panel has view buttons: All, Pilot, Weapons, Sub-Systems, Extras
     // Match on "Extras (" specifically — the page-level "Extras" tab (TabBar) has
     // no count suffix, so this disambiguates from BuildTab's own sidebar button.
@@ -534,7 +586,7 @@ describe('Extras tab in deck panel', () => {
   });
 
   it('clicking Extras tab shows the empty extras message', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     const extrasBtn = screen.getAllByRole('button').find(b => /^Extras \(/.test(b.textContent));
     fireEvent.click(extrasBtn);
     // With no deck content and empty allExtras, the empty state renders
@@ -545,12 +597,10 @@ describe('Extras tab in deck panel', () => {
     });
   });
 
-  it('selecting Extras from the card type dropdown does not crash', () => {
-    render(<DeckBuilderPage />);
+  it('selecting Extras from the card type dropdown does not crash', async () => {
+    await renderDeckBuilderPage();
     const cardTypeSelect = screen.getByDisplayValue('All Card Types');
-    expect(() =>
-      fireEvent.change(cardTypeSelect, { target: { value: 'extra' } })
-    ).not.toThrow();
+    await expect(changeCardType(cardTypeSelect, 'extra')).resolves.not.toThrow();
   });
 });
 
@@ -564,7 +614,7 @@ describe('Extras page tab', () => {
   });
 
   it('switches to the dedicated Extras tab and shows its browse/current panels', async () => {
-    render(<DeckBuilderPage />);
+    await renderDeckBuilderPage();
     const tabBtn = screen.getAllByRole('button').find(b => b.textContent === 'Extras');
     expect(tabBtn).toBeDefined();
     fireEvent.click(tabBtn);

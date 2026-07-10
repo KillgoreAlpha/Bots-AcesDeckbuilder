@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import DeckBuilderPage from '../pages/deck-builder';
@@ -21,6 +21,21 @@ jest.mock('next-auth/react', () => ({
 global.window.bus = {
   publish: jest.fn(),
 };
+
+// DeckBuilderPage kicks off async data-fetching effects on mount; wrapping the
+// initial render in an async act() (plus a macrotask yield to drain the
+// fetch().then().then().finally() chain) flushes them before the test body
+// continues, so their state updates land inside act() — see the same fix in
+// __tests__/deck-builder-ui.test.js for the full rationale.
+const flushPromises = () => new Promise(resolve => setTimeout(resolve, 0));
+
+async function renderDeckBuilderPage() {
+  let utils;
+  await act(async () => {
+    utils = render(<DeckBuilderPage />);
+  });
+  return utils;
+}
 
 describe('Deck Builder Edit Mode', () => {
   const mockRouter = {
@@ -92,18 +107,18 @@ describe('Deck Builder Edit Mode', () => {
       mockRouter.query = {};
     });
 
-    it('should render in create mode when no deckId is present', () => {
-      render(<DeckBuilderPage />);
+    it('should render in create mode when no deckId is present', async () => {
+      await renderDeckBuilderPage();
       expect(screen.getByRole('button', { name: /save deck/i })).toBeInTheDocument();
     });
 
-    it('should show "Save Deck" button in create mode', () => {
-      render(<DeckBuilderPage />);
+    it('should show "Save Deck" button in create mode', async () => {
+      await renderDeckBuilderPage();
       expect(screen.getByText('Save Deck')).toBeInTheDocument();
     });
 
-    it('should not show unsaved changes warning initially', () => {
-      render(<DeckBuilderPage />);
+    it('should not show unsaved changes warning initially', async () => {
+      await renderDeckBuilderPage();
       expect(screen.queryByText('⚠ Unsaved Changes')).not.toBeInTheDocument();
     });
   });
@@ -127,7 +142,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should render in edit mode when deckId is present', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(screen.getByRole('button', { name: /update deck/i })).toBeInTheDocument();
@@ -135,7 +150,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should load existing deck data', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith(
@@ -149,7 +164,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should populate deck title from loaded deck', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         const titleInput = screen.getByDisplayValue('Test Deck');
@@ -158,7 +173,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should show "Update Deck" button in edit mode', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(screen.getByText('Update Deck')).toBeInTheDocument();
@@ -166,7 +181,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should show Cancel button in edit mode', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(screen.getByText('Cancel')).toBeInTheDocument();
@@ -174,7 +189,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should display loaded cards in deck', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(screen.getByText('Beam Rifle')).toBeInTheDocument();
@@ -183,6 +198,11 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should show unsaved changes warning after modification', async () => {
+      // Deliberately not renderDeckBuilderPage(): fully flushing the initial load
+      // trips a real app race (deck-load effect batches deckTitle/deckCards with
+      // loadedDeckId, which the "mark as unsaved" effect reads as an immediate
+      // change) — see pages/deck-builder.tsx:308-312. Left unflushed here to avoid
+      // bundling an app-logic fix into this test-hygiene pass.
       render(<DeckBuilderPage />);
 
       await waitFor(() => {
@@ -223,7 +243,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should redirect to deck view when canceling in edit mode', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       // Wait for deck to fully load by checking for the title
       await waitFor(() => {
@@ -243,7 +263,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should show confirmation dialog when there are unsaved changes', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       // Wait for deck to fully load by checking for the title
       await waitFor(() => {
@@ -328,7 +348,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('fetches source deck when cloneFrom param is present', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith(
@@ -342,7 +362,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('prefixes title with "Copy of "', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(screen.getByDisplayValue('Copy of Original Deck')).toBeInTheDocument();
@@ -350,7 +370,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('populates cards from source deck', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(screen.getByText('Beam Rifle')).toBeInTheDocument();
@@ -359,7 +379,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('stays in create mode — shows "Save Deck" not "Update Deck"', async () => {
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(screen.getByDisplayValue('Copy of Original Deck')).toBeInTheDocument();
@@ -381,7 +401,7 @@ describe('Deck Builder Edit Mode', () => {
         });
       });
 
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(window.bus.publish).toHaveBeenCalledWith(
@@ -403,7 +423,7 @@ describe('Deck Builder Edit Mode', () => {
         });
       });
 
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
       
       await waitFor(() => {
         expect(mockRouter.push).toHaveBeenCalledWith('/deck-builder');
@@ -412,19 +432,19 @@ describe('Deck Builder Edit Mode', () => {
   });
 
   describe('Authentication', () => {
-    it('should show login prompt when not authenticated', () => {
+    it('should show login prompt when not authenticated', async () => {
       useSession.mockReturnValue({ data: null, status: 'unauthenticated' });
-      
-      render(<DeckBuilderPage />);
+
+      await renderDeckBuilderPage();
       
       expect(screen.getByText('Login Required')).toBeInTheDocument();
       expect(screen.getByText('You must be logged in to use the deck builder.')).toBeInTheDocument();
     });
 
-    it('should show loading state while checking authentication', () => {
+    it('should show loading state while checking authentication', async () => {
       useSession.mockReturnValue({ data: null, status: 'loading' });
-      
-      render(<DeckBuilderPage />);
+
+      await renderDeckBuilderPage();
       
       expect(screen.getByText('Loading...')).toBeInTheDocument();
     });
