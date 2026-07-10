@@ -1,21 +1,17 @@
 ---
-type: meta
-title: "Index"
-updated: 2026-07-10
-tags:
-  - index
+okf_version: "0.1"
 ---
 
 # Wiki Index
 
-Second brain for maintaining the Bots-AcesDeckbuilder codebase — decisions, conventions, and gotchas Claude has learned across sessions. Not a code graph (that's graphify at `graphify-out/`); this is institutional knowledge *about* maintaining the code.
+Second brain for maintaining the Bots-AcesDeckbuilder codebase — decisions, conventions, and gotchas Claude has learned across sessions. Not a code graph (that's graphify at `graphify-out/`); this is institutional knowledge *about* maintaining the code. Last updated 2026-07-10.
 
 ## Sections
 
-- [[wiki/domains/_index|Domains]] — major subsystems (deckbuilder, analytics, auth, admin, docker, card images, knowledge graphs)
-- [[wiki/decisions/_index|Decisions]] — architecture/process decisions with rationale
-- [[wiki/conventions/_index|Conventions]] — recurring patterns to follow
-- [[wiki/gotchas/_index|Gotchas]] — known traps and their fixes
+- [[wiki/domains/index|Domains]] — major subsystems (deckbuilder, analytics, auth, admin, docker, card images, knowledge graphs)
+- [[wiki/decisions/index|Decisions]] — architecture/process decisions with rationale
+- [[wiki/conventions/index|Conventions]] — recurring patterns to follow
+- [[wiki/gotchas/index|Gotchas]] — known traps and their fixes
 
 ## Reading Order for a New Session
 
