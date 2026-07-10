@@ -14,7 +14,6 @@ tags:
 ## Connections
 - [[Any_1]] - `references` [EXTRACTED]
 - [[Normalize a node ID, returning the corrected version.]] - `rationale_for` [EXTRACTED]
-- [[TYPE_TO_PREFIX]] - `references` [EXTRACTED]
 - [[merge-batch-graphs.py]] - `contains` [EXTRACTED]
 - [[merge_and_normalize()]] - `calls` [EXTRACTED]
 

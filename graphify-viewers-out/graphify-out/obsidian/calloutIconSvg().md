@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/callouts.ts"
 type: "code"
-community: "Preview.tsx"
+community: "markdown.ts"
 location: "L57"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Previewtsx
+  - community/markdownts
 ---
 
 # calloutIconSvg()
@@ -18,4 +18,4 @@ tags:
 - [[callouts.ts]] - `contains` [EXTRACTED]
 - [[livePreview.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Previewtsx
+#graphify/code #graphify/EXTRACTED #community/markdownts

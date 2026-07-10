@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "f"
 location: "L107"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/f
 ---
 
 # markDirty()
@@ -17,4 +17,4 @@ tags:
 - [[removeVectorsByMemoId()]] - `calls` [EXTRACTED]
 - [[save()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/f

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/services/settings.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L138"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # loadSettings()
@@ -22,4 +22,4 @@ tags:
 - [[persist()]] - `calls` [EXTRACTED]
 - [[settings.ts_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

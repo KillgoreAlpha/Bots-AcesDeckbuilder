@@ -28,15 +28,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_useStore]]
+- 13 edges to [[_COMMUNITY_useStore]]
 - 2 edges to [[_COMMUNITY_markdown.ts]]
 - 1 edge to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_FileTree.tsx]]
 - 1 edge to [[_COMMUNITY_GraphView.tsx_1]]
-- 1 edge to [[_COMMUNITY_store.ts_1]]
 
 ## Top bridge nodes
-- [[RightSidebar.tsx]] - degree 18, connects to 3 communities
+- [[RightSidebar.tsx]] - degree 18, connects to 2 communities
 - [[name()]] - degree 5, connects to 2 communities
 - [[OutgoingPanel()]] - degree 4, connects to 2 communities
 - [[BacklinksPanel()]] - degree 3, connects to 1 community

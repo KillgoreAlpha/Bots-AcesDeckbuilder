@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "n"
+community: "error"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/n
+  - community/error
 ---
 
 # repeat()
@@ -23,4 +23,4 @@ tags:
 - [[to()]] - `calls` [EXTRACTED]
 - [[write()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/n
+#graphify/code #graphify/EXTRACTED #community/error

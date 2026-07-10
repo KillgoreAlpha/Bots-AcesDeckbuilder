@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/__tests__/domain-persistence.test.ts"
 type: "code"
-community: "Community 76"
+community: "index.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_76
+  - community/indexts
 ---
 
 # domain-persistence.test.ts
@@ -20,4 +20,4 @@ tags:
 - [[testRoot]] - `contains` [EXTRACTED]
 - [[types.ts_2]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_76
+#graphify/code #graphify/EXTRACTED #community/indexts

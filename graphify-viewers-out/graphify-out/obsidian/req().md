@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/api.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L59"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # req()
@@ -17,4 +17,4 @@ tags:
 - [[requireApiKey()]] - `indirect_call` [INFERRED]
 - [[setupWebsocket()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_52
+#graphify/code #graphify/INFERRED #community/settingsts

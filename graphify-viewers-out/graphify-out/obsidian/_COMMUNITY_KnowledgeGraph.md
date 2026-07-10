@@ -39,16 +39,16 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 9 edges to [[_COMMUNITY_index.ts_2]]
-- 8 edges to [[_COMMUNITY_types.ts]]
-- 3 edges to [[_COMMUNITY_Community 76]]
-- 3 edges to [[_COMMUNITY_GraphNode]]
+- 7 edges to [[_COMMUNITY_types.ts]]
+- 4 edges to [[_COMMUNITY_GraphNode]]
+- 3 edges to [[_COMMUNITY_index.ts_5]]
 - 2 edges to [[_COMMUNITY_n]]
 - 2 edges to [[_COMMUNITY_schema.ts]]
 - 2 edges to [[_COMMUNITY_layer-detector.ts]]
 - 2 edges to [[_COMMUNITY_language-lesson.ts]]
 
 ## Top bridge nodes
-- [[KnowledgeGraph]] - degree 15, connects to 4 communities
+- [[KnowledgeGraph]] - degree 15, connects to 5 communities
 - [[staleness.ts]] - degree 10, connects to 4 communities
 - [[staleness.test.ts]] - degree 12, connects to 3 communities
 - [[tour-generator.ts]] - degree 8, connects to 2 communities

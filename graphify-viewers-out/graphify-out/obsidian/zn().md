@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "n"
+community: "Tn"
 location: "L187"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/n
+  - community/Tn
 ---
 
 # zn()
@@ -19,4 +19,4 @@ tags:
 - [[sn()]] - `indirect_call` [INFERRED]
 - [[u()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/n
+#graphify/code #graphify/INFERRED #community/Tn

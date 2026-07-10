@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/src/utils/__tests__/filters.test.ts"
 type: "code"
-community: "Community 95"
+community: "index.ts"
 location: "L35"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_95
+  - community/indexts
 ---
 
 # edge()
@@ -17,4 +17,4 @@ tags:
 - [[buildExplainContext()]] - `indirect_call` [INFERRED]
 - [[filters.test.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_95
+#graphify/code #graphify/INFERRED #community/indexts

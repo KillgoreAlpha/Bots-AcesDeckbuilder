@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx"
 type: "code"
-community: "Community 56"
+community: "index.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/indexts
 ---
 
 # ThemeContext.tsx
@@ -32,4 +32,4 @@ tags:
 - [[types.ts_3]] - `imports_from` [EXTRACTED]
 - [[useTheme()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/indexts

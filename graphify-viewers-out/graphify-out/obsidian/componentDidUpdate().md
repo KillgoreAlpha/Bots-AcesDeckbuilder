@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "ss"
+community: "kc"
 location: "L187"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ss
+  - community/kc
 ---
 
 # componentDidUpdate()
@@ -19,4 +19,4 @@ tags:
 - [[renderHints()]] - `calls` [EXTRACTED]
 - [[renderSteps()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ss
+#graphify/code #graphify/EXTRACTED #community/kc

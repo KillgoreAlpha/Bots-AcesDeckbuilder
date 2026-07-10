@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-domain/extract-domain-context.py"
 type: "code"
-community: "Community 86"
+community: "main"
 location: "L376"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/main
 ---
 
 # main()
@@ -21,4 +21,4 @@ tags:
 - [[parse_gitignore()]] - `calls` [EXTRACTED]
 - [[scan_file_tree()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/main

@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "state"
+community: "Editor.tsx"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/state
+  - community/Editortsx
 ---
 
 # time()
@@ -16,4 +16,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[review_log()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/state
+#graphify/code #graphify/EXTRACTED #community/Editortsx

@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "onClick"
+community: "Dv"
 location: "L372"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/onClick
+  - community/Dv
 ---
 
 # openSuperSidebar()
@@ -18,4 +18,4 @@ tags:
 - [[registerCommands()]] - `calls` [EXTRACTED]
 - [[registerRibbon()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/onClick
+#graphify/code #graphify/EXTRACTED #community/Dv

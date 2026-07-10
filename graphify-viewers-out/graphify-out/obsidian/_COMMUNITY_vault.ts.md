@@ -64,7 +64,7 @@ SORT file.name ASC
 - 5 edges to [[_COMMUNITY_shares.ts]]
 - 3 edges to [[_COMMUNITY_plugins.ts_1]]
 - 2 edges to [[_COMMUNITY_rendercanvas.ts]]
-- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_settings.ts]]
 
 ## Top bridge nodes
 - [[vault.ts]] - degree 48, connects to 7 communities

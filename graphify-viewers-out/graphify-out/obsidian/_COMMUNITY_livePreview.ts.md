@@ -1,22 +1,28 @@
 ---
 type: community
-cohesion: 0.05
-members: 63
+cohesion: 0.06
+members: 52
 ---
 
 # livePreview.ts
 
-**Cohesion:** 0.05 - loosely connected
-**Members:** 63 nodes
+**Cohesion:** 0.06 - loosely connected
+**Members:** 52 nodes
 
 ## Members
+- [[.constructor()_51]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.eq()_14]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.eq()_7]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.ignoreEvent()_11]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.toDOM()_14]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.toDOM()_7]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[ALIGN_DELIM]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[Align]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[CORE_LIST_PROPS_1]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[EMPHASIS_CLASS]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[Editor()]] - code - webobsidian/web/src/components/Editor.tsx
-- [[Editor.tsx]] - code - webobsidian/web/src/components/Editor.tsx
+- [[FrontmatterWidget]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[HEADING_LEVEL]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[HrWidget]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[LpMenuItem]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[OBS_TO_DT]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[PROP_TYPE_OPTIONS]] - code - webobsidian/web/src/lib/livePreview.ts
@@ -32,45 +38,28 @@ members: 63
 - [[buildInlineTitle()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[buildMermaid()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[buildTables()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[calloutFoldDeco]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[calloutFoldState]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[editorClickFix]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[frontmatterField]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[calloutDefaultTitle()]] - code - webobsidian/web/src/lib/callouts.ts
+- [[displayTypeOf()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[dtToObs()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[hidden]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[highlight.ts]] - code - webobsidian/web/src/lib/highlight.ts
-- [[htmlBlockField]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[htmlPreviewField]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[htmlRenderedState]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[inlineTitleField]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[isCalloutFolded()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[livePreview.ts]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[livePreviewPlugin]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[livePreviewReadonly]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[livePreviewState]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[livePreviewTheme]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[mermaidField]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[noteTitleField]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[obsidianHighlightStyle]] - code - webobsidian/web/src/lib/highlight.ts
+- [[parseFrontmatter()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[persistPropertyType()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[propType()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[propTypeRegistry]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[readonlyExt()]] - code - webobsidian/web/src/components/Editor.tsx
+- [[propertyProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[sanitizeListValue()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[scanHtmlBlocks()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[scanTables()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[serializeFrontmatter()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setActiveEditor()]] - code - webobsidian/web/src/lib/activeEditor.ts
-- [[setLivePreviewEnabled]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewLinkHandler()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewMenuHandler()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewNoteEmbedProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewPropertyProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewPropertyTypeSetter()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewReadonly]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewTagProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setNoteTitle]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[setLivePreviewPropertyTypes()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[splitCells()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[tableField]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[titleOf()]] - code - webobsidian/web/src/components/Editor.tsx
+- [[stripQuotes()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[tagProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[toggleCalloutFold]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[toggleHtmlRender]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[vv()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[yamlNeedsQuote()]] - code - webobsidian/web/src/lib/livePreview.ts
 - [[yamlQuote()]] - code - webobsidian/web/src/lib/livePreview.ts
 
@@ -82,31 +71,29 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_.toDOM]]
-- 9 edges to [[_COMMUNITY_openLink]]
-- 8 edges to [[_COMMUNITY_markdown.ts]]
-- 7 edges to [[_COMMUNITY_Community 97]]
-- 6 edges to [[_COMMUNITY_suggest.ts]]
-- 5 edges to [[_COMMUNITY_activeEditor.ts]]
-- 4 edges to [[_COMMUNITY_n]]
-- 4 edges to [[_COMMUNITY_useStore]]
-- 4 edges to [[_COMMUNITY_Workspace.tsx]]
-- 4 edges to [[_COMMUNITY_Preview.tsx]]
-- 3 edges to [[_COMMUNITY_.toDOM_1]]
+- 27 edges to [[_COMMUNITY_Editor.tsx]]
+- 10 edges to [[_COMMUNITY_.toDOM]]
+- 9 edges to [[_COMMUNITY_openLightbox]]
+- 7 edges to [[_COMMUNITY_markdown.ts]]
+- 6 edges to [[_COMMUNITY_n]]
+- 3 edges to [[_COMMUNITY_HtmlBlockWidget]]
 - 2 edges to [[_COMMUNITY_r]]
-- 2 edges to [[_COMMUNITY_store.ts_1]]
 - 2 edges to [[_COMMUNITY_MathWidget]]
 - 2 edges to [[_COMMUNITY_MermaidWidget]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_state]]
+- 1 edge to [[_COMMUNITY_main.js]]
+- 1 edge to [[_COMMUNITY_error]]
+- 1 edge to [[_COMMUNITY_onOpen]]
+- 1 edge to [[_COMMUNITY_useStore]]
 - 1 edge to [[_COMMUNITY_BulletWidget]]
+- 1 edge to [[_COMMUNITY_CalloutHeadWidget]]
 - 1 edge to [[_COMMUNITY_CheckboxWidget]]
 - 1 edge to [[_COMMUNITY_HtmlPreviewWidget]]
 - 1 edge to [[_COMMUNITY_TitleWidget]]
+- 1 edge to [[_COMMUNITY_FileTree.tsx]]
 
 ## Top bridge nodes
-- [[livePreview.ts]] - degree 105, connects to 13 communities
-- [[Editor()]] - degree 22, connects to 10 communities
-- [[Editor.tsx]] - degree 47, connects to 7 communities
+- [[livePreview.ts]] - degree 105, connects to 14 communities
+- [[.toDOM()_14]] - degree 19, connects to 4 communities
 - [[buildDecorations()]] - degree 8, connects to 2 communities
-- [[setActiveEditor()]] - degree 3, connects to 1 community
+- [[calloutDefaultTitle()]] - degree 5, connects to 1 community
+- [[setLivePreviewPropertyTypes()]] - degree 4, connects to 1 community

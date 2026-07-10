@@ -51,9 +51,9 @@ SORT file.name ASC
 - 9 edges to [[_COMMUNITY_StructuralAnalysis]]
 - 6 edges to [[_COMMUNITY_findChildren]]
 - 3 edges to [[_COMMUNITY_n]]
-- 1 edge to [[_COMMUNITY_CanvasView.tsx]]
+- 1 edge to [[_COMMUNITY_fn]]
 - 1 edge to [[_COMMUNITY_types.ts]]
-- 1 edge to [[_COMMUNITY_compute-batches.mjs]]
+- 1 edge to [[_COMMUNITY_PluginRegistry]]
 
 ## Top bridge nodes
 - [[dart-extractor.ts]] - degree 24, connects to 6 communities

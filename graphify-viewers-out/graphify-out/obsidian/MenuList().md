@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/ContextMenu.tsx"
 type: "code"
-community: "store.ts"
+community: "useStore"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/storets
+  - community/useStore
 ---
 
 # MenuList()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ContextMenu.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/storets
+#graphify/code #graphify/EXTRACTED #community/useStore

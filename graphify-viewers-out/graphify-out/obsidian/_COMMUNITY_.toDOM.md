@@ -1,34 +1,36 @@
 ---
 type: community
 cohesion: 0.10
-members: 19
+members: 21
 ---
 
 # .toDOM
 
 **Cohesion:** 0.10 - loosely connected
-**Members:** 19 nodes
+**Members:** 21 nodes
 
 ## Members
-- [[.constructor()_51]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[.eq()_14]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[.eq()_7]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[.ignoreEvent()_11]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[.toDOM()_14]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[.toDOM()_7]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[FrontmatterWidget]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[HrWidget]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[displayTypeOf()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[dtToObs()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[parseFrontmatter()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[persistPropertyType()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[propType()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[propertyProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[sanitizeListValue()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[setLivePreviewPropertyTypes()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[stripQuotes()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[tagProvider()]] - code - webobsidian/web/src/lib/livePreview.ts
-- [[vv()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[.constructor()_40]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.constructor()_49]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.constructor()_39]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.eq()_1]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.eq()_11]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.eq()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.ignoreEvent()_1]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.ignoreEvent()_9]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.ignoreEvent()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.toDOM()_1]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.toDOM()_11]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[.toDOM()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[MdLinkWidget]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[Prop]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[TableWidget]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[WikilinkWidget]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[appendInline()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[externalLinkIcon()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[openLink()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[openMenu()]] - code - webobsidian/web/src/lib/livePreview.ts
+- [[serializeTable()]] - code - webobsidian/web/src/lib/livePreview.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,17 +40,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_livePreview.ts]]
-- 3 edges to [[_COMMUNITY_add]]
-- 2 edges to [[_COMMUNITY_n]]
-- 1 edge to [[_COMMUNITY_main.js]]
+- 10 edges to [[_COMMUNITY_livePreview.ts]]
+- 1 edge to [[_COMMUNITY_n]]
 - 1 edge to [[_COMMUNITY_r]]
-- 1 edge to [[_COMMUNITY_onOpen]]
-- 1 edge to [[_COMMUNITY_.toDOM_1]]
+- 1 edge to [[_COMMUNITY_error]]
+- 1 edge to [[_COMMUNITY_Tn]]
+- 1 edge to [[_COMMUNITY_main.js]]
+- 1 edge to [[_COMMUNITY_HtmlBlockWidget]]
+- 1 edge to [[_COMMUNITY_openLightbox]]
+- 1 edge to [[_COMMUNITY_plugins.ts]]
 
 ## Top bridge nodes
-- [[.toDOM()_14]] - degree 19, connects to 6 communities
-- [[FrontmatterWidget]] - degree 5, connects to 1 community
-- [[setLivePreviewPropertyTypes()]] - degree 4, connects to 1 community
-- [[displayTypeOf()]] - degree 3, connects to 1 community
-- [[HrWidget]] - degree 3, connects to 1 community
+- [[.toDOM()_11]] - degree 10, connects to 6 communities
+- [[openLink()]] - degree 6, connects to 3 communities
+- [[MdLinkWidget]] - degree 5, connects to 1 community
+- [[TableWidget]] - degree 5, connects to 1 community
+- [[WikilinkWidget]] - degree 5, connects to 1 community

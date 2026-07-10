@@ -1,13 +1,13 @@
 ---
 type: community
 cohesion: 0.09
-members: 37
+members: 38
 ---
 
 # subscribe
 
 **Cohesion:** 0.09 - loosely connected
-**Members:** 37 nodes
+**Members:** 38 nodes
 
 ## Members
 - [[.constructor()_15]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -25,6 +25,7 @@ members: 37
 - [[component_subscribe()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[createEventDispatcher()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[custom_event()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
+- [[debounce()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[getContext()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[getDateUIDFromFile()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
 - [[getDateUIDFromPath()]] - code - claude-obsidian/.obsidian/plugins/calendar/main.js
@@ -56,16 +57,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 26 edges to [[_COMMUNITY_Community 1]]
+- 27 edges to [[_COMMUNITY_Community 1]]
 - 6 edges to [[_COMMUNITY_init]]
 - 5 edges to [[_COMMUNITY_init$1]]
 - 3 edges to [[_COMMUNITY_update]]
-- 2 edges to [[_COMMUNITY_CalendarView]]
+- 2 edges to [[_COMMUNITY_format]]
 - 1 edge to [[_COMMUNITY_assign]]
+- 1 edge to [[_COMMUNITY_popperGenerator]]
 
 ## Top bridge nodes
 - [[subscribe()]] - degree 13, connects to 4 communities
-- [[instance$e()]] - degree 8, connects to 3 communities
+- [[debounce()]] - degree 4, connects to 3 communities
 - [[instance$1$1()]] - degree 10, connects to 2 communities
 - [[instance$5$1()]] - degree 9, connects to 2 communities
 - [[instance$3$1()]] - degree 8, connects to 2 communities

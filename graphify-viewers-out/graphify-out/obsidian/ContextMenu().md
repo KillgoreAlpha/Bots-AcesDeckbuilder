@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/ContextMenu.tsx"
 type: "code"
-community: "store.ts"
+community: "useStore"
 location: "L41"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/storets
+  - community/useStore
 ---
 
 # ContextMenu()
@@ -17,4 +17,4 @@ tags:
 - [[t()]] - `indirect_call` [INFERRED]
 - [[useStore]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/storets
+#graphify/code #graphify/INFERRED #community/useStore

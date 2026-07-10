@@ -1,19 +1,21 @@
 ---
 type: community
 cohesion: 0.11
-members: 31
+members: 32
 ---
 
 # display
 
 **Cohesion:** 0.11 - loosely connected
-**Members:** 31 nodes
+**Members:** 32 nodes
 
 ## Members
 - [[addJournalSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[addMomentsSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[addTabHeader()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[checkVerified()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[createSearchZeroState()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[customMemoFooter()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[customProSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[display()_1]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[download()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
@@ -33,9 +35,8 @@ members: 31
 - [[importLocalWasm()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[isInstalled()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[rebuildFSRS()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
-- [[renderHeightSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
+- [[renderCopyMemosSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[renderTabInModal()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
-- [[renderUpdateMessageSettings()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[searchAndUpdateTabList()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[selectLocalModelFolder()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
 - [[setClass()]] - code - claude-obsidian/.obsidian/plugins/thino/main.js
@@ -50,21 +51,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 33 edges to [[_COMMUNITY_main.js]]
-- 33 edges to [[_COMMUNITY_setName]]
+- 37 edges to [[_COMMUNITY_setName]]
+- 35 edges to [[_COMMUNITY_main.js]]
 - 14 edges to [[_COMMUNITY_onClick]]
-- 11 edges to [[_COMMUNITY_Dv]]
-- 7 edges to [[_COMMUNITY_n]]
-- 5 edges to [[_COMMUNITY_addHttpServerSettings]]
+- 10 edges to [[_COMMUNITY_Dv]]
+- 6 edges to [[_COMMUNITY_n]]
+- 6 edges to [[_COMMUNITY_G3]]
 - 3 edges to [[_COMMUNITY_r]]
-- 3 edges to [[_COMMUNITY_login]]
-- 1 edge to [[_COMMUNITY_error]]
+- 2 edges to [[_COMMUNITY_error]]
+- 2 edges to [[_COMMUNITY_get]]
+- 1 edge to [[_COMMUNITY_start]]
 - 1 edge to [[_COMMUNITY_onOpen]]
-- 1 edge to [[_COMMUNITY_add]]
 
 ## Top bridge nodes
 - [[display()_1]] - degree 78, connects to 11 communities
+- [[generateProSettings()]] - degree 10, connects to 5 communities
 - [[addTabHeader()]] - degree 15, connects to 4 communities
-- [[generateProSettings()]] - degree 10, connects to 4 communities
 - [[checkVerified()]] - degree 8, connects to 3 communities
 - [[renderTabInModal()]] - degree 13, connects to 2 communities

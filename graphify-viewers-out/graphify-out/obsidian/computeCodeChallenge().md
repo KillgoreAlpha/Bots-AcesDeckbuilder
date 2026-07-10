@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "login"
+community: "main.js"
 location: "L342"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/login
+  - community/mainjs
 ---
 
 # computeCodeChallenge()
@@ -16,4 +16,4 @@ tags:
 - [[login()]] - `calls` [EXTRACTED]
 - [[main.js_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/login
+#graphify/code #graphify/EXTRACTED #community/mainjs

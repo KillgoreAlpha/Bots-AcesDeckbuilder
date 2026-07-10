@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/FolderPicker.tsx"
 type: "code"
-community: "n"
+community: "f"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/n
+  - community/f
 ---
 
 # collectFolders()
@@ -16,4 +16,4 @@ tags:
 - [[FolderPicker.tsx]] - `contains` [EXTRACTED]
 - [[c()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/n
+#graphify/code #graphify/EXTRACTED #community/f

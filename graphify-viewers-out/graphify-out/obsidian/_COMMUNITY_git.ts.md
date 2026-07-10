@@ -60,14 +60,14 @@ SORT file.name ASC
 ## Connections to other communities
 - 12 edges to [[_COMMUNITY_index.ts]]
 - 11 edges to [[_COMMUNITY_vault.ts]]
-- 10 edges to [[_COMMUNITY_Community 52]]
+- 10 edges to [[_COMMUNITY_settings.ts]]
 - 6 edges to [[_COMMUNITY_shares.ts]]
 - 4 edges to [[_COMMUNITY_auth.ts]]
 - 2 edges to [[_COMMUNITY_plugins.ts_1]]
 - 2 edges to [[_COMMUNITY_search.ts]]
 - 1 edge to [[_COMMUNITY_f]]
 - 1 edge to [[_COMMUNITY_n]]
-- 1 edge to [[_COMMUNITY_dependencies_1]]
+- 1 edge to [[_COMMUNITY_dependencies]]
 
 ## Top bridge nodes
 - [[getSettings()]] - degree 40, connects to 7 communities

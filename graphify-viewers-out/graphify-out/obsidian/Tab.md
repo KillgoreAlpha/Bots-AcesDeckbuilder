@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/store.ts"
 type: "code"
-community: "store.ts"
+community: "useStore"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/storets
+  - community/useStore
 ---
 
 # Tab
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[store.ts_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/storets
+#graphify/code #graphify/EXTRACTED #community/useStore

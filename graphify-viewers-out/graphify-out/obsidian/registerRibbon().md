@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "onClick"
+community: "Dv"
 location: "L364"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/onClick
+  - community/Dv
 ---
 
 # registerRibbon()
@@ -20,4 +20,4 @@ tags:
 - [[r()]] - `calls` [EXTRACTED]
 - [[setIcon()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/onClick
+#graphify/code #graphify/EXTRACTED #community/Dv

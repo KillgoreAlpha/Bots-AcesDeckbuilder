@@ -32,7 +32,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_typescript.ts]]
+- 1 edge to [[_COMMUNITY_devDependencies]]
 
 ## Top bridge nodes
 - [[package.json]] - degree 8, connects to 1 community

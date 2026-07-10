@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts"
 type: "code"
-community: "Community 109"
+community: "normalize-graph.ts"
 location: "L64"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_109
+  - community/normalize-graphts
 ---
 
 # normalizeNodeId()
@@ -19,4 +19,4 @@ tags:
 - [[normalizeBatchOutput()]] - `calls` [EXTRACTED]
 - [[stripToValidPrefix()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_109
+#graphify/code #graphify/EXTRACTED #community/normalize-graphts

@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "CalendarView"
+community: "format"
 location: "L1710"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/CalendarView
+  - community/format
 ---
 
 # tryToCreatePeriodicNote()
@@ -19,4 +19,4 @@ tags:
 - [[getPeriodicity()]] - `calls` [EXTRACTED]
 - [[main.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/CalendarView
+#graphify/code #graphify/EXTRACTED #community/format

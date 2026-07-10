@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "onOpen"
 location: "L113"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/onOpen
 ---
 
 # register()
@@ -22,4 +22,4 @@ tags:
 - [[registerPatchWorkspaceLeaf()]] - `calls` [EXTRACTED]
 - [[registerScope()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/onOpen

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: ".toDOM"
+community: "livePreview.ts"
 location: "L1288"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/toDOM
+  - community/livePreviewts
 ---
 
 # stripQuotes()
@@ -15,4 +15,4 @@ tags:
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 - [[parseFrontmatter()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/toDOM
+#graphify/code #graphify/EXTRACTED #community/livePreviewts

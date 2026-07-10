@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/tests/test_boundary_score.py"
 type: "code"
-community: "Community 80"
+community: "test_boundary_score.py"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/test_boundary_scorepy
 ---
 
 # assert_eq()
@@ -27,4 +27,4 @@ tags:
 - [[test_wikilink_longer_fence_handles_nested()]] - `calls` [EXTRACTED]
 - [[test_wikilink_tilde_fence_skipped()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/test_boundary_scorepy

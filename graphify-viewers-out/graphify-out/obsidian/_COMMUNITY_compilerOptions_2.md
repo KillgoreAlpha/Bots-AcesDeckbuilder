@@ -1,32 +1,33 @@
 ---
 type: community
-cohesion: 0.12
-members: 17
+cohesion: 0.11
+members: 18
 ---
 
 # compilerOptions
 
-**Cohesion:** 0.12 - loosely connected
-**Members:** 17 nodes
+**Cohesion:** 0.11 - loosely connected
+**Members:** 18 nodes
 
 ## Members
-- [[compilerOptions_2]] - code - understand-anything-plugin/tsconfig.json
-- [[declaration_1]] - code - understand-anything-plugin/tsconfig.json
-- [[declarationMap_1]] - code - understand-anything-plugin/tsconfig.json
-- [[esModuleInterop_1]] - code - understand-anything-plugin/tsconfig.json
-- [[forceConsistentCasingInFileNames_1]] - code - understand-anything-plugin/tsconfig.json
-- [[include_2]] - code - understand-anything-plugin/tsconfig.json
-- [[lib_2]] - code - understand-anything-plugin/tsconfig.json
-- [[module_2]] - code - understand-anything-plugin/tsconfig.json
-- [[moduleResolution_2]] - code - understand-anything-plugin/tsconfig.json
-- [[outDir_2]] - code - understand-anything-plugin/tsconfig.json
-- [[resolveJsonModule_1]] - code - understand-anything-plugin/tsconfig.json
-- [[rootDir_1]] - code - understand-anything-plugin/tsconfig.json
-- [[skipLibCheck_2]] - code - understand-anything-plugin/tsconfig.json
-- [[sourceMap_1]] - code - understand-anything-plugin/tsconfig.json
-- [[strict_2]] - code - understand-anything-plugin/tsconfig.json
-- [[target_2]] - code - understand-anything-plugin/tsconfig.json
-- [[tsconfig.json_2]] - code - understand-anything-plugin/tsconfig.json
+- [[allowImportingTsExtensions_1]] - code - webobsidian/web/tsconfig.json
+- [[compilerOptions_5]] - code - webobsidian/web/tsconfig.json
+- [[include_5]] - code - webobsidian/web/tsconfig.json
+- [[isolatedModules_1]] - code - webobsidian/web/tsconfig.json
+- [[jsx_1]] - code - webobsidian/web/tsconfig.json
+- [[lib_5]] - code - webobsidian/web/tsconfig.json
+- [[module_5]] - code - webobsidian/web/tsconfig.json
+- [[moduleResolution_5]] - code - webobsidian/web/tsconfig.json
+- [[noEmit_2]] - code - webobsidian/web/tsconfig.json
+- [[noFallthroughCasesInSwitch_1]] - code - webobsidian/web/tsconfig.json
+- [[noUnusedLocals_1]] - code - webobsidian/web/tsconfig.json
+- [[noUnusedParameters_1]] - code - webobsidian/web/tsconfig.json
+- [[resolveJsonModule_4]] - code - webobsidian/web/tsconfig.json
+- [[skipLibCheck_5]] - code - webobsidian/web/tsconfig.json
+- [[strict_5]] - code - webobsidian/web/tsconfig.json
+- [[target_8]] - code - webobsidian/web/tsconfig.json
+- [[tsconfig.json_5]] - code - webobsidian/web/tsconfig.json
+- [[useDefineForClassFields_1]] - code - webobsidian/web/tsconfig.json
 
 ## Live Query (requires Dataview plugin)
 

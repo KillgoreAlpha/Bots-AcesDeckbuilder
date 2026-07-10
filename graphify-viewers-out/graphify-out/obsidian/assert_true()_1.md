@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/tests/test_boundary_score.py"
 type: "code"
-community: "Community 80"
+community: "test_boundary_score.py"
 location: "L43"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/test_boundary_scorepy
 ---
 
 # assert_true()
@@ -21,4 +21,4 @@ tags:
 - [[test_included_rejects_symlink()]] - `calls` [EXTRACTED]
 - [[test_recency_weight_bounds()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/test_boundary_scorepy

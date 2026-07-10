@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts"
 type: "code"
-community: "Community 109"
+community: "normalize-graph.ts"
 location: "L185"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_109
+  - community/normalize-graphts
 ---
 
 # inferTypeFromId()
@@ -15,4 +15,4 @@ tags:
 - [[normalize-graph.ts]] - `contains` [EXTRACTED]
 - [[normalizeBatchOutput()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_109
+#graphify/code #graphify/EXTRACTED #community/normalize-graphts

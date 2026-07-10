@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py"
 type: "code"
-community: "Community 59"
+community: "parse_wiki"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/parse_wiki
 ---
 
 # parse-knowledge-base.py
@@ -26,4 +26,4 @@ tags:
 - [[parse_wiki()]] - `contains` [EXTRACTED]
 - [[resolve_wikilink()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/parse_wiki

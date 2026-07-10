@@ -76,7 +76,7 @@ SORT file.name ASC
 ## Connections to other communities
 - 2 edges to [[_COMMUNITY_n]]
 - 1 edge to [[_COMMUNITY_r]]
-- 1 edge to [[_COMMUNITY_compute-batches.mjs]]
+- 1 edge to [[_COMMUNITY_PluginRegistry]]
 
 ## Top bridge nodes
 - [[buildResolutionContext()]] - degree 11, connects to 1 community

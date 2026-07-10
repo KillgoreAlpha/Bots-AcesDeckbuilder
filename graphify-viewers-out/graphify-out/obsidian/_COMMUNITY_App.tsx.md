@@ -50,13 +50,13 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 16 edges to [[_COMMUNITY_useDashboardStore]]
-- 5 edges to [[_COMMUNITY_Community 56]]
+- 5 edges to [[_COMMUNITY_index.ts_3]]
 - 3 edges to [[_COMMUNITY_store.ts]]
 - 3 edges to [[_COMMUNITY_GraphView.tsx]]
 - 3 edges to [[_COMMUNITY_I18nContext.tsx]]
 - 1 edge to [[_COMMUNITY_Community 1]]
 - 1 edge to [[_COMMUNITY_DomainGraphView.tsx]]
-- 1 edge to [[_COMMUNITY_Community 94]]
+- 1 edge to [[_COMMUNITY_KnowledgeGraphView.tsx]]
 
 ## Top bridge nodes
 - [[App.tsx]] - degree 45, connects to 7 communities

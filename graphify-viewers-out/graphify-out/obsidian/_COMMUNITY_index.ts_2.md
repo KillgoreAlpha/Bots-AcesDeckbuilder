@@ -62,19 +62,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_GraphNode]]
+- 10 edges to [[_COMMUNITY_GraphNode]]
 - 9 edges to [[_COMMUNITY_KnowledgeGraph]]
 - 9 edges to [[_COMMUNITY_schema.ts]]
-- 8 edges to [[_COMMUNITY_types.ts]]
-- 7 edges to [[_COMMUNITY_Community 109]]
+- 7 edges to [[_COMMUNITY_types.ts]]
+- 7 edges to [[_COMMUNITY_normalize-graph.ts]]
 - 6 edges to [[_COMMUNITY_layer-detector.ts]]
 - 6 edges to [[_COMMUNITY_ignore-generator.ts]]
 - 6 edges to [[_COMMUNITY_index.ts_1]]
 - 5 edges to [[_COMMUNITY_language-lesson.ts]]
-- 5 edges to [[_COMMUNITY_Community 76]]
+- 5 edges to [[_COMMUNITY_index.ts_5]]
 - 4 edges to [[_COMMUNITY_PluginRegistry]]
 - 2 edges to [[_COMMUNITY_StructuralAnalysis]]
-- 2 edges to [[_COMMUNITY_index.ts_3]]
+- 2 edges to [[_COMMUNITY_index.ts_4]]
 - 1 edge to [[_COMMUNITY_f]]
 - 1 edge to [[_COMMUNITY_types.ts_1]]
 

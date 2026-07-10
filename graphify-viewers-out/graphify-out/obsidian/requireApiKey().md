@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/middleware/apikey.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L40"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # requireApiKey()
@@ -20,4 +20,4 @@ tags:
 - [[rateOk()]] - `calls` [EXTRACTED]
 - [[req()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

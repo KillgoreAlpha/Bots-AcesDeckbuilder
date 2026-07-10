@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts"
 type: "code"
-community: "Community 56"
+community: "index.ts"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/indexts
 ---
 
 # applyTheme()
@@ -20,4 +20,4 @@ tags:
 - [[index.ts_8]] - `re_exports` [EXTRACTED]
 - [[theme-engine.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/indexts

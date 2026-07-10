@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py"
 type: "code"
-community: "schema.ts"
+community: "merge"
 location: "L92"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/schemats
+  - community/merge
 ---
 
 # merge()
@@ -19,4 +19,4 @@ tags:
 - [[normalize_entity_name()]] - `calls` [EXTRACTED]
 - [[normalize_node_type()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/schemats
+#graphify/code #graphify/EXTRACTED #community/merge

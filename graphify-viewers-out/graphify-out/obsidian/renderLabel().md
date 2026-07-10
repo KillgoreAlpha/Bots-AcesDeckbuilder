@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/suggest.ts"
 type: "code"
-community: "SuggestState"
+community: "suggest.ts"
 location: "L95"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/SuggestState
+  - community/suggestts
 ---
 
 # renderLabel()
@@ -15,4 +15,4 @@ tags:
 - [[.show()]] - `calls` [EXTRACTED]
 - [[suggest.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/SuggestState
+#graphify/code #graphify/EXTRACTED #community/suggestts

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/services/settings.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # SettingsSchema
@@ -17,4 +17,4 @@ tags:
 - [[settings.ts_1]] - `contains` [EXTRACTED]
 - [[updateSettings()_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

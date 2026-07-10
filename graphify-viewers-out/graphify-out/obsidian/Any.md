@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 86"
+community: "main"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/main
 ---
 
 # Any
@@ -16,4 +16,4 @@ tags:
 - [[extract_file_signatures()]] - `references` [EXTRACTED]
 - [[extract_metadata()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/main

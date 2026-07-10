@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "Community 14"
+community: "popperGenerator$1"
 location: "L2952"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/popperGenerator1
 ---
 
 # isShadowRoot$1()
@@ -17,4 +17,4 @@ tags:
 - [[getWindow$1()]] - `calls` [EXTRACTED]
 - [[main.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/popperGenerator1

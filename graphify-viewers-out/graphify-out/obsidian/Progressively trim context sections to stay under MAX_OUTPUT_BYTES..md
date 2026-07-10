@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/skills/understand-domain/extract-domain-context.py"
 type: "rationale"
-community: "Community 86"
+community: "main"
 location: "L344"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/main
 ---
 
 # Progressively trim context sections to stay under MAX_OUTPUT_BYTES.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_truncate_to_fit()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_86
+#graphify/rationale #graphify/EXTRACTED #community/main

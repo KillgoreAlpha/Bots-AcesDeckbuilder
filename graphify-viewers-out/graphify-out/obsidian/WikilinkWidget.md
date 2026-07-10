@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "openLink"
+community: ".toDOM"
 location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/openLink
+  - community/toDOM
 ---
 
 # WikilinkWidget
@@ -18,4 +18,4 @@ tags:
 - [[.toDOM()]] - `method` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/openLink
+#graphify/code #graphify/EXTRACTED #community/toDOM

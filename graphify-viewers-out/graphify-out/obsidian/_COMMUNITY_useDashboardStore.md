@@ -75,9 +75,9 @@ SORT file.name ASC
 - 13 edges to [[_COMMUNITY_GraphView.tsx]]
 - 13 edges to [[_COMMUNITY_DomainGraphView.tsx]]
 - 12 edges to [[_COMMUNITY_I18nContext.tsx]]
-- 5 edges to [[_COMMUNITY_Community 94]]
+- 5 edges to [[_COMMUNITY_KnowledgeGraphView.tsx]]
 - 4 edges to [[_COMMUNITY_CodeViewer.tsx]]
-- 4 edges to [[_COMMUNITY_Community 56]]
+- 4 edges to [[_COMMUNITY_index.ts_3]]
 - 3 edges to [[_COMMUNITY_n]]
 - 2 edges to [[_COMMUNITY_OnboardingOverlay.tsx]]
 

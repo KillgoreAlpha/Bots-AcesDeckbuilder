@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "on"
+community: "error"
 location: "L120"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/on
+  - community/error
 ---
 
 # refreshPKMerQuota()
@@ -19,4 +19,4 @@ tags:
 - [[then()]] - `calls` [EXTRACTED]
 - [[warn()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/on
+#graphify/code #graphify/EXTRACTED #community/error

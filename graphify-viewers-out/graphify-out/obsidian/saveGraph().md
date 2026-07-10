@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/persistence/index.ts"
 type: "code"
-community: "Community 76"
+community: "index.ts"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_76
+  - community/indexts
 ---
 
 # saveGraph()
@@ -17,4 +17,4 @@ tags:
 - [[persistence.test.ts]] - `imports` [EXTRACTED]
 - [[sanitiseFilePaths()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_76
+#graphify/code #graphify/EXTRACTED #community/indexts

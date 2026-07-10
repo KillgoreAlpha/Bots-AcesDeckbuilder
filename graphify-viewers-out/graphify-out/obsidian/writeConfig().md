@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/desktop/src/main.ts"
 type: "code"
-community: "Community 74"
+community: "main.ts"
 location: "L43"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/maints
 ---
 
 # writeConfig()
@@ -17,4 +17,4 @@ tags:
 - [[main.ts]] - `contains` [EXTRACTED]
 - [[switchVault()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/maints

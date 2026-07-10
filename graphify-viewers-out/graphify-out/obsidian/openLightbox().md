@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/imageLightbox.ts"
 type: "code"
-community: "Preview.tsx"
+community: "openLightbox"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Previewtsx
+  - community/openLightbox
 ---
 
 # openLightbox()
@@ -22,4 +22,4 @@ tags:
 - [[imageLightbox.ts]] - `contains` [EXTRACTED]
 - [[livePreview.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Previewtsx
+#graphify/code #graphify/EXTRACTED #community/openLightbox

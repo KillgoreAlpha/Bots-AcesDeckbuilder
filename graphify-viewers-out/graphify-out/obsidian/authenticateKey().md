@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/services/apikeys.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # authenticateKey()
@@ -19,4 +19,4 @@ tags:
 - [[requireApiKey()]] - `calls` [EXTRACTED]
 - [[updateSettings()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

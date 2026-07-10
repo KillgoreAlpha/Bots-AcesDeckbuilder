@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "login"
+community: "main.js"
 location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/login
+  - community/mainjs
 ---
 
 # login()
@@ -24,4 +24,4 @@ tags:
 - [[start()]] - `calls` [EXTRACTED]
 - [[startCallbackServer()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/login
+#graphify/code #graphify/EXTRACTED #community/mainjs

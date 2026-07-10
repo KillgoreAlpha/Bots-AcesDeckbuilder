@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: ".toDOM"
+community: "livePreview.ts"
 location: "L120"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/toDOM
+  - community/livePreviewts
 ---
 
 # vv()
@@ -15,4 +15,4 @@ tags:
 - [[.toDOM()_14]] - `indirect_call` [INFERRED]
 - [[main.js_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/toDOM
+#graphify/code #graphify/EXTRACTED #community/livePreviewts

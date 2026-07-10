@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "on"
+community: "main.js"
 location: "L118"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/on
+  - community/mainjs
 ---
 
 # callSubagentText()
@@ -16,4 +16,4 @@ tags:
 - [[executeTool()]] - `calls` [EXTRACTED]
 - [[main.js_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/on
+#graphify/code #graphify/EXTRACTED #community/mainjs

@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "f"
+community: "main.js"
 location: "L100"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/f
+  - community/mainjs
 ---
 
 # pushMemo()
@@ -17,4 +17,4 @@ tags:
 - [[pullFromWeb()]] - `calls` [EXTRACTED]
 - [[releasePathPending()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/f
+#graphify/code #graphify/EXTRACTED #community/mainjs

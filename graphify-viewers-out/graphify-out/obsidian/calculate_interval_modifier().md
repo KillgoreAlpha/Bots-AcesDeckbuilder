@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "add"
+community: "onOpen"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/add
+  - community/onOpen
 ---
 
 # calculate_interval_modifier()
@@ -16,4 +16,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[params_handler_proxy()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/add
+#graphify/code #graphify/EXTRACTED #community/onOpen

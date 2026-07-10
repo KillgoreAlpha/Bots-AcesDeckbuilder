@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/package.json"
 type: "code"
-community: "dependencies"
+community: "devDependencies"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/dependencies
+  - community/devDependencies
 ---
 
 # devDependencies
@@ -21,4 +21,4 @@ tags:
 - [[typescript_4]] - `contains` [EXTRACTED]
 - [[vite_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/dependencies
+#graphify/code #graphify/EXTRACTED #community/devDependencies

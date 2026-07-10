@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "Community 14"
+community: "popperGenerator$1"
 location: "L4541"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/popperGenerator1
 ---
 
 # popperGenerator$1()
@@ -31,4 +31,4 @@ tags:
 - [[update()]] - `calls` [EXTRACTED]
 - [[validateModifiers$1()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/popperGenerator1

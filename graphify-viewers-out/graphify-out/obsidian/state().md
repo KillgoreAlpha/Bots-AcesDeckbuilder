@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "state"
+community: "Editor.tsx"
 location: "L227"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/state
+  - community/Editortsx
 ---
 
 # state()
@@ -19,4 +19,4 @@ tags:
 - [[popperGenerator()]] - `indirect_call` [INFERRED]
 - [[review_log()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/state
+#graphify/code #graphify/INFERRED #community/Editortsx

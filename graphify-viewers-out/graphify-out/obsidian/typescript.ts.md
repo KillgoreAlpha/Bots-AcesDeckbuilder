@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/core/src/languages/configs/typescript.ts"
 type: "code"
-community: "typescript.ts"
+community: "devDependencies"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/typescriptts
+  - community/devDependencies
 ---
 
 # typescript.ts
@@ -23,4 +23,4 @@ tags:
 - [[typescript_3]] - `imports` [EXTRACTED]
 - [[typescript_4]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/typescriptts
+#graphify/code #graphify/EXTRACTED #community/devDependencies

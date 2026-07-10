@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/src/utils/layout.ts"
 type: "code"
-community: "Community 94"
+community: "KnowledgeGraphView.tsx"
 location: "L94"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_94
+  - community/KnowledgeGraphViewtsx
 ---
 
 # applyForceLayout()
@@ -17,4 +17,4 @@ tags:
 - [[computeLayout()]] - `calls` [EXTRACTED]
 - [[layout.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_94
+#graphify/code #graphify/EXTRACTED #community/KnowledgeGraphViewtsx

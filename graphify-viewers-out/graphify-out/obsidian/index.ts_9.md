@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/src/index.ts"
 type: "code"
-community: "Community 95"
+community: "index.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/indexts
 ---
 
 # index.ts
@@ -29,4 +29,4 @@ tags:
 - [[onboard-builder.ts]] - `re_exports` [EXTRACTED]
 - [[understand-chat.ts]] - `re_exports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/indexts

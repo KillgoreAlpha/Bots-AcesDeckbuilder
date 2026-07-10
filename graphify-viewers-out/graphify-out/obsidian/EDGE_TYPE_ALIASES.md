@@ -12,7 +12,6 @@ tags:
 # EDGE_TYPE_ALIASES
 
 ## Connections
-- [[normalize_edge_type()]] - `references` [EXTRACTED]
 - [[schema.test.ts]] - `imports` [EXTRACTED]
 - [[schema.ts]] - `contains` [EXTRACTED]
 

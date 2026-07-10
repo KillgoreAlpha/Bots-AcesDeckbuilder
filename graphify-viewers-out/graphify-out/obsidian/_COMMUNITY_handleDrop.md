@@ -59,17 +59,16 @@ SORT file.name ASC
 ## Connections to other communities
 - 36 edges to [[_COMMUNITY_Community 1]]
 - 3 edges to [[_COMMUNITY_popperGenerator]]
+- 3 edges to [[_COMMUNITY_main.js]]
 - 2 edges to [[_COMMUNITY_update]]
 - 2 edges to [[_COMMUNITY_n]]
-- 2 edges to [[_COMMUNITY_Hq]]
-- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_popperGenerator$1]]
 - 1 edge to [[_COMMUNITY_findCenterOfElement]]
-- 1 edge to [[_COMMUNITY_main.js]]
-- 1 edge to [[_COMMUNITY_Community 94]]
+- 1 edge to [[_COMMUNITY_KnowledgeGraphView.tsx]]
 
 ## Top bridge nodes
 - [[styleInactiveDropZones()]] - degree 6, connects to 3 communities
 - [[toString()]] - degree 4, connects to 3 communities
 - [[handleDrop()]] - degree 9, connects to 2 communities
 - [[handleDrop$1()]] - degree 9, connects to 2 communities
-- [[dz()]] - degree 9, connects to 2 communities
+- [[dndzone()]] - degree 5, connects to 2 communities

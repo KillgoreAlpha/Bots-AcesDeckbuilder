@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/livePreview.ts"
 type: "code"
-community: "Preview.tsx"
+community: "CalloutHeadWidget"
 location: "L350"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Previewtsx
+  - community/CalloutHeadWidget
 ---
 
 # CalloutHeadWidget
@@ -18,4 +18,4 @@ tags:
 - [[.toDOM()_5]] - `method` [EXTRACTED]
 - [[livePreview.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Previewtsx
+#graphify/code #graphify/EXTRACTED #community/CalloutHeadWidget

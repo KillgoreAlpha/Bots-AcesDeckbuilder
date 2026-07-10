@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/components/CommandPalette.tsx"
 type: "code"
-community: "store.ts"
+community: "useStore"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/storets
+  - community/useStore
 ---
 
 # flatten()
@@ -15,4 +15,4 @@ tags:
 - [[CommandPalette()]] - `calls` [EXTRACTED]
 - [[CommandPalette.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/storets
+#graphify/code #graphify/EXTRACTED #community/useStore

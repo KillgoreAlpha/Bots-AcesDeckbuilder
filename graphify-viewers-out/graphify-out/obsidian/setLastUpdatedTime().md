@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "f"
+community: "error"
 location: "L48"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/f
+  - community/error
 ---
 
 # setLastUpdatedTime()
@@ -16,4 +16,4 @@ tags:
 - [[main.js_2]] - `contains` [EXTRACTED]
 - [[pullFromWeb()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/f
+#graphify/code #graphify/EXTRACTED #community/error

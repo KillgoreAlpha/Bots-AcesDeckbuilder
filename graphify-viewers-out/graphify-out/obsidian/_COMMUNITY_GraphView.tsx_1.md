@@ -47,19 +47,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_useStore]]
+- 10 edges to [[_COMMUNITY_useStore]]
 - 5 edges to [[_COMMUNITY_n]]
-- 2 edges to [[_COMMUNITY_ss]]
+- 3 edges to [[_COMMUNITY_r]]
 - 2 edges to [[_COMMUNITY_py]]
-- 2 edges to [[_COMMUNITY_store.ts_1]]
-- 1 edge to [[_COMMUNITY_r]]
 - 1 edge to [[_COMMUNITY_main.js]]
-- 1 edge to [[_COMMUNITY_Workspace.tsx]]
 - 1 edge to [[_COMMUNITY_RightSidebar.tsx]]
 
 ## Top bridge nodes
-- [[GraphView()_1]] - degree 22, connects to 6 communities
-- [[GraphView.tsx_1]] - degree 32, connects to 3 communities
+- [[GraphView()_1]] - degree 22, connects to 5 communities
 - [[sc()]] - degree 4, connects to 2 communities
+- [[GraphView.tsx_1]] - degree 32, connects to 1 community
 - [[FilterPanel()_1]] - degree 2, connects to 1 community
 - [[ApiKeys()]] - degree 2, connects to 1 community

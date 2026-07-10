@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/calendar/main.js"
 type: "code"
-community: "Community 14"
+community: "popperGenerator$1"
 location: "L2964"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_14
+  - community/popperGenerator1
 ---
 
 # applyStyles$2()
@@ -17,4 +17,4 @@ tags:
 - [[isHTMLElement$1()]] - `calls` [EXTRACTED]
 - [[main.js]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_14
+#graphify/code #graphify/INFERRED #community/popperGenerator1

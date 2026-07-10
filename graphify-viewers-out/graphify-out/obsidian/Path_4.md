@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 59"
+community: "parse_wiki"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/parse_wiki
 ---
 
 # Path
@@ -18,4 +18,4 @@ tags:
 - [[parse_log()]] - `references` [EXTRACTED]
 - [[parse_wiki()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/parse_wiki

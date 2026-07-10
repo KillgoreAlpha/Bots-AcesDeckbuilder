@@ -45,9 +45,10 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 27 edges to [[_COMMUNITY_main.js]]
-- 8 edges to [[_COMMUNITY_n]]
+- 7 edges to [[_COMMUNITY_n]]
 - 1 edge to [[_COMMUNITY_f]]
 - 1 edge to [[_COMMUNITY_r]]
+- 1 edge to [[_COMMUNITY_error]]
 
 ## Top bridge nodes
 - [[reviewState()]] - degree 12, connects to 3 communities

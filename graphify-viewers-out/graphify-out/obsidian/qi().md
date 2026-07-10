@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "main.js"
+community: "f"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/mainjs
+  - community/f
 ---
 
 # qi()
@@ -16,4 +16,4 @@ tags:
 - [[ia()]] - `calls` [EXTRACTED]
 - [[main.js_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/mainjs
+#graphify/code #graphify/EXTRACTED #community/f

@@ -32,12 +32,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_types.ts]]
 - 5 edges to [[_COMMUNITY_index.ts_2]]
-- 3 edges to [[_COMMUNITY_GraphNode]]
+- 4 edges to [[_COMMUNITY_GraphNode]]
+- 4 edges to [[_COMMUNITY_types.ts]]
 - 2 edges to [[_COMMUNITY_KnowledgeGraph]]
 - 2 edges to [[_COMMUNITY_types.ts_1]]
-- 1 edge to [[_COMMUNITY_typescript.ts]]
+- 1 edge to [[_COMMUNITY_devDependencies]]
 
 ## Top bridge nodes
 - [[language-lesson.ts]] - degree 15, connects to 4 communities

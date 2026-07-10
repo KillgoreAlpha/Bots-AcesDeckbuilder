@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/src/explain-builder.ts"
 type: "code"
-community: "Community 95"
+community: "index.ts"
 location: "L108"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/indexts
 ---
 
 # formatExplainPrompt()
@@ -16,4 +16,4 @@ tags:
 - [[index.ts_9]] - `re_exports` [EXTRACTED]
 - [[n()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/indexts

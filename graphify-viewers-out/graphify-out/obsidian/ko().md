@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "n"
+community: "r"
 location: "L89"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/n
+  - community/r
 ---
 
 # ko()
@@ -17,4 +17,4 @@ tags:
 - [[mo()]] - `calls` [EXTRACTED]
 - [[r()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/n
+#graphify/code #graphify/EXTRACTED #community/r

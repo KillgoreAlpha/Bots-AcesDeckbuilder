@@ -1,32 +1,33 @@
 ---
 type: community
-cohesion: 0.12
-members: 17
+cohesion: 0.11
+members: 18
 ---
 
 # compilerOptions
 
-**Cohesion:** 0.12 - loosely connected
-**Members:** 17 nodes
+**Cohesion:** 0.11 - loosely connected
+**Members:** 18 nodes
 
 ## Members
-- [[compilerOptions]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[declaration]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[declarationMap]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[esModuleInterop]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[forceConsistentCasingInFileNames]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[include]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[lib]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[module]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[moduleResolution]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[outDir]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[resolveJsonModule]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[rootDir]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[skipLibCheck]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[sourceMap]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[strict]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[target]] - code - understand-anything-plugin/packages/core/tsconfig.json
-- [[tsconfig.json]] - code - understand-anything-plugin/packages/core/tsconfig.json
+- [[allowSyntheticDefaultImports]] - code - webobsidian/server/tsconfig.json
+- [[compilerOptions_4]] - code - webobsidian/server/tsconfig.json
+- [[declaration_2]] - code - webobsidian/server/tsconfig.json
+- [[esModuleInterop_3]] - code - webobsidian/server/tsconfig.json
+- [[forceConsistentCasingInFileNames_3]] - code - webobsidian/server/tsconfig.json
+- [[include_4]] - code - webobsidian/server/tsconfig.json
+- [[lib_4]] - code - webobsidian/server/tsconfig.json
+- [[module_4]] - code - webobsidian/server/tsconfig.json
+- [[moduleResolution_4]] - code - webobsidian/server/tsconfig.json
+- [[outDir_3]] - code - webobsidian/server/tsconfig.json
+- [[resolveJsonModule_3]] - code - webobsidian/server/tsconfig.json
+- [[rootDir_2]] - code - webobsidian/server/tsconfig.json
+- [[skipLibCheck_4]] - code - webobsidian/server/tsconfig.json
+- [[sourceMap_2]] - code - webobsidian/server/tsconfig.json
+- [[strict_4]] - code - webobsidian/server/tsconfig.json
+- [[target_7]] - code - webobsidian/server/tsconfig.json
+- [[tsconfig.json_4]] - code - webobsidian/server/tsconfig.json
+- [[types_7]] - code - webobsidian/server/tsconfig.json
 
 ## Live Query (requires Dataview plugin)
 

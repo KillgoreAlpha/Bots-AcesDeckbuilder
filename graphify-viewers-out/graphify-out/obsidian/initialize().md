@@ -1,12 +1,12 @@
 ---
 source_file: "claude-obsidian/.obsidian/plugins/thino/main.js"
 type: "code"
-community: "error"
+community: "f"
 location: "L107"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/error
+  - community/f
 ---
 
 # initialize()
@@ -32,4 +32,4 @@ tags:
 - [[terminateWorker()]] - `calls` [EXTRACTED]
 - [[warn()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/error
+#graphify/code #graphify/EXTRACTED #community/f

@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/useIsMobile.ts"
 type: "code"
-community: "Workspace.tsx"
+community: "CanvasView.tsx"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Workspacetsx
+  - community/CanvasViewtsx
 ---
 
 # useIsMobile.ts
@@ -17,4 +17,4 @@ tags:
 - [[Workspace.tsx]] - `imports_from` [EXTRACTED]
 - [[useIsMobile()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Workspacetsx
+#graphify/code #graphify/EXTRACTED #community/CanvasViewtsx

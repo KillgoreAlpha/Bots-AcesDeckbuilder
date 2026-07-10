@@ -99,9 +99,9 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 10 edges to [[_COMMUNITY_eq]]
+- 8 edges to [[_COMMUNITY_n]]
 - 8 edges to [[_COMMUNITY_onload]]
 - 7 edges to [[_COMMUNITY_r]]
-- 7 edges to [[_COMMUNITY_n]]
 - 7 edges to [[_COMMUNITY_constructor]]
 - 5 edges to [[_COMMUNITY_loadCommands]]
 - 4 edges to [[_COMMUNITY_onunload]]
@@ -110,7 +110,6 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_getImagesInFolder]]
 - 2 edges to [[_COMMUNITY_Me]]
 - 2 edges to [[_COMMUNITY_main.js]]
-- 1 edge to [[_COMMUNITY_add]]
 
 ## Top bridge nodes
 - [[main.js_1]] - degree 128, connects to 11 communities

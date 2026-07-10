@@ -205,30 +205,29 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 82 edges to [[_COMMUNITY_init$1]]
+- 72 edges to [[_COMMUNITY_init$1]]
 - 66 edges to [[_COMMUNITY_popperGenerator]]
-- 63 edges to [[_COMMUNITY_Community 14]]
+- 63 edges to [[_COMMUNITY_popperGenerator$1]]
 - 50 edges to [[_COMMUNITY_init]]
+- 41 edges to [[_COMMUNITY_assign]]
 - 36 edges to [[_COMMUNITY_handleDrop]]
-- 32 edges to [[_COMMUNITY_assign]]
-- 30 edges to [[_COMMUNITY_format]]
-- 26 edges to [[_COMMUNITY_subscribe]]
+- 35 edges to [[_COMMUNITY_format]]
+- 27 edges to [[_COMMUNITY_subscribe]]
 - 19 edges to [[_COMMUNITY_update]]
 - 18 edges to [[_COMMUNITY_findCenterOfElement]]
 - 16 edges to [[_COMMUNITY_getDateFromFilename]]
 - 11 edges to [[_COMMUNITY_run_all$1]]
-- 5 edges to [[_COMMUNITY_CalendarView]]
 - 3 edges to [[_COMMUNITY_CalendarSettingsTab]]
 - 1 edge to [[_COMMUNITY_ConfirmationModal]]
 - 1 edge to [[_COMMUNITY_App.tsx]]
 - 1 edge to [[_COMMUNITY_search.ts]]
 - 1 edge to [[_COMMUNITY_CanvasView.tsx]]
-- 1 edge to [[_COMMUNITY_livePreview.ts]]
-- 1 edge to [[_COMMUNITY_Preview.tsx]]
+- 1 edge to [[_COMMUNITY_Editor.tsx]]
+- 1 edge to [[_COMMUNITY_markdown.ts]]
 - 1 edge to [[_COMMUNITY_n]]
 
 ## Top bridge nodes
-- [[main.js]] - degree 627, connects to 15 communities
+- [[main.js]] - degree 627, connects to 14 communities
 - [[text()]] - degree 8, connects to 5 communities
 - [[create_fragment$c()]] - degree 7, connects to 1 community
 - [[create_if_block_1$1()]] - degree 6, connects to 1 community

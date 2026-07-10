@@ -86,16 +86,17 @@ SORT file.name ASC
 - 66 edges to [[_COMMUNITY_Community 1]]
 - 11 edges to [[_COMMUNITY_init]]
 - 5 edges to [[_COMMUNITY_format]]
-- 4 edges to [[_COMMUNITY_Community 14]]
+- 4 edges to [[_COMMUNITY_popperGenerator$1]]
 - 4 edges to [[_COMMUNITY_findCenterOfElement]]
 - 3 edges to [[_COMMUNITY_handleDrop]]
-- 3 edges to [[_COMMUNITY_init$1]]
+- 2 edges to [[_COMMUNITY_init$1]]
 - 1 edge to [[_COMMUNITY_update]]
-- 1 edge to [[_COMMUNITY_state]]
+- 1 edge to [[_COMMUNITY_subscribe]]
+- 1 edge to [[_COMMUNITY_Editor.tsx]]
 - 1 edge to [[_COMMUNITY_main.js]]
 
 ## Top bridge nodes
-- [[popperGenerator()]] - degree 18, connects to 5 communities
+- [[popperGenerator()]] - degree 18, connects to 6 communities
 - [[contains()]] - degree 7, connects to 4 communities
 - [[element()]] - degree 15, connects to 3 communities
 - [[getBoundingClientRect()]] - degree 12, connects to 3 communities

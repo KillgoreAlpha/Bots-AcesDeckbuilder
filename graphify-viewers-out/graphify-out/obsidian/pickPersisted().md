@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/web/src/lib/store.ts"
 type: "code"
-community: "store.ts"
+community: "useStore"
 location: "L225"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/storets
+  - community/useStore
 ---
 
 # pickPersisted()
@@ -15,4 +15,4 @@ tags:
 - [[scheduleSave()]] - `calls` [EXTRACTED]
 - [[store.ts_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/storets
+#graphify/code #graphify/EXTRACTED #community/useStore

@@ -12,7 +12,6 @@ tags:
 # NODE_TYPE_ALIASES
 
 ## Connections
-- [[normalize_node_type()]] - `references` [EXTRACTED]
 - [[schema.test.ts]] - `imports` [EXTRACTED]
 - [[schema.ts]] - `contains` [EXTRACTED]
 

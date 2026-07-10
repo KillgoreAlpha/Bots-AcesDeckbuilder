@@ -1,12 +1,12 @@
 ---
 source_file: "webobsidian/server/src/middleware/apikey.ts"
 type: "code"
-community: "Community 52"
+community: "settings.ts"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/settingsts
 ---
 
 # Request
@@ -15,4 +15,4 @@ tags:
 - [[ApiKeyRecord]] - `references` [EXTRACTED]
 - [[apikey.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/settingsts

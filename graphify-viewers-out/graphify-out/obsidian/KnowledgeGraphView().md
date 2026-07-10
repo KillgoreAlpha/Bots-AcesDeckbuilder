@@ -1,12 +1,12 @@
 ---
 source_file: "understand-anything-plugin/packages/dashboard/src/components/KnowledgeGraphView.tsx"
 type: "code"
-community: "Community 94"
+community: "KnowledgeGraphView.tsx"
 location: "L286"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_94
+  - community/KnowledgeGraphViewtsx
 ---
 
 # KnowledgeGraphView()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[KnowledgeGraphView.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_94
+#graphify/code #graphify/EXTRACTED #community/KnowledgeGraphViewtsx
