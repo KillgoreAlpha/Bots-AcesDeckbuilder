@@ -93,6 +93,28 @@
     }
   }
 
+  // Removes a node (file or folder, with all its descendants) from the
+  // in-memory tree, and drops any cached content under it.
+  function removeTreeNode(path) {
+    var removed = false;
+    (function recurse(node) {
+      if (!node.children) return;
+      for (var i = node.children.length - 1; i >= 0; i--) {
+        var c = node.children[i];
+        if (c.path === path) {
+          node.children.splice(i, 1);
+          removed = true;
+        } else if (c.type === 'folder') {
+          recurse(c);
+        }
+      }
+    })(DATA.tree);
+    Object.keys(contentCache).forEach(function (p) {
+      if (p === path || p.indexOf(path + '/') === 0) delete contentCache[p];
+    });
+    return removed;
+  }
+
   async function ghApi(url, token) {
     var res = await fetch(url, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error('GitHub API ' + res.status + ': ' + url.replace(/^https:\/\/api\.github\.com/, ''));
@@ -163,7 +185,19 @@
     [/^\/auth\/change-password$/, function () { return json({ ok: true }); }],
     [/^\/auth\/setup$/, function () { return json({ ok: true }); }],
 
-    [/^\/api\/files\/$/, function () { return dataReady.then(function () { return json(DATA.tree); }); }],
+    [/^\/api\/files\/$/, function (url, init) {
+      if (init && init.method === 'DELETE') {
+        return dataReady.then(function () {
+          var path = getParam(url, 'path') || '';
+          var removed = removeTreeNode(path);
+          // No trash/restore flow here (no backend to hold it) -- a removal
+          // that actually happened is honestly "deleted permanently", not
+          // the "moved to trash" the app's toast defaults to otherwise.
+          return json({ ok: true, deleted: removed ? path : undefined });
+        });
+      }
+      return dataReady.then(function () { return json(DATA.tree); });
+    }],
     [/^\/api\/files\/content$/, function (url, init) {
       if (init && init.method === 'PUT') {
         return dataReady.then(function () {
