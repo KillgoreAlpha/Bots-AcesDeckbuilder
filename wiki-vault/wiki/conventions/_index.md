@@ -12,3 +12,4 @@ Recurring patterns to follow consistently, so the same problem doesn't get solve
 
 - [[Vendoring third-party Claude Code plugins]]
 - [[Git safety -- never commit without asking (wiki-vault is the exception)]]
+- [[Re-run release.yml to refresh the Knowledge Graph release assets]]

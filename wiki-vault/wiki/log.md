@@ -11,6 +11,16 @@ Append-only. New entries go at the top. Never edit past entries.
 
 ---
 
+## 2026-07-10 — Documented release.yml as a convention; clarified it's not part of this vault
+
+User asked to vendor `mattpocock/skills` (done: `.claude/vendor/mattpocock-skills/` + 21 skills copied into `.claude/skills/`), then asked to update the "release Knowledge Graph" HTML files via the release workflow. Manually triggered `.github/workflows/release.yml` (`workflow_dispatch`, `tag=v1.0.0`) after confirming with the user — it re-uploaded `dashboard.html`, `vault-dashboard.html`, `vault-viewer.html` to the `v1.0.0` "Knowledge Graph" release successfully (content unchanged, since the vendoring work didn't touch the viewer shells).
+
+User then asked whether that release workflow is part of this wiki vault, and whether the session-start hot-cache injection counts as "referencing the vaults." Clarified: no, `release.yml` publishes the graphify/Understand-Anything code-graph viewers, not anything from `wiki-vault/`; the hot-cache injection is an automatic SessionStart hook reading `wiki/hot.md`, not a deliberate lookup, and its content (vault-viewer.html bug fixes) wasn't used for either task.
+
+Filed [[Re-run release.yml to refresh the Knowledge Graph release assets]] as a convention so this distinction and the workflow's actual behavior (shell-only refresh, not a data refresh — data live-fetches per [[Live-fetch viewers instead of embedding vault data]]) is recorded rather than re-derived next time.
+
+---
+
 ## 2026-07-10 — Backfilled gotchas/decisions from vault-viewer.html debugging
 
 Fixed a run of real, user-reported bugs in `vault-viewer.html`'s live-fetch shim, each reproduced with Playwright before and after the fix (not just inferred from reading code):
