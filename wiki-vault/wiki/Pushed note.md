@@ -1,0 +1,1 @@
+This confirms the editors ability to push changes to Wiki
