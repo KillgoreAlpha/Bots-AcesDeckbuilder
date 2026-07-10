@@ -13,3 +13,4 @@ Architecture/process decisions for maintaining this codebase, with context and r
 - [[Live-fetch viewers instead of embedding vault data]]
 - [[Exclude .claude and CLAUDE.md from graphify]]
 - [[wiki-vault is a separate vault from graphify-out-obsidian]]
+- [[Skip confirm() dialogs for ephemeral vault-viewer writes]]
