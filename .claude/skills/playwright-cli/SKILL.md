@@ -6,24 +6,6 @@ allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*)
 
 # Browser Automation with playwright-cli
 
-## This repo's environment: use `open`/`goto` this way, not the defaults
-
-Two defaults below don't work as-is in this Claude Code Remote environment and need substitutes — both discovered empirically, not documented upstream:
-
-1. **`playwright-cli open` fails.** Its default browser channel (`chrome-for-testing`, pinned to a specific Chromium revision the vendored `@playwright/cli` alpha expects) isn't installed, and downloading it fails with a 403 (`cdn.playwright.dev` isn't on this session's egress allowlist — a real proxy policy block, not something to route around). **Fix:** use the pre-installed Chromium via CDP attach instead of `open`:
-   ```bash
-   bash .claude/skills/playwright-cli/attach-local.sh
-   # then use playwright-cli normally: goto, click, snapshot, route, etc.
-   ```
-   This launches `/opt/pw-browsers/chromium` headless with a debug port and runs `playwright-cli attach --cdp=...` — a supported playwright-cli workflow (see "Browser Sessions" below), not a workaround grafted on top of the tool.
-
-2. **`playwright-cli goto file:///...` is blocked** (`Access to "file:" protocol is blocked` — a deliberate security restriction in playwright-cli itself). For local HTML files (e.g. testing `vault-viewer.html` or any standalone artifact in this repo), serve them over loopback HTTP instead:
-   ```bash
-   python3 -m http.server 8931 --bind 127.0.0.1 &
-   playwright-cli goto http://127.0.0.1:8931/path/to/file.html
-   ```
-   Loopback HTTP needs no proxy and no TLS, so it also sidesteps the separate `ERR_CERT_AUTHORITY_INVALID` issue this environment's bundled Chromium has with the session's proxy CA for *real* outbound HTTPS (see the `route` command below for mocking any API calls the page under test makes — same purpose `page.route()` served in ad-hoc Playwright scripts before this tool was adopted).
-
 ## Quick start
 
 ```bash
@@ -65,11 +47,6 @@ playwright-cli upload ./document.pdf
 playwright-cli check e12
 playwright-cli uncheck e12
 playwright-cli snapshot
-# search the snapshot for text or a regexp, returns matching nodes with surrounding context
-playwright-cli find "Sign in"
-playwright-cli find --regex "Sign (in|up)"
-# wrap the regexp in slashes to add flags, e.g. /i for case-insensitive
-playwright-cli find --regex "/sign (in|up)/i"
 playwright-cli eval "document.title"
 playwright-cli eval "el => el.textContent" e5
 # get element id, class, or any attribute not visible in the snapshot
@@ -116,7 +93,6 @@ playwright-cli mousewheel 0 100
 playwright-cli screenshot
 playwright-cli screenshot e5
 playwright-cli screenshot --filename=page.png
-playwright-cli screenshot --hires
 playwright-cli pdf --filename=page.pdf
 ```
 
@@ -233,12 +209,6 @@ playwright-cli open --browser=firefox
 playwright-cli open --browser=webkit
 playwright-cli open --browser=msedge
 
-# Emulate a generic mobile device (Pixel 10 for Chromium, iPhone 17 for WebKit).
-# Prefer this when a mobile layout is acceptable: mobile pages are usually
-# lighter, so snapshots are smaller and cheaper.
-playwright-cli open --mobile
-playwright-cli open --device="iPhone 15"
-
 # Use persistent profile (by default profile is in-memory)
 playwright-cli open --persistent
 # Use persistent profile with custom directory
@@ -308,11 +278,6 @@ playwright-cli snapshot e34
 
 # include each element's bounding box as [box=x,y,width,height]
 playwright-cli snapshot --boxes
-
-# search a large snapshot instead of capturing it all — returns matching nodes
-# with 3 lines of context around each match (like grep -C)
-playwright-cli find "Add to cart"
-playwright-cli find --regex "\\$[0-9]+\\.[0-9]{2}"
 ```
 
 ## Targeting elements
@@ -360,13 +325,13 @@ playwright-cli kill-all
 
 ## Installation
 
-If global `playwright-cli` command is not available, try a local version via `npx playwright cli`:
+If global `playwright-cli` command is not available, try a local version via `npx playwright-cli`:
 
 ```bash
-npx --no-install playwright --version
+npx --no-install playwright-cli --version
 ```
 
-When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command:
+When local version is available, use `npx playwright-cli` in all commands. Otherwise, install `playwright-cli` as a global command:
 
 ```bash
 npm install -g @playwright/cli@latest
@@ -431,8 +396,9 @@ playwright-cli show --annotate
 * **Request mocking** [references/request-mocking.md](references/request-mocking.md)
 * **Running Playwright code** [references/running-code.md](references/running-code.md)
 * **Browser session management** [references/session-management.md](references/session-management.md)
+* **Spec-driven testing (plan / generate / heal)** [references/spec-driven-testing.md](references/spec-driven-testing.md)
 * **Storage state (cookies, localStorage)** [references/storage-state.md](references/storage-state.md)
-* **Test generation (plan / generate / heal)** [references/test-generation.md](references/test-generation.md)
+* **Test generation** [references/test-generation.md](references/test-generation.md)
 * **Tracing** [references/tracing.md](references/tracing.md)
 * **Video recording** [references/video-recording.md](references/video-recording.md)
 * **Inspecting element attributes** [references/element-attributes.md](references/element-attributes.md)
