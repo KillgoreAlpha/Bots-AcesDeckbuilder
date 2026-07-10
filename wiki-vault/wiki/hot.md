@@ -20,4 +20,3 @@ updated: 2026-07-10T08:40:00
 
 ## Active Threads
 - No open threads yet — vault just scaffolded. Next natural step is filing new decisions/gotchas as they come up in future sessions, or running `/wiki-lint` after a handful more entries.
-test
