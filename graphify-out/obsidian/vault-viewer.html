@@ -97,14 +97,16 @@
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : input.url;
-    // location.origin is the literal string "null" on a file:// page, so
-    // stripping it via string replace (as opposed to actually parsing the
-    // URL) leaves the file:// scheme in `path` and every route regex below
-    // fails to match -- every API call silently falls through to the `{}`
-    // catch-all, which is what caused the various "reading X of undefined"
-    // crashes once the app tried to use a field that was never there.
     var path;
     try { path = new URL(url, location.href).pathname; } catch (e) { path = url; }
+    // On Windows, file:///C:/... URLs preserve the drive letter when a
+    // root-relative path is resolved against them (WHATWG URL spec's file-URL
+    // special case), so `new URL('/api/files/', 'file:///C:/x.html').pathname`
+    // is "/C:/api/files/", not "/api/files/" -- every route regex below then
+    // fails to match and every request silently falls through to the `{}`
+    // catch-all (same drive-letter quirk hit earlier with the understand
+    // dashboard's fetch interception). Strip it before matching.
+    path = path.replace(/^\/[A-Za-z]:(?=\/)/, '');
     for (var i = 0; i < routes.length; i++) {
       if (routes[i][0].test(path)) return routes[i][1](url, init);
     }
