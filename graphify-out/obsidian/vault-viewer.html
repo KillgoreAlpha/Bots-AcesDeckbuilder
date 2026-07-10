@@ -290,6 +290,14 @@
   FakeWebSocket.prototype.send = function () {};
   window.WebSocket = FakeWebSocket;
 
+  // window.confirm() is synchronous and blocking -- there's no way to swap
+  // in a nicer-looking dialog without converting every call site to
+  // await an async one. Since every edit in this viewer is already
+  // ephemeral (nothing writes back to GitHub; reloading the page restores
+  // the live vault), skip the confirmation step entirely rather than keep
+  // the native "this page says" browser chrome around it.
+  window.confirm = function () { return true; };
+
   ['pushState', 'replaceState'].forEach(function (fn) {
     var real = history[fn].bind(history);
     history[fn] = function () {
