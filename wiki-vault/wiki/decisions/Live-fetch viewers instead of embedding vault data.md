@@ -39,3 +39,4 @@ Embedding was the simplest thing to build first, but "private repo + embedded da
 
 - [[GitHub Contents API 1MB limit -- use git blobs instead]]
 - [[Exclude .claude and CLAUDE.md from graphify]]
+- [[Re-run release.yml to refresh the Knowledge Graph release assets]]

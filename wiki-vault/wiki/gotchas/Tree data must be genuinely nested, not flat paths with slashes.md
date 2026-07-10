@@ -22,6 +22,8 @@ related:
 
 This didn't matter for `graphify-out/obsidian/`'s vault, since that vault is genuinely flat (one directory, no subfolders) -- the bug only existed for `wiki-vault`, which has real subdirectories (`domains/`, `decisions/`, `conventions/`, `gotchas/`).
 
+Update 2026-07-10: `graphify-out/obsidian/`'s vault is *still* physically flat, but its tree is no longer flat in the UI -- see [[Virtual folder tree from source_file frontmatter, not physical restructuring]], which builds a genuinely nested tree (same rule as this gotcha describes) grouped by each note's `source_file` frontmatter instead of a real subdirectory.
+
 ## Fix
 
 Build a real nested structure: walk each note's path segment by segment, creating folder nodes as needed and appending file nodes only as leaves of their actual parent folder's `children` array -- not as one flat list with path-like display names.

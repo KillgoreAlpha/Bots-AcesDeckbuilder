@@ -71,6 +71,7 @@ def main():
             "size": len(text.encode("utf-8")),
             "tags": tags,
             "community_label": comm.group(1) if comm else None,
+            "source_file": src_val,
         }
         if src_val and loc_val:
             key_to_filename.setdefault((src_val, loc_val), p.name)
@@ -136,15 +137,41 @@ def main():
         for t in note["tags"]:
             tag_counts[t] = tag_counts.get(t, 0) + 1
 
-    tree = {
-        "name": "",
-        "path": "",
-        "type": "folder",
-        "children": [
-            {"name": fname, "path": fname, "type": "file", "ext": "md", "size": note["size"]}
-            for fname, note in sorted(notes.items())
-        ],
-    }
+    # The vault directory itself is flat (one .md per graph node, see Step 6
+    # of the graphify skill) -- there is no real folder structure to walk.
+    # But each note's frontmatter carries `source_file`, the original
+    # repo-relative path it was extracted from, so we can group notes into a
+    # *virtual* folder tree mirroring the source layout without the notes
+    # actually moving on disk. File leaves keep `path` as the virtual nested
+    # location (what the UI/tree navigation sees) and add `diskPath` -- the
+    # real flat filename the shim must fetch from GitHub -- whenever the two
+    # diverge (i.e. whenever the note isn't already at vault root).
+    UNCLASSIFIED = "(unclassified)"
+
+    def ensure_folder(root, parts):
+        node = root
+        acc = ""
+        for part in parts:
+            acc = f"{acc}/{part}" if acc else part
+            child = next((c for c in node["children"] if c["type"] == "folder" and c["name"] == part), None)
+            if child is None:
+                child = {"name": part, "path": acc, "type": "folder", "children": []}
+                node["children"].append(child)
+            node = child
+        return node
+
+    tree = {"name": "", "path": "", "type": "folder", "children": []}
+    for fname, note in sorted(notes.items()):
+        src = note["source_file"]
+        dir_parts = [p for p in Path(src).parent.parts if p not in (".", "")] if src else []
+        if not dir_parts:
+            dir_parts = [] if src else [UNCLASSIFIED]
+        parent = ensure_folder(tree, dir_parts)
+        virtual_path = "/".join(dir_parts + [fname]) if dir_parts else fname
+        file_node = {"name": fname, "path": virtual_path, "type": "file", "ext": "md", "size": note["size"]}
+        if virtual_path != fname:
+            file_node["diskPath"] = fname
+        parent["children"].append(file_node)
 
     backlinks = {}
     for e in edges:
