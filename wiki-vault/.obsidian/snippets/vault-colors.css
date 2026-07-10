@@ -1,39 +1,34 @@
 /* ============================================================
-   claude-obsidian vault colors
-   3-color scheme: blue (knowledge) | green (content) | purple (people)
+   wiki-vault colors -- second brain for maintaining this codebase
    ============================================================ */
 
 :root {
-  --cb-blue:   #4fc1ff;   /* concepts, domains — knowledge nodes */
-  --cb-green:  #6a9955;   /* sources, questions — content nodes  */
-  --cb-purple: #c586c0;   /* entities — people & orgs            */
-  --cb-meta:   #569cd6;   /* wiki meta: index, hot, log          */
-  --cb-dim:    #606060;   /* templates, raw — de-emphasized       */
+  --cb-blue:   #4fc1ff;   /* domains — subsystem knowledge         */
+  --cb-yellow: #dcdcaa;   /* decisions — architecture/process ADRs */
+  --cb-green:  #6a9955;   /* conventions — patterns to follow      */
+  --cb-red:    #d16969;   /* gotchas — known traps and fixes       */
+  --cb-meta:   #569cd6;   /* wiki meta: index, hot, log, overview  */
+  --cb-dim:    #606060;   /* templates, raw — de-emphasized        */
 }
 
-/* ── Wiki meta (light blue) ── */
+/* ── Wiki meta ── */
 .nav-folder-title[data-path="wiki"]              { color: var(--cb-meta); }
-.nav-folder-title[data-path^="wiki/meta"]        { color: var(--cb-meta); }
 
-/* ── Knowledge — blue ── */
-.nav-folder-title[data-path^="wiki/concepts"]    { color: var(--cb-blue); }
+/* ── Domains — blue ── */
 .nav-folder-title[data-path^="wiki/domains"]     { color: var(--cb-blue); }
 
-/* ── Content — green ── */
-.nav-folder-title[data-path^="wiki/sources"]     { color: var(--cb-green); }
-.nav-folder-title[data-path^="wiki/questions"]   { color: var(--cb-green); }
-.nav-folder-title[data-path^="wiki/comparisons"] { color: var(--cb-green); }
+/* ── Decisions — yellow ── */
+.nav-folder-title[data-path^="wiki/decisions"]   { color: var(--cb-yellow); }
 
-/* ── People & orgs — purple ── */
-.nav-folder-title[data-path^="wiki/entities"]    { color: var(--cb-purple); }
+/* ── Conventions — green ── */
+.nav-folder-title[data-path^="wiki/conventions"] { color: var(--cb-green); }
+
+/* ── Gotchas — red ── */
+.nav-folder-title[data-path^="wiki/gotchas"]     { color: var(--cb-red); }
 
 /* ── De-emphasized ── */
 .nav-folder-title[data-path=".raw"]              { color: var(--cb-dim); opacity: 0.55; }
 .nav-folder-title[data-path="_templates"]        { color: var(--cb-dim); opacity: 0.55; }
-.nav-folder-title[data-path="agents"]            { color: var(--cb-dim); opacity: 0.55; }
-.nav-folder-title[data-path="commands"]          { color: var(--cb-dim); opacity: 0.55; }
-.nav-folder-title[data-path="hooks"]             { color: var(--cb-dim); opacity: 0.55; }
-.nav-folder-title[data-path="skills"]            { color: var(--cb-dim); opacity: 0.55; }
 
 /* ── Custom callouts ── */
 .callout[data-callout='contradiction'] {
