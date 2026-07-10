@@ -8,6 +8,12 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A **separate** graph over the vendored viewer plugins (understand-anything-plugin, webobsidian, claude-obsidian) lives at `graphify-viewers-out/graphify-out/graph.json` — use `--graph graphify-viewers-out/graphify-out/graph.json` on any `graphify query/path/explain` call when the question is about those viewers' own source, not the deckbuilder app. Regenerate with `bash scripts/build-viewers-graph.sh`. See `graphify-viewers-out/README.md`.
+- **Both graphs auto-update on commit/checkout**, but this requires a one-time local setup per clone (git hooks live in `.git/hooks/`, which git never tracks or clones):
+  ```bash
+  graphify hook install                            # main graph (graphify-out/)
+  bash scripts/install-viewers-graph-hook.sh       # appends the viewers-graph rebuild onto the same hooks
+  ```
+  The main graph's hook only rebuilds from files it doesn't ignore (same `.graphifyignore` rules as everything else); the viewers-graph addition only fires when a commit touches `.claude/vendor/{understand-anything-plugin,claude-obsidian,webobsidian}/`. Both rebuild in the background (detached), so commits/checkouts aren't blocked — check `~/.cache/graphify-rebuild.log` and `~/.cache/graphify-viewers-rebuild.log` if a rebuild seems to be missing.
 
 ## claude-obsidian wiki vault
 

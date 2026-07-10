@@ -206,6 +206,8 @@ A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `gra
 
 A **separate** graph over those excluded vendored viewer plugins (understand-anything-plugin, webobsidian, claude-obsidian) lives at `graphify-viewers-out/graphify-out/graph.json` (5163 nodes, 13883 edges) — for questions about the viewers' own source, not the deckbuilder app. Regenerate with `bash scripts/build-viewers-graph.sh`; see `graphify-viewers-out/README.md`.
 
+Both graphs rebuild automatically on commit/checkout once hooks are installed (one-time per clone, since git never tracks `.git/hooks/`): `graphify hook install && bash scripts/install-viewers-graph-hook.sh`.
+
 ### Obsidian
 
 `graphify export obsidian` turns the graphify graph into a browsable Obsidian vault at `graphify-out/obsidian/` — one note per node (1342 notes), each with a working link back to its real source file (`**Source:** [path:line](../../path)`, verified against the repo so nothing points at a stale/renamed path) and a `## Connections` section linking related notes. Open the folder as a vault in Obsidian, or open any `.md` file directly.

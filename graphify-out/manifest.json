@@ -2830,8 +2830,8 @@
     "semantic_hash": ""
   },
   ".impeccable/hook.cache.json": {
-    "mtime": 1783668174.4215965,
-    "ast_hash": "762feb1911b9ab9daf44d4f231752ac3",
+    "mtime": 1783676615.4903834,
+    "ast_hash": "30f1b49bcb705363d391979c13085cf5",
     "semantic_hash": ""
   },
   ".understand-anything/config.json": {
@@ -3790,8 +3790,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1783668472.6015897,
-    "ast_hash": "34c91c0bdd83b386a16a12b740732691",
+    "mtime": 1783678331.4004374,
+    "ast_hash": "13bc49e95cb8d4ac2362523cc336acd2",
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
@@ -3957,6 +3957,11 @@
   "public/web_logo.png": {
     "mtime": 1783637932.6780841,
     "ast_hash": "133f31861306380b7c7f3752b8c8b71e",
+    "semantic_hash": ""
+  },
+  "scripts/build-viewers-graph.sh": {
+    "mtime": 1783678225.2724397,
+    "ast_hash": "aee54e26aaceb199142799d894d78ddd",
     "semantic_hash": ""
   }
 }
