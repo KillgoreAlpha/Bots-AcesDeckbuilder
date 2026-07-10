@@ -105,6 +105,12 @@ const DeckBuilderPage: NextPageWithLayout = () => {
 
   // localStorage draft restore — runs once after router is ready, only in new-deck mode
   const draftRestoredRef = useRef(false);
+  // Loading an existing deck batches setDeckTitle/setDeckCards/etc. together with
+  // setLoadedDeckId in the same commit, which makes the "mark as unsaved" effect
+  // below (keyed on those same fields) fire right after — with loadedDeckId
+  // already truthy, so it flags a freshly-loaded, untouched deck as dirty. This
+  // ref lets the load effect suppress that one accidental firing.
+  const skipDirtyCheckRef = useRef(false);
   useEffect(() => {
     if (!router.isReady || draftRestoredRef.current) return;
     if (deckId || cloneFrom) return;
@@ -221,6 +227,10 @@ const DeckBuilderPage: NextPageWithLayout = () => {
 
         setHasUnsavedChanges(false);
         draftRestoredRef.current = true;
+        // Suppress the "mark as unsaved" effect's next run — it's about to fire
+        // for this same batch of state changes and would otherwise immediately
+        // re-flag this freshly-loaded, untouched deck as having unsaved changes.
+        skipDirtyCheckRef.current = true;
 
         const editDraftRaw = localStorage.getItem(`bna_deck_draft_${deckId}`);
         if (editDraftRaw) {
@@ -235,6 +245,9 @@ const DeckBuilderPage: NextPageWithLayout = () => {
               if (Array.isArray(draft.supportUnitSlots)) setSupportUnitSlots(draft.supportUnitSlots);
               if (Array.isArray(draft.deckCards)) setDeckCards(draft.deckCards);
               if (Array.isArray(draft.weaponSystems)) setWeaponSystems(draft.weaponSystems);
+              // Restoring a draft means the builder differs from the saved server
+              // deck — unlike a clean load, this genuinely is an unsaved change.
+              setHasUnsavedChanges(true);
               window.bus.publish('alert', { type: 'success', message: 'Unsaved changes restored from your previous session' });
               return;
             } else {
@@ -307,6 +320,10 @@ const DeckBuilderPage: NextPageWithLayout = () => {
 
   // Mark as having unsaved changes when deck is modified
   useEffect(() => {
+    if (skipDirtyCheckRef.current) {
+      skipDirtyCheckRef.current = false;
+      return;
+    }
     if (loadedDeckId) {
       setHasUnsavedChanges(true);
     }

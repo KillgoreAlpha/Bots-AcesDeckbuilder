@@ -198,12 +198,7 @@ describe('Deck Builder Edit Mode', () => {
     });
 
     it('should show unsaved changes warning after modification', async () => {
-      // Deliberately not renderDeckBuilderPage(): fully flushing the initial load
-      // trips a real app race (deck-load effect batches deckTitle/deckCards with
-      // loadedDeckId, which the "mark as unsaved" effect reads as an immediate
-      // change) — see pages/deck-builder.tsx:308-312. Left unflushed here to avoid
-      // bundling an app-logic fix into this test-hygiene pass.
-      render(<DeckBuilderPage />);
+      await renderDeckBuilderPage();
 
       await waitFor(() => {
         expect(screen.getByRole('button', { name: /update deck/i })).toBeInTheDocument();
