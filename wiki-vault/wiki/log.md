@@ -1,13 +1,22 @@
----
-type: meta
-title: "Log"
-tags:
-  - log
----
-
 # Log
 
 Append-only. New entries go at the top. Never edit past entries.
+
+---
+
+## 2026-07-10 — Vendored okf-skills, made this vault OKF-conformant
+
+User asked to implement scaccogatto/okf-skills (Open Knowledge Format tooling) then change this vault to use it. Scoped it first rather than diving in, given how much existing tooling is wired to the current layout: three explicit questions confirmed with the user — bundle stays in place at `wiki-vault/wiki/` (not moved to OKF's own `.okf/` default), additive not a replacement (every `wiki-*` skill — query/lint/fold/mode/retrieve/ingest/cli — keeps working exactly as before), and restructure existing notes now rather than adopt going forward only.
+
+Vendored the tooling first (`.claude/skills/{okf,validate,visualize}/`, PR #17), then ran the actual migration. OKF's one hard rule (spec §9: non-reserved `.md` needs frontmatter with a non-empty `type`) turned out to already be satisfied by every concept note in the vault — the only real work was the reserved filenames: renamed each category's `_index.md` → `index.md` (OKF's actual reserved name) and stripped their frontmatter entirely per spec, reduced the bundle-root `index.md`'s frontmatter to just `okf_version: "0.1"`, stripped `log.md`'s frontmatter, and deleted `Pushed note.md` (a frontmatter-less push-to-PR smoke-test artifact that was the validator's one real ERROR). Fixed the two functional wikilinks that pointed at old `_index` paths; left everything else matching `_index` alone since it's historical log/decision prose describing past events, not live references.
+
+Deliberately did NOT touch the vendored `wiki`/`wiki-query`/`wiki-ingest`/`wiki-lint` skill docs' own generic `_index.md` scaffold default — that convention is shared across any vault those skills manage, most of which aren't OKF. The correct override point for a single repo is `wiki-vault/CLAUDE.md` (updated with a new "OKF conformance" section), consistent with how every other Custom Mode deviation already works.
+
+Also had to patch `wiki-vault/wiki-vault-index.json` directly (a plain path find/replace across tree/graph/backlinks) since renaming the real files would otherwise 404 in `vault-viewer.html` — no generator script exists for that index in this repo, a pre-existing gap noted again here.
+
+`uv run .claude/skills/validate/scripts/okf_validate.py wiki-vault/wiki --strict` now passes: 0 errors, 46 soft warnings (mostly missing optional `description`/`timestamp` fields on individual notes, plus the deliberately-kept log heading format). Verified the rename didn't break the live viewer with a Playwright pass (network-mocked, as usual this session) — a renamed `index.md` opens cleanly with no leaked frontmatter.
+
+Filed [[Adopt Open Knowledge Format for wiki-vault, additive not a replacement]].
 
 ---
 

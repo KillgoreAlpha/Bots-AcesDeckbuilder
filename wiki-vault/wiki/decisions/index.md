@@ -1,11 +1,3 @@
----
-type: index
-title: "Decisions Index"
-updated: 2026-07-10
-tags:
-  - index
----
-
 # Decisions
 
 Architecture/process decisions for maintaining this codebase, with context and rationale — not just "what," but "why," so a future session (or a future you) doesn't re-litigate a settled question.
@@ -17,3 +9,4 @@ Architecture/process decisions for maintaining this codebase, with context and r
 - [[Virtual folder tree from source_file frontmatter, not physical restructuring]]
 - [[Wiki Vault editing + push-to-PR, scoped to one vault only]]
 - [[release.yml now runs automatically on asset-file changes]]
+- [[Adopt Open Knowledge Format for wiki-vault, additive not a replacement]]

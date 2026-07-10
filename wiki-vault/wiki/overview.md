@@ -18,5 +18,5 @@ Bots-AcesDeckbuilder is a Next.js/Prisma/MySQL deckbuilding platform for the Bot
 
 ## See Also
 
-- [[wiki/domains/_index|Domains]]
-- [[wiki/decisions/_index|Decisions]]
+- [[wiki/domains/index|Domains]]
+- [[wiki/decisions/index|Decisions]]

@@ -1,11 +1,3 @@
----
-type: index
-title: "Domains Index"
-updated: 2026-07-10
-tags:
-  - index
----
-
 # Domains
 
 Major subsystems of Bots-AcesDeckbuilder, at the level a maintainer needs — not per-symbol detail (that's graphify's job via `graphify query`).
