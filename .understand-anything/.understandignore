@@ -7,12 +7,16 @@
 #   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
 #
 
-# --- Scope-down: analyze only pages/ and components/ ---
+# --- Scope-down: analyze pages/, components/, lib/, and prisma/ ---
 *
 !pages/
 !pages/**
 !components/
 !components/**
+!lib/
+!lib/**
+!prisma/
+!prisma/**
 
 # --- From .gitignore (uncomment to exclude) ---
 
