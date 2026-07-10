@@ -15,3 +15,4 @@ Architecture/process decisions for maintaining this codebase, with context and r
 - [[wiki-vault is a separate vault from graphify-out-obsidian]]
 - [[Skip confirm() dialogs for ephemeral vault-viewer writes]]
 - [[Virtual folder tree from source_file frontmatter, not physical restructuring]]
+- [[Wiki Vault editing + push-to-PR, scoped to one vault only]]
