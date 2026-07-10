@@ -1,10 +1,3 @@
----
-type: meta
-title: "Log"
-tags:
-  - log
----
-
 # Log
 
 Append-only. New entries go at the top. Never edit past entries.
