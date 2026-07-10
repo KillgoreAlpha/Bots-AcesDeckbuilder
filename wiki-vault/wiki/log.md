@@ -11,6 +11,20 @@ Append-only. New entries go at the top. Never edit past entries.
 
 ---
 
+## 2026-07-10 — Backfilled gotchas/decisions from vault-viewer.html debugging
+
+Fixed a run of real, user-reported bugs in `vault-viewer.html`'s live-fetch shim, each reproduced with Playwright before and after the fix (not just inferred from reading code):
+
+- Tags tab crashed the whole app to a blank screen (`api.tags()` response-shape mismatch, no error boundary).
+- Delete silently did nothing (`DELETE`/`GET /api/files/` share a pathname; route matching only checked path, not method).
+- New note/canvas/folder/Daily note silently did nothing (write endpoint was never implemented; unhandled promise rejection, no visible error).
+- Along the way: `wiki-vault`'s tree generator was flat with full-path display names instead of real nested folder nodes -- fixed as part of making New folder work.
+- Removed the native `confirm()` dialog on delete (user's explicit choice: instant delete, no confirmation, since every edit here is ephemeral/in-session only anyway).
+
+Filed as 4 gotchas + 1 decision (see `gotchas/_index.md` and `decisions/_index.md`) so the next session doesn't have to re-diagnose any of this from scratch. This is also a course-correction on a gap the user flagged directly: the vault existed but wasn't being actively written to as real bugs got fixed this session -- this entry (and the notes above it) are that backfill.
+
+---
+
 ## 2026-07-10 — Vault scaffolded
 
 Ran `/wiki` for the first time. Purpose: second brain for Claude to maintain this codebase (not a general PKM vault, not a code graph — that's graphify's job). Chose a custom structure (`domains/`, `decisions/`, `conventions/`, `gotchas/`) over the stock modes, closest to Mode B (GitHub/Repository) blended with Mode D's hot-cache concept.
