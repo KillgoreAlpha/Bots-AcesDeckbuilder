@@ -1,11 +1,3 @@
----
-type: index
-title: "Gotchas Index"
-updated: 2026-07-10
-tags:
-  - index
----
-
 # Gotchas
 
 Known traps, their root causes, and fixes — so the same bug doesn't get independently re-diagnosed from scratch.
