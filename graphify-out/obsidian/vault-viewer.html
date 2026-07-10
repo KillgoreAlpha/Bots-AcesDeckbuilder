@@ -78,9 +78,25 @@
     return content;
   }
 
+  // "tag:foo" is a structured query over each note's real tag list, not text
+  // that appears literally in the file (frontmatter stores tags as a YAML
+  // list, never the string "tag:foo") -- GitHub code search would always
+  // return zero results for it. Answer it locally from the already-loaded
+  // graph nodes instead of hitting the search API at all.
+  function searchTagLocal(tag) {
+    var needle = tag.toLowerCase();
+    return DATA.graph.nodes.filter(function (n) {
+      return (n.tags || []).some(function (t) { return t.toLowerCase() === needle; });
+    }).map(function (n) {
+      return { path: n.id, title: n.label, score: 1, tags: n.tags || [], snippet: '' };
+    });
+  }
+
   // GitHub's code search API gives us live full-text search across every
   // note without prefetching all 6973 files' content.
   async function searchVaultLive(q, limit) {
+    var tagMatch = /^tag:(.+)$/i.exec(q.trim());
+    if (tagMatch) return searchTagLocal(tagMatch[1]);
     var query = encodeURIComponent(q + ' repo:' + OWNER + '/' + REPO + ' path:' + VAULT_PREFIX.replace(/\/$/, ''));
     var res = await fetch('https://api.github.com/search/code?q=' + query + (limit ? '&per_page=' + limit : ''), {
       headers: { Authorization: 'Bearer ' + config.token, Accept: 'application/vnd.github.text-match+json' },
@@ -124,7 +140,7 @@
       if (!q) return json({ hits: [] });
       return dataReady.then(function () { return searchVaultLive(q, limit); }).then(function (hits) { return json({ hits: hits }); });
     }],
-    [/^\/api\/tags$/, function () { return dataReady.then(function () { return json(DATA.tags); }); }],
+    [/^\/api\/tags$/, function () { return dataReady.then(function () { return json({ tags: DATA.tags }); }); }],
     [/^\/api\/properties$/, function () { return json({ properties: [] }); }],
     [/^\/api\/property-types$/, function () { return json({ types: {} }); }],
     [/^\/api\/backlinks$/, function (url) {
