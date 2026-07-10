@@ -32,3 +32,13 @@ Vendored from https://github.com/mattpocock/skills (`.claude/vendor/mattpocock-s
 Model-invoked (reachable automatically, no slash trigger needed): **prototype**, **diagnosing-bugs**, **research**, **tdd**, **domain-modeling**, **codebase-design**, **code-review**, **grilling**.
 
 Only `engineering/` and `productivity/` skills were vendored (per the upstream `.claude-plugin/plugin.json`) — `misc/`, `personal/`, `in-progress/`, and `deprecated/` skills were intentionally left out.
+
+# okf-skills (Open Knowledge Format)
+
+Vendored from https://github.com/scaccogatto/okf-skills (`.claude/vendor/okf-skills/`) into `.claude/skills/`, same copy-in pattern as above. OKF represents knowledge as a directory of markdown files with YAML frontmatter — minimal by design, no schema registry, no runtime. The one hard conformance rule (spec §9): every non-reserved `.md` file has parseable frontmatter with a non-empty `type`. `index.md` and `log.md` are reserved names (directory listing / dated change log) and exempt from the `type` requirement.
+
+- **okf** — produce, maintain, or consume an OKF bundle. Modes: `produce <dir>` (create/extend), `maintain` (sync after a change), `consume` (read as context). Trigger: `/okf`
+- **validate** — deterministic conformance checker (`uv run .claude/skills/validate/scripts/okf_validate.py <bundle-dir> --strict`). Run before committing bundle changes. Trigger: `/validate`
+- **visualize** — render a bundle as a single self-contained interactive HTML graph (`uv run .claude/skills/visualize/scripts/okf_visualize.py <bundle-dir>`). Trigger: `/visualize`
+
+Default bundle location is `.okf/` at a repo root — not used by this repo yet. See the root `CLAUDE.md` if/when a bundle is adopted here.
