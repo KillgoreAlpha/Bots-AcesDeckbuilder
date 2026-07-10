@@ -101,6 +101,9 @@ scripts/docker.sh
 .claude/vendor/playwright-cli/node_modules/
 .playwright-cli/
 
+# personal Claude Code settings overrides (not team-wide)
+.claude/settings.local.json
+
 
 # claude-obsidian wiki vault: user-specific Obsidian state and lockfiles,
 # not shareable vault content
