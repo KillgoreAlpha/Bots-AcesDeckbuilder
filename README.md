@@ -194,8 +194,8 @@ Test suites cover deck validation, card rendering, API endpoints, UI components,
 
 An [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) knowledge graph of this codebase (`pages/`, `components/`, `lib/`, `prisma/`) lives at `.understand-anything/knowledge-graph.json` — 431 nodes, 617 edges, 14 layers, and a 28-step guided tour. Regenerate it with `/understand` after significant changes.
 
-Interactive dashboard: <a href="https://github.com/J3fwt/Bots-AcesDeckbuilder/raw/main/.understand-anything/dashboard.html" download="dashboard.html" rel="noopener">Download dashboard.html</a> — the real `understand-dashboard` app, statically bundled with the graph and all analyzed source files embedded, so it's fully self-contained. GitHub doesn't execute HTML from a repo, so the link downloads the file rather than running it live; open the downloaded file in a browser afterward (double-click it, or `open`/`xdg-open` it from a terminal).
+Interactive dashboard: <a href="https://github.com/J3fwt/Bots-AcesDeckbuilder/raw/main/.understand-anything/dashboard.html.zip" download="dashboard.html.zip" rel="noopener">Download dashboard.html.zip</a> — the real `understand-dashboard` app, statically bundled with the graph and all analyzed source files embedded, so it's fully self-contained. Unzip it and open `dashboard.html` in a browser.
 
-(This is a private repo, so the link must be `github.com/.../raw/...` rather than `raw.githubusercontent.com/...` — the latter needs a signed token and 404s without one, while the `github.com` route uses your logged-in session and redirects to a valid signed URL automatically.)
+(It's zipped rather than linked directly because GitHub always serves raw `.html` files as `text/plain` — a built-in anti-XSS measure that can't be overridden with a `download` attribute or filename hint — so a direct link saves as `.txt` instead of `.html`. Archives aren't subject to that rewrite, so the zip downloads correctly with its real name.)
 
 Regenerate it by running `/understand-dashboard`'s build step, or ask Claude to rebuild it after the graph changes.
