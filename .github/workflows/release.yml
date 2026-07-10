@@ -38,6 +38,9 @@ jobs:
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
+            # Remove the orphaned graph.html asset left over from before this
+            # graph outgrew the 5000-node HTML viz limit -- no-op once it's gone.
+            gh release delete-asset "$TAG" "graph.html" -y 2>/dev/null || true
             gh release upload "$TAG" \
               ".understand-anything/dashboard.html" \
               "graphify-out/obsidian/vault-dashboard.html" \
