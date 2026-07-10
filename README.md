@@ -198,6 +198,8 @@ Interactive dashboard: [Download dashboard.html](https://github.com/J3fwt/Bots-A
 
 (Published as a [release asset](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/tag/v1.0.0) via `.github/workflows/release.yml` rather than linked as a raw repo file — GitHub always serves raw `.html` as `text/plain`, but release assets keep their real content type and filename on download. Push a new `v*` tag after regenerating the dashboard to publish an updated asset.)
 
+A [graphify](https://github.com/Graphify-Labs/graphify) code graph also lives at `graphify-out/graph.json`, with a report at `graphify-out/GRAPH_REPORT.md`. Interactive graph: [Download graph.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/graph.html) — loads `vis-network` from a CDN at open time, so it needs an internet connection but no local build. Regenerate with `graphify update .` and re-publish the same way.
+
 (It's zipped rather than linked directly because GitHub always serves raw `.html` files as `text/plain` — a built-in anti-XSS measure that can't be overridden with a `download` attribute or filename hint — so a direct link saves as `.txt` instead of `.html`. Archives aren't subject to that rewrite, so the zip downloads correctly with its real name.)
 
 Regenerate it by running `/understand-dashboard`'s build step, or ask Claude to rebuild it after the graph changes.

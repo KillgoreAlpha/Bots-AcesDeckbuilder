@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag/release to attach dashboard.html to"
+        description: "Existing tag/release to attach dashboard.html and graph.html to"
         required: true
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Create release and upload dashboard
+      - name: Create release and upload graphs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -40,10 +40,12 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
               ".understand-anything/dashboard.html" \
+              "graphify-out/graph.html" \
               --clobber
           else
             gh release create "$TAG" \
               --title "$TAG" \
               --generate-notes \
-              ".understand-anything/dashboard.html"
+              ".understand-anything/dashboard.html" \
+              "graphify-out/graph.html"
           fi
