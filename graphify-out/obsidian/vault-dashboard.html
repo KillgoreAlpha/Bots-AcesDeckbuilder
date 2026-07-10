@@ -309,6 +309,20 @@
     color: var(--text);
     font-size: 13px;
   }
+  #gh-gate .vault-choice { display: flex; gap: 8px; margin-top: 4px; }
+  #gh-gate .vault-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 12px;
+  }
+  #gh-gate .vault-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  #gh-gate .vault-option input { width: auto; }
   #gh-gate button {
     margin-top: 16px;
     width: 100%;
@@ -329,6 +343,11 @@
   <div class="card">
     <h2>Connect to GitHub</h2>
     <p>This dashboard reads the live graph from your repo — nothing is embedded in this file. The token is kept only in this tab's sessionStorage, never written to disk.</p>
+    <label>Vault</label>
+    <div class="vault-choice">
+      <label class="vault-option" data-vault="wiki"><input type="radio" name="gh-vault" value="wiki" checked />Wiki Vault</label>
+      <label class="vault-option" data-vault="graphify"><input type="radio" name="gh-vault" value="graphify" />Code Graph</label>
+    </div>
     <label for="gh-owner">Owner</label>
     <input id="gh-owner" value="J3fwt" autocomplete="off" />
     <label for="gh-repo">Repo</label>
@@ -804,6 +823,57 @@ function buildCommunityGraph(nodes, links) {
   };
 }
 
+// Loads graphify's own graph.json + .graphify_labels.json and shapes it into
+// this dashboard's {nodes, links} format (community = labeled community name).
+async function loadGraphifyVault(owner, repo, token, byPath) {
+  const graphEntry = byPath.get('graphify-out/graph.json');
+  if (!graphEntry) throw new Error('graphify-out/graph.json not found on this branch');
+  const graph = JSON.parse(await ghBlobText(owner, repo, token, graphEntry.sha));
+
+  let labels = {};
+  const labelsEntry = byPath.get('graphify-out/.graphify_labels.json');
+  if (labelsEntry) labels = JSON.parse(await ghBlobText(owner, repo, token, labelsEntry.sha));
+
+  const nodes = graph.nodes.map(n => {
+    const communityIdx = String(n.community ?? '');
+    return {
+      id: n.id,
+      label: n.label || n.id,
+      type: n.file_type || 'unknown',
+      src: n.source_file,
+      loc: n.source_location,
+      community: labels[communityIdx] || communityIdx,
+    };
+  });
+  const links = graph.links.map(l => ({ s: l.source, t: l.target, r: l.relation || '', c: l.confidence || '' }));
+  return { builtAtCommit: graph.built_at_commit || '', nodes, links };
+}
+
+// Loads the claude-obsidian wiki-vault's index (tree/graph/backlinks/tags,
+// built by build_wiki_vault_index.py) and shapes it the same way -- community
+// here is the top-level folder (domains/decisions/conventions/gotchas/meta),
+// carried as a `_group-<folder>` tag on each node since the wiki vault has no
+// graphify-style numeric community index to join against.
+async function loadWikiVault(owner, repo, token, byPath) {
+  const indexEntry = byPath.get('wiki-vault/wiki-vault-index.json');
+  if (!indexEntry) throw new Error('wiki-vault/wiki-vault-index.json not found on this branch');
+  const idx = JSON.parse(await ghBlobText(owner, repo, token, indexEntry.sha));
+
+  const typeOf = (tags) => (tags.find(t => t.startsWith('type:')) || 'type:note').slice(5);
+  const communityOf = (tags) => (tags.find(t => t.startsWith('_group-')) || '_group-meta').slice(7);
+
+  const nodes = idx.graph.nodes.map(n => ({
+    id: n.id,
+    label: n.label || n.id,
+    type: typeOf(n.tags || []),
+    src: undefined,
+    loc: undefined,
+    community: communityOf(n.tags || []),
+  }));
+  const links = idx.graph.edges.map(e => ({ s: e.source, t: e.target, r: '', c: '' }));
+  return { builtAtCommit: idx.builtAtCommit || '', nodes, links };
+}
+
 async function bootstrapData() {
   const gate = document.getElementById('gh-gate');
   const errorEl = document.getElementById('gh-error');
@@ -812,14 +882,30 @@ async function bootstrapData() {
   const branchEl = document.getElementById('gh-branch');
   const tokenEl = document.getElementById('gh-token');
   const connectBtn = document.getElementById('gh-connect');
+  const vaultOptions = document.querySelectorAll('.vault-option');
+
+  function setVaultSelection(key) {
+    vaultOptions.forEach(el => {
+      const on = el.getAttribute('data-vault') === key;
+      el.classList.toggle('selected', on);
+      el.querySelector('input').checked = on;
+    });
+  }
+  vaultOptions.forEach(el => {
+    el.addEventListener('click', () => setVaultSelection(el.getAttribute('data-vault')));
+  });
 
   const saved = ghSaved();
   if (saved) {
     ownerEl.value = saved.owner; repoEl.value = saved.repo; branchEl.value = saved.branch; tokenEl.value = saved.token;
+    setVaultSelection(saved.vault === 'graphify' ? 'graphify' : 'wiki');
+  } else {
+    setVaultSelection('wiki');
   }
 
   async function connect() {
     const owner = ownerEl.value.trim(), repo = repoEl.value.trim(), branch = branchEl.value.trim(), token = tokenEl.value.trim();
+    const vault = document.querySelector('input[name="gh-vault"]:checked').value;
     errorEl.textContent = '';
     connectBtn.disabled = true;
     connectBtn.textContent = 'Connecting…';
@@ -827,30 +913,13 @@ async function bootstrapData() {
       const tree = await ghApi(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`, token);
       const byPath = new Map(tree.tree.map(e => [e.path, e]));
 
-      const graphEntry = byPath.get('graphify-out/graph.json');
-      if (!graphEntry) throw new Error('graphify-out/graph.json not found on this branch');
-      const graph = JSON.parse(await ghBlobText(owner, repo, token, graphEntry.sha));
+      const { builtAtCommit, nodes, links } = vault === 'graphify'
+        ? await loadGraphifyVault(owner, repo, token, byPath)
+        : await loadWikiVault(owner, repo, token, byPath);
 
-      let labels = {};
-      const labelsEntry = byPath.get('graphify-out/.graphify_labels.json');
-      if (labelsEntry) labels = JSON.parse(await ghBlobText(owner, repo, token, labelsEntry.sha));
-
-      const nodes = graph.nodes.map(n => {
-        const communityIdx = String(n.community ?? '');
-        return {
-          id: n.id,
-          label: n.label || n.id,
-          type: n.file_type || 'unknown',
-          src: n.source_file,
-          loc: n.source_location,
-          community: labels[communityIdx] || communityIdx,
-        };
-      });
-      const links = graph.links.map(l => ({ s: l.source, t: l.target, r: l.relation || '', c: l.confidence || '' }));
-
-      sessionStorage.setItem(GH_KEY, JSON.stringify({ owner, repo, branch, token }));
+      sessionStorage.setItem(GH_KEY, JSON.stringify({ owner, repo, branch, token, vault }));
       gate.style.display = 'none';
-      initApp({ builtAtCommit: graph.built_at_commit || '', nodes, links, communityGraph: buildCommunityGraph(nodes, links) });
+      initApp({ builtAtCommit, nodes, links, communityGraph: buildCommunityGraph(nodes, links) });
     } catch (err) {
       errorEl.textContent = err.message;
       connectBtn.disabled = false;

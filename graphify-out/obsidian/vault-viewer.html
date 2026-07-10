@@ -11,9 +11,15 @@
 (function () {
   var OWNER = 'J3fwt', REPO = 'Bots-AcesDeckbuilder', BRANCH = 'main';
   var GH_KEY = 'vault-viewer-gh-config';
-  var VAULT_PREFIX = 'graphify-out/obsidian/';
+  var VAULTS = {
+    wiki: { label: 'Wiki Vault', prefix: 'wiki-vault/', index: 'wiki-vault/wiki-vault-index.json' },
+    graphify: { label: 'Code Graph', prefix: 'graphify-out/obsidian/', index: 'graphify-out/obsidian/vault-index.json' },
+  };
+  var VAULT_KEY_DEFAULT = 'wiki';
+  var vaultKey = VAULT_KEY_DEFAULT;
+  var VAULT_PREFIX = VAULTS[vaultKey].prefix;
 
-  var DATA = null; // { tree, graph, backlinks, tags } from vault-index.json
+  var DATA = null; // { tree, graph, backlinks, tags, communityGroups } from the vault's index.json
   var contentCache = {}; // path -> content, filled lazily as notes are opened
 
   // The app fires its initial /api/files/, /api/tags, etc. calls as soon as
@@ -75,7 +81,7 @@
   // GitHub's code search API gives us live full-text search across every
   // note without prefetching all 6973 files' content.
   async function searchVaultLive(q, limit) {
-    var query = encodeURIComponent(q + ' repo:' + OWNER + '/' + REPO + ' path:graphify-out/obsidian');
+    var query = encodeURIComponent(q + ' repo:' + OWNER + '/' + REPO + ' path:' + VAULT_PREFIX.replace(/\/$/, ''));
     var res = await fetch('https://api.github.com/search/code?q=' + query + (limit ? '&per_page=' + limit : ''), {
       headers: { Authorization: 'Bearer ' + config.token, Accept: 'application/vnd.github.text-match+json' },
     });
@@ -132,7 +138,17 @@
     [/^\/api\/graph$/, function () { return dataReady.then(function () { return json(DATA.graph); }); }],
     [/^\/api\/reindex$/, function () { return json({ ok: true }); }],
 
-    [/^\/api\/uistate\//, function () { return json({}); }],
+    [/^\/api\/uistate\//, function (url, init) {
+      // Pre-populate the graph view's "Groups" with one color-coded entry
+      // per community/folder, matched via a `_group-*` tag every note
+      // carries -- the same mechanism real Obsidian users configure by
+      // hand for community coloring, just seeded automatically.
+      if (init && init.method && init.method !== 'GET') return json({ ok: true });
+      return dataReady.then(function () {
+        if (!DATA.communityGroups || !DATA.communityGroups.length) return json({});
+        return json({ graphSettings: { groups: DATA.communityGroups.map(function (g) { return { query: g.query, color: g.color }; }) } });
+      });
+    }],
     [/^\/api\/settings\/browse/, function () { return json({ dir: '', parent: '', roots: [], folders: [] }); }],
     [/^\/api\/settings\//, function () { return json({ ui: { theme: 'obsidian-dark' } }); }],
 
@@ -176,15 +192,18 @@
     try { return JSON.parse(sessionStorage.getItem(GH_KEY) || 'null'); } catch (e) { return null; }
   }
 
-  async function connect(owner, repo, branch, token) {
+  async function connect(owner, repo, branch, token, vault) {
     OWNER = owner; REPO = repo; BRANCH = branch;
+    vaultKey = VAULTS[vault] ? vault : VAULT_KEY_DEFAULT;
+    VAULT_PREFIX = VAULTS[vaultKey].prefix;
+    var indexPath = VAULTS[vaultKey].index;
     var tree = await ghApi('https://api.github.com/repos/' + owner + '/' + repo + '/git/trees/' + encodeURIComponent(branch) + '?recursive=1', token);
     var treeByPath = new Map(tree.tree.map(function (e) { return [e.path, e]; }));
-    var indexEntry = treeByPath.get(VAULT_PREFIX + 'vault-index.json');
-    if (!indexEntry) throw new Error(VAULT_PREFIX + 'vault-index.json not found on this branch');
+    var indexEntry = treeByPath.get(indexPath);
+    if (!indexEntry) throw new Error(indexPath + ' not found on this branch');
     DATA = JSON.parse(await ghBlobText(indexEntry.sha, token));
     config = { token: token, treeByPath: treeByPath };
-    sessionStorage.setItem(GH_KEY, JSON.stringify({ owner: owner, repo: repo, branch: branch, token: token }));
+    sessionStorage.setItem(GH_KEY, JSON.stringify({ owner: owner, repo: repo, branch: branch, token: token, vault: vaultKey }));
     resolveDataReady();
   }
 
@@ -199,6 +218,10 @@
       '#gh-gate p{margin:0 0 18px;font-size:13px;color:#9a9a9a;}' +
       '#gh-gate label{display:block;font-size:11px;color:#9a9a9a;margin:10px 0 4px;}' +
       '#gh-gate input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #3a3a3a;background:#1e1e1e;color:#e7e9ee;font-size:13px;}' +
+      '#gh-gate .vault-choice{display:flex;gap:8px;margin-top:4px;}' +
+      '#gh-gate .vault-option{flex:1;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;border:1px solid #3a3a3a;cursor:pointer;font-size:12px;}' +
+      '#gh-gate .vault-option.selected{border-color:#6ea8fe;background:rgba(110,168,254,0.1);}' +
+      '#gh-gate .vault-option input{width:auto;}' +
       '#gh-gate button{margin-top:16px;width:100%;padding:9px;border:none;border-radius:8px;background:#6ea8fe;color:#0b0b0b;font-size:13px;font-weight:600;cursor:pointer;}' +
       '#gh-gate button:disabled{opacity:0.5;cursor:default;}' +
       '#gh-gate .error{color:#e5484d;font-size:12px;margin-top:10px;min-height:16px;}' +
@@ -206,6 +229,11 @@
       '<div class="card">' +
       '<h2>Connect to GitHub</h2>' +
       '<p>This viewer reads the live vault from your repo -- nothing is embedded in this file. The token is kept only in this tab\'s sessionStorage.</p>' +
+      '<label>Vault</label>' +
+      '<div class="vault-choice">' +
+      '<label class="vault-option" data-vault="wiki"><input type="radio" name="gh-vault" value="wiki" checked />' + VAULTS.wiki.label + '</label>' +
+      '<label class="vault-option" data-vault="graphify"><input type="radio" name="gh-vault" value="graphify" />' + VAULTS.graphify.label + '</label>' +
+      '</div>' +
       '<label>Owner</label><input id="gh-owner" value="' + OWNER + '" autocomplete="off" />' +
       '<label>Repo</label><input id="gh-repo" value="' + REPO + '" autocomplete="off" />' +
       '<label>Branch</label><input id="gh-branch" value="' + BRANCH + '" autocomplete="off" />' +
@@ -215,12 +243,27 @@
       '</div>';
     document.body.appendChild(gate);
 
+    var vaultOptions = gate.querySelectorAll('.vault-option');
+    function setVaultSelection(key) {
+      vaultOptions.forEach(function (el) {
+        var on = el.getAttribute('data-vault') === key;
+        el.classList.toggle('selected', on);
+        el.querySelector('input').checked = on;
+      });
+    }
+    vaultOptions.forEach(function (el) {
+      el.addEventListener('click', function () { setVaultSelection(el.getAttribute('data-vault')); });
+    });
+
     var saved = ghSaved();
     if (saved) {
       gate.querySelector('#gh-owner').value = saved.owner;
       gate.querySelector('#gh-repo').value = saved.repo;
       gate.querySelector('#gh-branch').value = saved.branch;
       gate.querySelector('#gh-token').value = saved.token;
+      setVaultSelection(VAULTS[saved.vault] ? saved.vault : VAULT_KEY_DEFAULT);
+    } else {
+      setVaultSelection(VAULT_KEY_DEFAULT);
     }
 
     var btn = gate.querySelector('#gh-connect');
@@ -231,11 +274,12 @@
       var repo = gate.querySelector('#gh-repo').value.trim();
       var branch = gate.querySelector('#gh-branch').value.trim();
       var token = gate.querySelector('#gh-token').value.trim();
+      var vault = gate.querySelector('input[name="gh-vault"]:checked').value;
       errorEl.textContent = '';
       btn.disabled = true;
       btn.textContent = 'Connecting…';
       try {
-        await connect(owner, repo, branch, token);
+        await connect(owner, repo, branch, token, vault);
         gate.remove();
       } catch (err) {
         errorEl.textContent = err.message;
