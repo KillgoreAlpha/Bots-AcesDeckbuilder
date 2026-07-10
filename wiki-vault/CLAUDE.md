@@ -10,17 +10,17 @@ Created: 2026-07-10
 ```
 wiki-vault/
 ├── .raw/              # immutable source documents (empty until something is ingested)
-├── wiki/
+├── wiki/               # an Open Knowledge Format (OKF) bundle -- see "OKF conformance" below
 │   ├── domains/       # major subsystems: deckbuilder, analytics, auth, admin, docker, card images, knowledge graphs
-│   │   └── _index.md
+│   │   └── index.md   # reserved OKF filename: directory listing, no frontmatter
 │   ├── decisions/     # architecture/process decisions with rationale
-│   │   └── _index.md
+│   │   └── index.md
 │   ├── conventions/   # recurring patterns to follow
-│   │   └── _index.md
+│   │   └── index.md
 │   ├── gotchas/       # known traps and their fixes
-│   │   └── _index.md
-│   ├── index.md       # master catalog
-│   ├── log.md         # append-only chronological record
+│   │   └── index.md
+│   ├── index.md       # bundle-root index -- reserved OKF filename, frontmatter carries only okf_version
+│   ├── log.md         # append-only chronological record -- reserved OKF filename, no frontmatter
 │   ├── hot.md          # hot cache: ~500-word recent-context summary
 │   └── overview.md     # executive summary
 ├── _templates/         # Templater templates: decision.md, convention.md, gotcha.md, domain.md
@@ -29,19 +29,24 @@ wiki-vault/
 
 ## Conventions
 
-- All notes use YAML frontmatter: `type`, `status`, `created`, `updated`, `tags` (minimum).
-- Wikilinks use `[[Note Name]]` format: filenames are unique, no paths needed.
+- All notes use YAML frontmatter: `type`, `status`, `created`, `updated`, `tags` (minimum) — this also satisfies OKF's one hard conformance rule (spec §9: every non-reserved `.md` needs a non-empty `type`).
+- Wikilinks use `[[Note Name]]` format: filenames are unique, no paths needed. Exception: the bundle-root `wiki/index.md` links into per-category `index.md` files by path (`[[wiki/decisions/index|Decisions]]`), since those share the reserved `index.md` name across directories and a bare `[[index]]` would be ambiguous.
 - `.raw/` contains source documents: never modify them.
-- `wiki/index.md` is the master catalog: update on every new page.
-- `wiki/log.md` is append-only: new entries go at the TOP, never edit past entries.
+- `index.md` (per directory, reserved OKF name) is a directory listing: no frontmatter, plain markdown. The bundle-root `wiki/index.md` is the one exception allowed frontmatter, and only `okf_version`.
+- `wiki/log.md` (reserved OKF name) is append-only, no frontmatter: new entries go at the TOP, never edit past entries.
 - `wiki/hot.md` is a cache, not a journal: overwrite it completely after every significant session.
+
+## OKF conformance
+
+`wiki-vault/wiki/` is a conformant [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf) bundle — see the vendored `okf`/`validate`/`visualize` skills at `.claude/skills/{okf,validate,visualize}/` (source: `.claude/vendor/okf-skills/`). This is additive: OKF just makes the frontmatter/structure conformant to a portable standard, it does not replace anything below. Check conformance with `uv run .claude/skills/validate/scripts/okf_validate.py wiki-vault/wiki --strict`; visualize with `.claude/skills/visualize/scripts/okf_visualize.py wiki-vault/wiki`. `wiki/log.md`'s date headings (`## 2026-07-10 — Title`) intentionally keep their titles rather than reformatting to OKF's bare `## YYYY-MM-DD` template — a soft warning, not an error, and the titles carry real signal for skimming.
 
 ## Operations
 
-- **File a decision/convention/gotcha**: create a note from the matching `_templates/*.md`, link it from the relevant `_index.md`, update `wiki/index.md` if it's a new category.
+- **File a decision/convention/gotcha**: create a note from the matching `_templates/*.md`, link it from the relevant category's `index.md`, update `wiki/index.md` if it's a new category.
 - **Query**: ask any question about how/why this codebase does something; read `wiki/hot.md` first, then `wiki/index.md`, then drill into the specific page.
 - **Lint**: say "lint the wiki" to run a health check (orphans, dead links, stale claims).
 - **Save**: `/save` to file the current conversation as a structured note.
+- **Validate OKF conformance**: `/validate wiki-vault/wiki --strict`.
 
 ## Relationship to graphify
 
