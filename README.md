@@ -192,14 +192,16 @@ Test suites cover deck validation, card rendering, API endpoints, UI components,
 
 ## Knowledge Graph
 
+Both graphs are published as [release assets](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/tag/v1.0.0) via `.github/workflows/release.yml` rather than linked as raw repo files — GitHub always serves raw `.html` from the repo as `text/plain`, but release assets keep their real content type and filename on download. Push a new `v*` tag (or re-run the workflow against an existing tag) after regenerating either graph to publish an updated asset.
+
+### Understand-Anything
+
 An [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) knowledge graph of this codebase (`pages/`, `components/`, `lib/`, `prisma/`) lives at `.understand-anything/knowledge-graph.json` — 431 nodes, 617 edges, 14 layers, and a 28-step guided tour. Regenerate it with `/understand` after significant changes.
 
 Interactive dashboard: [Download dashboard.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/dashboard.html) — the real `understand-dashboard` app, statically bundled with the graph and all analyzed source files embedded, so it's fully self-contained. Open the downloaded file in a browser.
 
-(Published as a [release asset](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/tag/v1.0.0) via `.github/workflows/release.yml` rather than linked as a raw repo file — GitHub always serves raw `.html` as `text/plain`, but release assets keep their real content type and filename on download. Push a new `v*` tag after regenerating the dashboard to publish an updated asset.)
+### Graphify
 
-A [graphify](https://github.com/Graphify-Labs/graphify) code graph also lives at `graphify-out/graph.json`, with a report at `graphify-out/GRAPH_REPORT.md`. Interactive graph: [Download graph.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/graph.html) — loads `vis-network` from a CDN at open time, so it needs an internet connection but no local build. Regenerate with `graphify update .` and re-publish the same way.
+A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json`, with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`.
 
-(It's zipped rather than linked directly because GitHub always serves raw `.html` files as `text/plain` — a built-in anti-XSS measure that can't be overridden with a `download` attribute or filename hint — so a direct link saves as `.txt` instead of `.html`. Archives aren't subject to that rewrite, so the zip downloads correctly with its real name.)
-
-Regenerate it by running `/understand-dashboard`'s build step, or ask Claude to rebuild it after the graph changes.
+Interactive graph: [Download graph.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/graph.html) — loads `vis-network` from a CDN at open time, so it needs an internet connection but no local build.
