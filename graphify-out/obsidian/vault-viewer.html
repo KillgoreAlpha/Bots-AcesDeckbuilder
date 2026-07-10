@@ -22,6 +22,11 @@
 
   var DATA = null; // { tree, graph, backlinks, tags, communityGroups } from the vault's index.json
   var contentCache = {}; // path -> content, filled lazily as notes are opened
+  // Wiki Vault only: a full snapshot of every note's content as of connect
+  // time, so "what changed" can be computed by diffing against contentCache
+  // rather than tracking every edit/rename/delete incrementally. null until
+  // prefetchWikiContent() runs (only for vaultKey === 'wiki').
+  var originalContent = null;
 
   // The app fires its initial /api/files/, /api/tags, etc. calls as soon as
   // it mounts, before the user has had a chance to submit a token. Rather
@@ -135,9 +140,71 @@
     return removed;
   }
 
+  function dirOf(path) {
+    var slash = path.lastIndexOf('/');
+    return slash === -1 ? '' : path.slice(0, slash);
+  }
+
+  function findNodeAndParent(root, path) {
+    var result = null;
+    (function walk(node) {
+      if (result) return;
+      (node.children || []).forEach(function (c) {
+        if (result) return;
+        if (c.path === path) result = { node: c, parent: node };
+        else if (c.type === 'folder') walk(c);
+      });
+    })(root);
+    return result;
+  }
+
+  function movePrefix(oldPrefix, newPrefix, path) {
+    return path === oldPrefix ? newPrefix : newPrefix + path.slice(oldPrefix.length);
+  }
+
+  // Real tree move (not the previous no-op that just returned {ok:true}):
+  // relabels the node and every descendant's path/name, carries any cached
+  // content along to the new path(s), then re-parents under the target dir.
+  function renameNode(from, to) {
+    var found = findNodeAndParent(DATA.tree, from);
+    if (!found) return false;
+    var idx = found.parent.children.indexOf(found.node);
+    found.parent.children.splice(idx, 1);
+    (function relabel(n) {
+      n.path = movePrefix(from, to, n.path);
+      var slash = n.path.lastIndexOf('/');
+      n.name = slash === -1 ? n.path : n.path.slice(slash + 1);
+      (n.children || []).forEach(relabel);
+    })(found.node);
+    ensureFolderPath(dirOf(to)).children.push(found.node);
+    Object.keys(contentCache).slice().forEach(function (p) {
+      if (p === from || p.indexOf(from + '/') === 0) {
+        var np = movePrefix(from, to, p);
+        contentCache[np] = contentCache[p];
+        if (np !== p) delete contentCache[p];
+      }
+    });
+    return true;
+  }
+
   async function ghApi(url, token) {
     var res = await fetch(url, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error('GitHub API ' + res.status + ': ' + url.replace(/^https:\/\/api\.github\.com/, ''));
+    return res.json();
+  }
+
+  // Used only by the Wiki Vault push-changes flow -- everything else in this
+  // shim is read-only. Requires a token with repo Contents write access.
+  async function ghApiWrite(url, token, method, body) {
+    var res = await fetch(url, {
+      method: method,
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      var detail = await res.text().catch(function () { return ''; });
+      throw new Error('GitHub API ' + res.status + ': ' + url.replace(/^https:\/\/api\.github\.com/, '') + (detail ? ' -- ' + detail.slice(0, 300) : ''));
+    }
     return res.json();
   }
 
@@ -197,6 +264,212 @@
     });
   }
 
+  // ---------- Wiki Vault editing: list + push changes ----------
+  // Eagerly fetches every note's content once at connect time (wiki-vault is
+  // small -- a few dozen notes) so "what changed" is a plain snapshot diff
+  // against contentCache, instead of hooking every write/rename/delete route
+  // to track deltas incrementally.
+  async function prefetchWikiContent() {
+    var paths = [];
+    walkTree(DATA.tree, function (c) { if (c.type === 'file') paths.push(c.path); });
+    for (var i = 0; i < paths.length; i++) {
+      try { await fetchNoteContent(paths[i]); } catch (e) { /* unreadable note -- skip, not diffable */ }
+    }
+    originalContent = {};
+    Object.keys(contentCache).forEach(function (p) { originalContent[p] = contentCache[p]; });
+  }
+
+  // Returns { path: { type: 'created'|'modified'|'deleted', content? } }.
+  // A path only shows up once its content has actually been fetched/edited
+  // (contentCache has it) -- an untouched note can't have changed.
+  function computePendingChanges() {
+    if (!originalContent) return {};
+    var current = {};
+    walkTree(DATA.tree, function (c) { if (c.type === 'file') current[c.path] = true; });
+    var changes = {};
+    Object.keys(current).forEach(function (p) {
+      var have = contentCache[p];
+      if (have === undefined) return;
+      if (!(p in originalContent)) changes[p] = { type: 'created', content: have };
+      else if (have !== originalContent[p]) changes[p] = { type: 'modified', content: have };
+    });
+    Object.keys(originalContent).forEach(function (p) {
+      if (!current[p]) changes[p] = { type: 'deleted' };
+    });
+    return changes;
+  }
+
+  function changeIcon(type) {
+    return type === 'created' ? '+' : type === 'deleted' ? '−' : '~';
+  }
+
+  var CHANGES_CSS =
+    '#vv-changes-badge{position:fixed;right:16px;bottom:16px;z-index:99998;padding:8px 14px;border-radius:20px;' +
+    'border:1px solid #3a3a3a;background:#2a2a2a;color:#e7e9ee;font:12px -apple-system,sans-serif;cursor:pointer;}' +
+    '#vv-changes-badge:hover{background:#333;}' +
+    '#vv-changes-panel{position:fixed;right:16px;bottom:56px;z-index:99998;width:320px;max-height:60vh;' +
+    'display:flex;flex-direction:column;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:10px;padding:12px;' +
+    'color:#e7e9ee;font:12px -apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);}' +
+    '.vv-changes-header{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:8px;}' +
+    '.vv-changes-header button{background:none;border:none;color:#9a9a9a;font-size:16px;cursor:pointer;}' +
+    '.vv-changes-list{overflow:auto;flex:1;min-height:20px;max-height:220px;margin-bottom:8px;}' +
+    '.vv-changes-empty{color:#9a9a9a;padding:8px 0;}' +
+    '.vv-change-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #333;}' +
+    '.vv-change-type{width:14px;text-align:center;font-weight:700;}' +
+    '.vv-change-created{color:#3fb950;}.vv-change-modified{color:#d29922;}.vv-change-deleted{color:#e5484d;}' +
+    '.vv-change-path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+    '.vv-change-discard{background:none;border:none;color:#9a9a9a;cursor:pointer;font-size:13px;}' +
+    '.vv-commit-msg{width:100%;box-sizing:border-box;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:6px;' +
+    'color:#e7e9ee;padding:6px;font:inherit;resize:vertical;margin-bottom:8px;}' +
+    '.vv-push-btn{width:100%;padding:8px;border:none;border-radius:8px;background:#6ea8fe;color:#0b0b0b;' +
+    'font-weight:600;cursor:pointer;}' +
+    '.vv-push-btn:disabled{opacity:.5;cursor:default;}' +
+    '.vv-push-status{margin-top:8px;font-size:11px;color:#9a9a9a;word-break:break-word;}' +
+    '.vv-push-status a{color:#6ea8fe;}';
+
+  var changesBadgeEl = null, changesPanelEl = null;
+
+  function discardChange(path) {
+    var c = computePendingChanges()[path];
+    if (!c) return;
+    if (c.type === 'deleted') {
+      var slash = path.lastIndexOf('/');
+      var name = slash === -1 ? path : path.slice(slash + 1);
+      var ext = (name.split('.').pop() || '').toLowerCase();
+      ensureFolderPath(dirOf(path)).children.push({ name: name, path: path, type: 'file', ext: ext, size: originalContent[path].length });
+      contentCache[path] = originalContent[path];
+    } else if (c.type === 'modified') {
+      contentCache[path] = originalContent[path];
+    } else if (c.type === 'created') {
+      removeTreeNode(path);
+    }
+    refreshChangesUI();
+  }
+
+  async function doPush(message) {
+    var changes = computePendingChanges();
+    var paths = Object.keys(changes);
+    if (!paths.length || !changesPanelEl) return;
+    var statusEl = changesPanelEl.querySelector('.vv-push-status');
+    var pushBtn = changesPanelEl.querySelector('.vv-push-btn');
+    pushBtn.disabled = true;
+    statusEl.textContent = 'Pushing…';
+    try {
+      var refData = await ghApi('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/ref/heads/' + encodeURIComponent(BRANCH), config.token);
+      var baseSha = refData.object.sha;
+      var baseCommit = await ghApi('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/commits/' + baseSha, config.token);
+      var treeEntries = paths.map(function (p) {
+        var fullPath = VAULT_PREFIX + p;
+        if (changes[p].type === 'deleted') return { path: fullPath, mode: '100644', type: 'blob', sha: null };
+        return { path: fullPath, mode: '100644', type: 'blob', content: changes[p].content };
+      });
+      var newTree = await ghApiWrite('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/trees', config.token, 'POST', {
+        base_tree: baseCommit.tree.sha, tree: treeEntries,
+      });
+      var newCommit = await ghApiWrite('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/commits', config.token, 'POST', {
+        message: message, tree: newTree.sha, parents: [baseSha],
+      });
+      var branchName = 'vault-viewer/wiki-edits-' + Date.now();
+      await ghApiWrite('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/refs', config.token, 'POST', {
+        ref: 'refs/heads/' + branchName, sha: newCommit.sha,
+      });
+      var body = 'Pushed from vault-viewer.html (Wiki Vault editor):\n\n' + paths.map(function (p) {
+        return '- ' + changeIcon(changes[p].type) + ' ' + p;
+      }).join('\n');
+      var pr = await ghApiWrite('https://api.github.com/repos/' + OWNER + '/' + REPO + '/pulls', config.token, 'POST', {
+        title: message, head: branchName, base: BRANCH, body: body,
+      });
+      // This push's content is now the new baseline for these paths -- main
+      // itself is untouched (changes landed on branchName via a PR), but the
+      // *pending changes list* should go back to empty since there's nothing
+      // left un-pushed for what we just sent.
+      paths.forEach(function (p) {
+        if (changes[p].type === 'deleted') delete originalContent[p];
+        else originalContent[p] = changes[p].content;
+      });
+      statusEl.innerHTML = 'Pushed — <a href="' + pr.html_url + '" target="_blank" rel="noopener">PR #' + pr.number + '</a>';
+      changesPanelEl.querySelector('.vv-commit-msg').value = '';
+      renderChangesPanel();
+    } catch (err) {
+      statusEl.textContent = 'Push failed: ' + err.message;
+      pushBtn.disabled = false;
+    }
+  }
+
+  function renderChangesPanel() {
+    if (!changesBadgeEl) return;
+    changesBadgeEl.style.display = vaultKey === 'wiki' && originalContent ? '' : 'none';
+    if (vaultKey !== 'wiki') return;
+    var changes = computePendingChanges();
+    var paths = Object.keys(changes).sort();
+    changesBadgeEl.textContent = paths.length ? ('Changes (' + paths.length + ')') : 'Changes';
+    var list = changesPanelEl.querySelector('.vv-changes-list');
+    var pushBtn = changesPanelEl.querySelector('.vv-push-btn');
+    var msgInput = changesPanelEl.querySelector('.vv-commit-msg');
+    pushBtn.disabled = paths.length === 0;
+    if (!paths.length) {
+      list.innerHTML = '<div class="vv-changes-empty">No changes yet.</div>';
+      return;
+    }
+    list.innerHTML = paths.map(function (p) {
+      var c = changes[p];
+      var safePath = p.replace(/"/g, '&quot;');
+      var displayPath = p.replace(/</g, '&lt;');
+      return '<div class="vv-change-row" data-path="' + safePath + '">' +
+        '<span class="vv-change-type vv-change-' + c.type + '">' + changeIcon(c.type) + '</span>' +
+        '<span class="vv-change-path" title="' + displayPath + '">' + displayPath + '</span>' +
+        '<button class="vv-change-discard" title="Discard this change">×</button>' +
+        '</div>';
+    }).join('');
+    if (!msgInput.value) {
+      msgInput.value = 'wiki-vault: ' + paths.length + ' note' + (paths.length > 1 ? 's' : '') + ' via vault-viewer';
+    }
+  }
+
+  function refreshChangesUI() {
+    renderChangesPanel();
+  }
+
+  function buildChangesUI() {
+    changesBadgeEl = document.createElement('button');
+    changesBadgeEl.id = 'vv-changes-badge';
+    changesBadgeEl.textContent = 'Changes';
+    changesBadgeEl.style.display = 'none';
+    document.body.appendChild(changesBadgeEl);
+
+    changesPanelEl = document.createElement('div');
+    changesPanelEl.id = 'vv-changes-panel';
+    changesPanelEl.style.display = 'none';
+    changesPanelEl.innerHTML =
+      '<style>' + CHANGES_CSS + '</style>' +
+      '<div class="vv-changes-header"><span>Pending changes</span><button class="vv-changes-close" title="Close">×</button></div>' +
+      '<div class="vv-changes-list"></div>' +
+      '<textarea class="vv-commit-msg" placeholder="Commit message" rows="2"></textarea>' +
+      '<button class="vv-push-btn" disabled>Push &amp; open PR</button>' +
+      '<div class="vv-push-status"></div>';
+    document.body.appendChild(changesPanelEl);
+
+    changesBadgeEl.addEventListener('click', function () {
+      var open = changesPanelEl.style.display !== 'none';
+      changesPanelEl.style.display = open ? 'none' : 'block';
+      if (!open) renderChangesPanel();
+    });
+    changesPanelEl.querySelector('.vv-changes-close').addEventListener('click', function () {
+      changesPanelEl.style.display = 'none';
+    });
+    changesPanelEl.querySelector('.vv-changes-list').addEventListener('click', function (e) {
+      var btn = e.target.closest('.vv-change-discard');
+      if (!btn) return;
+      var row = e.target.closest('.vv-change-row');
+      discardChange(row.getAttribute('data-path'));
+    });
+    changesPanelEl.querySelector('.vv-push-btn').addEventListener('click', function () {
+      var msg = changesPanelEl.querySelector('.vv-commit-msg').value.trim();
+      if (!msg) return;
+      doPush(msg);
+    });
+  }
+
   var routes = [
     [/^\/auth\/status$/, function () { return json({ passwordSet: true, mustChangePassword: false }); }],
     [/^\/auth\/me$/, function () { return json({ authenticated: true, mustChangePassword: false }); }],
@@ -210,6 +483,7 @@
         return dataReady.then(function () {
           var path = getParam(url, 'path') || '';
           var removed = removeTreeNode(path);
+          refreshChangesUI();
           // No trash/restore flow here (no backend to hold it) -- a removal
           // that actually happened is honestly "deleted permanently", not
           // the "moved to trash" the app's toast defaults to otherwise.
@@ -225,6 +499,7 @@
           var content = body.content || '';
           insertFileNode(body.path, content.length);
           contentCache[body.path] = content;
+          refreshChangesUI();
           return json({ ok: true });
         });
       }
@@ -242,6 +517,14 @@
         var body = JSON.parse((init && init.body) || '{}');
         ensureFolderPath(body.path);
         return json({ ok: true });
+      });
+    }],
+    [/^\/api\/files\/rename$/, function (url, init) {
+      return dataReady.then(function () {
+        var body = JSON.parse((init && init.body) || '{}');
+        var ok = renameNode(body.from, body.to);
+        refreshChangesUI();
+        return json({ ok: ok });
       });
     }],
     [/^\/api\/files\/trash$/, function () { return json({ items: [] }); }],
@@ -389,7 +672,10 @@
     DATA = JSON.parse(await ghBlobText(indexEntry.sha, token));
     config = { token: token, treeByPath: treeByPath };
     sessionStorage.setItem(GH_KEY, JSON.stringify({ owner: owner, repo: repo, branch: branch, token: token, vault: vaultKey }));
+    originalContent = null;
     resolveDataReady();
+    if (vaultKey === 'wiki') await prefetchWikiContent();
+    refreshChangesUI();
   }
 
   function showGate() {
@@ -423,7 +709,8 @@
       '<label>Owner</label><input id="gh-owner" value="' + OWNER + '" autocomplete="off" />' +
       '<label>Repo</label><input id="gh-repo" value="' + REPO + '" autocomplete="off" />' +
       '<label>Branch</label><input id="gh-branch" value="' + BRANCH + '" autocomplete="off" />' +
-      '<label>Personal access token (repo read scope)</label><input id="gh-token" type="password" autocomplete="off" placeholder="ghp_&hellip;" />' +
+      '<label>Personal access token</label><input id="gh-token" type="password" autocomplete="off" placeholder="ghp_&hellip;" />' +
+      '<p style="margin:6px 0 0;font-size:11px;">Read-only (repo:read) is enough to browse. Editing the Wiki Vault and pushing changes needs a token with Contents write access instead -- editing is only offered for that vault, and any push opens a PR rather than committing directly.</p>' +
       '<button id="gh-connect">Connect</button>' +
       '<div class="error" id="gh-error"></div>' +
       '</div>';
@@ -479,8 +766,9 @@
     if (saved && saved.token) tryConnect();
   }
 
-  if (document.body) showGate();
-  else document.addEventListener('DOMContentLoaded', showGate);
+  function boot() { showGate(); buildChangesUI(); }
+  if (document.body) boot();
+  else document.addEventListener('DOMContentLoaded', boot);
 })();
 </script>
 
