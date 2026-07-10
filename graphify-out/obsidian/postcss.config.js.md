@@ -1,0 +1,16 @@
+---
+source_file: "postcss.config.js"
+type: "code"
+community: "postcss.config.js"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/postcssconfigjs
+---
+
+# postcss.config.js
+
+**Source:** [postcss.config.js:L1](../../postcss.config.js)
+
+#graphify/code #graphify/EXTRACTED #community/postcssconfigjs

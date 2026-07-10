@@ -1,0 +1,21 @@
+---
+source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx"
+type: "code"
+community: "Community None"
+location: "L138"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_None
+---
+
+# DomainNodeDetails()
+
+**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx:L138](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx)
+
+## Connections
+- [[NodeInfo.tsx]] - `contains` [EXTRACTED]
+- [[useDashboardStore]] - `calls` [EXTRACTED]
+- [[useI18n()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_None

@@ -1,0 +1,19 @@
+---
+source_file: "package.json"
+type: "code"
+community: "devDependencies"
+location: "L58"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/devDependencies
+---
+
+# tailwindcss
+
+**Source:** [package.json:L58](../../package.json)
+
+## Connections
+- [[devDependencies_3]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/devDependencies
