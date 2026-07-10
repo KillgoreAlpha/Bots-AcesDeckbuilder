@@ -1,8 +1,100 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "bd4eba803fb3aef9bed853d5c7133c502e77e91f",
-  "generatedAt": "2026-07-10T01:13:05.839Z",
+  "gitCommitHash": "aabe9cc7e63da033aecab9904f582506677f2dc8",
+  "generatedAt": "2026-07-10T01:30:20.200Z",
   "files": {
+    "components/CardPopularity.tsx": {
+      "filePath": "components/CardPopularity.tsx",
+      "contentHash": "55d2ca84a3c3d3acbb1e1e6b79459bd0b06932c2fbcf289cff4f951e3f2b5f72",
+      "functions": [
+        {
+          "name": "formatCardType",
+          "params": [
+            "type"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "CardPopularity",
+          "params": [
+            "{ \n  initialCardType = 'all',\n  limit = 20 \n}"
+          ],
+          "exported": false,
+          "lineCount": 184
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect",
+            "memo"
+          ]
+        },
+        {
+          "source": "./ui/CardImage",
+          "specifiers": [
+            "CardImage"
+          ]
+        },
+        {
+          "source": "./ui/StatBlock",
+          "specifiers": [
+            "StatBlock",
+            "StatBlockProps"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 314,
+      "hasStructuralAnalysis": true
+    },
+    "components/DeckStats.tsx": {
+      "filePath": "components/DeckStats.tsx",
+      "contentHash": "b381c8c8845776d9303ec55c1fd19f9210c1327c3492eaba01e582d0eb517e11",
+      "functions": [
+        {
+          "name": "DeckStats",
+          "params": [
+            "{ deckId }"
+          ],
+          "exported": false,
+          "lineCount": 184
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "./ui/StatBlock",
+          "specifiers": [
+            "StatBlock",
+            "StatBlockProps"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
     "components/admin/AuditLog.tsx": {
       "filePath": "components/admin/AuditLog.tsx",
       "contentHash": "7f5d51c51bc001b1c2a694c4e00be0e72742e014d00ad955a9c84d92964db808",
@@ -258,57 +350,6 @@
         "UserTable"
       ],
       "totalLines": 69,
-      "hasStructuralAnalysis": true
-    },
-    "components/CardPopularity.tsx": {
-      "filePath": "components/CardPopularity.tsx",
-      "contentHash": "55d2ca84a3c3d3acbb1e1e6b79459bd0b06932c2fbcf289cff4f951e3f2b5f72",
-      "functions": [
-        {
-          "name": "formatCardType",
-          "params": [
-            "type"
-          ],
-          "returnType": "string",
-          "exported": false,
-          "lineCount": 5
-        },
-        {
-          "name": "CardPopularity",
-          "params": [
-            "{ \n  initialCardType = 'all',\n  limit = 20 \n}"
-          ],
-          "exported": false,
-          "lineCount": 184
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "React",
-            "useState",
-            "useEffect",
-            "memo"
-          ]
-        },
-        {
-          "source": "./ui/CardImage",
-          "specifiers": [
-            "CardImage"
-          ]
-        },
-        {
-          "source": "./ui/StatBlock",
-          "specifiers": [
-            "StatBlock",
-            "StatBlockProps"
-          ]
-        }
-      ],
-      "exports": [],
-      "totalLines": 314,
       "hasStructuralAnalysis": true
     },
     "components/deck-builder/BuildTab.tsx": {
@@ -968,55 +1009,6 @@
       "totalLines": 17,
       "hasStructuralAnalysis": true
     },
-    "components/deck-builder/useExtrasCatalog.ts": {
-      "filePath": "components/deck-builder/useExtrasCatalog.ts",
-      "contentHash": "e6f16facbc0e5825261f6a5d9dc5c357557fc9e7e5aa47a691c995f3ea9b3db7",
-      "functions": [
-        {
-          "name": "useExtrasCatalog",
-          "params": [
-            "deckCards",
-            "pilotRank"
-          ],
-          "exported": true,
-          "lineCount": 43
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "useEffect",
-            "useMemo",
-            "useState"
-          ]
-        },
-        {
-          "source": "../../lib/deckExtras",
-          "specifiers": [
-            "computeRequiredExtras"
-          ]
-        },
-        {
-          "source": "../../lib/clientDeckValidation",
-          "specifiers": [
-            "DeckCard"
-          ]
-        },
-        {
-          "source": "../../interfaces/app.interface",
-          "specifiers": [
-            "IExtra"
-          ]
-        }
-      ],
-      "exports": [
-        "useExtrasCatalog"
-      ],
-      "totalLines": 59,
-      "hasStructuralAnalysis": true
-    },
     "components/deck-builder/WeaponSystemGroup.tsx": {
       "filePath": "components/deck-builder/WeaponSystemGroup.tsx",
       "contentHash": "12d7590da650201925fd673854b65eaec67f340cf84806383a74d691785c7f96",
@@ -1129,17 +1121,18 @@
       "totalLines": 643,
       "hasStructuralAnalysis": true
     },
-    "components/DeckStats.tsx": {
-      "filePath": "components/DeckStats.tsx",
-      "contentHash": "b381c8c8845776d9303ec55c1fd19f9210c1327c3492eaba01e582d0eb517e11",
+    "components/deck-builder/useExtrasCatalog.ts": {
+      "filePath": "components/deck-builder/useExtrasCatalog.ts",
+      "contentHash": "e6f16facbc0e5825261f6a5d9dc5c357557fc9e7e5aa47a691c995f3ea9b3db7",
       "functions": [
         {
-          "name": "DeckStats",
+          "name": "useExtrasCatalog",
           "params": [
-            "{ deckId }"
+            "deckCards",
+            "pilotRank"
           ],
-          "exported": false,
-          "lineCount": 184
+          "exported": true,
+          "lineCount": 43
         }
       ],
       "classes": [],
@@ -1147,27 +1140,34 @@
         {
           "source": "react",
           "specifiers": [
-            "React",
-            "useState",
-            "useEffect"
+            "useEffect",
+            "useMemo",
+            "useState"
           ]
         },
         {
-          "source": "next/link",
+          "source": "../../lib/deckExtras",
           "specifiers": [
-            "Link"
+            "computeRequiredExtras"
           ]
         },
         {
-          "source": "./ui/StatBlock",
+          "source": "../../lib/clientDeckValidation",
           "specifiers": [
-            "StatBlock",
-            "StatBlockProps"
+            "DeckCard"
+          ]
+        },
+        {
+          "source": "../../interfaces/app.interface",
+          "specifiers": [
+            "IExtra"
           ]
         }
       ],
-      "exports": [],
-      "totalLines": 235,
+      "exports": [
+        "useExtrasCatalog"
+      ],
+      "totalLines": 59,
       "hasStructuralAnalysis": true
     },
     "components/export/ExportMenu.tsx": {
@@ -1531,52 +1531,6 @@
       "totalLines": 213,
       "hasStructuralAnalysis": true
     },
-    "components/ui/alert.tsx": {
-      "filePath": "components/ui/alert.tsx",
-      "contentHash": "d11fa91acda9ea362e036a41d9cecfd9c998abf73817616a0382d24446d230f9",
-      "functions": [
-        {
-          "name": "Alert",
-          "params": [],
-          "exported": true,
-          "lineCount": 57
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent",
-            "useEffect",
-            "useState"
-          ]
-        },
-        {
-          "source": "../../interfaces/app.interface",
-          "specifiers": [
-            "IAlert"
-          ]
-        },
-        {
-          "source": "uid",
-          "specifiers": [
-            "uid"
-          ]
-        },
-        {
-          "source": "classnames",
-          "specifiers": [
-            "classNames"
-          ]
-        }
-      ],
-      "exports": [
-        "Alert"
-      ],
-      "totalLines": 63,
-      "hasStructuralAnalysis": true
-    },
     "components/ui/BotsAndAcesCard.tsx": {
       "filePath": "components/ui/BotsAndAcesCard.tsx",
       "contentHash": "95a8733fd32d0e5067eae14b3b72d2057d1810c4fa1f3f00eaa7733ebda0370d",
@@ -1891,77 +1845,6 @@
       "totalLines": 204,
       "hasStructuralAnalysis": true
     },
-    "components/ui/deck.tsx": {
-      "filePath": "components/ui/deck.tsx",
-      "contentHash": "fd33eb613919449dda8c65b88742ad7907bc4b0cc51cd6c1cd189538e652458a",
-      "functions": [
-        {
-          "name": "Deck",
-          "params": [
-            "{ deck, handleDelete }"
-          ],
-          "exported": true,
-          "lineCount": 215
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent",
-            "useMemo"
-          ]
-        },
-        {
-          "source": "next/image",
-          "specifiers": [
-            "Image"
-          ]
-        },
-        {
-          "source": "../../interfaces/ui.interface",
-          "specifiers": [
-            "IDeckProps"
-          ]
-        },
-        {
-          "source": "../../lib/cardImages",
-          "specifiers": [
-            "getCardImagePath"
-          ]
-        },
-        {
-          "source": "../../lib/cardUtils",
-          "specifiers": [
-            "getCardFromDeckCard"
-          ]
-        },
-        {
-          "source": "next/link",
-          "specifiers": [
-            "Link"
-          ]
-        },
-        {
-          "source": "next-auth/react",
-          "specifiers": [
-            "useSession"
-          ]
-        },
-        {
-          "source": "next/router",
-          "specifiers": [
-            "useRouter"
-          ]
-        }
-      ],
-      "exports": [
-        "Deck"
-      ],
-      "totalLines": 225,
-      "hasStructuralAnalysis": true
-    },
     "components/ui/DeckValidationStatus.tsx": {
       "filePath": "components/ui/DeckValidationStatus.tsx",
       "contentHash": "98b2248f86a266c2cc5d65687c3d7474e530245fc59e9ad52d4df2eeba9e5430",
@@ -1988,45 +1871,6 @@
         "DeckValidationStatus"
       ],
       "totalLines": 146,
-      "hasStructuralAnalysis": true
-    },
-    "components/ui/login.tsx": {
-      "filePath": "components/ui/login.tsx",
-      "contentHash": "914dc1617a3eade28937f2f67bde9039c2f16a56611eadbf02729376fa352bb9",
-      "functions": [
-        {
-          "name": "Login",
-          "params": [],
-          "exported": true,
-          "lineCount": 54
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "a11y-dialog",
-          "specifiers": [
-            "A11yDialog"
-          ]
-        },
-        {
-          "source": "next-auth/react",
-          "specifiers": [
-            "signIn"
-          ]
-        },
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent",
-            "useEffect"
-          ]
-        }
-      ],
-      "exports": [
-        "Login"
-      ],
-      "totalLines": 59,
       "hasStructuralAnalysis": true
     },
     "components/ui/PilotLevelSelector.tsx": {
@@ -2166,6 +2010,1701 @@
         "TerrainSelector"
       ],
       "totalLines": 221,
+      "hasStructuralAnalysis": true
+    },
+    "components/ui/alert.tsx": {
+      "filePath": "components/ui/alert.tsx",
+      "contentHash": "d11fa91acda9ea362e036a41d9cecfd9c998abf73817616a0382d24446d230f9",
+      "functions": [
+        {
+          "name": "Alert",
+          "params": [],
+          "exported": true,
+          "lineCount": 57
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "FunctionComponent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../interfaces/app.interface",
+          "specifiers": [
+            "IAlert"
+          ]
+        },
+        {
+          "source": "uid",
+          "specifiers": [
+            "uid"
+          ]
+        },
+        {
+          "source": "classnames",
+          "specifiers": [
+            "classNames"
+          ]
+        }
+      ],
+      "exports": [
+        "Alert"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "components/ui/deck.tsx": {
+      "filePath": "components/ui/deck.tsx",
+      "contentHash": "fd33eb613919449dda8c65b88742ad7907bc4b0cc51cd6c1cd189538e652458a",
+      "functions": [
+        {
+          "name": "Deck",
+          "params": [
+            "{ deck, handleDelete }"
+          ],
+          "exported": true,
+          "lineCount": 215
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "FunctionComponent",
+            "useMemo"
+          ]
+        },
+        {
+          "source": "next/image",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "../../interfaces/ui.interface",
+          "specifiers": [
+            "IDeckProps"
+          ]
+        },
+        {
+          "source": "../../lib/cardImages",
+          "specifiers": [
+            "getCardImagePath"
+          ]
+        },
+        {
+          "source": "../../lib/cardUtils",
+          "specifiers": [
+            "getCardFromDeckCard"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
+          ]
+        }
+      ],
+      "exports": [
+        "Deck"
+      ],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "components/ui/login.tsx": {
+      "filePath": "components/ui/login.tsx",
+      "contentHash": "914dc1617a3eade28937f2f67bde9039c2f16a56611eadbf02729376fa352bb9",
+      "functions": [
+        {
+          "name": "Login",
+          "params": [],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "a11y-dialog",
+          "specifiers": [
+            "A11yDialog"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "signIn"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FunctionComponent",
+            "useEffect"
+          ]
+        }
+      ],
+      "exports": [
+        "Login"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "lib/adminApi.ts": {
+      "filePath": "lib/adminApi.ts",
+      "contentHash": "084d925948addb513f5c3db5e5d012dcc53b062da89b6afd16099cc65c6dd003",
+      "functions": [
+        {
+          "name": "parseErrorMessage",
+          "params": [
+            "res"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "parseErrorMessage"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "lib/adminUtils.ts": {
+      "filePath": "lib/adminUtils.ts",
+      "contentHash": "97507d5b5ed85627ad0d7d98096182cde0a0471a9ee42d7e48b3943a41c57fb0",
+      "functions": [
+        {
+          "name": "requireAdmin",
+          "params": [
+            "req",
+            "res"
+          ],
+          "returnType": "Promise<{ adminId: string } | null>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "writeAdminLog",
+          "params": [
+            "params"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "NextApiRequest",
+            "NextApiResponse"
+          ]
+        },
+        {
+          "source": "next-auth/jwt",
+          "specifiers": [
+            "getToken"
+          ]
+        },
+        {
+          "source": "./prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "requireAdmin",
+        "writeAdminLog"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "lib/api.ts": {
+      "filePath": "lib/api.ts",
+      "contentHash": "0c2e805e310f7f975be4f0e0c7d339d5a37d6a40f3a45791b14cdf152444f8b1",
+      "functions": [
+        {
+          "name": "parseRequestBody",
+          "params": [
+            "body"
+          ],
+          "returnType": "any",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "parseRequestBody"
+      ],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "lib/auth.ts": {
+      "filePath": "lib/auth.ts",
+      "contentHash": "1a42a918b4b1d8a87cd697c1213ceea7a77a4f841dceaafdaa20c35bc26fa66b",
+      "functions": [
+        {
+          "name": "hashPassword",
+          "params": [
+            "password"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "verifyPassword",
+          "params": [
+            "password",
+            "hashedPassword"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "bcryptjs",
+          "specifiers": [
+            "compare",
+            "hash"
+          ]
+        }
+      ],
+      "exports": [
+        "hashPassword",
+        "verifyPassword"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "lib/avatarStorage.ts": {
+      "filePath": "lib/avatarStorage.ts",
+      "contentHash": "b86a9bbd0f513d36d61c61b1a51bbead8803f750797de47ec60e3582147a16c2",
+      "functions": [
+        {
+          "name": "getAvatarsDir",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getAvatarPath",
+          "params": [
+            "userId",
+            "extension"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "path",
+          "specifiers": [
+            "path"
+          ]
+        }
+      ],
+      "exports": [
+        "AVATAR_MIME_EXTENSIONS",
+        "AVATAR_EXTENSIONS",
+        "getAvatarsDir",
+        "getAvatarPath"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cardFilters.ts": {
+      "filePath": "lib/cardFilters.ts",
+      "contentHash": "5d5cbe041d2a66ec2332c9e7ecdedf91d6ed367ea637a348432b49f0e66b10f2",
+      "functions": [
+        {
+          "name": "applyCardFilters",
+          "params": [
+            "cards",
+            "cardType",
+            "filters"
+          ],
+          "returnType": "any[]",
+          "exported": true,
+          "lineCount": 117
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "DEFAULT_CARD_FILTERS",
+        "applyCardFilters"
+      ],
+      "totalLines": 189,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cardImages.ts": {
+      "filePath": "lib/cardImages.ts",
+      "contentHash": "808b67e471098f630275f6ae55bc31f9cdd255056273417b1add57725f2618b9",
+      "functions": [
+        {
+          "name": "getCardImagePath",
+          "params": [
+            "cardNumber",
+            "preferredFormat",
+            "cardType"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "getCardTypeDirectory",
+          "params": [
+            "cardNumber",
+            "cardType"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "getPlaceholderImagePath",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getCardImagePathsWithFallbacks",
+          "params": [
+            "cardNumber",
+            "cardType"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "getCardImageSizes",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "getCardImagePath",
+        "getCardTypeDirectory",
+        "getPlaceholderImagePath",
+        "getCardImagePathsWithFallbacks",
+        "CARD_IMAGE_SIZES",
+        "getCardImageSizes"
+      ],
+      "totalLines": 159,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cardSearchUtils.ts": {
+      "filePath": "lib/cardSearchUtils.ts",
+      "contentHash": "c16605dc5c2ccb579839e6e93501e6297b1c7fa77262b36a4343165731003e6b",
+      "functions": [
+        {
+          "name": "parseQuery",
+          "params": [
+            "raw"
+          ],
+          "returnType": "ParsedQuery",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "matchesQuery",
+          "params": [
+            "cardWithType",
+            "q"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "parseQuery",
+        "matchesQuery",
+        "SEARCH_HELP_ROWS"
+      ],
+      "totalLines": 131,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cardTagUtils.ts": {
+      "filePath": "lib/cardTagUtils.ts",
+      "contentHash": "46211447306460af4863ee30a0b6fe34dfb939efc5a191b4a8ef382a4500ffff",
+      "functions": [
+        {
+          "name": "getSubtypeTags",
+          "params": [
+            "cardType",
+            "card"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "getSubtypeTagStyle",
+          "params": [
+            "tag"
+          ],
+          "returnType": "{ background: string; color: string } | null",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "getSubtypeTags",
+        "getSubtypeTagStyle"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cardUtils.ts": {
+      "filePath": "lib/cardUtils.ts",
+      "contentHash": "f25f9bff22812e7a78afb0234a268ed925563beebe85fdfc51b595e0966cd02f",
+      "functions": [
+        {
+          "name": "getCardFromDeckCard",
+          "params": [
+            "deckCard"
+          ],
+          "returnType": "{ cardType: CardType; card: ICard } | null",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "getCardCost",
+          "params": [
+            "card",
+            "cardType"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "isAceCard",
+          "params": [
+            "card",
+            "cardType"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "ICard",
+            "IWeapon",
+            "IAttack",
+            "ISubSystem",
+            "ISkill"
+          ]
+        }
+      ],
+      "exports": [
+        "getCardFromDeckCard",
+        "getCardCost",
+        "isAceCard"
+      ],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "lib/cards.ts": {
+      "filePath": "lib/cards.ts",
+      "contentHash": "7b1b7c70065aa21d71af3b98dbc2d003c4e04ee670cd17e8ce59b57f0dca7eee",
+      "functions": [
+        {
+          "name": "getAllCards",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "getCardCount",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "findCardByNumber",
+          "params": [
+            "cardNumber"
+          ],
+          "returnType": "Promise<ICardWithType | null>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "searchCardsByName",
+          "params": [
+            "name",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "getCardByTypeAndId",
+          "params": [
+            "cardType",
+            "cardId"
+          ],
+          "returnType": "Promise<any | null>",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "getCardsByType",
+          "params": [
+            "cardType",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "getCardCountByType",
+          "params": [
+            "cardType"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        },
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "ICard",
+            "ICardWithType"
+          ]
+        },
+        {
+          "source": "./cardUtils",
+          "specifiers": [
+            "CardTypeUtil",
+            "getCardFromDeckCardUtil"
+          ]
+        }
+      ],
+      "exports": [
+        "getCardFromDeckCard",
+        "getAllCards",
+        "getCardCount",
+        "findCardByNumber",
+        "searchCardsByName",
+        "getCardByTypeAndId",
+        "getCardsByType",
+        "getCardCountByType"
+      ],
+      "totalLines": 214,
+      "hasStructuralAnalysis": true
+    },
+    "lib/clientDeckValidation.ts": {
+      "filePath": "lib/clientDeckValidation.ts",
+      "contentHash": "23c98ccc93ba5ccf909eeaaf7500ab6bef5f636c0c4d8dc0882d709e20a390db",
+      "functions": [
+        {
+          "name": "getCardBuildPoints",
+          "params": [
+            "cardData"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getDeckCardCost",
+          "params": [
+            "deckCard"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "calculateTotalBuildPoints",
+          "params": [
+            "deckCards",
+            "pilotLevel"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "countPilotDeckCards",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "countWeaponsDeckCards",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "countCardCopies",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "Map<string, {\n  total: number;\n  cardType: string;\n  cardNumber: string;\n}>",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "validateSkillRanks",
+          "params": [
+            "deckCards",
+            "pilotLevel"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n  used: SkillRankAllocation;\n  available: SkillRankAllocation;\n  remaining: SkillRankAllocation;\n}",
+          "exported": true,
+          "lineCount": 86
+        },
+        {
+          "name": "countSubSystemsByType",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  overdrive: number;\n  frame: number;\n  subFrame: number;\n  supportUnit: number;\n  gunTurret: number;\n  hazard: number;\n  regular: Map<string, number>;\n  variableWeapons: string[];\n  compoundWeapons: string[];\n}",
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "validateArmorStacks",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "validatePsycoRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "validateBitsAndFunnelRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "validateSubSystemRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "validateAmmoRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "validateFrameSubFrameRules",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "validateDeckClient",
+          "params": [
+            "deckCards",
+            "pilotLevel",
+            "selectedTerrainId",
+            "maxBuildPoints"
+          ],
+          "returnType": "ClientValidationResult",
+          "exported": true,
+          "lineCount": 187
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "ICardWithType"
+          ]
+        },
+        {
+          "source": "./deckRules",
+          "specifiers": [
+            "getSkillRanksForLevel",
+            "getPilotLevelCost",
+            "SkillRank",
+            "SkillRankAllocation"
+          ]
+        },
+        {
+          "source": "./cardUtils",
+          "specifiers": [
+            "getCardCost"
+          ]
+        }
+      ],
+      "exports": [
+        "getCardBuildPoints",
+        "getDeckCardCost",
+        "calculateTotalBuildPoints",
+        "countPilotDeckCards",
+        "countWeaponsDeckCards",
+        "countCardCopies",
+        "validateSkillRanks",
+        "countSubSystemsByType",
+        "validateArmorStacks",
+        "validatePsycoRequirements",
+        "validateBitsAndFunnelRequirements",
+        "validateSubSystemRequirements",
+        "validateAmmoRequirements",
+        "validateFrameSubFrameRules",
+        "validateDeckClient"
+      ],
+      "totalLines": 727,
+      "hasStructuralAnalysis": true
+    },
+    "lib/compareUtils.ts": {
+      "filePath": "lib/compareUtils.ts",
+      "contentHash": "fbbd456a58f4f7f423c248fd2d42951ec597be77bc6fe3fd7532bfc4aa0e7884",
+      "functions": [
+        {
+          "name": "calculateCardOverlap",
+          "params": [
+            "decks"
+          ],
+          "returnType": "{\n  common: CardComparison[];\n  unique: Record<string, CardComparison[]>;\n}",
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "calculateStatistics",
+          "params": [
+            "decks",
+            "commonCards",
+            "uniqueCards"
+          ],
+          "returnType": "ComparisonStatistics",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "compareDecks",
+          "params": [
+            "decks"
+          ],
+          "returnType": "ComparisonResult",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "exportComparisonJSON",
+          "params": [
+            "comparison"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "exportComparisonCSV",
+          "params": [
+            "comparison"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "generateComparisonSummary",
+          "params": [
+            "comparison"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "validateDeckIds",
+          "params": [
+            "deckIds"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "formatOverlapPercentage",
+          "params": [
+            "percentage"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "getOverlapColor",
+          "params": [
+            "percentage"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "calculateCardOverlap",
+        "calculateStatistics",
+        "compareDecks",
+        "exportComparisonJSON",
+        "exportComparisonCSV",
+        "generateComparisonSummary",
+        "validateDeckIds",
+        "formatOverlapPercentage",
+        "getOverlapColor"
+      ],
+      "totalLines": 318,
+      "hasStructuralAnalysis": true
+    },
+    "lib/dateUtils.ts": {
+      "filePath": "lib/dateUtils.ts",
+      "contentHash": "71b70ad79a10a412b6221ab001f70b1fe1f2f17a5faf63a03d2789e7fac093b7",
+      "functions": [
+        {
+          "name": "formatRelativeTime",
+          "params": [
+            "dateString",
+            "options"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatRelativeTime"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "lib/deckExtras.ts": {
+      "filePath": "lib/deckExtras.ts",
+      "contentHash": "61753d7c3524dd2f99ede2f94c25ca7250f50545f957a8d27e615a598a2756f0",
+      "functions": [
+        {
+          "name": "computeRequiredExtras",
+          "params": [
+            "cardNumbers",
+            "pilotRank",
+            "allExtras"
+          ],
+          "returnType": "RequiredExtra[]",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "IExtra"
+          ]
+        }
+      ],
+      "exports": [
+        "computeRequiredExtras"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "lib/deckRules.ts": {
+      "filePath": "lib/deckRules.ts",
+      "contentHash": "baaa66dab700a75cf2c155f95c94d150fcd0b55e13ece06465cad3b56b9185bf",
+      "functions": [
+        {
+          "name": "getMaxBuildPoints",
+          "params": [],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getPilotLevelCost",
+          "params": [
+            "level"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "getSkillRanksForLevel",
+          "params": [
+            "level"
+          ],
+          "returnType": "SkillRankAllocation",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "getDeckRulesForFormat",
+          "params": [
+            "format"
+          ],
+          "returnType": "DeckBuildingRules",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "MAX_BUILD_POINTS",
+        "PILOT_DECK_SIZE",
+        "DEFAULT_DECK_RULES",
+        "SKILL_RANKS_BY_LEVEL",
+        "PILOT_LEVEL_COSTS",
+        "PILOT_LEVEL_NAMES",
+        "getMaxBuildPoints",
+        "getPilotLevelCost",
+        "getSkillRanksForLevel",
+        "getDeckRulesForFormat"
+      ],
+      "totalLines": 198,
+      "hasStructuralAnalysis": true
+    },
+    "lib/deckValidation.ts": {
+      "filePath": "lib/deckValidation.ts",
+      "contentHash": "4556beb77748937278fb3274943a51bd36210c53f733f722d8b5f67ea37cc5ef",
+      "functions": [
+        {
+          "name": "getCardBuildPoints",
+          "params": [
+            "card",
+            "cardType"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fetchDeckCards",
+          "params": [
+            "deckId"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "calculateDeckBuildPoints",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "countPilotDeckCards",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "countDeckCards",
+          "params": [
+            "deckCards"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "countCardCopies",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "CardCopyCount",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "buildCardByNameLookup",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "Map<string, any>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "buildWeaponQuantityByNameLookup",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "Map<string, number>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "validateSkillRanks",
+          "params": [
+            "deckCards",
+            "pilotLevel"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n  used: SkillRankAllocation;\n  available: SkillRankAllocation;\n}",
+          "exported": false,
+          "lineCount": 76
+        },
+        {
+          "name": "countSubSystemsByType",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  overdrive: number;\n  frame: number;\n  subFrame: number;\n  supportUnit: number;\n  gunTurret: number;\n  miniFrame: number;\n  hazard: number;\n  regular: Map<string, number>; // Regular sub-systems by name (1 copy each)\n  variableWeapons: string[]; // Variable Weapons in deck\n  compoundWeapons: string[]; // Compound Weapons in deck\n}",
+          "exported": false,
+          "lineCount": 68
+        },
+        {
+          "name": "validateArmorStacks",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 40
+        },
+        {
+          "name": "validatePsycoRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 58
+        },
+        {
+          "name": "validateSubSystemRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "validateBitsAndFunnelRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 62
+        },
+        {
+          "name": "validateAmmoRequirements",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "validateFrameSubFrameRules",
+          "params": [
+            "deckCards"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n}",
+          "exported": false,
+          "lineCount": 58
+        },
+        {
+          "name": "validateVariableAndCompoundWeapons",
+          "params": [
+            "subSystemCounts"
+          ],
+          "returnType": "{\n  isValid: boolean;\n  errors: string[];\n  warnings: string[];\n}",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "validateDeck",
+          "params": [
+            "deckId",
+            "pilotLevel",
+            "format"
+          ],
+          "returnType": "Promise<DeckValidationResult>",
+          "exported": true,
+          "lineCount": 280
+        },
+        {
+          "name": "getCardByTypeAndNumber",
+          "params": [
+            "cardType",
+            "cardNumber"
+          ],
+          "returnType": "Promise<any>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "canAddCardToDeck",
+          "params": [
+            "deckId",
+            "cardNumber",
+            "cardType",
+            "quantity",
+            "isSideboard"
+          ],
+          "returnType": "Promise<{ canAdd: boolean; reason?: string }>",
+          "exported": true,
+          "lineCount": 251
+        },
+        {
+          "name": "updateDeckStatistics",
+          "params": [
+            "deckId"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        },
+        {
+          "source": "./cards",
+          "specifiers": [
+            "getCardFromDeckCard"
+          ]
+        },
+        {
+          "source": "./cardUtils",
+          "specifiers": [
+            "getCardCost",
+            "CardType"
+          ]
+        },
+        {
+          "source": "./deckRules",
+          "specifiers": [
+            "DeckValidationResult",
+            "CardCopyCount",
+            "getDeckRulesForFormat",
+            "getSkillRanksForLevel",
+            "getPilotLevelCost",
+            "SkillRank",
+            "SkillRankAllocation",
+            "PILOT_DECK_SIZE"
+          ]
+        }
+      ],
+      "exports": [
+        "getCardBuildPoints",
+        "validateDeck",
+        "canAddCardToDeck",
+        "updateDeckStatistics"
+      ],
+      "totalLines": 1259,
+      "hasStructuralAnalysis": true
+    },
+    "lib/exportUtils.ts": {
+      "filePath": "lib/exportUtils.ts",
+      "contentHash": "98da81c22487a3f1275706a6f14e3f773b9bbd948ed3f81e57f5cee3272721ec",
+      "functions": [
+        {
+          "name": "parseWeaponSystems",
+          "params": [
+            "raw"
+          ],
+          "returnType": "any[]",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "loadImageData",
+          "params": [
+            "src"
+          ],
+          "returnType": "Promise<CardImageData | null>",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "exportDeckAsText",
+          "params": [
+            "deck"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 265
+        },
+        {
+          "name": "buildDeckExportData",
+          "params": [
+            "deck",
+            "options"
+          ],
+          "returnType": "any",
+          "exported": true,
+          "lineCount": 133
+        },
+        {
+          "name": "exportDeckAsJSON",
+          "params": [
+            "deck",
+            "options"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "exportDeckAsCSV",
+          "params": [
+            "deck"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 55
+        },
+        {
+          "name": "downloadTextFile",
+          "params": [
+            "content",
+            "filename",
+            "mimeType"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "downloadDeckAsText",
+          "params": [
+            "deck"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "downloadDeckAsJSON",
+          "params": [
+            "deck",
+            "options"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "downloadDeckAsCSV",
+          "params": [
+            "deck"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "buildExtraImageList",
+          "params": [
+            "deck"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "exportDeckAsPDF",
+          "params": [
+            "deck",
+            "options"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 479
+        },
+        {
+          "name": "exportDeckAsImagesZip",
+          "params": [
+            "deck",
+            "options"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 86
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@prisma/client",
+          "specifiers": [
+            "Deck",
+            "DeckCard"
+          ]
+        },
+        {
+          "source": "./cardUtils",
+          "specifiers": [
+            "getCardFromDeckCard"
+          ]
+        },
+        {
+          "source": "./cardImages",
+          "specifiers": [
+            "getCardImagePath"
+          ]
+        },
+        {
+          "source": "./weaponSystemBP",
+          "specifiers": [
+            "compoundSubWeaponCost",
+            "variableSubWeaponDiscount",
+            "effectiveSystemBP",
+            "getSystemCardNumber"
+          ]
+        }
+      ],
+      "exports": [
+        "exportDeckAsText",
+        "buildDeckExportData",
+        "exportDeckAsJSON",
+        "exportDeckAsCSV",
+        "downloadTextFile",
+        "downloadDeckAsText",
+        "downloadDeckAsJSON",
+        "downloadDeckAsCSV",
+        "buildExtraImageList",
+        "exportDeckAsPDF",
+        "exportDeckAsImagesZip"
+      ],
+      "totalLines": 1212,
+      "hasStructuralAnalysis": true
+    },
+    "lib/prisma.ts": {
+      "filePath": "lib/prisma.ts",
+      "contentHash": "dbede19294657053f9f998674019118d7621cfb68841bc535ec252a514018b0c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@prisma/client",
+          "specifiers": [
+            "PrismaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "DECK_CARD_RELATIONS"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "lib/pubsub.js": {
+      "filePath": "lib/pubsub.js",
+      "contentHash": "e21c87a7c463a7cee0e8a6d01b3ad78ad76734ca12c4eb590dc1e51b885b17ea",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PubSub",
+          "methods": [
+            "subscribe",
+            "publish"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 16
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "lib/searchUtils.ts": {
+      "filePath": "lib/searchUtils.ts",
+      "contentHash": "5d11db3e5c6a876c6bbf4894ffbf629546ce0b4cb586fb46d7e20ba9acbf3fa2",
+      "functions": [
+        {
+          "name": "debounce",
+          "params": [
+            "func",
+            "wait"
+          ],
+          "returnType": "(...args: Parameters<T>) => void",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "buildQueryString",
+          "params": [
+            "filters"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "formatFilterDisplay",
+          "params": [
+            "key",
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "getActiveFiltersCount",
+          "params": [
+            "filters"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "clearFilter",
+          "params": [
+            "filters",
+            "key"
+          ],
+          "returnType": "Record<string, any>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "clearAllFilters",
+          "params": [
+            "filters"
+          ],
+          "returnType": "Record<string, any>",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "debounce",
+        "buildQueryString",
+        "formatFilterDisplay",
+        "getActiveFiltersCount",
+        "clearFilter",
+        "clearAllFilters"
+      ],
+      "totalLines": 109,
+      "hasStructuralAnalysis": true
+    },
+    "lib/supportUnitConstraints.ts": {
+      "filePath": "lib/supportUnitConstraints.ts",
+      "contentHash": "ac0433c0eca6e95d8bc9c4788eb29a5e6443872bd8d0cbea2c5895f216eb6a99",
+      "functions": [
+        {
+          "name": "getEligibleCards",
+          "params": [
+            "slot",
+            "supportUnitName",
+            "deckCards",
+            "allSlots"
+          ],
+          "returnType": "{ weapons: IWeapon[]; subSystems: ISubSystem[] }",
+          "exported": true,
+          "lineCount": 74
+        },
+        {
+          "name": "isSystemEligibleForSlot",
+          "params": [
+            "system",
+            "supportUnitName",
+            "deckCards"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "syncSupportUnitSlots",
+          "params": [
+            "deckCards",
+            "currentSlots"
+          ],
+          "returnType": "SupportUnitSlotState[]",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "IWeapon",
+            "ISubSystem",
+            "SupportUnitSlotState",
+            "WeaponSystem"
+          ]
+        }
+      ],
+      "exports": [
+        "getEligibleCards",
+        "isSystemEligibleForSlot",
+        "syncSupportUnitSlots"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "lib/weaponSystemBP.ts": {
+      "filePath": "lib/weaponSystemBP.ts",
+      "contentHash": "e8cf2007494cbcb35f86f4395dafc5d126c63a12d5cffd665865e5df61ee77fc",
+      "functions": [
+        {
+          "name": "compoundSubWeaponCost",
+          "params": [
+            "baseCost"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "variableSubWeaponDiscount",
+          "params": [
+            "weaponId",
+            "allWeapons"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "getSystemCardNumber",
+          "params": [
+            "systemType",
+            "durabilities"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "effectiveSystemBP",
+          "params": [
+            "system",
+            "weapons"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "compoundSubWeaponCost",
+        "variableSubWeaponDiscount",
+        "getSystemCardNumber",
+        "effectiveSystemBP"
+      ],
+      "totalLines": 55,
       "hasStructuralAnalysis": true
     },
     "pages/_app.tsx": {
@@ -6045,6 +7584,76 @@
         "getServerSideProps"
       ],
       "totalLines": 339,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/seed-admin.js": {
+      "filePath": "prisma/seed-admin.js",
+      "contentHash": "4be7321ea7a5bb408491fb9d0d25787abc0173c128bb5f3b14a1225ca45ec23a",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/seed-precons.js": {
+      "filePath": "prisma/seed-precons.js",
+      "contentHash": "d5564b3654762741b4761b26c1d4fa65eaa116c328264502babddf96216aa5d7",
+      "functions": [
+        {
+          "name": "resolveCard",
+          "params": [
+            "cardNumber",
+            "cardType"
+          ],
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "importDeck",
+          "params": [
+            "admin",
+            "deckData",
+            "filename"
+          ],
+          "exported": false,
+          "lineCount": 54
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 138,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/seed.js": {
+      "filePath": "prisma/seed.js",
+      "contentHash": "8713831c7f813a43772eae397fb08547ae61fe939cef62b337d7c2fb629da6bb",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 284
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 301,
       "hasStructuralAnalysis": true
     }
   }
