@@ -28,4 +28,3 @@ export function pruneDescendants(paths: string[]): string[] {
   for (const p of sorted) if (!keep.some((k) => p === k || p.startsWith(`${k}/`))) keep.push(p);
   return keep;
 }
-// test comment for hook verification
