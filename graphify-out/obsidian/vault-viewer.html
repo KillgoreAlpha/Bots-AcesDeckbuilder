@@ -41,12 +41,56 @@
     try { return new URL(url, location.href).searchParams.get(name); } catch (e) { return null; }
   }
 
+  // DATA.tree is a genuinely nested TreeNode (folders have their own
+  // `children`), not a flat file list -- walk it recursively.
+  function walkTree(node, cb) {
+    cb(node);
+    (node.children || []).forEach(function (c) { walkTree(c, cb); });
+  }
+
   function resolveTarget(target) {
     var bare = target.replace(/\.md$/i, '');
-    var candidates = DATA.tree.children.filter(function (c) {
-      return c.path.replace(/\.md$/i, '') === bare || c.path === target;
+    var found = null;
+    walkTree(DATA.tree, function (c) {
+      if (found || c.type !== 'file') return;
+      if (c.path.replace(/\.md$/i, '') === bare || c.path === target) found = c.path;
     });
-    return candidates.length ? candidates[0].path : null;
+    return found;
+  }
+
+  // In-session write support for New note/canvas/folder/Daily note: this is
+  // a live-fetch *viewer*, so nothing here ever reaches GitHub -- edits just
+  // update the in-memory tree/content so the rest of the session behaves
+  // like the note/folder really exists. Reloading the page loses them.
+  function ensureFolderPath(dirPath) {
+    if (!dirPath) return DATA.tree;
+    var parts = dirPath.split('/');
+    var node = DATA.tree;
+    var acc = '';
+    for (var i = 0; i < parts.length; i++) {
+      acc = acc ? acc + '/' + parts[i] : parts[i];
+      var child = (node.children || []).filter(function (c) { return c.path === acc && c.type === 'folder'; })[0];
+      if (!child) {
+        child = { name: parts[i], path: acc, type: 'folder', children: [] };
+        node.children.push(child);
+      }
+      node = child;
+    }
+    return node;
+  }
+
+  function insertFileNode(path, size) {
+    var slash = path.lastIndexOf('/');
+    var dir = slash === -1 ? '' : path.slice(0, slash);
+    var name = slash === -1 ? path : path.slice(slash + 1);
+    var parent = ensureFolderPath(dir);
+    var existing = (parent.children || []).filter(function (c) { return c.path === path; })[0];
+    if (existing) {
+      existing.size = size;
+    } else {
+      var ext = (name.split('.').pop() || '').toLowerCase();
+      parent.children.push({ name: name, path: path, type: 'file', ext: ext, size: size });
+    }
   }
 
   async function ghApi(url, token) {
@@ -120,7 +164,16 @@
     [/^\/auth\/setup$/, function () { return json({ ok: true }); }],
 
     [/^\/api\/files\/$/, function () { return dataReady.then(function () { return json(DATA.tree); }); }],
-    [/^\/api\/files\/content$/, function (url) {
+    [/^\/api\/files\/content$/, function (url, init) {
+      if (init && init.method === 'PUT') {
+        return dataReady.then(function () {
+          var body = JSON.parse((init && init.body) || '{}');
+          var content = body.content || '';
+          insertFileNode(body.path, content.length);
+          contentCache[body.path] = content;
+          return json({ ok: true });
+        });
+      }
       var path = getParam(url, 'path') || '';
       return dataReady.then(function () {
         return fetchNoteContent(path).then(function (content) {
@@ -128,6 +181,13 @@
         }, function (err) {
           return json({ path: path, content: '', error: err.message }, 404);
         });
+      });
+    }],
+    [/^\/api\/files\/folder$/, function (url, init) {
+      return dataReady.then(function () {
+        var body = JSON.parse((init && init.body) || '{}');
+        ensureFolderPath(body.path);
+        return json({ ok: true });
       });
     }],
     [/^\/api\/files\/trash$/, function () { return json({ items: [] }); }],
