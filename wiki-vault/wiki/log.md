@@ -11,6 +11,20 @@ Append-only. New entries go at the top. Never edit past entries.
 
 ---
 
+## 2026-07-10 — Wiki Vault editor + push-to-PR; caught a local branch-restart bug along the way
+
+User asked to turn `vault-viewer.html` into a full editor with a "list and push changes" button. Before building, asked three scoping questions rather than assuming: which vault(s) (answer: Wiki Vault only — Code Graph/Viewers Graph are graphify-generated and would just get overwritten), where pushes land (answer: new branch + PR, not a direct commit), and whether a write-scoped token was acceptable given the real security tradeoff (answer: yes, with gate copy updated to disclose it).
+
+Implementation: rather than hooking every write/rename/delete route to track deltas incrementally, eagerly prefetch every Wiki Vault note (only 22, ~120KB) into an `originalContent` snapshot at connect time, then compute the change list as a plain diff against `contentCache` on demand. Also found and fixed a real pre-existing bug in the process: `/api/files/rename` silently no-op'd (matched the catch-all route, never touched the tree) — added proper `renameNode()` tree-move logic. Push flow: fetch the branch's current head+tree fresh (not the stale connect-time snapshot), build a new tree via the Create Tree API's inline `content:` blob-creation shortcut, commit, create a new branch ref, open a PR.
+
+Verified end-to-end with Playwright (network-mocked, same CA-trust workaround as prior sessions): edit+save shows as modified, a raw `/api/files/content` PUT to a new path shows as created, a DELETE shows as deleted, discard correctly reverts each type (including re-inserting a deleted node with original content), and push sends exactly the expected tree/commit/ref/PR request bodies, clearing the pending list on success. Confirmed no regression: the Changes badge stays hidden for the Code Graph vault.
+
+Also, mid-session, tripped over a real local git bug unrelated to the feature work: after PR #11 merged and GitHub auto-deleted its remote branch, `git checkout claude/skills-repo-integration-1ssho4 || git checkout -B ... origin/main` landed on a *stale local* branch ref from before the session started (the checkout "succeeded," so the `||` fallback never ran) — this briefly looked like main had been force-pushed/wiped (missing `graphify-out/`, HEAD sitting on a `KillgoreAlpha` commit from the earlier Stop-hook signature warning). Verified via `git fetch` + `git log origin/main` that the real remote history was completely intact before touching anything further, then fixed local `main` with an unconditional `git checkout -B main origin/main`. Filed as a fact in `hot.md` rather than a formal gotcha page (single occurrence, already fixed, low reuse value) — reconsider promoting it if it recurs.
+
+Filed [[Wiki Vault editing + push-to-PR, scoped to one vault only]], linked from `decisions/_index.md`. Also noted (not yet fixed): `wiki-vault/wiki-vault-index.json` is stale relative to the 22 real notes on disk — this predates and is unrelated to this change but limits what's visible/editable in the viewer's tree today.
+
+---
+
 ## 2026-07-10 — Virtual folder tree + graph-view fly-to-node for graphify's viewer
 
 Followed up on the earlier "why is the viewer graph flat?" question with two implementation requests: fold-like organization in `vault-viewer.html`'s file tree, and clicking a tree file while graph view is open should fly to/highlight the node instead of opening it.
