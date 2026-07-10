@@ -75,3 +75,15 @@ precons/
 # Untracked local assets
 scripts/import-precons.js
 scripts/docker.sh
+
+# understand-anything: local scratch, not the shareable graph
+.understand-anything/intermediate/
+.understand-anything/tmp/
+.understand-anything/.trash-*/
+.understand-anything/diff-overlay.json
+
+# understand-anything vendored plugin: build artifacts, not source
+.claude/vendor/understand-anything-plugin/node_modules/
+.claude/vendor/understand-anything-plugin/packages/*/node_modules/
+.claude/vendor/understand-anything-plugin/packages/core/dist/
+.claude/vendor/understand-anything-plugin/packages/dashboard/dist/
