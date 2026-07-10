@@ -1,5 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import prisma, { DECK_CARD_RELATIONS } from "../../../lib/prisma";
+import prisma, { DECK_CARD_LIST_RELATIONS } from "../../../lib/prisma";
 import { parseRequestBody } from "../../../lib/api";
 
 export default async function handler(
@@ -16,32 +16,33 @@ export default async function handler(
   const skipInput = body.skip ? body.skip : undefined;
 
   try {
-    const decks = await prisma.deck.findMany({
-      where: {
-        user: { id: { not: '' } },
-      },
-      include: {
-        user: {
-          select: {
-            name: true,
-            image: true,
+    const [decks, count] = await Promise.all([
+      prisma.deck.findMany({
+        where: {
+          user: { id: { not: '' } },
+        },
+        include: {
+          user: {
+            select: {
+              name: true,
+              image: true,
+            },
+          },
+          deckCards: {
+            include: DECK_CARD_LIST_RELATIONS,
+          },
+          _count: {
+            select: {
+              deckCards: true,
+            },
           },
         },
-        deckCards: {
-          include: DECK_CARD_RELATIONS,
-        },
-        _count: {
-          select: {
-            deckCards: true,
-          },
-        },
-      },
-      take: takeInput,
-      skip: skipInput,
-      orderBy: orderByInput,
-    });
-
-    const count = await prisma.deck.count();
+        take: takeInput,
+        skip: skipInput,
+        orderBy: orderByInput,
+      }),
+      prisma.deck.count(),
+    ]);
 
     const data = {
       decks,

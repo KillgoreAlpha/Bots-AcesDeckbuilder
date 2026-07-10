@@ -17,6 +17,34 @@ export type CardType = CardTypeUtil;
 export const getCardFromDeckCard = getCardFromDeckCardUtil;
 
 /**
+ * Sort merged cross-table results by the same field/direction requested from
+ * the DB, and slice the requested page. Needed because `orderBy` and
+ * `take`/`skip` only apply within a single Prisma table -- merging 5 tables
+ * each independently limited to `take` rows would return up to 5x too many
+ * rows, at arbitrary page boundaries. Fetching each table's own top
+ * `skip + take` rows (sorted by the same field) before merging keeps the
+ * fetched set bounded while still ordering correctly overall.
+ */
+function paginateMerged<T extends Record<string, any>>(
+  allCards: T[],
+  orderBy: any,
+  skip?: number,
+  take?: number
+): T[] {
+  const [field, direction] = orderBy ? Object.entries(orderBy)[0] as [string, 'asc' | 'desc'] : [];
+  if (field) {
+    allCards.sort((a, b) => {
+      const av = a.card[field];
+      const bv = b.card[field];
+      const cmp = av < bv ? -1 : av > bv ? 1 : 0;
+      return direction === 'desc' ? -cmp : cmp;
+    });
+  }
+  const start = skip ?? 0;
+  return take !== undefined ? allCards.slice(start, start + take) : allCards.slice(start);
+}
+
+/**
  * Get all cards across all types with pagination and ordering
  */
 export async function getAllCards(options: {
@@ -25,14 +53,18 @@ export async function getAllCards(options: {
   orderBy?: any;
 }) {
   const { take, skip, orderBy } = options;
+  // Bound each table's fetch to its own top `skip + take` rows (sorted by
+  // the same field) so the merge below can only need to look at, not fetch,
+  // rows past the requested page -- see paginateMerged().
+  const perTableTake = take !== undefined ? (skip ?? 0) + take : undefined;
 
   // Fetch from all 5 card types in parallel
   const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
-    prisma.weapon.findMany({ take, skip, orderBy }),
-    prisma.attack.findMany({ take, skip, orderBy }),
-    prisma.subSystem.findMany({ take, skip, orderBy }),
-    prisma.skill.findMany({ take, skip, orderBy }),
-    prisma.terrain.findMany({ take, skip, orderBy }),
+    prisma.weapon.findMany({ take: perTableTake, orderBy }),
+    prisma.attack.findMany({ take: perTableTake, orderBy }),
+    prisma.subSystem.findMany({ take: perTableTake, orderBy }),
+    prisma.skill.findMany({ take: perTableTake, orderBy }),
+    prisma.terrain.findMany({ take: perTableTake, orderBy }),
   ]);
 
   // Combine and add card type discriminator
@@ -45,7 +77,7 @@ export async function getAllCards(options: {
     ...terrains.map(card => ({ cardType: 'terrain' as const, card })),
   ];
 
-  return allCards as ICardWithType[];
+  return paginateMerged(allCards, orderBy, skip, take) as ICardWithType[];
 }
 
 /**
@@ -94,33 +126,19 @@ export async function searchCardsByName(name: string, options: {
 }) {
   const { take, skip } = options;
   const searchQuery = { contains: name, mode: 'insensitive' as const };
+  // See paginateMerged() / getAllCards() above: bound each table to its own
+  // top `skip + take` (by cardName, the implicit sort here) instead of
+  // applying take/skip per table, which would return up to 5x too many rows
+  // at the wrong page boundary once merged.
+  const perTableTake = take !== undefined ? (skip ?? 0) + take : undefined;
+  const orderBy = { cardName: 'asc' };
 
   const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
-    prisma.weapon.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.attack.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.subSystem.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.skill.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.terrain.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
+    prisma.weapon.findMany({ where: { cardName: searchQuery }, take: perTableTake, orderBy }),
+    prisma.attack.findMany({ where: { cardName: searchQuery }, take: perTableTake, orderBy }),
+    prisma.subSystem.findMany({ where: { cardName: searchQuery }, take: perTableTake, orderBy }),
+    prisma.skill.findMany({ where: { cardName: searchQuery }, take: perTableTake, orderBy }),
+    prisma.terrain.findMany({ where: { cardName: searchQuery }, take: perTableTake, orderBy }),
   ]);
 
   // Using any to avoid type conflicts between Prisma (null) and ICard (undefined)
@@ -132,7 +150,7 @@ export async function searchCardsByName(name: string, options: {
     ...terrains.map(card => ({ cardType: 'terrain' as const, card })),
   ];
 
-  return allCards as ICardWithType[];
+  return paginateMerged(allCards, orderBy, skip, take) as ICardWithType[];
 }
 
 /**
