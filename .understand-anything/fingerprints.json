@@ -1,70 +1,248 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "aabe9cc7e63da033aecab9904f582506677f2dc8",
-  "generatedAt": "2026-07-10T01:30:20.200Z",
+  "gitCommitHash": "68eaef640bbec4f4aa65f96f0cfcba081b9db5b1",
+  "generatedAt": "2026-07-10T13:33:50.575Z",
   "files": {
-    "components/CardPopularity.tsx": {
-      "filePath": "components/CardPopularity.tsx",
-      "contentHash": "55d2ca84a3c3d3acbb1e1e6b79459bd0b06932c2fbcf289cff4f951e3f2b5f72",
+    "__tests__/account-update.test.js": {
+      "filePath": "__tests__/account-update.test.js",
+      "contentHash": "31ba6e030a65c4dd62af75a3797c681c30ee5af09c4a7534243ad1aca8fe7dfe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/activity-api.test.js": {
+      "filePath": "__tests__/activity-api.test.js",
+      "contentHash": "d15ebbd6719f2ec9237bfdab9dbb067bc1df1a2d0e1014e15b01720e59468ba7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 184,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-api.test.js": {
+      "filePath": "__tests__/admin-api.test.js",
+      "contentHash": "3b26adf1d727c67f19f15fc840be1e918a4e59abfe8e4c95140e4b9d57574860",
       "functions": [
         {
-          "name": "formatCardType",
+          "name": "mockResponse",
           "params": [
-            "type"
-          ],
-          "returnType": "string",
-          "exported": false,
-          "lineCount": 5
-        },
-        {
-          "name": "CardPopularity",
-          "params": [
-            "{ \n  initialCardType = 'all',\n  limit = 20 \n}"
+            "bodyText"
           ],
           "exported": false,
-          "lineCount": 184
+          "lineCount": 3
         }
       ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-auth.test.js": {
+      "filePath": "__tests__/admin-auth.test.js",
+      "contentHash": "2859cef3c43dbfdfce2325e1e90aab40d234a4e9816480d3ab18575224436cb5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-bugs-logs-api.test.js": {
+      "filePath": "__tests__/admin-bugs-logs-api.test.js",
+      "contentHash": "e31e940a346002e386b9ae4e176dc4cdcde3ef6fdde10f5d95f84b8a344f9a1b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-content-api.test.js": {
+      "filePath": "__tests__/admin-content-api.test.js",
+      "contentHash": "308b05f025b1a5188ed08609429ef61b9383376285e54e86a5c92f74b4a75fea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-middleware.test.js": {
+      "filePath": "__tests__/admin-middleware.test.js",
+      "contentHash": "cb77d1eaaefa8874eede0f130a45bce35f5b16d4d3965a251224c631eda60a94",
+      "functions": [
+        {
+          "name": "buildRequest",
+          "params": [
+            "pathname"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-users-api.test.js": {
+      "filePath": "__tests__/admin-users-api.test.js",
+      "contentHash": "f8b0c994afea7730e3b826324a3c7d3d43b0c9aa392c9e8584c1cf86e1c85805",
+      "functions": [
+        {
+          "name": "asAdmin",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "asNonAdmin",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/admin-utils.test.js": {
+      "filePath": "__tests__/admin-utils.test.js",
+      "contentHash": "55e3c272cb0eaeeba1e28cff46685fb28ff5dc9a7345ee82b540fd81be1ac074",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/analytics-trends.test.js": {
+      "filePath": "__tests__/analytics-trends.test.js",
+      "contentHash": "3e7672e0bb05e8871dbf5a4027afe2e871ffed101e8ea0f67426a9b3351890fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 282,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/api-endpoints.test.js": {
+      "filePath": "__tests__/api-endpoints.test.js",
+      "contentHash": "7cc7c8eb2354c56686f04d4f57b984a3c9f0d297a438d59504cfc36ae0d343d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 589,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/BotsAndAcesCard.test.js": {
+      "filePath": "__tests__/BotsAndAcesCard.test.js",
+      "contentHash": "9575cec4a70ccb1cf9a485d81b58494c52be0d597b57b07f825990f159a1a396",
+      "functions": [],
       "classes": [],
       "imports": [
         {
           "source": "react",
           "specifiers": [
-            "React",
-            "useState",
-            "useEffect",
-            "memo"
+            "React"
           ]
         },
         {
-          "source": "./ui/CardImage",
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "fireEvent"
+          ]
+        },
+        {
+          "source": "../components/ui/BotsAndAcesCard",
+          "specifiers": [
+            "BotsAndAcesCard"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 364,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/build-point-validation.test.js": {
+      "filePath": "__tests__/build-point-validation.test.js",
+      "contentHash": "e0f0a6a27851dddb290a5149710c90691b46c70a172171292e956aafeec0155e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/card-image-responsive.test.js": {
+      "filePath": "__tests__/card-image-responsive.test.js",
+      "contentHash": "a2f56598ca81dba13fcc8c61c98dea144102f322709bffd6549dee11956264eb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render"
+          ]
+        },
+        {
+          "source": "../components/ui/CardImage",
           "specifiers": [
             "CardImage"
           ]
-        },
-        {
-          "source": "./ui/StatBlock",
-          "specifiers": [
-            "StatBlock",
-            "StatBlockProps"
-          ]
         }
       ],
       "exports": [],
-      "totalLines": 314,
+      "totalLines": 61,
       "hasStructuralAnalysis": true
     },
-    "components/DeckStats.tsx": {
-      "filePath": "components/DeckStats.tsx",
-      "contentHash": "b381c8c8845776d9303ec55c1fd19f9210c1327c3492eaba01e582d0eb517e11",
+    "__tests__/card-images.test.js": {
+      "filePath": "__tests__/card-images.test.js",
+      "contentHash": "a9eaab413a7155da66e27353792324b46450607c15e843c1f0f904681c4b362a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/card-search-utils.test.js": {
+      "filePath": "__tests__/card-search-utils.test.js",
+      "contentHash": "9824a4be75ac2c16a9b6be8c7cd4bb23f9973a8eefecf1834e2603f5f4c7c413",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 233,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/card-tooltip.test.js": {
+      "filePath": "__tests__/card-tooltip.test.js",
+      "contentHash": "3dbd88ed711c648628cc116b5e246dc4834642041444ce72d8c720ea757ad486",
       "functions": [
         {
-          "name": "DeckStats",
-          "params": [
-            "{ deckId }"
-          ],
+          "name": "Consumer",
+          "params": [],
           "exported": false,
-          "lineCount": 184
+          "lineCount": 8
         }
       ],
       "classes": [],
@@ -72,27 +250,781 @@
         {
           "source": "react",
           "specifiers": [
-            "React",
-            "useState",
-            "useEffect"
+            "React"
           ]
         },
         {
-          "source": "next/link",
+          "source": "@testing-library/react",
           "specifiers": [
-            "Link"
+            "render",
+            "screen",
+            "fireEvent"
           ]
         },
         {
-          "source": "./ui/StatBlock",
+          "source": "../components/ui/CardTooltip",
           "specifiers": [
-            "StatBlock",
-            "StatBlockProps"
+            "CardTooltipProvider",
+            "useCardTooltip"
           ]
         }
       ],
       "exports": [],
-      "totalLines": 235,
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/cards-extra-type.test.js": {
+      "filePath": "__tests__/cards-extra-type.test.js",
+      "contentHash": "9eab2f04394e3ade5099bacba662d44a7f52cda9cf5260850072ff8cd05b2cc7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/client-deck-validation.test.js": {
+      "filePath": "__tests__/client-deck-validation.test.js",
+      "contentHash": "de931e690dac9756c38d009afe14343ec5e00d3d6a624649884a6c14d47ae856",
+      "functions": [
+        {
+          "name": "ss",
+          "params": [
+            "cardName",
+            "type"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "weapon",
+          "params": [
+            "cardName"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "atk",
+          "params": [
+            "cardName",
+            "attackType"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "ammoWeapon",
+          "params": [
+            "cardName"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "ammoSubSystem",
+          "params": [
+            "cardName"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 495,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/database-excel-integrity.test.js": {
+      "filePath": "__tests__/database-excel-integrity.test.js",
+      "contentHash": "28036ba093766c3853442ab642efe044bd8ced3e29b36cbbaf6f2d9e9eabaa9b",
+      "functions": [
+        {
+          "name": "loadWorkbook",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "getSheetRows",
+          "params": [
+            "sheetName"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "loadManifest",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "allSheetRows",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 245,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-builder-ammo.test.js": {
+      "filePath": "__tests__/deck-builder-ammo.test.js",
+      "contentHash": "3989fd5595be96bb5245e56d826e6ea5cb6185351214967003045a710f040b14",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/clientDeckValidation",
+          "specifiers": [
+            "calculateTotalBuildPoints"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-builder-ui.test.js": {
+      "filePath": "__tests__/deck-builder-ui.test.js",
+      "contentHash": "4e1e1642386b78624d9047eda12025c15c5b3ee1da404d25b692b66b7f56a4cd",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "fireEvent",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "../components/ui/SkillRankTracker",
+          "specifiers": [
+            "SkillRankTracker"
+          ]
+        },
+        {
+          "source": "../pages/deck-builder",
+          "specifiers": [
+            "DeckBuilderPage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 579,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-delete-api.test.js": {
+      "filePath": "__tests__/deck-delete-api.test.js",
+      "contentHash": "067b4b2d3e203d670a4b69f97577ccaa806b13a9bc9d989f784ae1121c3bc103",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-edit-mode.test.js": {
+      "filePath": "__tests__/deck-edit-mode.test.js",
+      "contentHash": "b767a3be56fc0508a758d74e16447721f91460fdca13fe35f7e6e8b80a585d61",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "waitFor",
+            "fireEvent"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "../pages/deck-builder",
+          "specifiers": [
+            "DeckBuilderPage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 433,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-export-api.test.js": {
+      "filePath": "__tests__/deck-export-api.test.js",
+      "contentHash": "3ad034966bc6c921944b64c9e2356f947f20cf00efc89d4228597f1ca3c575d8",
+      "functions": [
+        {
+          "name": "makeReq",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "makeRes",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-extras.test.js": {
+      "filePath": "__tests__/deck-extras.test.js",
+      "contentHash": "56e60a8c39eeca807ad5b7385726335f3b14fe42c44d0719979e8f4d69f8d5cf",
+      "functions": [
+        {
+          "name": "makeExtra",
+          "params": [
+            "cardNumber",
+            "cardName"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-import.test.js": {
+      "filePath": "__tests__/deck-import.test.js",
+      "contentHash": "f0c1f62e91dfce2c728dbbf445ca22f8e6d1ac64d8cc06b65a7e330af068c3ac",
+      "functions": [
+        {
+          "name": "makeReq",
+          "params": [
+            "body"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "makeRes",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 205,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-info-tab.test.js": {
+      "filePath": "__tests__/deck-info-tab.test.js",
+      "contentHash": "f64923ff93f4877a6c192ef775abeef88932b2b5ac8941710f2f4f6b564705f2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "../components/deck-builder/DeckInfoTab",
+          "specifiers": [
+            "DeckInfoTab"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 215,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-listing.test.js": {
+      "filePath": "__tests__/deck-listing.test.js",
+      "contentHash": "cb1ebfdfa26b474cd3065d0ff9dcc0dfc229b94dac300e269be940ca7fe07a1e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
+          ]
+        },
+        {
+          "source": "../pages/decks/[id]",
+          "specifiers": [
+            "DeckListing"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 272,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/deck-validation-comprehensive.test.js": {
+      "filePath": "__tests__/deck-validation-comprehensive.test.js",
+      "contentHash": "468473daada7d981207a089ca67cea8f7df455a9bda845c19bc88fcad35d117a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 870,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/draft-persistence.test.js": {
+      "filePath": "__tests__/draft-persistence.test.js",
+      "contentHash": "1bfcf480adf2a6e0acc62924653894056933ae9df2d651ac5817dd9f68e35c40",
+      "functions": [
+        {
+          "name": "makeDraft",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "setupFetch",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "waitFor",
+            "fireEvent",
+            "cleanup"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "../pages/deck-builder",
+          "specifiers": [
+            "DeckBuilder"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 216,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/export-utils.test.js": {
+      "filePath": "__tests__/export-utils.test.js",
+      "contentHash": "a41ac4b5bcc9c1b74a5e41fd81f4a3b4e174ad03dafca1181b46c47c23e6a1fb",
+      "functions": [
+        {
+          "name": "makeWeaponDeckCard",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "makeDeck",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 383,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/extras-pdf.test.js": {
+      "filePath": "__tests__/extras-pdf.test.js",
+      "contentHash": "ad84f90dddb39c8d565a453cee557a705f0f233c8efc9dc4de70d410ad1afcc1",
+      "functions": [
+        {
+          "name": "makeDeck",
+          "params": [
+            "pilotRank"
+          ],
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/profile-photo.test.js": {
+      "filePath": "__tests__/profile-photo.test.js",
+      "contentHash": "ce69ec69394d7ca87fee9cf47acd8f93f9e38f3f5a9c295a2fe87b0040f9abc2",
+      "functions": [
+        {
+          "name": "makeReq",
+          "params": [
+            "body"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "makeRes",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 169,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/schema-updates.test.js": {
+      "filePath": "__tests__/schema-updates.test.js",
+      "contentHash": "c18713a70c54de354f05dea2a1352daf3e1cde0d5fcaace42c4bf55b2d665d3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 140,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/search-decks-api.test.js": {
+      "filePath": "__tests__/search-decks-api.test.js",
+      "contentHash": "f1af5621d06bd9045e831bd9808ca378e4be0d4096664140a44ca7dd47bcbc3e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 171,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/signup-api.test.js": {
+      "filePath": "__tests__/signup-api.test.js",
+      "contentHash": "696be61991e47e192728a4dd6202b68e70d40fbf73cd7351836028a13064fcec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/support-unit-loadout.test.js": {
+      "filePath": "__tests__/support-unit-loadout.test.js",
+      "contentHash": "8fef2c8d1ce62aaa66d34b2318e28092a55d03670cb62e31c56cdb0f4f20d97d",
+      "functions": [
+        {
+          "name": "calcLoadoutBP",
+          "params": [
+            "slots"
+          ],
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/ui-components.test.js": {
+      "filePath": "__tests__/ui-components.test.js",
+      "contentHash": "c4335a0dace0db6416c0ce1a746e5db620a93a59419375b6c124055a2ed29a33",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "@testing-library/jest-dom",
+          "specifiers": []
+        },
+        {
+          "source": "../components/ui/deck",
+          "specifiers": [
+            "Deck"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 243,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/weapon-system-bp.test.js": {
+      "filePath": "__tests__/weapon-system-bp.test.js",
+      "contentHash": "158ec0a84768c9fd251b3e70ae85d1ebe0eaa5dee4f5eb8995f34815c0c866ab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "__tests__/weapon-system-wizard.test.js": {
+      "filePath": "__tests__/weapon-system-wizard.test.js",
+      "contentHash": "da0144d8c41d4bb62fcc563223dbb4e4670fdda61a6f6267e3d1dec0b26c70cc",
+      "functions": [
+        {
+          "name": "mockWeaponCard",
+          "params": [
+            "id",
+            "name",
+            "bp"
+          ],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "fireEvent"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 332,
+      "hasStructuralAnalysis": true
+    },
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "202cc14f19d074122ca561d77599f029ddf71cec14760c3c1e84f19364ce5784",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "371671488b16adfbf7573d2d202ddb6a4f8f9e2d8760344b567d2e487a86034c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    ".env.production.example": {
+      "filePath": ".env.production.example",
+      "contentHash": "549e722649cd138a7f27c93d0a7ce44d72e3817710bf637ad7f9b8b168d93017",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/publish.yml": {
+      "filePath": ".github/workflows/publish.yml",
+      "contentHash": "d06683a7563865994a0d83a246e906d8d59d1007cd4bee1efd566892c31aae1c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/release.yml": {
+      "filePath": ".github/workflows/release.yml",
+      "contentHash": "7f9593da75a9a8114ea20748074681e857ff7044fb28fa717808627624dbcb3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.ids.txt": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.ids.txt",
+      "contentHash": "43b3135bc6d198600fd49623ed9da479fcc83cd6025113d104af133d595b8cc9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3739,
+      "hasStructuralAnalysis": false
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.index": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.index",
+      "contentHash": "8f1d4136c70306ffee95a3b77a6d9cc47562ef8dd22da8f66deec179376a2e42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4260,
+      "hasStructuralAnalysis": false
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.meta.json": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.meta.json",
+      "contentHash": "0fa3cdddce8edc9bdbe382bd417cdc1bcfc6346530cecd93d83be14442a429af",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.passages.idx": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.passages.idx",
+      "contentHash": "eb792c8233293ff1d00048215af3793caf1245e8a54cfc49dce8fc5da2c56b25",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": false
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.passages.jsonl": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/documents.leann.passages.jsonl",
+      "contentHash": "bdd57dc8f8b9c46219662b4a20b327ffe59a3e5ca44280be5f54fcb1a61de458",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3739,
+      "hasStructuralAnalysis": false
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/sync_307994d6a278.pickle": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/sync_307994d6a278.pickle",
+      "contentHash": "76bfad819163bc3ab19dce16924ef7845b3a908e2aa345f79e9933ae4285149e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 166,
+      "hasStructuralAnalysis": false
+    },
+    ".leann/indexes/BotsandAcesDeckbuilder-dev/sync_roots.json": {
+      "filePath": ".leann/indexes/BotsandAcesDeckbuilder-dev/sync_roots.json",
+      "contentHash": "0e7aa2312c06debfb87451373d894daa215c6fe8ee65719e42e3cc523f1af35a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "analytics-cron.sh": {
+      "filePath": "analytics-cron.sh",
+      "contentHash": "44b42f44daddddf5288a62fd61a35b4cfc423fa6c33c3b68f0744d2a44fad002",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "auth.d.ts": {
+      "filePath": "auth.d.ts",
+      "contentHash": "40290050ec9fc76380b039af679cdc98ae606ee2e74819aa661498db73541351",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next-auth",
+          "specifiers": []
+        },
+        {
+          "source": "next-auth/jwt",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "CARD_IMAGES_SETUP.md": {
+      "filePath": "CARD_IMAGES_SETUP.md",
+      "contentHash": "3af8de234c24c83d5fe53d45e5f89bcdd9369e0d9a406c9ba15c0a076f52d7ee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 303,
       "hasStructuralAnalysis": true
     },
     "components/admin/AuditLog.tsx": {
@@ -350,6 +1282,57 @@
         "UserTable"
       ],
       "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "components/CardPopularity.tsx": {
+      "filePath": "components/CardPopularity.tsx",
+      "contentHash": "55d2ca84a3c3d3acbb1e1e6b79459bd0b06932c2fbcf289cff4f951e3f2b5f72",
+      "functions": [
+        {
+          "name": "formatCardType",
+          "params": [
+            "type"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "CardPopularity",
+          "params": [
+            "{ \n  initialCardType = 'all',\n  limit = 20 \n}"
+          ],
+          "exported": false,
+          "lineCount": 184
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect",
+            "memo"
+          ]
+        },
+        {
+          "source": "./ui/CardImage",
+          "specifiers": [
+            "CardImage"
+          ]
+        },
+        {
+          "source": "./ui/StatBlock",
+          "specifiers": [
+            "StatBlock",
+            "StatBlockProps"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 314,
       "hasStructuralAnalysis": true
     },
     "components/deck-builder/BuildTab.tsx": {
@@ -1009,6 +1992,55 @@
       "totalLines": 17,
       "hasStructuralAnalysis": true
     },
+    "components/deck-builder/useExtrasCatalog.ts": {
+      "filePath": "components/deck-builder/useExtrasCatalog.ts",
+      "contentHash": "e6f16facbc0e5825261f6a5d9dc5c357557fc9e7e5aa47a691c995f3ea9b3db7",
+      "functions": [
+        {
+          "name": "useExtrasCatalog",
+          "params": [
+            "deckCards",
+            "pilotRank"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/deckExtras",
+          "specifiers": [
+            "computeRequiredExtras"
+          ]
+        },
+        {
+          "source": "../../lib/clientDeckValidation",
+          "specifiers": [
+            "DeckCard"
+          ]
+        },
+        {
+          "source": "../../interfaces/app.interface",
+          "specifiers": [
+            "IExtra"
+          ]
+        }
+      ],
+      "exports": [
+        "useExtrasCatalog"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
     "components/deck-builder/WeaponSystemGroup.tsx": {
       "filePath": "components/deck-builder/WeaponSystemGroup.tsx",
       "contentHash": "12d7590da650201925fd673854b65eaec67f340cf84806383a74d691785c7f96",
@@ -1121,18 +2153,17 @@
       "totalLines": 643,
       "hasStructuralAnalysis": true
     },
-    "components/deck-builder/useExtrasCatalog.ts": {
-      "filePath": "components/deck-builder/useExtrasCatalog.ts",
-      "contentHash": "e6f16facbc0e5825261f6a5d9dc5c357557fc9e7e5aa47a691c995f3ea9b3db7",
+    "components/DeckStats.tsx": {
+      "filePath": "components/DeckStats.tsx",
+      "contentHash": "b381c8c8845776d9303ec55c1fd19f9210c1327c3492eaba01e582d0eb517e11",
       "functions": [
         {
-          "name": "useExtrasCatalog",
+          "name": "DeckStats",
           "params": [
-            "deckCards",
-            "pilotRank"
+            "{ deckId }"
           ],
-          "exported": true,
-          "lineCount": 43
+          "exported": false,
+          "lineCount": 184
         }
       ],
       "classes": [],
@@ -1140,34 +2171,27 @@
         {
           "source": "react",
           "specifiers": [
-            "useEffect",
-            "useMemo",
-            "useState"
+            "React",
+            "useState",
+            "useEffect"
           ]
         },
         {
-          "source": "../../lib/deckExtras",
+          "source": "next/link",
           "specifiers": [
-            "computeRequiredExtras"
+            "Link"
           ]
         },
         {
-          "source": "../../lib/clientDeckValidation",
+          "source": "./ui/StatBlock",
           "specifiers": [
-            "DeckCard"
-          ]
-        },
-        {
-          "source": "../../interfaces/app.interface",
-          "specifiers": [
-            "IExtra"
+            "StatBlock",
+            "StatBlockProps"
           ]
         }
       ],
-      "exports": [
-        "useExtrasCatalog"
-      ],
-      "totalLines": 59,
+      "exports": [],
+      "totalLines": 235,
       "hasStructuralAnalysis": true
     },
     "components/export/ExportMenu.tsx": {
@@ -1531,6 +2555,52 @@
       "totalLines": 213,
       "hasStructuralAnalysis": true
     },
+    "components/ui/alert.tsx": {
+      "filePath": "components/ui/alert.tsx",
+      "contentHash": "d11fa91acda9ea362e036a41d9cecfd9c998abf73817616a0382d24446d230f9",
+      "functions": [
+        {
+          "name": "Alert",
+          "params": [],
+          "exported": true,
+          "lineCount": 57
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "FunctionComponent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../interfaces/app.interface",
+          "specifiers": [
+            "IAlert"
+          ]
+        },
+        {
+          "source": "uid",
+          "specifiers": [
+            "uid"
+          ]
+        },
+        {
+          "source": "classnames",
+          "specifiers": [
+            "classNames"
+          ]
+        }
+      ],
+      "exports": [
+        "Alert"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
     "components/ui/BotsAndAcesCard.tsx": {
       "filePath": "components/ui/BotsAndAcesCard.tsx",
       "contentHash": "95a8733fd32d0e5067eae14b3b72d2057d1810c4fa1f3f00eaa7733ebda0370d",
@@ -1630,37 +2700,9 @@
       "totalLines": 341,
       "hasStructuralAnalysis": true
     },
-    "components/ui/BuildPointBudget.tsx": {
-      "filePath": "components/ui/BuildPointBudget.tsx",
-      "contentHash": "053f72d125e99d31dd6d572d1404fb079d3b88d5903eb4a780cc96918c43f158",
-      "functions": [
-        {
-          "name": "BuildPointBudget",
-          "params": [
-            "{\n  currentBuildPoints,\n  maxBuildPoints = 750,\n  pilotLevelCost,\n  showBreakdown = true,\n}"
-          ],
-          "exported": true,
-          "lineCount": 152
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent"
-          ]
-        }
-      ],
-      "exports": [
-        "BuildPointBudget"
-      ],
-      "totalLines": 162,
-      "hasStructuralAnalysis": true
-    },
     "components/ui/CardImage.tsx": {
       "filePath": "components/ui/CardImage.tsx",
-      "contentHash": "541496ec71516c526bc8a68bd4b1fa5e5e793db2955bf785def208d00cfa64a2",
+      "contentHash": "57010e806fbbed0bc0089435ce065a8228fcceacadc1ef8849bec794ea342e97",
       "functions": [
         {
           "name": "CardImage",
@@ -1669,22 +2711,6 @@
           ],
           "exported": false,
           "lineCount": 113
-        },
-        {
-          "name": "SimpleCardImage",
-          "params": [
-            "{\n  cardNumber,\n  cardName,\n  cardType,\n  size = \"card\",\n  className = \"\",\n}"
-          ],
-          "exported": true,
-          "lineCount": 25
-        },
-        {
-          "name": "CardImageBackground",
-          "params": [
-            "{\n  cardNumber,\n  cardType,\n  className = \"\",\n  children,\n}"
-          ],
-          "exported": true,
-          "lineCount": 22
         }
       ],
       "classes": [],
@@ -1713,11 +2739,8 @@
           ]
         }
       ],
-      "exports": [
-        "SimpleCardImage",
-        "CardImageBackground"
-      ],
-      "totalLines": 201,
+      "exports": [],
+      "totalLines": 145,
       "hasStructuralAnalysis": true
     },
     "components/ui/CardTooltip.tsx": {
@@ -1768,66 +2791,17 @@
       "totalLines": 70,
       "hasStructuralAnalysis": true
     },
-    "components/ui/CopyLimitDisplay.tsx": {
-      "filePath": "components/ui/CopyLimitDisplay.tsx",
-      "contentHash": "1d0014330a972555d117f74daa4660a3ec2fdf168d9ebc900424f489140f14c5",
+    "components/ui/deck.tsx": {
+      "filePath": "components/ui/deck.tsx",
+      "contentHash": "fd33eb613919449dda8c65b88742ad7907bc4b0cc51cd6c1cd189538e652458a",
       "functions": [
         {
-          "name": "AlertTriangle",
+          "name": "Deck",
           "params": [
-            "{ className }"
-          ],
-          "exported": false,
-          "lineCount": 5
-        },
-        {
-          "name": "CheckCircle",
-          "params": [
-            "{ className }"
-          ],
-          "exported": false,
-          "lineCount": 5
-        },
-        {
-          "name": "XCircle",
-          "params": [
-            "{ className }"
-          ],
-          "exported": false,
-          "lineCount": 5
-        },
-        {
-          "name": "getCopyLimitStatus",
-          "params": [
-            "current",
-            "max"
-          ],
-          "exported": false,
-          "lineCount": 27
-        },
-        {
-          "name": "getCardTypeLabel",
-          "params": [
-            "cardType"
-          ],
-          "exported": false,
-          "lineCount": 10
-        },
-        {
-          "name": "getCopyLimitReason",
-          "params": [
-            "limit"
-          ],
-          "exported": false,
-          "lineCount": 19
-        },
-        {
-          "name": "CopyLimitDisplay",
-          "params": [
-            "{\n  copyLimits,\n  className = \"\",\n  showOnlyViolations = false\n}"
+            "{ deck, handleDelete }"
           ],
           "exported": true,
-          "lineCount": 105
+          "lineCount": 215
         }
       ],
       "classes": [],
@@ -1835,14 +2809,57 @@
         {
           "source": "react",
           "specifiers": [
-            "React"
+            "FunctionComponent",
+            "useMemo"
+          ]
+        },
+        {
+          "source": "next/image",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "../../interfaces/ui.interface",
+          "specifiers": [
+            "IDeckProps"
+          ]
+        },
+        {
+          "source": "../../lib/cardImages",
+          "specifiers": [
+            "getCardImagePath"
+          ]
+        },
+        {
+          "source": "../../lib/cardUtils",
+          "specifiers": [
+            "getCardFromDeckCard"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "useSession"
+          ]
+        },
+        {
+          "source": "next/router",
+          "specifiers": [
+            "useRouter"
           ]
         }
       ],
       "exports": [
-        "CopyLimitDisplay"
+        "Deck"
       ],
-      "totalLines": 204,
+      "totalLines": 225,
       "hasStructuralAnalysis": true
     },
     "components/ui/DeckValidationStatus.tsx": {
@@ -1871,6 +2888,45 @@
         "DeckValidationStatus"
       ],
       "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "components/ui/login.tsx": {
+      "filePath": "components/ui/login.tsx",
+      "contentHash": "914dc1617a3eade28937f2f67bde9039c2f16a56611eadbf02729376fa352bb9",
+      "functions": [
+        {
+          "name": "Login",
+          "params": [],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "a11y-dialog",
+          "specifiers": [
+            "A11yDialog"
+          ]
+        },
+        {
+          "source": "next-auth/react",
+          "specifiers": [
+            "signIn"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FunctionComponent",
+            "useEffect"
+          ]
+        }
+      ],
+      "exports": [
+        "Login"
+      ],
+      "totalLines": 59,
       "hasStructuralAnalysis": true
     },
     "components/ui/PilotLevelSelector.tsx": {
@@ -2012,160 +3068,291 @@
       "totalLines": 221,
       "hasStructuralAnalysis": true
     },
-    "components/ui/alert.tsx": {
-      "filePath": "components/ui/alert.tsx",
-      "contentHash": "d11fa91acda9ea362e036a41d9cecfd9c998abf73817616a0382d24446d230f9",
-      "functions": [
-        {
-          "name": "Alert",
-          "params": [],
-          "exported": true,
-          "lineCount": 57
-        }
-      ],
+    "Data Base.xlsx": {
+      "filePath": "Data Base.xlsx",
+      "contentHash": "85e07c794528c7b9bebda5be2e13eb7d7c9bdadda602dca110aff6ab02011309",
+      "functions": [],
       "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent",
-            "useEffect",
-            "useState"
-          ]
-        },
-        {
-          "source": "../../interfaces/app.interface",
-          "specifiers": [
-            "IAlert"
-          ]
-        },
-        {
-          "source": "uid",
-          "specifiers": [
-            "uid"
-          ]
-        },
-        {
-          "source": "classnames",
-          "specifiers": [
-            "classNames"
-          ]
-        }
-      ],
-      "exports": [
-        "Alert"
-      ],
-      "totalLines": 63,
+      "imports": [],
+      "exports": [],
+      "totalLines": 391,
+      "hasStructuralAnalysis": false
+    },
+    "DOCKER_BUILD_TEST_COMPLETE.md": {
+      "filePath": "DOCKER_BUILD_TEST_COMPLETE.md",
+      "contentHash": "69c88ebc241f7d4a73c3bb6d82d117fdae4a869bd77938c0d46ee4745f11f925",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 217,
       "hasStructuralAnalysis": true
     },
-    "components/ui/deck.tsx": {
-      "filePath": "components/ui/deck.tsx",
-      "contentHash": "fd33eb613919449dda8c65b88742ad7907bc4b0cc51cd6c1cd189538e652458a",
-      "functions": [
-        {
-          "name": "Deck",
-          "params": [
-            "{ deck, handleDelete }"
-          ],
-          "exported": true,
-          "lineCount": 215
-        }
-      ],
+    "DOCKER_DATABASE_SETUP.md": {
+      "filePath": "DOCKER_DATABASE_SETUP.md",
+      "contentHash": "7f605927ab9feb2401ebcafbfc0e75032362876d97feb4b32fdb08a0355a2b74",
+      "functions": [],
       "classes": [],
-      "imports": [
-        {
-          "source": "react",
-          "specifiers": [
-            "FunctionComponent",
-            "useMemo"
-          ]
-        },
-        {
-          "source": "next/image",
-          "specifiers": [
-            "Image"
-          ]
-        },
-        {
-          "source": "../../interfaces/ui.interface",
-          "specifiers": [
-            "IDeckProps"
-          ]
-        },
-        {
-          "source": "../../lib/cardImages",
-          "specifiers": [
-            "getCardImagePath"
-          ]
-        },
-        {
-          "source": "../../lib/cardUtils",
-          "specifiers": [
-            "getCardFromDeckCard"
-          ]
-        },
-        {
-          "source": "next/link",
-          "specifiers": [
-            "Link"
-          ]
-        },
-        {
-          "source": "next-auth/react",
-          "specifiers": [
-            "useSession"
-          ]
-        },
-        {
-          "source": "next/router",
-          "specifiers": [
-            "useRouter"
-          ]
-        }
-      ],
-      "exports": [
-        "Deck"
-      ],
-      "totalLines": 225,
+      "imports": [],
+      "exports": [],
+      "totalLines": 506,
       "hasStructuralAnalysis": true
     },
-    "components/ui/login.tsx": {
-      "filePath": "components/ui/login.tsx",
-      "contentHash": "914dc1617a3eade28937f2f67bde9039c2f16a56611eadbf02729376fa352bb9",
+    "docker-compose.dev.yml": {
+      "filePath": "docker-compose.dev.yml",
+      "contentHash": "529d506170415372070b7697c27548fde0924540fb351b4dd2cb71accae87841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.production.yml": {
+      "filePath": "docker-compose.production.yml",
+      "contentHash": "bdfb7df3514173d1dc9b9155e2a47ca951ed137a51821dacbbdbde8a7f2c6953",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "e22a52326044a5c0cfcc5ef22c1171574b15ac379beecd1b35846418bbcbb0a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "docker-entrypoint.sh": {
+      "filePath": "docker-entrypoint.sh",
+      "contentHash": "71e57d9c56c12262fb281cef838d03518364e1e58219dfc95ff93c4abc23e168",
       "functions": [
         {
-          "name": "Login",
+          "name": "gen_secret",
           "params": [],
-          "exported": true,
-          "lineCount": 54
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "url_encode",
+          "params": [],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "write_env_file",
+          "params": [],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "init_mysql",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
         }
       ],
       "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": true
+    },
+    "Dockerfile": {
+      "filePath": "Dockerfile",
+      "contentHash": "9c35b7f513a9ffde68158419db2dee941dad6bcab63e3514c0f42a246b55b827",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 165,
+      "hasStructuralAnalysis": true
+    },
+    "fly.toml": {
+      "filePath": "fly.toml",
+      "contentHash": "57abebf0b4aa92e17684c3cfca90e2e4d3c80c5275269c33aefc311d09046f41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "interfaces/app.interface.ts": {
+      "filePath": "interfaces/app.interface.ts",
+      "contentHash": "d7da752440af2fcee17c2db69637635658c6fbc4b43dba9bfbd2c0c1eab5a605",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": true
+    },
+    "interfaces/layout.interface.ts": {
+      "filePath": "interfaces/layout.interface.ts",
+      "contentHash": "832df00547a6311a11b7edf4921897b07f5078d2bc6e5ee34c402ce620fcd84a",
+      "functions": [],
+      "classes": [],
       "imports": [
-        {
-          "source": "a11y-dialog",
-          "specifiers": [
-            "A11yDialog"
-          ]
-        },
-        {
-          "source": "next-auth/react",
-          "specifiers": [
-            "signIn"
-          ]
-        },
         {
           "source": "react",
           "specifiers": [
-            "FunctionComponent",
-            "useEffect"
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "next",
+          "specifiers": [
+            "NextPage"
           ]
         }
       ],
-      "exports": [
-        "Login"
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "interfaces/page.interface.ts": {
+      "filePath": "interfaces/page.interface.ts",
+      "contentHash": "6690beb268594ea8d58ced5fe9dc0a6a889da66ba465082279fe67d088bdfb5e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./app.interface",
+          "specifiers": [
+            "IDeck"
+          ]
+        }
       ],
-      "totalLines": 59,
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "interfaces/ui.interface.ts": {
+      "filePath": "interfaces/ui.interface.ts",
+      "contentHash": "d7980d495f22b22b8f04fe183e26c9f75f430fa326e17ed086d42d5482b1f0e0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./app.interface",
+          "specifiers": [
+            "IDeck"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "jest.config.js": {
+      "filePath": "jest.config.js",
+      "contentHash": "7c6761f89906a46f085ed4ecf0d8e5733946994536ae12f773a8237448dcb8ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "jest.setup.js": {
+      "filePath": "jest.setup.js",
+      "contentHash": "dd89ba5bfef4fe7a54eab7df513f79bb1d4bf05712029f0c8ece01d4d397f54e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/jest-dom",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/configmap.yaml": {
+      "filePath": "k8s/configmap.yaml",
+      "contentHash": "79e74df834efc649a70af22c3508cff788d4621865550ec1081318fb57be833f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/deployment.yaml": {
+      "filePath": "k8s/deployment.yaml",
+      "contentHash": "159b4e92c0d893d22a5a6e52f31b28bf3340d98f57e9bda9bab89f13b3d3eefa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/hpa.yaml": {
+      "filePath": "k8s/hpa.yaml",
+      "contentHash": "33903edf4aa52872c9978ab79fdb21eb56770b3f2a5719eb2e0cb1219657a4a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/ingress.yaml": {
+      "filePath": "k8s/ingress.yaml",
+      "contentHash": "6161dc6d2b1f5d682a9c37c5809e36cada0d7d64d98e1b98ce997f4967041163",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/migration-job.yaml": {
+      "filePath": "k8s/migration-job.yaml",
+      "contentHash": "547dad3e4cee9f847581dd79467065b02bd8f6bfc5c1fa6e1646a319e1a4ea09",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/README.md": {
+      "filePath": "k8s/README.md",
+      "contentHash": "9304e178ba5bc2f27473bd03ccfa6fa8c14acff0c4be06981520741beac796c6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 199,
+      "hasStructuralAnalysis": true
+    },
+    "k8s/secrets.yaml.example": {
+      "filePath": "k8s/secrets.yaml.example",
+      "contentHash": "2d020fb304ce50ec403605b8336548f71ef8078deefb030e4f3945df5110c577",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "k8s/service.yaml": {
+      "filePath": "k8s/service.yaml",
+      "contentHash": "a2bda8b10142971f28aecd945dbf2bbbebc840336d6dd333fd17cccb1db7b63a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
       "hasStructuralAnalysis": true
     },
     "lib/adminApi.ts": {
@@ -2432,6 +3619,126 @@
       "totalLines": 159,
       "hasStructuralAnalysis": true
     },
+    "lib/cards.ts": {
+      "filePath": "lib/cards.ts",
+      "contentHash": "61c36b7e8073c04076b5d0ef740bf62539572d9bbe752d3ad6174534e8aa5373",
+      "functions": [
+        {
+          "name": "sortAndSlice",
+          "params": [
+            "rows",
+            "getField",
+            "orderBy",
+            "skip",
+            "take"
+          ],
+          "returnType": "T[]",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "getCachedTable",
+          "params": [
+            "cardType"
+          ],
+          "returnType": "Promise<any[]>",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "invalidateCardCache",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getAllCards",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "getCardCount",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "findCardByNumber",
+          "params": [
+            "cardNumber"
+          ],
+          "returnType": "Promise<ICardWithType | null>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "getCardByTypeAndId",
+          "params": [
+            "cardType",
+            "cardId"
+          ],
+          "returnType": "Promise<any | null>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "getCardsByType",
+          "params": [
+            "cardType",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "getCardCountByType",
+          "params": [
+            "cardType"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        },
+        {
+          "source": "../interfaces/app.interface",
+          "specifiers": [
+            "ICard",
+            "ICardWithType"
+          ]
+        },
+        {
+          "source": "./cardUtils",
+          "specifiers": [
+            "CardTypeUtil",
+            "getCardFromDeckCardUtil"
+          ]
+        }
+      ],
+      "exports": [
+        "getCardFromDeckCard",
+        "invalidateCardCache",
+        "getAllCards",
+        "getCardCount",
+        "findCardByNumber",
+        "getCardByTypeAndId",
+        "getCardsByType",
+        "getCardCountByType"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
     "lib/cardSearchUtils.ts": {
       "filePath": "lib/cardSearchUtils.ts",
       "contentHash": "c16605dc5c2ccb579839e6e93501e6297b1c7fa77262b36a4343165731003e6b",
@@ -2501,7 +3808,7 @@
     },
     "lib/cardUtils.ts": {
       "filePath": "lib/cardUtils.ts",
-      "contentHash": "f25f9bff22812e7a78afb0234a268ed925563beebe85fdfc51b595e0966cd02f",
+      "contentHash": "a6edfe2103c57c5ae3d76a1f27a30ec51611a1a7c4ad49380d76d66ee05762db",
       "functions": [
         {
           "name": "getCardFromDeckCard",
@@ -2521,16 +3828,6 @@
           "returnType": "number",
           "exported": true,
           "lineCount": 14
-        },
-        {
-          "name": "isAceCard",
-          "params": [
-            "card",
-            "cardType"
-          ],
-          "returnType": "boolean",
-          "exported": true,
-          "lineCount": 7
         }
       ],
       "classes": [],
@@ -2548,111 +3845,9 @@
       ],
       "exports": [
         "getCardFromDeckCard",
-        "getCardCost",
-        "isAceCard"
+        "getCardCost"
       ],
-      "totalLines": 67,
-      "hasStructuralAnalysis": true
-    },
-    "lib/cards.ts": {
-      "filePath": "lib/cards.ts",
-      "contentHash": "7b1b7c70065aa21d71af3b98dbc2d003c4e04ee670cd17e8ce59b57f0dca7eee",
-      "functions": [
-        {
-          "name": "getAllCards",
-          "params": [
-            "options"
-          ],
-          "exported": true,
-          "lineCount": 28
-        },
-        {
-          "name": "getCardCount",
-          "params": [],
-          "exported": true,
-          "lineCount": 11
-        },
-        {
-          "name": "findCardByNumber",
-          "params": [
-            "cardNumber"
-          ],
-          "returnType": "Promise<ICardWithType | null>",
-          "exported": true,
-          "lineCount": 18
-        },
-        {
-          "name": "searchCardsByName",
-          "params": [
-            "name",
-            "options"
-          ],
-          "exported": true,
-          "lineCount": 46
-        },
-        {
-          "name": "getCardByTypeAndId",
-          "params": [
-            "cardType",
-            "cardId"
-          ],
-          "returnType": "Promise<any | null>",
-          "exported": true,
-          "lineCount": 16
-        },
-        {
-          "name": "getCardsByType",
-          "params": [
-            "cardType",
-            "options"
-          ],
-          "exported": true,
-          "lineCount": 24
-        },
-        {
-          "name": "getCardCountByType",
-          "params": [
-            "cardType"
-          ],
-          "returnType": "Promise<number>",
-          "exported": true,
-          "lineCount": 18
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "./prisma",
-          "specifiers": [
-            "prisma"
-          ]
-        },
-        {
-          "source": "../interfaces/app.interface",
-          "specifiers": [
-            "ICard",
-            "ICardWithType"
-          ]
-        },
-        {
-          "source": "./cardUtils",
-          "specifiers": [
-            "CardTypeUtil",
-            "getCardFromDeckCardUtil"
-          ]
-        }
-      ],
-      "exports": [
-        "getCardFromDeckCard",
-        "getAllCards",
-        "getCardCount",
-        "findCardByNumber",
-        "searchCardsByName",
-        "getCardByTypeAndId",
-        "getCardsByType",
-        "getCardCountByType"
-      ],
-      "totalLines": 214,
+      "totalLines": 56,
       "hasStructuralAnalysis": true
     },
     "lib/clientDeckValidation.ts": {
@@ -3004,15 +4199,8 @@
     },
     "lib/deckRules.ts": {
       "filePath": "lib/deckRules.ts",
-      "contentHash": "baaa66dab700a75cf2c155f95c94d150fcd0b55e13ece06465cad3b56b9185bf",
+      "contentHash": "20785d106746f096590df44c7e7206f9f6a89fd53135b9a4c3febf3cd99da7a3",
       "functions": [
-        {
-          "name": "getMaxBuildPoints",
-          "params": [],
-          "returnType": "number",
-          "exported": true,
-          "lineCount": 3
-        },
         {
           "name": "getPilotLevelCost",
           "params": [
@@ -3049,18 +4237,16 @@
         "DEFAULT_DECK_RULES",
         "SKILL_RANKS_BY_LEVEL",
         "PILOT_LEVEL_COSTS",
-        "PILOT_LEVEL_NAMES",
-        "getMaxBuildPoints",
         "getPilotLevelCost",
         "getSkillRanksForLevel",
         "getDeckRulesForFormat"
       ],
-      "totalLines": 198,
+      "totalLines": 175,
       "hasStructuralAnalysis": true
     },
     "lib/deckValidation.ts": {
       "filePath": "lib/deckValidation.ts",
-      "contentHash": "4556beb77748937278fb3274943a51bd36210c53f733f722d8b5f67ea37cc5ef",
+      "contentHash": "556ee06b6442fbd76d050c99e1691b294bf167f83ab2176c64437f6c194decff",
       "functions": [
         {
           "name": "getCardBuildPoints",
@@ -3220,11 +4406,12 @@
           "params": [
             "deckId",
             "pilotLevel",
-            "format"
+            "format",
+            "preloaded"
           ],
           "returnType": "Promise<DeckValidationResult>",
           "exported": true,
-          "lineCount": 280
+          "lineCount": 282
         },
         {
           "name": "getCardByTypeAndNumber",
@@ -3247,7 +4434,7 @@
           ],
           "returnType": "Promise<{ canAdd: boolean; reason?: string }>",
           "exported": true,
-          "lineCount": 251
+          "lineCount": 289
         },
         {
           "name": "updateDeckStatistics",
@@ -3300,7 +4487,7 @@
         "canAddCardToDeck",
         "updateDeckStatistics"
       ],
-      "totalLines": 1259,
+      "totalLines": 1299,
       "hasStructuralAnalysis": true
     },
     "lib/exportUtils.ts": {
@@ -3481,7 +4668,7 @@
     },
     "lib/prisma.ts": {
       "filePath": "lib/prisma.ts",
-      "contentHash": "dbede19294657053f9f998674019118d7621cfb68841bc535ec252a514018b0c",
+      "contentHash": "02df34d232bf40cde972dc16db0573204e2e0ccb7567d5569ca741aa63bd74ed",
       "functions": [],
       "classes": [],
       "imports": [
@@ -3493,9 +4680,10 @@
         }
       ],
       "exports": [
-        "DECK_CARD_RELATIONS"
+        "DECK_CARD_RELATIONS",
+        "DECK_CARD_LIST_RELATIONS"
       ],
-      "totalLines": 26,
+      "totalLines": 42,
       "hasStructuralAnalysis": true
     },
     "lib/pubsub.js": {
@@ -3707,9 +4895,156 @@
       "totalLines": 55,
       "hasStructuralAnalysis": true
     },
+    "license-server/.env.example": {
+      "filePath": "license-server/.env.example",
+      "contentHash": "b2db1a977425e98ca6a0037ea50e607b6576b711b56960cfde21263c1d049a4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "license-server/docker-compose.yml": {
+      "filePath": "license-server/docker-compose.yml",
+      "contentHash": "6d685c0cba3c4d62bf50e797b70e3291effa7d7325a7314bf0bd4a605c56f4cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "license-server/Dockerfile": {
+      "filePath": "license-server/Dockerfile",
+      "contentHash": "787687cd063217ac6194393650accf7b95a8b3a0fae9bcd0bf82ede6812499ca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "license-server/package.json": {
+      "filePath": "license-server/package.json",
+      "contentHash": "211e569e21cdcf5ab315e2b6909e34e262fac0286302419ad9c9a94d8186b22f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "license-server/server.js": {
+      "filePath": "license-server/server.js",
+      "contentHash": "68ce5195653d55dc9fbc7c785e13fe036786292ee6589f410f8b1579c473b508",
+      "functions": [
+        {
+          "name": "requireAdmin",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "daysRemaining",
+          "params": [
+            "expiresAt"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "formatLicense",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "middleware.ts": {
+      "filePath": "middleware.ts",
+      "contentHash": "3c006146c60eae1ea9aae26f703051ac3a931ae7a32c1ce1cd707983b77195ac",
+      "functions": [
+        {
+          "name": "middleware",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest"
+          ]
+        },
+        {
+          "source": "next-auth/jwt",
+          "specifiers": [
+            "getToken"
+          ]
+        }
+      ],
+      "exports": [
+        "middleware",
+        "config"
+      ],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "next.config.js": {
+      "filePath": "next.config.js",
+      "contentHash": "5406890971eef021b6292d43599e2962fd42b3635e4b41df8261f152ff3ef9a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "ORGANIZATION_COMPLETE.md": {
+      "filePath": "ORGANIZATION_COMPLETE.md",
+      "contentHash": "94c1b56e422e9c12bd390f40b01cb4ff92508cc29fbe393d2b99fe4075a175b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 397,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "960cfcdb3a929f10875fe44784f77f062e29e76307a73b1da375bbb776e35482",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
     "pages/_app.tsx": {
       "filePath": "pages/_app.tsx",
-      "contentHash": "00ef83d0d00c354f9a9f63d0557781cbbd6dd14b6e6d712834fbec1937db4269",
+      "contentHash": "7c099b9ae74339bd42a5a0b2d2ba0ccbe88a94c48c1546492b3648146d9aa79e",
       "functions": [
         {
           "name": "MyApp",
@@ -3717,7 +5052,7 @@
             "{ Component, pageProps: { session, ...pageProps } }"
           ],
           "exported": false,
-          "lineCount": 83
+          "lineCount": 84
         }
       ],
       "classes": [],
@@ -3767,6 +5102,12 @@
           ]
         },
         {
+          "source": "../components/ui/login",
+          "specifiers": [
+            "Login"
+          ]
+        },
+        {
           "source": "../components/pwa/InstallPrompt",
           "specifiers": [
             "InstallPrompt"
@@ -3804,7 +5145,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 105,
+      "totalLines": 107,
       "hasStructuralAnalysis": true
     },
     "pages/_document.tsx": {
@@ -4748,7 +6089,7 @@
     },
     "pages/api/admin/decks/[id].ts": {
       "filePath": "pages/api/admin/decks/[id].ts",
-      "contentHash": "998a82956458df8f524c85eff8c1f2352bbb70db5cf88b24552c967e3d282d86",
+      "contentHash": "a4250444b871370806d642422de4475de84fa1d75186c0f582c152e849000298",
       "functions": [
         {
           "name": "handler",
@@ -4757,7 +6098,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 23
+          "lineCount": 16
         }
       ],
       "classes": [],
@@ -4786,7 +6127,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 28,
+      "totalLines": 21,
       "hasStructuralAnalysis": true
     },
     "pages/api/admin/logs/index.ts": {
@@ -4919,7 +6260,7 @@
     },
     "pages/api/admin/users/[id]/index.ts": {
       "filePath": "pages/api/admin/users/[id]/index.ts",
-      "contentHash": "d825384e6c28260ad7e596898a1c51d9b938bbd3827d16507c6cb363a85aefdb",
+      "contentHash": "60614413881f78c4593a778388d12417db1b97003a8b52ee99eb0f18964e3c1f",
       "functions": [
         {
           "name": "handler",
@@ -4928,7 +6269,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 65
+          "lineCount": 47
         }
       ],
       "classes": [],
@@ -4957,7 +6298,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 70,
+      "totalLines": 52,
       "hasStructuralAnalysis": true
     },
     "pages/api/admin/users/[id]/promote.ts": {
@@ -5090,7 +6431,7 @@
     },
     "pages/api/analytics/cards/popular.ts": {
       "filePath": "pages/api/analytics/cards/popular.ts",
-      "contentHash": "47a10351748604c0f371a49e4bdafb580b8c2d5ce29bb66c7bfa290cc2668d0a",
+      "contentHash": "8f328d9a413eebdf3ac538900e9b88b2d7e4dfdb3efc44325ce19f87bb49b60a",
       "functions": [
         {
           "name": "handler",
@@ -5099,7 +6440,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 125
+          "lineCount": 111
         }
       ],
       "classes": [],
@@ -5121,7 +6462,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 129,
+      "totalLines": 115,
       "hasStructuralAnalysis": true
     },
     "pages/api/analytics/deck/[id].ts": {
@@ -5162,7 +6503,7 @@
     },
     "pages/api/analytics/trends.ts": {
       "filePath": "pages/api/analytics/trends.ts",
-      "contentHash": "4dd76bffbdcbd6944714bb61b1d05b42d0c4a6510c269161661ec8710b819732",
+      "contentHash": "2f14d241d4a6b0476974ee368c2ac48cf163dcbc5f80d2d176a80b0f5673f7cb",
       "functions": [
         {
           "name": "handler",
@@ -5171,7 +6512,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 273
+          "lineCount": 276
         }
       ],
       "classes": [],
@@ -5193,7 +6534,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 277,
+      "totalLines": 280,
       "hasStructuralAnalysis": true
     },
     "pages/api/analytics/update-stats.ts": {
@@ -5234,7 +6575,7 @@
     },
     "pages/api/auth/[...nextauth].ts": {
       "filePath": "pages/api/auth/[...nextauth].ts",
-      "contentHash": "3ad4aa2e733316a99f61cac9e5c594a231f1734d1a1f232cada6a3f7adb8ed2c",
+      "contentHash": "69a4d476667820d7d040b85f9001b61bf2a3217e1c48a0bccab139d0d1cbc605",
       "functions": [],
       "classes": [],
       "imports": [
@@ -5264,7 +6605,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 154,
+      "totalLines": 147,
       "hasStructuralAnalysis": true
     },
     "pages/api/auth/force-signout.ts": {
@@ -5473,7 +6814,7 @@
     },
     "pages/api/cards/[id].ts": {
       "filePath": "pages/api/cards/[id].ts",
-      "contentHash": "498a70228b451f0cda9d2a8d5a18851e33c4a38f5a41f2e5e5ebef096037520e",
+      "contentHash": "fd9849349905bd1968563c121fd5669bfac74dd8c765abef6ed36b17c3a8a90b",
       "functions": [
         {
           "name": "handler",
@@ -5482,7 +6823,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 158
+          "lineCount": 160
         }
       ],
       "classes": [],
@@ -5505,6 +6846,7 @@
           "specifiers": [
             "findCardByNumber",
             "getCardByTypeAndId",
+            "invalidateCardCache",
             "CardType"
           ]
         },
@@ -5524,12 +6866,12 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 165,
+      "totalLines": 167,
       "hasStructuralAnalysis": true
     },
     "pages/api/cards/index.ts": {
       "filePath": "pages/api/cards/index.ts",
-      "contentHash": "82c6ddf012b84d89ca8318129dcc23b270c4e1823f75059787423d6100b2b477",
+      "contentHash": "6082a27396a0d104e4d8dd30f5abb3201aad8e8bc7732289fce20b2b2c43e2c8",
       "functions": [
         {
           "name": "handler",
@@ -5538,7 +6880,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 64
+          "lineCount": 68
         }
       ],
       "classes": [],
@@ -5554,7 +6896,9 @@
           "source": "../../../lib/cards",
           "specifiers": [
             "getAllCards",
-            "getCardCount"
+            "getCardCount",
+            "getCardsByType",
+            "getCardCountByType"
           ]
         },
         {
@@ -5567,7 +6911,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 69,
+      "totalLines": 73,
       "hasStructuralAnalysis": true
     },
     "pages/api/compare.ts": {
@@ -5802,7 +7146,7 @@
     },
     "pages/api/decks/add.ts": {
       "filePath": "pages/api/decks/add.ts",
-      "contentHash": "bd5f3d162ae4c36c2fefa320e546b090e1499f887ac75169e252334f798329c0",
+      "contentHash": "33325579cfc8853ec1075d6d9064d4dd36810bb9667a9b410fd6750128af87ca",
       "functions": [
         {
           "name": "handler",
@@ -5811,7 +7155,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 97
+          "lineCount": 110
         }
       ],
       "classes": [],
@@ -5852,7 +7196,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 104,
+      "totalLines": 117,
       "hasStructuralAnalysis": true
     },
     "pages/api/decks/canAddCard.ts": {
@@ -5905,7 +7249,7 @@
     },
     "pages/api/decks/cards.ts": {
       "filePath": "pages/api/decks/cards.ts",
-      "contentHash": "94f049b811796c7601e4d7f1b1e4e3fa004a605a0044a9df29d125d95d7e273c",
+      "contentHash": "44df55133ba1848e7fd894026bad57df7806692c4be83e9514ec47b0a7e07ec8",
       "functions": [
         {
           "name": "handler",
@@ -5914,7 +7258,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 52
+          "lineCount": 49
         }
       ],
       "classes": [],
@@ -5924,6 +7268,12 @@
           "specifiers": [
             "NextApiRequest",
             "NextApiResponse"
+          ]
+        },
+        {
+          "source": "next-auth/jwt",
+          "specifiers": [
+            "getToken"
           ]
         },
         {
@@ -5943,44 +7293,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 57,
-      "hasStructuralAnalysis": true
-    },
-    "pages/api/decks/edit.ts": {
-      "filePath": "pages/api/decks/edit.ts",
-      "contentHash": "dc9d6d1c721f6c5440839af12d9597249de48ba88770af0747de4636f5830f7a",
-      "functions": [
-        {
-          "name": "handler",
-          "params": [
-            "req",
-            "res"
-          ],
-          "exported": true,
-          "lineCount": 30
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "next",
-          "specifiers": [
-            "NextApiRequest",
-            "NextApiResponse"
-          ]
-        },
-        {
-          "source": "../../../lib/prisma",
-          "specifiers": [
-            "prisma",
-            "DECK_CARD_RELATIONS"
-          ]
-        }
-      ],
-      "exports": [
-        "handler"
-      ],
-      "totalLines": 34,
+      "totalLines": 55,
       "hasStructuralAnalysis": true
     },
     "pages/api/decks/import.ts": {
@@ -6043,7 +7356,7 @@
     },
     "pages/api/decks/index.ts": {
       "filePath": "pages/api/decks/index.ts",
-      "contentHash": "95629ef5f725e396eff9a33cbb7ca0ce895efd77da6b0febcb296bfb3613d28b",
+      "contentHash": "75864bf93cc8c6b94917a5d5dab451862a526d037b3f51dc83b82cccf7b32292",
       "functions": [
         {
           "name": "handler",
@@ -6052,7 +7365,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 51
+          "lineCount": 52
         }
       ],
       "classes": [],
@@ -6068,7 +7381,7 @@
           "source": "../../../lib/prisma",
           "specifiers": [
             "prisma",
-            "DECK_CARD_RELATIONS"
+            "DECK_CARD_LIST_RELATIONS"
           ]
         },
         {
@@ -6081,7 +7394,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 56,
+      "totalLines": 57,
       "hasStructuralAnalysis": true
     },
     "pages/api/decks/new.ts": {
@@ -6422,7 +7735,7 @@
     },
     "pages/api/search/cards.ts": {
       "filePath": "pages/api/search/cards.ts",
-      "contentHash": "995b3885de6552fb307386d3f88873cfa3d6706c8c0174635e929cfdb705f7b9",
+      "contentHash": "809c1e020289ffbe85dc256d2bd240780a9b1229a78743a760a3b3d92f6cc97c",
       "functions": [
         {
           "name": "handler",
@@ -6431,7 +7744,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 619
+          "lineCount": 639
         }
       ],
       "classes": [],
@@ -6453,12 +7766,12 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 623,
+      "totalLines": 643,
       "hasStructuralAnalysis": true
     },
     "pages/api/search/decks.ts": {
       "filePath": "pages/api/search/decks.ts",
-      "contentHash": "55e6b1aaf80727c4dffe590104534a12b150ed8480478a4c6b9a1cfbe5925d36",
+      "contentHash": "bc03538b22ef29d8a8b0ce6e539c27e1eca55db3f924cc36a479f4f07e14b8ff",
       "functions": [
         {
           "name": "handler",
@@ -6467,7 +7780,7 @@
             "res"
           ],
           "exported": true,
-          "lineCount": 208
+          "lineCount": 203
         }
       ],
       "classes": [],
@@ -6489,7 +7802,7 @@
       "exports": [
         "handler"
       ],
-      "totalLines": 212,
+      "totalLines": 207,
       "hasStructuralAnalysis": true
     },
     "pages/api/uploads/[...path].ts": {
@@ -6532,73 +7845,6 @@
         "handler"
       ],
       "totalLines": 46,
-      "hasStructuralAnalysis": true
-    },
-    "pages/api/user/cards/[id].ts": {
-      "filePath": "pages/api/user/cards/[id].ts",
-      "contentHash": "489df5b0b41f9de66215e5cdecb68dc7a6090fd66553f0a9a0106613b54ca52c",
-      "functions": [
-        {
-          "name": "handler",
-          "params": [
-            "req",
-            "res"
-          ],
-          "exported": true,
-          "lineCount": 10
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "next",
-          "specifiers": [
-            "NextApiRequest",
-            "NextApiResponse"
-          ]
-        }
-      ],
-      "exports": [
-        "handler"
-      ],
-      "totalLines": 16,
-      "hasStructuralAnalysis": true
-    },
-    "pages/api/user/decks/[id].ts": {
-      "filePath": "pages/api/user/decks/[id].ts",
-      "contentHash": "4b2fa9398a371539c50939c671b9b9681eb8666a9d17cbb3c078d411f9afe8f7",
-      "functions": [
-        {
-          "name": "handler",
-          "params": [
-            "req",
-            "res"
-          ],
-          "exported": true,
-          "lineCount": 45
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "next",
-          "specifiers": [
-            "NextApiRequest",
-            "NextApiResponse"
-          ]
-        },
-        {
-          "source": "../../../../lib/prisma",
-          "specifiers": [
-            "prisma",
-            "DECK_CARD_RELATIONS"
-          ]
-        }
-      ],
-      "exports": [
-        "handler"
-      ],
-      "totalLines": 49,
       "hasStructuralAnalysis": true
     },
     "pages/api/users/[id].ts": {
@@ -6850,13 +8096,13 @@
     },
     "pages/compare/index.tsx": {
       "filePath": "pages/compare/index.tsx",
-      "contentHash": "ab5bc3978bc31a2bc9db1d86e839afca4807f13aa573723daef7a3119676b09b",
+      "contentHash": "c08ca08820f0e5897c4be9b7682cbbe0fcc3accd80598e9051bcde8282ee97a7",
       "functions": [
         {
           "name": "ComparePage",
           "params": [],
           "exported": true,
-          "lineCount": 432
+          "lineCount": 431
         }
       ],
       "classes": [],
@@ -6864,7 +8110,8 @@
         {
           "source": "react",
           "specifiers": [
-            "useState"
+            "useState",
+            "useEffect"
           ]
         },
         {
@@ -6893,7 +8140,7 @@
       "exports": [
         "ComparePage"
       ],
-      "totalLines": 451,
+      "totalLines": 450,
       "hasStructuralAnalysis": true
     },
     "pages/deck-builder.tsx": {
@@ -7071,7 +8318,7 @@
     },
     "pages/decks/[id].tsx": {
       "filePath": "pages/decks/[id].tsx",
-      "contentHash": "8af641aebeb326a4e4d890dc698e98624a70b2b2ee3f4359aeef7a03340dcb77",
+      "contentHash": "fc1d50cd8872822370effb776fbea452bcd23370513f5f19531a3f6977784120",
       "functions": [
         {
           "name": "WeaponSystemCard",
@@ -7207,7 +8454,7 @@
     },
     "pages/decks/index.tsx": {
       "filePath": "pages/decks/index.tsx",
-      "contentHash": "c4c175df12c087ad0085ab2c44e34d816ffdef07ea87452363f3962b225c5435",
+      "contentHash": "7c2eaca5691a1825d9e76753219c10dd36b79dec118d5dc29fc3f35811ef3ca0",
       "functions": [
         {
           "name": "Decks",
@@ -7221,7 +8468,7 @@
           "name": "getServerSideProps",
           "params": [],
           "exported": true,
-          "lineCount": 18
+          "lineCount": 19
         }
       ],
       "classes": [],
@@ -7273,14 +8520,14 @@
           "source": "../../lib/prisma",
           "specifiers": [
             "prisma",
-            "DECK_CARD_RELATIONS"
+            "DECK_CARD_LIST_RELATIONS"
           ]
         }
       ],
       "exports": [
         "getServerSideProps"
       ],
-      "totalLines": 124,
+      "totalLines": 125,
       "hasStructuralAnalysis": true
     },
     "pages/index.tsx": {
@@ -7349,7 +8596,7 @@
     },
     "pages/my-decks.tsx": {
       "filePath": "pages/my-decks.tsx",
-      "contentHash": "87d4b0c0bc5953941e7320c392b1909fc0a3742841bf43fd3a5375312bc064df",
+      "contentHash": "9d20c79ce58634052b5e6cc4b6b9fc573bac6eecdf4928b94e0e0325741c3c1a",
       "functions": [
         {
           "name": "Decks",
@@ -7365,7 +8612,7 @@
             "context"
           ],
           "exported": true,
-          "lineCount": 28
+          "lineCount": 27
         }
       ],
       "classes": [],
@@ -7412,6 +8659,13 @@
           "source": "../interfaces/page.interface",
           "specifiers": [
             "IUserDeckProps"
+          ]
+        },
+        {
+          "source": "../lib/prisma",
+          "specifiers": [
+            "prisma",
+            "DECK_CARD_LIST_RELATIONS"
           ]
         }
       ],
@@ -7515,7 +8769,7 @@
     },
     "pages/users/[id].tsx": {
       "filePath": "pages/users/[id].tsx",
-      "contentHash": "5871fd59f7175f5cc5d5af80cfb170a175d307e5a47ba465f0fab1eb5cf370f8",
+      "contentHash": "698a2e581872e0486b0d89b3b17b7f401719977d5357036a183b45c158321468",
       "functions": [
         {
           "name": "UserProfilePage",
@@ -7586,6 +8840,26 @@
       "totalLines": 339,
       "hasStructuralAnalysis": true
     },
+    "postcss.config.js": {
+      "filePath": "postcss.config.js",
+      "contentHash": "7ba9a73b8e05ab7658d11753040f0da9afd22b5b256e8f2cbcf18bd4cc1e64bb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/schema.prisma": {
+      "filePath": "prisma/schema.prisma",
+      "contentHash": "f9541f4acdb57aa10be48d2ccddd4d8916cebe0f6fd6ff0d9c0d4fdd11ce86e8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 506,
+      "hasStructuralAnalysis": false
+    },
     "prisma/seed-admin.js": {
       "filePath": "prisma/seed-admin.js",
       "contentHash": "4be7321ea7a5bb408491fb9d0d25787abc0173c128bb5f3b14a1225ca45ec23a",
@@ -7654,6 +8928,903 @@
       "imports": [],
       "exports": [],
       "totalLines": 301,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/seeds.json": {
+      "filePath": "prisma/seeds.json",
+      "contentHash": "c7ac66970382c4ec58e161b7ab4b9dcbea525866ce99df8a13b2cb026e199042",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11656,
+      "hasStructuralAnalysis": true
+    },
+    "public/browserconfig.xml": {
+      "filePath": "public/browserconfig.xml",
+      "contentHash": "c348b0d6df3d900efef7ae4b4dfc8b62b1737b04d09d4584fef243211c266866",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "public/insomnia.json": {
+      "filePath": "public/insomnia.json",
+      "contentHash": "46b52b6bcd1abeb603cae4b354cb877b3545ef426d3c182f0bb9cb127657126b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "public/manifest.json": {
+      "filePath": "public/manifest.json",
+      "contentHash": "3500d49b96dd9e37389995d1627f1e47b6d5da9dcd2a47c2c366f87e9c446377",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "public/offline.html": {
+      "filePath": "public/offline.html",
+      "contentHash": "01c36a1277250bda4af25a995d17a3bf25f592e0224b4441381c28111894afb6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": false
+    },
+    "public/site.webmanifest": {
+      "filePath": "public/site.webmanifest",
+      "contentHash": "3251ca33438b1be92592cb6980ba3ff5e29714c7de0942209a472545b6a02235",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "public/sw.js": {
+      "filePath": "public/sw.js",
+      "contentHash": "0c5aa126dd687116f93fb73d601ac7fbd5c59ebfabdd87b52321fb960341f048",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "railway.json": {
+      "filePath": "railway.json",
+      "contentHash": "eeac6436d0842a558417e02d26ad986d51a5dc10cf776ca51aa48e06ad962346",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "91a4eff8d5186263f93d8d6db5c716aae4ec9bac727757fff0269d67ad8aa16e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 234,
+      "hasStructuralAnalysis": true
+    },
+    "render.yaml": {
+      "filePath": "render.yaml",
+      "contentHash": "759be1b4bf177dcf7dd38bfde845c472d4069c3d056c39d776a6efa3543a7b2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/applyExtractedText.js": {
+      "filePath": "scripts/applyExtractedText.js",
+      "contentHash": "c09904cd29f033046db181748ddeffb3d3c6873157fac77c7cd9931def435cd1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/applyFlavorTextFixes.js": {
+      "filePath": "scripts/applyFlavorTextFixes.js",
+      "contentHash": "a6b0a80a8747df8fa66a8d6405bad76e11621a0976843da24eb916f2b0addba2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/build_vault_index.py": {
+      "filePath": "scripts/build_vault_index.py",
+      "contentHash": "acfa75b693fa58163ea9a6fe745abe1f6a5f4fc61133ca680b08814dc4dcaed6",
+      "functions": [
+        {
+          "name": "js_hash",
+          "params": [
+            "s"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "hsl_to_hex",
+          "params": [
+            "h",
+            "s",
+            "l"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 149
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "colorsys",
+          "specifiers": [
+            "colorsys"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "js_hash",
+        "hsl_to_hex",
+        "main"
+      ],
+      "totalLines": 199,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/build-viewers-graph.sh": {
+      "filePath": "scripts/build-viewers-graph.sh",
+      "contentHash": "31aefc72f824fc83c579c559e6009f43abcd29ff883420090fb144f7c52d0147",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/card-image-manifest.json": {
+      "filePath": "scripts/card-image-manifest.json",
+      "contentHash": "ae301030e9070319a31c49814b2edfd76d20e92ef3b4a86c837560404449411a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3078,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check-license.js": {
+      "filePath": "scripts/check-license.js",
+      "contentHash": "20e5c197cb49d4f8dca819b31e07a59bd5c0d11efcf9176d74170278cdff28bc",
+      "functions": [
+        {
+          "name": "readCache",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "writeCache",
+          "params": [
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "writeStatus",
+          "params": [
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "fetchValidation",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 109,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/clearGenericAttackEffects.js": {
+      "filePath": "scripts/clearGenericAttackEffects.js",
+      "contentHash": "9efb0e47216e79fe70c3ccc7553261ca2538277f2047770364cb4308ccf10b86",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/database-to-json.js": {
+      "filePath": "scripts/database-to-json.js",
+      "contentHash": "f22572835c1440940e52fa0a168bf414ae42a516a3aa4677b6c0ed78c5eb2831",
+      "functions": [
+        {
+          "name": "getArg",
+          "params": [
+            "flag",
+            "defaultValue"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "str",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "int",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "bool",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "sheetToRows",
+          "params": [
+            "workbook",
+            "sheetName"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "mapWeapon",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "mapAttack",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "mapSubSystem",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "mapSkill",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "mapTerrain",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "mapExtra",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "convert",
+          "params": [],
+          "exported": false,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 191,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/detectFlavorText.js": {
+      "filePath": "scripts/detectFlavorText.js",
+      "contentHash": "5f5110ef833a874a7be4ff078e1701fedca80d0e75dcdf0504ecd88c9a01fa78",
+      "functions": [
+        {
+          "name": "hasRulesText",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "extractFlavorParagraphs",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "extractTrailingFlavor",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 135,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/docker-test.ps1": {
+      "filePath": "scripts/docker-test.ps1",
+      "contentHash": "f1f181786a1fc1e73c19a7614c78bfbb9cfa330a167d7ed3e9b631d17acf0b83",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 310,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/docker-test.sh": {
+      "filePath": "scripts/docker-test.sh",
+      "contentHash": "4d175262f8e7f93d52bafb6d951a3af8cb97428745f12bd995bc5e9334510702",
+      "functions": [
+        {
+          "name": "log_info",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "log_error",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "log_warning",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "cleanup",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "test_build",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "test_image_inspection",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "test_env_variables",
+          "params": [],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "test_health_check",
+          "params": [],
+          "exported": false,
+          "lineCount": 33
+        },
+        {
+          "name": "test_docker_compose",
+          "params": [],
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "test_resource_limits",
+          "params": [],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "test_security",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "run_all_tests",
+          "params": [],
+          "exported": false,
+          "lineCount": 47
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 316,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/download-cards.ps1": {
+      "filePath": "scripts/download-cards.ps1",
+      "contentHash": "d57470ee0ff497ec42f74a4eb6bb439406e8264794bf5457b7e6ed2cd21c4e71",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/download-cards.sh": {
+      "filePath": "scripts/download-cards.sh",
+      "contentHash": "97fd627d63c5b8a81ef4b41d9d53bf8710b152ddde1a5dc636e82c4b1213aa9b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extractCardNames.js": {
+      "filePath": "scripts/extractCardNames.js",
+      "contentHash": "3157d8220e013b7080db4ed52ecff46f6d7aa70d41238aa9e0063fc7ab240521",
+      "functions": [
+        {
+          "name": "sleep",
+          "params": [
+            "ms"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "extractCardName",
+          "params": [
+            "imagePath"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "getCardImages",
+          "params": [
+            "dir"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 134,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extractCardText.js": {
+      "filePath": "scripts/extractCardText.js",
+      "contentHash": "861e4e22c294e9f35b32e101edc83ede21b1ebaaebbc3662b22ec417e2a2f57e",
+      "functions": [
+        {
+          "name": "sleep",
+          "params": [
+            "ms"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "extractText",
+          "params": [
+            "imagePath"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "findImage",
+          "params": [
+            "dir",
+            "cardNumber"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 74
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 147,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extracted-card-names.json": {
+      "filePath": "scripts/extracted-card-names.json",
+      "contentHash": "54b575a93e21be0e3bbc37e0cc3f5d0d45588c94a49fbb677f73cafd94e806a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3110,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extracted-card-text.json": {
+      "filePath": "scripts/extracted-card-text.json",
+      "contentHash": "1f843f6cc8dae635b8e2a175e6cecfb2a6ff36bebbec2ccd3769d95d8e25e508",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 404,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extractPdfText.js": {
+      "filePath": "scripts/extractPdfText.js",
+      "contentHash": "e9341b3c9a0ce2bb560a574a1bf0f007c9b0090662b17da48c8d7c4584d0f5c2",
+      "functions": [
+        {
+          "name": "extractPdfText",
+          "params": [
+            "pdfPath"
+          ],
+          "exported": false,
+          "lineCount": 46
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/extractPdfText.mjs": {
+      "filePath": "scripts/extractPdfText.mjs",
+      "contentHash": "36dc129496f50e5607ed1f8fa8c710a66aafc99e2e6699127b093b31ad9f9ef4",
+      "functions": [
+        {
+          "name": "extractPdfText",
+          "params": [
+            "pdfPath"
+          ],
+          "exported": false,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "fs",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "pdf-parse",
+          "specifiers": [
+            "PDFParse"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/flavor-text-review.json": {
+      "filePath": "scripts/flavor-text-review.json",
+      "contentHash": "5f1e4b66cdf24c9cb8110209870d3627ed19a65e1b83e0eae3f0430ad62d04d5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/install-viewers-graph-hook.sh": {
+      "filePath": "scripts/install-viewers-graph-hook.sh",
+      "contentHash": "f417d597f4901544d97a45c0af63686cd91aefd5e731bd14328e9a4402738a21",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/migrateCardImages.js": {
+      "filePath": "scripts/migrateCardImages.js",
+      "contentHash": "29a549709aaad830af220d6952813600e5135709d7823dc8fc8f851d3cc40556",
+      "functions": [
+        {
+          "name": "getCardTypeDirectory",
+          "params": [
+            "cardNumber"
+          ],
+          "exported": false,
+          "lineCount": 40
+        },
+        {
+          "name": "createDirectoryStructure",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "fetchUrl",
+          "params": [
+            "url"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "downloadImage",
+          "params": [
+            "baseUrl",
+            "cardNumber"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "migrateCardImage",
+          "params": [
+            "baseUrl",
+            "cardNumber",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "fetchCardList",
+          "params": [
+            "baseUrl"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "migrateImages",
+          "params": [],
+          "exported": false,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/organizeCardImages.js": {
+      "filePath": "scripts/organizeCardImages.js",
+      "contentHash": "9848b8516100309a909c0728c41d6a5c1aed07afff36e898ee2d88aec58ae515",
+      "functions": [
+        {
+          "name": "getCardType",
+          "params": [
+            "cardNumber"
+          ],
+          "exported": false,
+          "lineCount": 40
+        },
+        {
+          "name": "extractCardNumber",
+          "params": [
+            "filename"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "ensureDir",
+          "params": [
+            "dirPath"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "organizeCardImages",
+          "params": [],
+          "exported": false,
+          "lineCount": 97
+        },
+        {
+          "name": "copyCardBacks",
+          "params": [],
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 259,
+      "hasStructuralAnalysis": true
+    },
+    "start-app.sh": {
+      "filePath": "start-app.sh",
+      "contentHash": "0e26f6db9b38f52d855cf530881990ce955f236c92579f6e3c0e49704c330349",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "styles/globals.css": {
+      "filePath": "styles/globals.css",
+      "contentHash": "48ee3effe75a966984a6578793cab679b89011d150cb495b1e802a9bf616ca51",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "supervisord.conf": {
+      "filePath": "supervisord.conf",
+      "contentHash": "65454613f871da3aff2d58b67917715eed5e7f110fa3de7df9712aef666492e6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "tailwind.config.js": {
+      "filePath": "tailwind.config.js",
+      "contentHash": "3b9133939b1ee567284a866425ddeca88b4194f32e38eb1e2affba560c62fbdc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "f43aec25aceef40073ad595938f24933aab328e9051d7408f48845102db510ab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "unraid/bots-and-aces.xml": {
+      "filePath": "unraid/bots-and-aces.xml",
+      "contentHash": "2e76b7839e99cae2a1739b78d7c130ef0b870a7cd01b3af04a91731b166c691e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "window.d.ts": {
+      "filePath": "window.d.ts",
+      "contentHash": "54145d31cde01fc11c561f6c1c27040d8234ab0aaaaf4b4e55c8ec128e2e3388",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
       "hasStructuralAnalysis": true
     }
   }

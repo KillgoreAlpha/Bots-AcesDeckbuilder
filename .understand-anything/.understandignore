@@ -1,24 +1,27 @@
 # .understandignore — patterns for files/dirs to exclude from analysis
 # Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
-# Lines below are suggestions — uncomment to activate.
 # Use ! prefix to force-include something excluded by defaults.
 #
 # Built-in defaults (always excluded unless negated):
 #   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
 #
 
-# --- Scope-down: analyze pages/, components/, lib/, and prisma/ ---
-*
-!pages/
-!pages/**
-!components/
-!components/**
-!lib/
-!lib/**
-!prisma/
-!prisma/**
+# --- Scope: full app source, unique to this repo. Everything Claude
+# Code / agent-tooling related is excluded regardless of whether other
+# project files link/import into it. ---
 
-# --- From .gitignore (uncomment to exclude) ---
+.claude/
+CLAUDE.md
+wiki-vault/
+graphify-out/
+graphify-viewers-out/
+.graphifyignore
+.understand-anything/
+.impeccable/
+docs/agents/
+AGENTS.md
+
+# --- From .gitignore ---
 
 /node_modules
 /.pnp
@@ -51,46 +54,15 @@ public/card-images/
 card-photos/
 *.tar.gz
 roo/
-AGENTS.md
 data/
 database.backup.xlsx
 "Data Base.xlsx"
+database.xlsx
 ~$*.xlsx
 precons/
-# scripts/import-precons.js
-# scripts/docker.sh
 
-# --- Detected directories (uncomment to exclude) ---
+# --- Non-code data, not project source ---
 
-__tests__/
-# scripts/
-
-# --- Test file patterns (uncomment to exclude) ---
-
-# JS / TS
-*.test.*
-*.spec.*
-*.snap
-# C# / .NET
-**/*Tests.cs
-**/*Test.cs
-**/*Fixture.cs
-**/*.Tests.csproj
-# Java / Kotlin
-**/src/test/**
-**/*Test.java
-**/*IT.java
-**/*Spec.kt
-# Go
-**/*_test.go
-# C++
-**/*_test.cc
-**/*_test.cpp
-**/*_test.cxx
-**/*Test.cc
-**/*Test.cpp
-**/*_unittest.cc
-**/*_unittest.cpp
-**/*_browsertest.cc
-**/*_benchmark.cc
-**/*Benchmark.cpp
+sample-data/
+weapon-attack-pairings.txt
+.leann/
