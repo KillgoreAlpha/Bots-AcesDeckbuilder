@@ -202,6 +202,12 @@ Interactive dashboard: [Download dashboard.html](https://github.com/J3fwt/Bots-A
 
 ### Graphify
 
-A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json`, with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`.
+A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json` (6873 nodes, 13435 edges), with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`.
 
-Interactive graph: [Download graph.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/graph.html) — loads `vis-network` from a CDN at open time, so it needs an internet connection but no local build.
+The graph is too large for graphify's own interactive `graph.html` viz (5000-node limit), so it no longer generates one for this repo — use the Obsidian vault below instead.
+
+### Obsidian
+
+`graphify export obsidian` turns the graphify graph into a browsable Obsidian vault at `graphify-out/obsidian/` — one note per node (6873 notes), each with a working link back to its real source file (`**Source:** [path:line](../../path)`, verified against the repo so nothing points at a stale/renamed path) and a `## Connections` section linking related notes. Open the folder as a vault in Obsidian, or open any `.md` file directly.
+
+Interactive dashboard: [Download vault-dashboard.html](https://github.com/J3fwt/Bots-AcesDeckbuilder/releases/download/v1.0.0/vault-dashboard.html) — a self-contained page with the whole vault's data embedded (no fetch, no Obsidian install needed). Search/filter notes by name, source path, community, or type, and switch to Graph view for a force-directed local-neighborhood graph of the selected note, or a whole-vault overview aggregated to communities.

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag/release to attach dashboard.html and graph.html to"
+        description: "Existing tag/release to attach dashboard.html and vault-dashboard.html to"
         required: true
 
 permissions:
@@ -40,12 +40,12 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
               ".understand-anything/dashboard.html" \
-              "graphify-out/graph.html" \
+              "graphify-out/obsidian/vault-dashboard.html" \
               --clobber
           else
             gh release create "$TAG" \
               --title "$TAG" \
               --generate-notes \
               ".understand-anything/dashboard.html" \
-              "graphify-out/graph.html"
+              "graphify-out/obsidian/vault-dashboard.html"
           fi
