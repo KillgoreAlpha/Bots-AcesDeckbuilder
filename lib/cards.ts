@@ -53,10 +53,12 @@ const CARD_TABLE_FETCHERS: Record<CardType, () => Promise<any[]>> = {
 
 /**
  * Card definitions (weapon/attack/etc rows) change only through the admin
- * card editor, which calls invalidateCardCache() on every write -- so this
- * cache can be as long-lived as we want without risking stale reads.
+ * card editor, which calls invalidateCardCache() on every write -- but the
+ * app runs multiple k8s replicas with no shared cache, so an edit only
+ * clears the pod that handled it. Keep the TTL short so the other pods
+ * self-heal quickly instead of serving stale data for minutes.
  */
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 1000;
 const tableCache = new Map<CardType, { data: any[]; expires: number }>();
 
 async function getCachedTable(cardType: CardType): Promise<any[]> {
