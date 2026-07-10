@@ -194,11 +194,6 @@ Test suites cover deck validation, card rendering, API endpoints, UI components,
 
 An [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) knowledge graph of this codebase (`pages/`, `components/`, `lib/`, `prisma/`) lives at `.understand-anything/knowledge-graph.json` — 431 nodes, 617 edges, 14 layers, and a 28-step guided tour. Regenerate it with `/understand` after significant changes.
 
-Interactive dashboard: [`.understand-anything/dashboard.html`](.understand-anything/dashboard.html) — the real `understand-dashboard` app, statically bundled with the graph and all analyzed source files embedded, so it's fully self-contained. Download it and open it in a browser (GitHub doesn't render HTML files inline):
-
-```bash
-open .understand-anything/dashboard.html   # macOS
-xdg-open .understand-anything/dashboard.html   # Linux
-```
+Interactive dashboard: <a href="https://raw.githubusercontent.com/J3fwt/Bots-AcesDeckbuilder/main/.understand-anything/dashboard.html" target="_blank" rel="noopener">Download dashboard.html</a> — the real `understand-dashboard` app, statically bundled with the graph and all analyzed source files embedded, so it's fully self-contained. GitHub doesn't execute HTML from a repo, so the link downloads the file rather than running it live; open the downloaded file in a browser afterward (double-click it, or `open`/`xdg-open` it from a terminal).
 
 Regenerate it by running `/understand-dashboard`'s build step, or ask Claude to rebuild it after the graph changes.
