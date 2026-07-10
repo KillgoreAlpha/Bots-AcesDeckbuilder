@@ -25,3 +25,17 @@ Rules:
 - `wiki-vault/` is excluded from graphify's graph (see `.graphifyignore`) — it's a separate knowledge system, not project source.
 - Auto-commit is **enabled** for `wiki-vault/` only: the PostToolUse hook commits `wiki-vault/wiki/`, `wiki-vault/.raw/`, and `wiki-vault/.vault-meta/` after every Write/Edit, per the plugin's own default behavior. This is a deliberate, user-approved exception to this repo's general "never commit without being asked" rule, scoped only to wiki vault content — it does not apply to app source. To pause it again, `touch wiki-vault/.vault-meta/auto-commit.disabled`.
 - Excalidraw's `main.js` (~8MB) wasn't downloaded to keep the vendor footprint small; run the download step in `.claude/vendor/claude-obsidian/bin/setup-vault.sh` (step 5) against `wiki-vault` if you want freehand drawing.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `J3fwt/Bots-AcesDeckbuilder`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), unchanged. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context — one `CONTEXT.md` + `docs/adr/` at the repo root (neither exists yet; created lazily by `/domain-modeling`). See `docs/agents/domain.md`.
