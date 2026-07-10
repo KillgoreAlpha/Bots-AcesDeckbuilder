@@ -189,3 +189,11 @@ npm run test:watch
 ```
 
 Test suites cover deck validation, card rendering, API endpoints, UI components, search, analytics, and account management.
+
+## Knowledge Graph
+
+An [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) knowledge graph of this codebase (`pages/`, `components/`, `lib/`, `prisma/`) lives at `.understand-anything/knowledge-graph.json` — 431 nodes, 617 edges, 14 layers, and a 28-step guided tour. Regenerate it with `/understand` after significant changes.
+
+Interactive dashboard (real `understand-dashboard` app, statically bundled with the graph and source files embedded): https://claude.ai/code/artifact/f989b75d-0aec-42b0-adf7-7b2e44875407
+
+Note: this link is private to the Claude account that generated it — share it from the page's share menu to give others access.
