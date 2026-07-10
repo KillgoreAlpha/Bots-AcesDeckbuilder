@@ -1,7 +1,7 @@
 ---
 type: convention
 title: "Re-run release.yml to refresh the Knowledge Graph release assets"
-status: active
+status: superseded
 created: 2026-07-10
 updated: 2026-07-10
 tags:
@@ -9,15 +9,18 @@ tags:
 related:
   - "[[Live-fetch viewers instead of embedding vault data]]"
   - "[[wiki-vault is a separate vault from graphify-out-obsidian]]"
+  - "[[release.yml now runs automatically on asset-file changes]]"
 ---
 
 # Re-run release.yml to refresh the Knowledge Graph release assets
+
+> **Superseded 2026-07-10**: `release.yml` now triggers automatically on push to `main` when one of the three tracked files changes — manual `workflow_dispatch` re-runs (below) are now only needed for edge cases (e.g. force-refreshing without a file change). See [[release.yml now runs automatically on asset-file changes]].
 
 ## Rule
 
 `.github/workflows/release.yml` is the only way `dashboard.html`, `vault-dashboard.html`, and `vault-viewer.html` get published/updated. It's not tied to `wiki-vault/` — don't confuse the two.
 
-- Runs on a `v*` tag push, or manually via `workflow_dispatch` with an existing `tag` input (e.g. `v1.0.0`).
+- Runs automatically on push to `main` when `.understand-anything/dashboard.html`, `graphify-out/obsidian/vault-dashboard.html`, or `graphify-out/obsidian/vault-viewer.html` changes; also on a `v*` tag push, or manually via `workflow_dispatch` with an optional `tag` input (defaults to `v1.0.0`).
 - Steps: `npm ci` → `npm run build` → `gh release create` (new tag) or `gh release upload --clobber` (existing tag, e.g. `v1.0.0`, named "Knowledge Graph").
 - Uploads exactly three files, unchanged since the build step doesn't regenerate `graphify-out/` or `.understand-anything/` itself — it just packages whatever is already committed:
   - `.understand-anything/dashboard.html` (Understand-Anything plugin's own dashboard)

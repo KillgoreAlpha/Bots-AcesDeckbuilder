@@ -16,3 +16,4 @@ Architecture/process decisions for maintaining this codebase, with context and r
 - [[Skip confirm() dialogs for ephemeral vault-viewer writes]]
 - [[Virtual folder tree from source_file frontmatter, not physical restructuring]]
 - [[Wiki Vault editing + push-to-PR, scoped to one vault only]]
+- [[release.yml now runs automatically on asset-file changes]]

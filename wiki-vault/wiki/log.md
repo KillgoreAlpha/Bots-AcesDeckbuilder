@@ -11,6 +11,18 @@ Append-only. New entries go at the top. Never edit past entries.
 
 ---
 
+## 2026-07-10 — release.yml auto-triggers on asset-file changes
+
+User asked for the Knowledge Graph release to update automatically whenever the contained files change, instead of requiring a manual `workflow_dispatch` re-run each time — a real gap: this exact re-run was forgotten/missed twice earlier in this same session before being caught.
+
+Added `branches: [main]` + `paths:` (the 3 tracked files: `dashboard.html`, `vault-dashboard.html`, `vault-viewer.html`) to the existing `push:` trigger in `.github/workflows/release.yml`, alongside the pre-existing `tags: ["v*"]` trigger. Since the tag-determination script previously required either a real tag push or an explicit `workflow_dispatch` input, added a fallback to `v1.0.0` (the repo's only release) for the new automatic-on-`main` case, and changed the dispatch input from `required: true` to `required: false` to match.
+
+One disclosed tradeoff: GitHub Actions applies `paths` filtering across the whole `push` trigger, not per ref-type, so a real `v*` tag push would now also need to touch one of the 3 files to auto-fire. Every release in this repo's history has gone out via manual `workflow_dispatch`, never a real tag push, so this is a theoretical regression rather than an observed one — `workflow_dispatch` remains available regardless.
+
+Marked the older [[Re-run release.yml to refresh the Knowledge Graph release assets]] convention as superseded (not deleted — it still documents the underlying mechanics accurately) and filed [[release.yml now runs automatically on asset-file changes]] as the current decision. Not yet exercised for real — no push touching the 3 files has landed on `main` since this change went in.
+
+---
+
 ## 2026-07-10 — Wiki Vault editor + push-to-PR; caught a local branch-restart bug along the way
 
 User asked to turn `vault-viewer.html` into a full editor with a "list and push changes" button. Before building, asked three scoping questions rather than assuming: which vault(s) (answer: Wiki Vault only — Code Graph/Viewers Graph are graphify-generated and would just get overwritten), where pushes land (answer: new branch + PR, not a direct commit), and whether a write-scoped token was acceptable given the real security tradeoff (answer: yes, with gate copy updated to disclose it).
