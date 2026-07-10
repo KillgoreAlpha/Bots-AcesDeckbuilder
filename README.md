@@ -204,6 +204,8 @@ Interactive dashboard: [Download dashboard.html](https://github.com/J3fwt/Bots-A
 
 A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json` (1342 nodes, 2151 edges), with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`. A `.graphifyignore` at the repo root excludes `.claude/` and `CLAUDE.md` — Claude Code's own config, skills, and vendored plugins aren't project source, so they're kept out of the graph and the vault below.
 
+A **separate** graph over those excluded vendored viewer plugins (understand-anything-plugin, webobsidian, claude-obsidian) lives at `graphify-viewers-out/graphify-out/graph.json` (5163 nodes, 13883 edges) — for questions about the viewers' own source, not the deckbuilder app. Regenerate with `bash scripts/build-viewers-graph.sh`; see `graphify-viewers-out/README.md`.
+
 ### Obsidian
 
 `graphify export obsidian` turns the graphify graph into a browsable Obsidian vault at `graphify-out/obsidian/` — one note per node (1342 notes), each with a working link back to its real source file (`**Source:** [path:line](../../path)`, verified against the repo so nothing points at a stale/renamed path) and a `## Connections` section linking related notes. Open the folder as a vault in Obsidian, or open any `.md` file directly.
