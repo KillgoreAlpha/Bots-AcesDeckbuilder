@@ -11,6 +11,20 @@ Append-only. New entries go at the top. Never edit past entries.
 
 ---
 
+## 2026-07-10 — Virtual folder tree + graph-view fly-to-node for graphify's viewer
+
+Followed up on the earlier "why is the viewer graph flat?" question with two implementation requests: fold-like organization in `vault-viewer.html`'s file tree, and clicking a tree file while graph view is open should fly to/highlight the node instead of opening it.
+
+Since `graphify-out/obsidian/` is genuinely flat on disk (one .md per graph node) and there's no `graphify` CLI in this environment to reshape that, went virtual instead: `scripts/build_vault_index.py` now groups notes into a nested tree by their `source_file` frontmatter's directory, adding a `diskPath` field on file leaves so the shim can still fetch the real (flat) file. Regenerated `vault-index.json` in place — 1442 notes preserved, real `components/`, `pages/`, `lib/`, etc. folders now appear.
+
+For the graph-view behavior, rather than patching the vendored/minified WebObsidian React bundle's internal click handlers, added one capture-phase `click` listener in the shim that — only while `.graph-view` is in the DOM — drives the graph's own existing "Find node…" search box (found via reading the minified source directly: `tt(de)` is the internal fly-to function, wired to that search input's Enter/click handlers) instead of letting the row's own open-file handler fire.
+
+Verified both with Playwright — but real HTTPS navigation to `api.github.com` inside this environment's bundled Chromium fails with `ERR_CERT_AUTHORITY_INVALID` (the proxy CA that curl/node trust isn't in Chromium's root store). Worked around it with `page.route()` request mocking at the network layer instead of trying to fix Chromium's trust store or disabling cert verification (against session policy either way) — confirmed nested tree renders, content still fetches correctly via the new `diskPath` resolution, and the exact same file-row click flies-to-node in graph view but opens the file normally when graph view is closed.
+
+Filed [[Virtual folder tree from source_file frontmatter, not physical restructuring]], cross-linked from [[Tree data must be genuinely nested, not flat paths with slashes]] (added a dated update note there) and [[Re-run release.yml to refresh the Knowledge Graph release assets]]. Left `graphify-viewers-out`'s vault un-regenerated (same fix applies once the `graphify` CLI is available to run `scripts/build-viewers-graph.sh`) and flagged that `release.yml` needs a real re-run this time, not a no-op.
+
+---
+
 ## 2026-07-10 — Documented release.yml as a convention; clarified it's not part of this vault
 
 User asked to vendor `mattpocock/skills` (done: `.claude/vendor/mattpocock-skills/` + 21 skills copied into `.claude/skills/`), then asked to update the "release Knowledge Graph" HTML files via the release workflow. Manually triggered `.github/workflows/release.yml` (`workflow_dispatch`, `tag=v1.0.0`) after confirming with the user — it re-uploaded `dashboard.html`, `vault-dashboard.html`, `vault-viewer.html` to the `v1.0.0` "Knowledge Graph" release successfully (content unchanged, since the vendoring work didn't touch the viewer shells).
