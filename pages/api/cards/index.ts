@@ -1,5 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import { getAllCards, getCardCount } from "../../../lib/cards";
+import { getAllCards, getCardCount, getCardsByType, getCardCountByType } from "../../../lib/cards";
 import { parseRequestBody } from "../../../lib/api";
 
 export default async function handler(
@@ -38,22 +38,26 @@ export default async function handler(
 
     if (cardType) {
       // Get cards of a specific type
-      const { getCardsByType, getCardCountByType } = await import("../../../lib/cards");
-      const rawCards = await getCardsByType(cardType as any, {
-        take: takeInput,
-        skip: skipInput,
-        orderBy: orderByInput,
-      });
+      const [rawCards, cardCount] = await Promise.all([
+        getCardsByType(cardType as any, {
+          take: takeInput,
+          skip: skipInput,
+          orderBy: orderByInput,
+        }),
+        getCardCountByType(cardType as any),
+      ]);
       cards = (rawCards as any[]).map(card => ({ cardType, card }));
-      count = await getCardCountByType(cardType as any);
+      count = cardCount;
     } else {
       // Get all cards across all types
-      cards = await getAllCards({
-        take: takeInput,
-        skip: skipInput,
-        orderBy: orderByInput,
-      });
-      count = await getCardCount();
+      [cards, count] = await Promise.all([
+        getAllCards({
+          take: takeInput,
+          skip: skipInput,
+          orderBy: orderByInput,
+        }),
+        getCardCount(),
+      ]);
     }
 
     const data = {

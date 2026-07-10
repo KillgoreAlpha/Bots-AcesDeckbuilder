@@ -17,6 +17,64 @@ export type CardType = CardTypeUtil;
 export const getCardFromDeckCard = getCardFromDeckCardUtil;
 
 /**
+ * Sort a set of rows by the field/direction requested from the DB, and slice
+ * the requested page. `getField` lets callers sort either raw rows
+ * (getCardsByType) or `{cardType, card}` wrappers (getAllCards/search) with
+ * the same helper.
+ */
+function sortAndSlice<T>(
+  rows: T[],
+  getField: (row: T) => Record<string, any>,
+  orderBy: any,
+  skip?: number,
+  take?: number
+): T[] {
+  const [field, direction] = orderBy ? Object.entries(orderBy)[0] as [string, 'asc' | 'desc'] : [];
+  const sorted = field
+    ? [...rows].sort((a, b) => {
+        const av = getField(a)[field];
+        const bv = getField(b)[field];
+        const cmp = av < bv ? -1 : av > bv ? 1 : 0;
+        return direction === 'desc' ? -cmp : cmp;
+      })
+    : rows;
+  const start = skip ?? 0;
+  return take !== undefined ? sorted.slice(start, start + take) : sorted.slice(start);
+}
+
+const CARD_TABLE_FETCHERS: Record<CardType, () => Promise<any[]>> = {
+  weapon: () => prisma.weapon.findMany(),
+  attack: () => prisma.attack.findMany(),
+  sub_system: () => prisma.subSystem.findMany(),
+  skill: () => prisma.skill.findMany(),
+  terrain: () => prisma.terrain.findMany(),
+  extra: () => prisma.extra.findMany(),
+};
+
+/**
+ * Card definitions (weapon/attack/etc rows) change only through the admin
+ * card editor, which calls invalidateCardCache() on every write -- but the
+ * app runs multiple k8s replicas with no shared cache, so an edit only
+ * clears the pod that handled it. Keep the TTL short so the other pods
+ * self-heal quickly instead of serving stale data for minutes.
+ */
+const CACHE_TTL_MS = 30 * 1000;
+const tableCache = new Map<CardType, { data: any[]; expires: number }>();
+
+async function getCachedTable(cardType: CardType): Promise<any[]> {
+  const cached = tableCache.get(cardType);
+  if (cached && cached.expires > Date.now()) return cached.data;
+  const data = await CARD_TABLE_FETCHERS[cardType]();
+  tableCache.set(cardType, { data, expires: Date.now() + CACHE_TTL_MS });
+  return data;
+}
+
+/** Call after any write to card tables so cached reads reflect it immediately. */
+export function invalidateCardCache() {
+  tableCache.clear();
+}
+
+/**
  * Get all cards across all types with pagination and ordering
  */
 export async function getAllCards(options: {
@@ -26,13 +84,12 @@ export async function getAllCards(options: {
 }) {
   const { take, skip, orderBy } = options;
 
-  // Fetch from all 5 card types in parallel
   const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
-    prisma.weapon.findMany({ take, skip, orderBy }),
-    prisma.attack.findMany({ take, skip, orderBy }),
-    prisma.subSystem.findMany({ take, skip, orderBy }),
-    prisma.skill.findMany({ take, skip, orderBy }),
-    prisma.terrain.findMany({ take, skip, orderBy }),
+    getCachedTable('weapon'),
+    getCachedTable('attack'),
+    getCachedTable('sub_system'),
+    getCachedTable('skill'),
+    getCachedTable('terrain'),
   ]);
 
   // Combine and add card type discriminator
@@ -45,22 +102,22 @@ export async function getAllCards(options: {
     ...terrains.map(card => ({ cardType: 'terrain' as const, card })),
   ];
 
-  return allCards as ICardWithType[];
+  return sortAndSlice(allCards, c => c.card, orderBy, skip, take) as ICardWithType[];
 }
 
 /**
  * Get total count of all cards across all types
  */
 export async function getCardCount() {
-  const [weaponCount, attackCount, subSystemCount, skillCount, terrainCount] = await Promise.all([
-    prisma.weapon.count(),
-    prisma.attack.count(),
-    prisma.subSystem.count(),
-    prisma.skill.count(),
-    prisma.terrain.count(),
+  const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
+    getCachedTable('weapon'),
+    getCachedTable('attack'),
+    getCachedTable('sub_system'),
+    getCachedTable('skill'),
+    getCachedTable('terrain'),
   ]);
 
-  return weaponCount + attackCount + subSystemCount + skillCount + terrainCount;
+  return weapons.length + attacks.length + subSystems.length + skills.length + terrains.length;
 }
 
 /**
@@ -93,46 +150,28 @@ export async function searchCardsByName(name: string, options: {
   skip?: number;
 }) {
   const { take, skip } = options;
-  const searchQuery = { contains: name, mode: 'insensitive' as const };
+  const needle = name.toLowerCase();
+  const orderBy = { cardName: 'asc' };
 
   const [weapons, attacks, subSystems, skills, terrains] = await Promise.all([
-    prisma.weapon.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.attack.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.subSystem.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.skill.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
-    prisma.terrain.findMany({
-      where: { cardName: searchQuery },
-      take,
-      skip,
-    }),
+    getCachedTable('weapon'),
+    getCachedTable('attack'),
+    getCachedTable('sub_system'),
+    getCachedTable('skill'),
+    getCachedTable('terrain'),
   ]);
+  const matches = (card: any) => card.cardName?.toLowerCase().includes(needle);
 
   // Using any to avoid type conflicts between Prisma (null) and ICard (undefined)
   const allCards: any[] = [
-    ...weapons.map(card => ({ cardType: 'weapon' as const, card })),
-    ...attacks.map(card => ({ cardType: 'attack' as const, card })),
-    ...subSystems.map(card => ({ cardType: 'sub_system' as const, card })),
-    ...skills.map(card => ({ cardType: 'skill' as const, card })),
-    ...terrains.map(card => ({ cardType: 'terrain' as const, card })),
+    ...weapons.filter(matches).map(card => ({ cardType: 'weapon' as const, card })),
+    ...attacks.filter(matches).map(card => ({ cardType: 'attack' as const, card })),
+    ...subSystems.filter(matches).map(card => ({ cardType: 'sub_system' as const, card })),
+    ...skills.filter(matches).map(card => ({ cardType: 'skill' as const, card })),
+    ...terrains.filter(matches).map(card => ({ cardType: 'terrain' as const, card })),
   ];
 
-  return allCards as ICardWithType[];
+  return sortAndSlice(allCards, c => c.card, orderBy, skip, take) as ICardWithType[];
 }
 
 /**
@@ -166,44 +205,18 @@ export async function getCardsByType(cardType: CardType, options: {
 }) {
   const { take, skip, orderBy } = options;
 
-  switch (cardType) {
-    case 'weapon':
-      return await prisma.weapon.findMany({ take, skip, orderBy });
-    case 'attack':
-      return await prisma.attack.findMany({ take, skip, orderBy });
-    case 'sub_system':
-      return await prisma.subSystem.findMany({ take, skip, orderBy });
-    case 'skill':
-      return await prisma.skill.findMany({ take, skip, orderBy });
-    case 'terrain':
-      return await prisma.terrain.findMany({ take, skip, orderBy });
-    case 'extra':
-      return await prisma.extra.findMany({ take, skip, orderBy });
-    default:
-      return [];
-  }
+  if (!(cardType in CARD_TABLE_FETCHERS)) return [];
+  const rows = await getCachedTable(cardType);
+  return sortAndSlice(rows, r => r, orderBy, skip, take);
 }
 
 /**
  * Get count of cards by type
  */
 export async function getCardCountByType(cardType: CardType): Promise<number> {
-  switch (cardType) {
-    case 'weapon':
-      return await prisma.weapon.count();
-    case 'attack':
-      return await prisma.attack.count();
-    case 'sub_system':
-      return await prisma.subSystem.count();
-    case 'skill':
-      return await prisma.skill.count();
-    case 'terrain':
-      return await prisma.terrain.count();
-    case 'extra':
-      return await prisma.extra.count();
-    default:
-      return 0;
-  }
+  if (!(cardType in CARD_TABLE_FETCHERS)) return 0;
+  const rows = await getCachedTable(cardType);
+  return rows.length;
 }
 
 /**
