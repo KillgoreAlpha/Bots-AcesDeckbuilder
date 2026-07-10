@@ -23,6 +23,7 @@ const customJestConfig = {
     '/node_modules/',
     '/.next/',
     '/out/',
+    '/.claude/vendor/',
     // Comment out to run integration tests with a real database
     '__tests__/database-integration.test.js',
     '__tests__/schema-updates.test.js',
