@@ -11,8 +11,6 @@ tags:
 
 # { CompoundVariableTab }
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L10](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

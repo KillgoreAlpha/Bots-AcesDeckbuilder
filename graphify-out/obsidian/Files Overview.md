@@ -11,8 +11,6 @@ tags:
 
 # Files Overview
 
-**Source:** [k8s/README.md:L87](../../k8s/README.md)
-
 ## Connections
 - [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 

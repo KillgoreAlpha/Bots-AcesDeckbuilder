@@ -11,8 +11,6 @@ tags:
 
 # buildExtraImageList()
 
-**Source:** [lib/exportUtils.ts:L612](../../lib/exportUtils.ts)
-
 ## Connections
 - [[buildDeckExportData()]] - `calls` [EXTRACTED]
 - [[exportDeckAsImagesZip()]] - `calls` [EXTRACTED]

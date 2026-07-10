@@ -11,8 +11,6 @@ tags:
 
 # gen_secret()
 
-**Source:** [docker-entrypoint.sh:L13](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh]] - `defines` [EXTRACTED]
 

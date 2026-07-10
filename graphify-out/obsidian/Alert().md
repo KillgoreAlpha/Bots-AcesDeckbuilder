@@ -11,8 +11,6 @@ tags:
 
 # Alert()
 
-**Source:** [components/ui/alert.tsx:L6](../../components/ui/alert.tsx)
-
 ## Connections
 - [[_app.tsx]] - `imports` [EXTRACTED]
 - [[alert.tsx]] - `contains` [EXTRACTED]

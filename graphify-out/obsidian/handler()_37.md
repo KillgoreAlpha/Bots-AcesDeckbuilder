@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/remove-cover.ts:L8](../../pages/api/decks/remove-cover.ts)
-
 ## Connections
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 - [[remove-cover.ts]] - `contains` [EXTRACTED]

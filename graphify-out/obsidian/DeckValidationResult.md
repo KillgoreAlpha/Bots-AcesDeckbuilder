@@ -11,8 +11,6 @@ tags:
 
 # DeckValidationResult
 
-**Source:** [lib/deckRules.ts:L136](../../lib/deckRules.ts)
-
 ## Connections
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 - [[deckValidation.ts]] - `imports` [EXTRACTED]

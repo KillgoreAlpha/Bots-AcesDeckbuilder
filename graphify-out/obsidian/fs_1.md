@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/hooks/ponytail/ponytail-config.js"
+source_file: "license-server/server.js"
 type: "code"
-community: "Community None"
-location: "L12"
+community: "server.js"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/serverjs
 ---
 
 # fs
 
-**Source:** [.claude/hooks/ponytail/ponytail-config.js:L12](../../.claude/hooks/ponytail/ponytail-config.js)
-
 ## Connections
-- [[ponytail-config.js]] - `contains` [EXTRACTED]
+- [[server.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/serverjs

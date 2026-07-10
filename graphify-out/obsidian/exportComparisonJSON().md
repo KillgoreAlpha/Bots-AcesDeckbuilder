@@ -11,8 +11,6 @@ tags:
 
 # exportComparisonJSON()
 
-**Source:** [lib/compareUtils.ts:L177](../../lib/compareUtils.ts)
-
 ## Connections
 - [[ComparePage()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

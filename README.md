@@ -202,13 +202,11 @@ Interactive dashboard: [Download dashboard.html](https://github.com/J3fwt/Bots-A
 
 ### Graphify
 
-A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json` (6873 nodes, 13435 edges), with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`.
-
-The graph is too large for graphify's own interactive `graph.html` viz (5000-node limit), so it no longer generates one for this repo — use the Obsidian vault below instead.
+A [graphify](https://github.com/Graphify-Labs/graphify) code graph lives at `graphify-out/graph.json` (1342 nodes, 2151 edges), with a report at `graphify-out/GRAPH_REPORT.md`. Regenerate with `graphify update .`. A `.graphifyignore` at the repo root excludes `.claude/` and `CLAUDE.md` — Claude Code's own config, skills, and vendored plugins aren't project source, so they're kept out of the graph and the vault below.
 
 ### Obsidian
 
-`graphify export obsidian` turns the graphify graph into a browsable Obsidian vault at `graphify-out/obsidian/` — one note per node (6873 notes), each with a working link back to its real source file (`**Source:** [path:line](../../path)`, verified against the repo so nothing points at a stale/renamed path) and a `## Connections` section linking related notes. Open the folder as a vault in Obsidian, or open any `.md` file directly.
+`graphify export obsidian` turns the graphify graph into a browsable Obsidian vault at `graphify-out/obsidian/` — one note per node (1342 notes), each with a working link back to its real source file (`**Source:** [path:line](../../path)`, verified against the repo so nothing points at a stale/renamed path) and a `## Connections` section linking related notes. Open the folder as a vault in Obsidian, or open any `.md` file directly.
 
 Both viewers below read the vault live from this repo via the GitHub API at open time — nothing is embedded in the HTML file. Since the repo is private, each one shows a small connect screen on load asking for a GitHub personal access token (repo read scope); the token is kept only in that browser tab's sessionStorage, never written to disk or sent anywhere but the GitHub API.
 

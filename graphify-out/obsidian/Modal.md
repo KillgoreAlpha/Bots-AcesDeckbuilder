@@ -11,8 +11,6 @@ tags:
 
 # Modal
 
-**Source:** [components/admin/UserActions.tsx:L30](../../components/admin/UserActions.tsx)
-
 ## Connections
 - [[UserActions.tsx]] - `contains` [EXTRACTED]
 

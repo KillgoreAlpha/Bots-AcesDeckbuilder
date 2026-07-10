@@ -11,8 +11,6 @@ tags:
 
 # getActiveFiltersCount()
 
-**Source:** [lib/searchUtils.ts:L75](../../lib/searchUtils.ts)
-
 ## Connections
 - [[SearchPage()]] - `calls` [EXTRACTED]
 - [[index.tsx_7]] - `imports` [EXTRACTED]

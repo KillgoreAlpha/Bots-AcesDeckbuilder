@@ -11,8 +11,6 @@ tags:
 
 # XLSX_PATH
 
-**Source:** [scripts/applyExtractedText.js:L13](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[applyExtractedText.js]] - `contains` [EXTRACTED]
 

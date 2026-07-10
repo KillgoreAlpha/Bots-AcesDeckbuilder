@@ -11,8 +11,6 @@ tags:
 
 # SUPPORTED_FORMATS
 
-**Source:** [lib/cardImages.ts:L12](../../lib/cardImages.ts)
-
 ## Connections
 - [[cardImages.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # SignInPage()
 
-**Source:** [pages/auth/signin.tsx:L7](../../pages/auth/signin.tsx)
-
 ## Connections
 - [[signin.tsx]] - `contains` [EXTRACTED]
 

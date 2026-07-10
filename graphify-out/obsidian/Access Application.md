@@ -11,8 +11,6 @@ tags:
 
 # Access Application:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L149](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[How to Use]] - `contains` [EXTRACTED]
 

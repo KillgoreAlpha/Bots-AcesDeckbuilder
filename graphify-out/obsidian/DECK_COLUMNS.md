@@ -11,8 +11,6 @@ tags:
 
 # DECK_COLUMNS
 
-**Source:** [components/admin/ContentTable.tsx:L90](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 

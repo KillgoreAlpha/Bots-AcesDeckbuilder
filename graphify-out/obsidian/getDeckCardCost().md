@@ -11,8 +11,6 @@ tags:
 
 # getDeckCardCost()
 
-**Source:** [lib/clientDeckValidation.ts:L59](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[DeckCardRow()]] - `calls` [EXTRACTED]

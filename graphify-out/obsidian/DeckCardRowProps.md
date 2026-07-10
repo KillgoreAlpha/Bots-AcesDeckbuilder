@@ -11,8 +11,6 @@ tags:
 
 # DeckCardRowProps
 
-**Source:** [components/deck-builder/DeckCardRow.tsx:L16](../../components/deck-builder/DeckCardRow.tsx)
-
 ## Connections
 - [[CardType]] - `references` [EXTRACTED]
 - [[DeckCard]] - `references` [EXTRACTED]

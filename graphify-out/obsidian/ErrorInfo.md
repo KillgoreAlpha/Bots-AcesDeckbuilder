@@ -11,8 +11,6 @@ tags:
 
 # ErrorInfo
 
-**Source:** [pages/auth/error.tsx:L5](../../pages/auth/error.tsx)
-
 ## Connections
 - [[error.tsx]] - `contains` [EXTRACTED]
 

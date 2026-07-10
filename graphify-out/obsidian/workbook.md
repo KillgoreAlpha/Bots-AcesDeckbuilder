@@ -11,8 +11,6 @@ tags:
 
 # workbook
 
-**Source:** [scripts/applyExtractedText.js:L24](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[applyExtractedText.js]] - `contains` [EXTRACTED]
 

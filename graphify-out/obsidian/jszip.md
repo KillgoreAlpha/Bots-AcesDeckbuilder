@@ -11,10 +11,8 @@ tags:
 
 # jszip
 
-**Source:** [package.json:L22](../../package.json)
-
 ## Connections
-- [[dependencies_4]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 - [[exportDeckAsImagesZip()]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/dependencies

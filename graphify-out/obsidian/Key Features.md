@@ -11,8 +11,6 @@ tags:
 
 # Key Features:
 
-**Source:** [CARD_IMAGES_SETUP.md:L241](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[📦 What's Included]] - `contains` [EXTRACTED]
 

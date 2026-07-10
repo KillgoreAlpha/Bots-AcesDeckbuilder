@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/auth/forgot-password.ts:L8](../../pages/api/auth/forgot-password.ts)
-
 ## Connections
 - [[forgot-password.ts]] - `contains` [EXTRACTED]
 

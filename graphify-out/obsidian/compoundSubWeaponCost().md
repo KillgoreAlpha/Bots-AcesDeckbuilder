@@ -11,8 +11,6 @@ tags:
 
 # compoundSubWeaponCost()
 
-**Source:** [lib/weaponSystemBP.ts:L14](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[WeaponSystemWizard()]] - `calls` [EXTRACTED]

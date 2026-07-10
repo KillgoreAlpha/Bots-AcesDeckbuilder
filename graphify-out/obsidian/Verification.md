@@ -11,8 +11,6 @@ tags:
 
 # Verification
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L416](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[After Container Startup]] - `contains` [EXTRACTED]
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # DeckCard
 
-**Source:** [lib/compareUtils.ts:L6](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareUtils.ts]] - `contains` [EXTRACTED]
 

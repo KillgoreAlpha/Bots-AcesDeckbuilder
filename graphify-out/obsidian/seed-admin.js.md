@@ -11,11 +11,9 @@ tags:
 
 # seed-admin.js
 
-**Source:** [prisma/seed-admin.js:L1](../../prisma/seed-admin.js)
-
 ## Connections
 - [[bcrypt_1]] - `contains` [EXTRACTED]
-- [[main()_25]] - `contains` [EXTRACTED]
+- [[main()]] - `contains` [EXTRACTED]
 - [[prisma_5]] - `contains` [EXTRACTED]
 - [[{ PrismaClient }_1]] - `contains` [EXTRACTED]
 

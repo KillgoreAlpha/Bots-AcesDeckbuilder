@@ -11,10 +11,8 @@ tags:
 
 # exportDeckAsPDF()
 
-**Source:** [lib/exportUtils.ts:L642](../../lib/exportUtils.ts)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[buildExtraImageList()]] - `calls` [EXTRACTED]
 - [[compoundSubWeaponCost()]] - `calls` [EXTRACTED]
 - [[effectiveSystemBP()]] - `calls` [EXTRACTED]

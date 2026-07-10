@@ -11,8 +11,6 @@ tags:
 
 # AccountPageProps
 
-**Source:** [pages/account.tsx:L27](../../pages/account.tsx)
-
 ## Connections
 - [[account.tsx]] - `contains` [EXTRACTED]
 

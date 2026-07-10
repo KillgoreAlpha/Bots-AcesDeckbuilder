@@ -11,8 +11,6 @@ tags:
 
 # screenshots
 
-**Source:** [public/manifest.json:L49](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

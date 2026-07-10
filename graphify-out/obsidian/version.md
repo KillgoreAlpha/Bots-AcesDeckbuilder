@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/package.json"
+source_file: "license-server/package.json"
 type: "code"
-community: "Community None"
+community: "package.json"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/packagejson
 ---
 
 # version
 
-**Source:** [.claude/vendor/understand-anything-plugin/package.json:L3](../../.claude/vendor/understand-anything-plugin/package.json)
-
 ## Connections
 - [[package.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/packagejson

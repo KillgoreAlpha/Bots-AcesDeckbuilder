@@ -11,8 +11,6 @@ tags:
 
 # getPilotLevelCost()
 
-**Source:** [pages/deck-builder.tsx:L23](../../pages/deck-builder.tsx)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[deck-builder.tsx]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # getCardImagePathsWithFallbacks()
 
-**Source:** [lib/cardImages.ts:L118](../../lib/cardImages.ts)
-
 ## Connections
 - [[CardImage()]] - `calls` [EXTRACTED]
 - [[CardImage.tsx]] - `imports` [EXTRACTED]

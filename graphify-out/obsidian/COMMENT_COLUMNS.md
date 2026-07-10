@@ -11,8 +11,6 @@ tags:
 
 # COMMENT_COLUMNS
 
-**Source:** [components/admin/ContentTable.tsx:L97](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 

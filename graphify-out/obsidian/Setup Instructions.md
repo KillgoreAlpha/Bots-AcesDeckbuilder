@@ -11,8 +11,6 @@ tags:
 
 # Setup Instructions
 
-**Source:** [k8s/README.md:L12](../../k8s/README.md)
-
 ## Connections
 - [[1. Build and Push Docker Image]] - `contains` [EXTRACTED]
 - [[2. Create Secrets]] - `contains` [EXTRACTED]

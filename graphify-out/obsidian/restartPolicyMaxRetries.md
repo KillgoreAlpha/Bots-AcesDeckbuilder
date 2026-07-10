@@ -11,8 +11,6 @@ tags:
 
 # restartPolicyMaxRetries
 
-**Source:** [railway.json:L12](../../railway.json)
-
 ## Connections
 - [[deploy]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Local Development
 
-**Source:** [README.md:L28](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

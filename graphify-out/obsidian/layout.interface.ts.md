@@ -11,8 +11,6 @@ tags:
 
 # layout.interface.ts
 
-**Source:** [interfaces/layout.interface.ts:L1](../../interfaces/layout.interface.ts)
-
 ## Connections
 - [[ILayoutProps]] - `contains` [EXTRACTED]
 - [[LayoutWidth]] - `contains` [EXTRACTED]

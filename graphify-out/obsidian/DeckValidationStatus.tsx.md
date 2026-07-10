@@ -11,8 +11,6 @@ tags:
 
 # DeckValidationStatus.tsx
 
-**Source:** [components/ui/DeckValidationStatus.tsx:L1](../../components/ui/DeckValidationStatus.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]
 - [[DeckValidationStatus()]] - `contains` [EXTRACTED]

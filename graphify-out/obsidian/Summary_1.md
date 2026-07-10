@@ -11,8 +11,6 @@ tags:
 
 # Summary
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L476](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]
 

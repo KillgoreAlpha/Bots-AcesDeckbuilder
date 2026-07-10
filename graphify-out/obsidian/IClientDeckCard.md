@@ -11,8 +11,6 @@ tags:
 
 # IClientDeckCard
 
-**Source:** [lib/clientDeckValidation.ts:L15](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[ICardWithType]] - `inherits` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

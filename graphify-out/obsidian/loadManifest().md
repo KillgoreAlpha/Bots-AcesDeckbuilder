@@ -11,8 +11,6 @@ tags:
 
 # loadManifest()
 
-**Source:** [__tests__/database-excel-integrity.test.js:L45](../../__tests__/database-excel-integrity.test.js)
-
 ## Connections
 - [[database-excel-integrity.test.js]] - `contains` [EXTRACTED]
 

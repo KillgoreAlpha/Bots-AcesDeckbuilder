@@ -11,8 +11,6 @@ tags:
 
 # jwt()
 
-**Source:** [pages/api/auth/\[...nextauth\].ts:L108](../../pages/api/auth/[...nextauth].ts)
-
 ## Connections
 - [[...nextauth.ts]] - `contains` [EXTRACTED]
 

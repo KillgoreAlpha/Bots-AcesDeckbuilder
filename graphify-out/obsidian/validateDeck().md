@@ -11,8 +11,6 @@ tags:
 
 # validateDeck()
 
-**Source:** [lib/deckValidation.ts:L676](../../lib/deckValidation.ts)
-
 ## Connections
 - [[buildCardByNameLookup()]] - `calls` [EXTRACTED]
 - [[buildWeaponQuantityByNameLookup()]] - `calls` [EXTRACTED]

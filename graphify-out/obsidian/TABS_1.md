@@ -11,8 +11,6 @@ tags:
 
 # TABS
 
-**Source:** [pages/analytics/index.tsx:L113](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

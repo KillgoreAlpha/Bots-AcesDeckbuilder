@@ -11,8 +11,6 @@ tags:
 
 # SORT_OPTIONS
 
-**Source:** [components/CardPopularity.tsx:L46](../../components/CardPopularity.tsx)
-
 ## Connections
 - [[CardPopularity.tsx]] - `contains` [EXTRACTED]
 

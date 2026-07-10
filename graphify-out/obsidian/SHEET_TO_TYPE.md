@@ -11,8 +11,6 @@ tags:
 
 # SHEET_TO_TYPE
 
-**Source:** [__tests__/database-excel-integrity.test.js:L18](../../__tests__/database-excel-integrity.test.js)
-
 ## Connections
 - [[database-excel-integrity.test.js]] - `contains` [EXTRACTED]
 

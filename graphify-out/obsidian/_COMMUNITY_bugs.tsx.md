@@ -15,8 +15,8 @@ members: 9
 - [[Bug_1]] - code - pages/admin/bugs.tsx
 - [[BugTicket()]] - code - components/admin/BugTicket.tsx
 - [[BugTicket.tsx]] - code - components/admin/BugTicket.tsx
-- [[Props_5]] - code - components/admin/BugTicket.tsx
-- [[Props_9]] - code - pages/admin/bugs.tsx
+- [[Props_1]] - code - components/admin/BugTicket.tsx
+- [[Props_5]] - code - pages/admin/bugs.tsx
 - [[bugs.tsx]] - code - pages/admin/bugs.tsx
 - [[getServerSideProps()_2]] - code - pages/admin/bugs.tsx
 

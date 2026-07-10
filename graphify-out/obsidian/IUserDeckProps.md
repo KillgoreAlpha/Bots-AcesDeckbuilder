@@ -11,8 +11,6 @@ tags:
 
 # IUserDeckProps
 
-**Source:** [interfaces/page.interface.ts:L16](../../interfaces/page.interface.ts)
-
 ## Connections
 - [[IDeck]] - `references` [EXTRACTED]
 - [[my-decks.tsx]] - `imports` [EXTRACTED]

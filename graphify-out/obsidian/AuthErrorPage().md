@@ -11,8 +11,6 @@ tags:
 
 # AuthErrorPage()
 
-**Source:** [pages/auth/error.tsx:L59](../../pages/auth/error.tsx)
-
 ## Connections
 - [[error.tsx]] - `contains` [EXTRACTED]
 

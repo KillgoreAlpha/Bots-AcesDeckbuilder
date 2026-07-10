@@ -11,8 +11,6 @@ tags:
 
 # downloadTextFile()
 
-**Source:** [lib/exportUtils.ts:L554](../../lib/exportUtils.ts)
-
 ## Connections
 - [[downloadDeckAsCSV()]] - `calls` [EXTRACTED]
 - [[downloadDeckAsJSON()]] - `calls` [EXTRACTED]

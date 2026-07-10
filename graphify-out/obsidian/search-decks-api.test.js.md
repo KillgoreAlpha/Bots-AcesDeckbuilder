@@ -11,8 +11,6 @@ tags:
 
 # search-decks-api.test.js
 
-**Source:** [__tests__/search-decks-api.test.js:L1](../../__tests__/search-decks-api.test.js)
-
 ## Connections
 - [[VALID_DECK_2]] - `contains` [EXTRACTED]
 - [[decks.ts]] - `imports_from` [EXTRACTED]

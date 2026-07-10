@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/package.json"
+source_file: "public/manifest.json"
 type: "code"
-community: "Community None"
+community: "manifest.json"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/manifestjson
 ---
 
 # name
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/package.json:L2](../../.claude/vendor/understand-anything-plugin/packages/dashboard/package.json)
-
 ## Connections
-- [[package.json_2]] - `contains` [EXTRACTED]
+- [[manifest.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/manifestjson

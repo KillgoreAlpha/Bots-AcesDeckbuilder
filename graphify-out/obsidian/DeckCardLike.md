@@ -11,8 +11,6 @@ tags:
 
 # DeckCardLike
 
-**Source:** [lib/supportUnitConstraints.ts:L3](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[supportUnitConstraints.ts]] - `contains` [EXTRACTED]
 

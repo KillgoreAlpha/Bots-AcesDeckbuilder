@@ -11,8 +11,6 @@ tags:
 
 # CardTypeStats
 
-**Source:** [components/DeckStats.tsx:L9](../../components/DeckStats.tsx)
-
 ## Connections
 - [[DeckStats.tsx]] - `contains` [EXTRACTED]
 

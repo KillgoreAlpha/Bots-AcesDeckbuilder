@@ -11,8 +11,6 @@ tags:
 
 # WIDTH_CLASSES
 
-**Source:** [components/layout/default.tsx:L5](../../components/layout/default.tsx)
-
 ## Connections
 - [[default.tsx]] - `contains` [EXTRACTED]
 

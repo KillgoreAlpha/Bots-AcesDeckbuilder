@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/\[id\]/promote.ts:L5](../../pages/api/admin/users/[id]/promote.ts)
-
 ## Connections
 - [[promote.ts]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]

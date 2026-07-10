@@ -1,30 +1,32 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx"
+source_file: "components/export/ExportMenu.tsx"
 type: "code"
-community: "Community None"
+community: "exportUtils.ts"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/exportUtilsts
 ---
 
 # ExportMenu.tsx
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx:L1](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx)
-
 ## Connections
-- [[App.tsx]] - `imports_from` [EXTRACTED]
+- [[DeckWithCards]] - `imports` [EXTRACTED]
+- [[EXPORT_FORMATS]] - `contains` [EXTRACTED]
+- [[EXPORT_FORMAT_BY_ID]] - `contains` [EXTRACTED]
+- [[ExportFormat]] - `contains` [EXTRACTED]
+- [[ExportFormatConfig]] - `contains` [EXTRACTED]
 - [[ExportMenu()]] - `contains` [EXTRACTED]
-- [[I18nContext.tsx]] - `imports_from` [EXTRACTED]
-- [[MobileDrawer.tsx]] - `imports_from` [EXTRACTED]
-- [[downloadBlob()]] - `contains` [EXTRACTED]
-- [[escapeXml()]] - `contains` [EXTRACTED]
-- [[filterEdges()]] - `imports` [EXTRACTED]
-- [[filterNodes()]] - `imports` [EXTRACTED]
-- [[filters.ts]] - `imports_from` [EXTRACTED]
-- [[store.ts]] - `imports_from` [EXTRACTED]
-- [[useDashboardStore]] - `imports` [EXTRACTED]
-- [[useI18n()]] - `imports` [EXTRACTED]
+- [[ExportMenuProps]] - `contains` [EXTRACTED]
+- [[PersistentHeader.tsx]] - `imports_from` [EXTRACTED]
+- [[id.tsx_1]] - `imports_from` [EXTRACTED]
+- [[downloadDeckAsCSV()]] - `imports` [EXTRACTED]
+- [[downloadDeckAsJSON()]] - `imports` [EXTRACTED]
+- [[downloadDeckAsText()]] - `imports` [EXTRACTED]
+- [[exportDeckAsImagesZip()]] - `imports` [EXTRACTED]
+- [[exportDeckAsPDF()]] - `imports` [EXTRACTED]
+- [[exportUtils.ts]] - `imports_from` [EXTRACTED]
+- [[publishAlert()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/exportUtilsts

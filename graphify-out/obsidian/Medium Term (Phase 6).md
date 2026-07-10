@@ -11,8 +11,6 @@ tags:
 
 # Medium Term (Phase 6)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L385](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📞 Next Steps]] - `contains` [EXTRACTED]
 

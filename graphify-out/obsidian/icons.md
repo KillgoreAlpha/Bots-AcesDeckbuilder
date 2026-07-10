@@ -11,8 +11,6 @@ tags:
 
 # icons
 
-**Source:** [public/manifest.json:L11](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

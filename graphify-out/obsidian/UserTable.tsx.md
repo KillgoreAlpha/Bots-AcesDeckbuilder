@@ -11,11 +11,9 @@ tags:
 
 # UserTable.tsx
 
-**Source:** [components/admin/UserTable.tsx:L1](../../components/admin/UserTable.tsx)
-
 ## Connections
 - [[AdminUser]] - `contains` [EXTRACTED]
-- [[Props_8]] - `contains` [EXTRACTED]
+- [[Props_4]] - `contains` [EXTRACTED]
 - [[UserRow]] - `contains` [EXTRACTED]
 - [[UserTable()]] - `contains` [EXTRACTED]
 - [[index.tsx_2]] - `imports_from` [EXTRACTED]

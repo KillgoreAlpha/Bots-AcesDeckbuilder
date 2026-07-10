@@ -11,8 +11,6 @@ tags:
 
 # IDeckValidationStatusProps
 
-**Source:** [components/ui/DeckValidationStatus.tsx:L3](../../components/ui/DeckValidationStatus.tsx)
-
 ## Connections
 - [[DeckValidationStatus.tsx]] - `contains` [EXTRACTED]
 

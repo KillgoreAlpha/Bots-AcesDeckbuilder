@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/auth/signup.ts:L5](../../pages/api/auth/signup.ts)
-
 ## Connections
 - [[signup.ts]] - `contains` [EXTRACTED]
 

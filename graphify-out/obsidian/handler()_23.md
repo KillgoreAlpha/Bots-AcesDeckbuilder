@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/bugs.ts:L5](../../pages/api/bugs.ts)
-
 ## Connections
 - [[bugs.ts]] - `contains` [EXTRACTED]
 

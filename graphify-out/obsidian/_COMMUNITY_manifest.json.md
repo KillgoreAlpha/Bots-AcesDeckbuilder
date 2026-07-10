@@ -12,11 +12,11 @@ members: 15
 ## Members
 - [[background_color]] - code - public/manifest.json
 - [[categories]] - code - public/manifest.json
-- [[description_2]] - code - public/manifest.json
+- [[description]] - code - public/manifest.json
 - [[display]] - code - public/manifest.json
 - [[icons]] - code - public/manifest.json
 - [[manifest.json]] - code - public/manifest.json
-- [[name_7]] - code - public/manifest.json
+- [[name_2]] - code - public/manifest.json
 - [[orientation]] - code - public/manifest.json
 - [[prefer_related_applications]] - code - public/manifest.json
 - [[scope]] - code - public/manifest.json

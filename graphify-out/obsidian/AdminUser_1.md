@@ -11,8 +11,6 @@ tags:
 
 # AdminUser
 
-**Source:** [pages/admin/users/index.tsx:L31](../../pages/admin/users/index.tsx)
-
 ## Connections
 - [[index.tsx_2]] - `contains` [EXTRACTED]
 

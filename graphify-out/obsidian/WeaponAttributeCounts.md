@@ -11,8 +11,6 @@ tags:
 
 # WeaponAttributeCounts
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L38](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]
 

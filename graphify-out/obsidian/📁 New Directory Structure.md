@@ -11,8 +11,6 @@ tags:
 
 # 📁 New Directory Structure
 
-**Source:** [ORGANIZATION_COMPLETE.md:L31](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]
 

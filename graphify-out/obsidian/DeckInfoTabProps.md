@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/DeckInfoTab.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # DeckInfoTabProps
-
-**Source:** [components/deck-builder/DeckInfoTab.tsx:L6](../../components/deck-builder/DeckInfoTab.tsx)
 
 ## Connections
 - [[DeckCard]] - `references` [EXTRACTED]
@@ -19,4 +17,4 @@ tags:
 - [[SupportUnitSlotState]] - `references` [EXTRACTED]
 - [[WeaponSystem]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

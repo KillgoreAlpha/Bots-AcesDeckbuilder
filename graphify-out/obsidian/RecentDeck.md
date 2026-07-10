@@ -11,8 +11,6 @@ tags:
 
 # RecentDeck
 
-**Source:** [pages/analytics/index.tsx:L52](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

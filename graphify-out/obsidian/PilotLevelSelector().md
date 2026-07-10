@@ -11,8 +11,6 @@ tags:
 
 # PilotLevelSelector()
 
-**Source:** [components/ui/PilotLevelSelector.tsx:L12](../../components/ui/PilotLevelSelector.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
 - [[PilotLevelSelector.tsx]] - `contains` [EXTRACTED]

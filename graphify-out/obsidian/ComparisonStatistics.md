@@ -11,8 +11,6 @@ tags:
 
 # ComparisonStatistics
 
-**Source:** [lib/compareUtils.ts:L41](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareUtils.ts]] - `contains` [EXTRACTED]
 

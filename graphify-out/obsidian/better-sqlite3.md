@@ -11,9 +11,7 @@ tags:
 
 # better-sqlite3
 
-**Source:** [license-server/package.json:L10](../../license-server/package.json)
-
 ## Connections
-- [[dependencies_3]] - `contains` [EXTRACTED]
+- [[dependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/packagejson

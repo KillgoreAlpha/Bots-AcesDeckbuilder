@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/cards.ts:L6](../../pages/api/decks/cards.ts)
-
 ## Connections
 - [[cards.ts_1]] - `contains` [EXTRACTED]
 - [[parseRequestBody()]] - `calls` [EXTRACTED]

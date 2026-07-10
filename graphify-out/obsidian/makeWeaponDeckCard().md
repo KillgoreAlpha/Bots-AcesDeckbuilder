@@ -11,8 +11,6 @@ tags:
 
 # makeWeaponDeckCard()
 
-**Source:** [__tests__/export-utils.test.js:L13](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

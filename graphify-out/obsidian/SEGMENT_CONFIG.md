@@ -11,8 +11,6 @@ tags:
 
 # SEGMENT_CONFIG
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L90](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]
 

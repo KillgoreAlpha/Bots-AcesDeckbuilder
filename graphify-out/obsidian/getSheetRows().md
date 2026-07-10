@@ -11,8 +11,6 @@ tags:
 
 # getSheetRows()
 
-**Source:** [__tests__/database-excel-integrity.test.js:L37](../../__tests__/database-excel-integrity.test.js)
-
 ## Connections
 - [[allSheetRows()]] - `calls` [EXTRACTED]
 - [[database-excel-integrity.test.js]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # CARD_TABLE_FETCHERS
 
-**Source:** [lib/cards.ts:L45](../../lib/cards.ts)
-
 ## Connections
 - [[cards.ts]] - `contains` [EXTRACTED]
 

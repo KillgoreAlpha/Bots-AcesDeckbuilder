@@ -1,21 +1,18 @@
 ---
-source_file: ".claude/skills/understand-knowledge/merge-knowledge-graph.py"
+source_file: "scripts/organizeCardImages.js"
 type: "code"
-community: "Community None"
-location: "L383"
+community: "organizeCardImages.js"
+location: "L223"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/organizeCardImagesjs
 ---
 
 # main()
 
-**Source:** [.claude/skills/understand-knowledge/merge-knowledge-graph.py:L383](../../.claude/skills/understand-knowledge/merge-knowledge-graph.py)
-
 ## Connections
-- [[Path_5]] - `calls` [EXTRACTED]
-- [[merge()]] - `calls` [EXTRACTED]
-- [[merge-knowledge-graph.py]] - `contains` [EXTRACTED]
+- [[organizeCardImages()]] - `calls` [EXTRACTED]
+- [[organizeCardImages.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/organizeCardImagesjs

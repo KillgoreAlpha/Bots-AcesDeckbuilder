@@ -11,10 +11,8 @@ tags:
 
 # docker-test.ps1
 
-**Source:** [scripts/docker-test.ps1:L1](../../scripts/docker-test.ps1)
-
 ## Connections
-- [[Cleanup()_1]] - `contains` [EXTRACTED]
+- [[Cleanup()]] - `contains` [EXTRACTED]
 - [[Log-Error()]] - `contains` [EXTRACTED]
 - [[Log-Info()]] - `contains` [EXTRACTED]
 - [[Log-Warning()]] - `contains` [EXTRACTED]

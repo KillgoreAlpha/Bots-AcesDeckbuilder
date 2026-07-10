@@ -11,8 +11,6 @@ tags:
 
 # Organization
 
-**Source:** [ORGANIZATION_COMPLETE.md:L225](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎯 Phase 5 Sprint 6 Achievements]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # parseQuery()
 
-**Source:** [lib/cardSearchUtils.ts:L13](../../lib/cardSearchUtils.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[SearchPage()]] - `calls` [EXTRACTED]

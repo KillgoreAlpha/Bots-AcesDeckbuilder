@@ -11,8 +11,6 @@ tags:
 
 # Column
 
-**Source:** [components/admin/DataTable.tsx:L6](../../components/admin/DataTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `imports` [EXTRACTED]
 - [[DataTable.tsx]] - `contains` [EXTRACTED]

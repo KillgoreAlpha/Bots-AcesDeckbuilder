@@ -11,8 +11,6 @@ tags:
 
 # orientation
 
-**Source:** [public/manifest.json:L9](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Test-DockerCompose()
 
-**Source:** [scripts/docker-test.ps1:L145](../../scripts/docker-test.ps1)
-
 ## Connections
 - [[Log-Error()]] - `calls` [EXTRACTED]
 - [[Log-Info()]] - `calls` [EXTRACTED]

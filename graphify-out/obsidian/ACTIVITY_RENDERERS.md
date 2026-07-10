@@ -11,8 +11,6 @@ tags:
 
 # ACTIVITY_RENDERERS
 
-**Source:** [pages/activity/index.tsx:L152](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # AdminComment
 
-**Source:** [pages/admin/content.tsx:L15](../../pages/admin/content.tsx)
-
 ## Connections
 - [[content.tsx]] - `contains` [EXTRACTED]
 

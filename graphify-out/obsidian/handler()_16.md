@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/analytics/deck/\[id\].ts:L4](../../pages/api/analytics/deck/[id].ts)
-
 ## Connections
 - [[id.ts_3]] - `contains` [EXTRACTED]
 

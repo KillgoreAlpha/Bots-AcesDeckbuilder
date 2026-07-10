@@ -11,8 +11,6 @@ tags:
 
 # SUPPORTED_FORMATS
 
-**Source:** [scripts/migrateCardImages.js:L24](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]
 

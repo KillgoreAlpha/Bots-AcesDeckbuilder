@@ -11,10 +11,7 @@ tags:
 
 # fetchUrl()
 
-**Source:** [scripts/migrateCardImages.js:L86](../../scripts/migrateCardImages.js)
-
 ## Connections
-- [[buffer]] - `references` [EXTRACTED]
 - [[downloadImage()]] - `calls` [EXTRACTED]
 - [[fetchCardList()]] - `calls` [EXTRACTED]
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # IAlert
 
-**Source:** [interfaces/app.interface.ts:L102](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[alert.tsx]] - `imports` [EXTRACTED]
 - [[app.interface.ts]] - `contains` [EXTRACTED]

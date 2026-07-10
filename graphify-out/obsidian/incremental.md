@@ -11,9 +11,7 @@ tags:
 
 # incremental
 
-**Source:** [tsconfig.json:L16](../../tsconfig.json)
-
 ## Connections
-- [[compilerOptions_3]] - `contains` [EXTRACTED]
+- [[compilerOptions]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/compilerOptions

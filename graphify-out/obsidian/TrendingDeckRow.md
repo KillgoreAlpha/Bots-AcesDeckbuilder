@@ -11,8 +11,6 @@ tags:
 
 # TrendingDeckRow
 
-**Source:** [pages/analytics/index.tsx:L163](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

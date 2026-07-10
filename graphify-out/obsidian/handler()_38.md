@@ -11,11 +11,8 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/upload-cover.ts:L15](../../pages/api/decks/upload-cover.ts)
-
 ## Connections
 - [[ACCEPTED_MIME_TYPES]] - `references` [EXTRACTED]
-- [[buffer]] - `references` [EXTRACTED]
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 - [[upload-cover.ts]] - `contains` [EXTRACTED]
 

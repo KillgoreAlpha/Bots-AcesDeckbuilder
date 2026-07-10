@@ -1,17 +1,15 @@
 ---
 source_file: "lib/deckRules.ts"
 type: "code"
-community: "SkillRankTracker.tsx"
+community: "Community 51"
 location: "L56"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/SkillRankTrackertsx
+  - community/Community_51
 ---
 
 # SkillRankAllocation
-
-**Source:** [lib/deckRules.ts:L56](../../lib/deckRules.ts)
 
 ## Connections
 - [[ClientValidationResult]] - `references` [EXTRACTED]
@@ -21,4 +19,4 @@ tags:
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 - [[deckValidation.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/SkillRankTrackertsx
+#graphify/code #graphify/EXTRACTED #community/Community_51

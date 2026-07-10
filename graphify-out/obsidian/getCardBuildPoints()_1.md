@@ -1,17 +1,15 @@
 ---
 source_file: "lib/deckValidation.ts"
 type: "code"
-community: "deck-validation-comprehensive.test.js"
+community: "Community 37"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/deck-validation-comprehensivetestjs
+  - community/Community_37
 ---
 
 # getCardBuildPoints()
-
-**Source:** [lib/deckValidation.ts:L31](../../lib/deckValidation.ts)
 
 ## Connections
 - [[build-point-validation.test.js]] - `imports` [EXTRACTED]
@@ -22,4 +20,4 @@ tags:
 - [[getCardCost()]] - `calls` [EXTRACTED]
 - [[schema-updates.test.js]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/deck-validation-comprehensivetestjs
+#graphify/code #graphify/EXTRACTED #community/Community_37

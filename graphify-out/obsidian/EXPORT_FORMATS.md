@@ -11,9 +11,7 @@ tags:
 
 # EXPORT_FORMATS
 
-**Source:** [components/export/ExportMenu.tsx:L58](../../components/export/ExportMenu.tsx)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `contains` [EXTRACTED]
+- [[ExportMenu.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/exportUtilsts

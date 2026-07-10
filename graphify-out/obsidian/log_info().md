@@ -11,10 +11,8 @@ tags:
 
 # log_info()
 
-**Source:** [scripts/docker-test.sh:L19](../../scripts/docker-test.sh)
-
 ## Connections
-- [[cleanup()_2]] - `calls` [EXTRACTED]
+- [[cleanup()_1]] - `calls` [EXTRACTED]
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[run_all_tests()]] - `calls` [EXTRACTED]
 - [[test_build()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # B. **Missing Dependencies**
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L25](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[2. Docker Configuration Fixes ✅]] - `contains` [EXTRACTED]
 

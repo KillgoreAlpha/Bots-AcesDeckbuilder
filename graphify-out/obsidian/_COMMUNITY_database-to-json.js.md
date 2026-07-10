@@ -11,11 +11,11 @@ members: 19
 
 ## Members
 - [[XLSX_3]] - code - scripts/database-to-json.js
-- [[args_3]] - code - scripts/database-to-json.js
+- [[args]] - code - scripts/database-to-json.js
 - [[bool()]] - code - scripts/database-to-json.js
 - [[convert()]] - code - scripts/database-to-json.js
 - [[database-to-json.js]] - code - scripts/database-to-json.js
-- [[fs_11]] - code - scripts/database-to-json.js
+- [[fs_7]] - code - scripts/database-to-json.js
 - [[getArg()]] - code - scripts/database-to-json.js
 - [[int()]] - code - scripts/database-to-json.js
 - [[mapAttack()]] - code - scripts/database-to-json.js
@@ -24,8 +24,8 @@ members: 19
 - [[mapSubSystem()]] - code - scripts/database-to-json.js
 - [[mapTerrain()]] - code - scripts/database-to-json.js
 - [[mapWeapon()]] - code - scripts/database-to-json.js
-- [[outPath_2]] - code - scripts/database-to-json.js
-- [[path_21]] - code - scripts/database-to-json.js
+- [[outPath]] - code - scripts/database-to-json.js
+- [[path_7]] - code - scripts/database-to-json.js
 - [[sheetToRows()]] - code - scripts/database-to-json.js
 - [[str()]] - code - scripts/database-to-json.js
 - [[xlsxPath_1]] - code - scripts/database-to-json.js

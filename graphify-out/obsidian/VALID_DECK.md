@@ -11,8 +11,6 @@ tags:
 
 # VALID_DECK
 
-**Source:** [__tests__/activity-api.test.js:L26](../../__tests__/activity-api.test.js)
-
 ## Connections
 - [[activity-api.test.js]] - `contains` [EXTRACTED]
 

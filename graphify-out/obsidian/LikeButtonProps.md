@@ -11,8 +11,6 @@ tags:
 
 # LikeButtonProps
 
-**Source:** [components/social/LikeButton.tsx:L4](../../components/social/LikeButton.tsx)
-
 ## Connections
 - [[LikeButton.tsx]] - `contains` [EXTRACTED]
 

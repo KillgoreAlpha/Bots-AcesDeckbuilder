@@ -11,8 +11,6 @@ tags:
 
 # card-tooltip.test.js
 
-**Source:** [__tests__/card-tooltip.test.js:L1](../../__tests__/card-tooltip.test.js)
-
 ## Connections
 - [[CardTooltip.tsx]] - `imports_from` [EXTRACTED]
 - [[CardTooltipProvider()]] - `imports` [EXTRACTED]

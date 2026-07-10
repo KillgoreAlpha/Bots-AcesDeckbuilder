@@ -11,9 +11,7 @@ tags:
 
 # lodash
 
-**Source:** [package.json:L23](../../package.json)
-
 ## Connections
-- [[dependencies_4]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/dependencies

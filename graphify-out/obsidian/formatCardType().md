@@ -11,8 +11,6 @@ tags:
 
 # formatCardType()
 
-**Source:** [components/CardPopularity.tsx:L52](../../components/CardPopularity.tsx)
-
 ## Connections
 - [[CardPopularity()]] - `calls` [EXTRACTED]
 - [[CardPopularity.tsx]] - `contains` [EXTRACTED]

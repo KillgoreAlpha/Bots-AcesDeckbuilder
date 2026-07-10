@@ -11,8 +11,6 @@ tags:
 
 # comments.ts
 
-**Source:** [pages/api/decks/\[id\]/comments.ts:L1](../../pages/api/decks/[id]/comments.ts)
-
 ## Connections
 - [[handler()_28]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # isSystemEligibleForSlot()
 
-**Source:** [lib/supportUnitConstraints.ts:L98](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[SubunitTab()]] - `calls` [EXTRACTED]
 - [[SubunitTab.tsx]] - `imports` [EXTRACTED]

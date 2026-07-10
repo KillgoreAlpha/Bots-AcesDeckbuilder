@@ -11,8 +11,6 @@ tags:
 
 # background_color
 
-**Source:** [public/manifest.json:L8](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # canAddCardToDeck()
 
-**Source:** [lib/deckValidation.ts:L982](../../lib/deckValidation.ts)
-
 ## Connections
 - [[add.ts]] - `imports` [EXTRACTED]
 - [[calculateDeckBuildPoints()]] - `calls` [EXTRACTED]

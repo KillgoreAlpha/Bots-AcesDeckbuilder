@@ -11,9 +11,7 @@ tags:
 
 # @types/jest
 
-**Source:** [package.json:L45](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

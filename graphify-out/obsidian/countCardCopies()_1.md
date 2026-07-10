@@ -11,8 +11,6 @@ tags:
 
 # countCardCopies()
 
-**Source:** [lib/deckValidation.ts:L101](../../lib/deckValidation.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deck-validation-comprehensive.test.js]] - `imports` [EXTRACTED]

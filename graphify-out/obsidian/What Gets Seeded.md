@@ -11,8 +11,6 @@ tags:
 
 # What Gets Seeded
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L129](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Seeding Process]] - `contains` [EXTRACTED]
 

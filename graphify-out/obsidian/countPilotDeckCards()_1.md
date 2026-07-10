@@ -11,8 +11,6 @@ tags:
 
 # countPilotDeckCards()
 
-**Source:** [lib/deckValidation.ts:L76](../../lib/deckValidation.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deck-validation-comprehensive.test.js]] - `imports` [EXTRACTED]

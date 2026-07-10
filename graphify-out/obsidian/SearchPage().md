@@ -11,8 +11,6 @@ tags:
 
 # SearchPage()
 
-**Source:** [pages/search/index.tsx:L110](../../pages/search/index.tsx)
-
 ## Connections
 - [[buildQueryString()]] - `calls` [EXTRACTED]
 - [[clearAllFilters()]] - `calls` [EXTRACTED]

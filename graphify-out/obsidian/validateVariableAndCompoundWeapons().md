@@ -11,8 +11,6 @@ tags:
 
 # validateVariableAndCompoundWeapons()
 
-**Source:** [lib/deckValidation.ts:L642](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

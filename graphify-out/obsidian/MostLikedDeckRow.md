@@ -11,8 +11,6 @@ tags:
 
 # MostLikedDeckRow
 
-**Source:** [pages/analytics/index.tsx:L220](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

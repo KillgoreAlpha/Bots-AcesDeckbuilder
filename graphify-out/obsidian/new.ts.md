@@ -11,8 +11,6 @@ tags:
 
 # new.ts
 
-**Source:** [pages/api/decks/new.ts:L1](../../pages/api/decks/new.ts)
-
 ## Connections
 - [[api.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_36]] - `contains` [EXTRACTED]

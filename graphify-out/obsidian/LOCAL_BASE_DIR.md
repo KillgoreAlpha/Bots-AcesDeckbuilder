@@ -11,8 +11,6 @@ tags:
 
 # LOCAL_BASE_DIR
 
-**Source:** [scripts/migrateCardImages.js:L23](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]
 

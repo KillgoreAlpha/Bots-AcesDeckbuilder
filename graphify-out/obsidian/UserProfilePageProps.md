@@ -11,8 +11,6 @@ tags:
 
 # UserProfilePageProps
 
-**Source:** [pages/users/\[id\].tsx:L53](../../pages/users/[id].tsx)
-
 ## Connections
 - [[id.tsx_2]] - `contains` [EXTRACTED]
 

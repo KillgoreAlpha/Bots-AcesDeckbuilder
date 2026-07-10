@@ -11,8 +11,6 @@ tags:
 
 # TerrainSelector()
 
-**Source:** [components/ui/TerrainSelector.tsx:L20](../../components/ui/TerrainSelector.tsx)
-
 ## Connections
 - [[TerrainSelector.tsx]] - `contains` [EXTRACTED]
 - [[TerrainTab.tsx]] - `imports` [EXTRACTED]

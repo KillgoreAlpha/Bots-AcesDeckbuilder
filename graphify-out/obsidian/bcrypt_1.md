@@ -11,8 +11,6 @@ tags:
 
 # bcrypt
 
-**Source:** [prisma/seed-admin.js:L2](../../prisma/seed-admin.js)
-
 ## Connections
 - [[seed-admin.js]] - `contains` [EXTRACTED]
 

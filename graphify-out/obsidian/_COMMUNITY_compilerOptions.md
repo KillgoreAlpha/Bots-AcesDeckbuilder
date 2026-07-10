@@ -11,23 +11,23 @@ members: 18
 
 ## Members
 - [[allowJs]] - code - tsconfig.json
-- [[compilerOptions_3]] - code - tsconfig.json
-- [[esModuleInterop_2]] - code - tsconfig.json
+- [[compilerOptions]] - code - tsconfig.json
+- [[esModuleInterop]] - code - tsconfig.json
 - [[exclude]] - code - tsconfig.json
-- [[forceConsistentCasingInFileNames_2]] - code - tsconfig.json
-- [[include_3]] - code - tsconfig.json
+- [[forceConsistentCasingInFileNames]] - code - tsconfig.json
+- [[include]] - code - tsconfig.json
 - [[incremental]] - code - tsconfig.json
-- [[isolatedModules_1]] - code - tsconfig.json
-- [[jsx_1]] - code - tsconfig.json
-- [[lib_3]] - code - tsconfig.json
-- [[module_3]] - code - tsconfig.json
-- [[moduleResolution_3]] - code - tsconfig.json
-- [[noEmit_1]] - code - tsconfig.json
-- [[resolveJsonModule_2]] - code - tsconfig.json
-- [[skipLibCheck_3]] - code - tsconfig.json
-- [[strict_3]] - code - tsconfig.json
-- [[target_3]] - code - tsconfig.json
-- [[tsconfig.json_3]] - code - tsconfig.json
+- [[isolatedModules]] - code - tsconfig.json
+- [[jsx]] - code - tsconfig.json
+- [[lib]] - code - tsconfig.json
+- [[module]] - code - tsconfig.json
+- [[moduleResolution]] - code - tsconfig.json
+- [[noEmit]] - code - tsconfig.json
+- [[resolveJsonModule]] - code - tsconfig.json
+- [[skipLibCheck]] - code - tsconfig.json
+- [[strict]] - code - tsconfig.json
+- [[target]] - code - tsconfig.json
+- [[tsconfig.json]] - code - tsconfig.json
 
 ## Live Query (requires Dataview plugin)
 

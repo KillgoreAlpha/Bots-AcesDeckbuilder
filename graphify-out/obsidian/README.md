@@ -11,8 +11,6 @@ tags:
 
 # README.md
 
-**Source:** [README.md:L1](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 - [[ORGANIZATION_COMPLETE]] - `references` [EXTRACTED]

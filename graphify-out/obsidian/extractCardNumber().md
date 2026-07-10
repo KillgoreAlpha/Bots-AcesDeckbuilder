@@ -11,8 +11,6 @@ tags:
 
 # extractCardNumber()
 
-**Source:** [scripts/organizeCardImages.js:L66](../../scripts/organizeCardImages.js)
-
 ## Connections
 - [[organizeCardImages()]] - `calls` [EXTRACTED]
 - [[organizeCardImages.js]] - `indirect_call` [INFERRED]

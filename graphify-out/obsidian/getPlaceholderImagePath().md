@@ -11,8 +11,6 @@ tags:
 
 # getPlaceholderImagePath()
 
-**Source:** [lib/cardImages.ts:L107](../../lib/cardImages.ts)
-
 ## Connections
 - [[CardImage()]] - `calls` [EXTRACTED]
 - [[CardImage.tsx]] - `imports` [EXTRACTED]

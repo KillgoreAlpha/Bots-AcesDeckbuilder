@@ -11,8 +11,6 @@ tags:
 
 # window.d.ts
 
-**Source:** [window.d.ts:L1](../../window.d.ts)
-
 ## Connections
 - [[Window]] - `contains` [EXTRACTED]
 

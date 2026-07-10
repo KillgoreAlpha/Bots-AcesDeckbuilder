@@ -11,10 +11,8 @@ tags:
 
 # docker-test.sh
 
-**Source:** [scripts/docker-test.sh:L1](../../scripts/docker-test.sh)
-
 ## Connections
-- [[cleanup()_2]] - `defines` [EXTRACTED]
+- [[cleanup()_1]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `contains` [EXTRACTED]
 - [[log_error()]] - `defines` [EXTRACTED]
 - [[log_info()]] - `defines` [EXTRACTED]

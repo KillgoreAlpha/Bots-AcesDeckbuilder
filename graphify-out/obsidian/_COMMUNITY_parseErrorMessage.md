@@ -11,7 +11,7 @@ members: 11
 
 ## Members
 - [[Modal]] - code - components/admin/UserActions.tsx
-- [[Props_7]] - code - components/admin/UserActions.tsx
+- [[Props_3]] - code - components/admin/UserActions.tsx
 - [[UserActions()]] - code - components/admin/UserActions.tsx
 - [[UserActions.tsx]] - code - components/admin/UserActions.tsx
 - [[admin-api.test.js]] - code - __tests__/admin-api.test.js

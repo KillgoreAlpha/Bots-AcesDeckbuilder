@@ -11,8 +11,6 @@ tags:
 
 # Adding New Documentation
 
-**Source:** [ORGANIZATION_COMPLETE.md:L344](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🔄 Maintenance Going Forward]] - `contains` [EXTRACTED]
 

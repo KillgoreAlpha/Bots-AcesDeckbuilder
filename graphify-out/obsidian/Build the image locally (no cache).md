@@ -11,8 +11,6 @@ tags:
 
 # Build the image locally (no cache)
 
-**Source:** [README.md:L64](../../README.md)
-
 ## Connections
 - [[Docker Deployment]] - `contains` [EXTRACTED]
 

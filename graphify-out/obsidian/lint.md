@@ -11,9 +11,7 @@ tags:
 
 # lint
 
-**Source:** [package.json:L9](../../package.json)
-
 ## Connections
-- [[scripts_4]] - `contains` [EXTRACTED]
+- [[scripts_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

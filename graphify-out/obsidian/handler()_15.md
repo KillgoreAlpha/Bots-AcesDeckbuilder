@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/analytics/cards/popular.ts:L4](../../pages/api/analytics/cards/popular.ts)
-
 ## Connections
 - [[popular.ts]] - `contains` [EXTRACTED]
 

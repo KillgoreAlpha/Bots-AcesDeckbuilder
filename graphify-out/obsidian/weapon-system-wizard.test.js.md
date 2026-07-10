@@ -11,8 +11,6 @@ tags:
 
 # weapon-system-wizard.test.js
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L1](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[CompoundVariableTab()]] - `imports` [EXTRACTED]
 - [[CompoundVariableTab.tsx]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # validatePsycoRequirements()
 
-**Source:** [lib/deckValidation.ts:L363](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

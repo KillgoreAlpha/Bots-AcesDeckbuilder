@@ -11,8 +11,6 @@ tags:
 
 # exportComparisonCSV()
 
-**Source:** [lib/compareUtils.ts:L184](../../lib/compareUtils.ts)
-
 ## Connections
 - [[ComparePage()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

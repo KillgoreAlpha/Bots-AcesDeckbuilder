@@ -11,8 +11,6 @@ tags:
 
 # extractFlavorParagraphs()
 
-**Source:** [scripts/detectFlavorText.js:L36](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 - [[hasRulesText()]] - `calls` [EXTRACTED]

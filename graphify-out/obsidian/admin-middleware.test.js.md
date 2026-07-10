@@ -11,8 +11,6 @@ tags:
 
 # admin-middleware.test.js
 
-**Source:** [__tests__/admin-middleware.test.js:L1](../../__tests__/admin-middleware.test.js)
-
 ## Connections
 - [[buildRequest()]] - `contains` [EXTRACTED]
 - [[middleware()]] - `imports` [EXTRACTED]

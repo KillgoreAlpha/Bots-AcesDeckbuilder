@@ -11,8 +11,6 @@ tags:
 
 # makeExtraDeckCard()
 
-**Source:** [__tests__/export-utils.test.js:L234](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

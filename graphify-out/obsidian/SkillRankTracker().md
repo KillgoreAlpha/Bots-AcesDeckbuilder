@@ -1,21 +1,19 @@
 ---
 source_file: "components/ui/SkillRankTracker.tsx"
 type: "code"
-community: "SkillRankTracker.tsx"
+community: "Community 51"
 location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/SkillRankTrackertsx
+  - community/Community_51
 ---
 
 # SkillRankTracker()
-
-**Source:** [components/ui/SkillRankTracker.tsx:L20](../../components/ui/SkillRankTracker.tsx)
 
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
 - [[SkillRankTracker.tsx]] - `contains` [EXTRACTED]
 - [[deck-builder-ui.test.js]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/SkillRankTrackertsx
+#graphify/code #graphify/EXTRACTED #community/Community_51

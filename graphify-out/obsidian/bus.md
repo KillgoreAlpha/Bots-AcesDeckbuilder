@@ -11,8 +11,6 @@ tags:
 
 # bus
 
-**Source:** [lib/pubsub.js:L1](../../lib/pubsub.js)
-
 ## Connections
 - [[pubsub.js]] - `contains` [EXTRACTED]
 

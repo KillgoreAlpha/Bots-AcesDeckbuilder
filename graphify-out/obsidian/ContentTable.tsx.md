@@ -11,8 +11,6 @@ tags:
 
 # ContentTable.tsx
 
-**Source:** [components/admin/ContentTable.tsx:L1](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[AdminComment]] - `contains` [EXTRACTED]
 - [[AdminDeck]] - `contains` [EXTRACTED]
@@ -23,7 +21,7 @@ tags:
 - [[DECK_COLUMNS]] - `contains` [EXTRACTED]
 - [[DataTable()]] - `imports` [EXTRACTED]
 - [[DataTable.tsx]] - `imports_from` [EXTRACTED]
-- [[Props_6]] - `contains` [EXTRACTED]
+- [[Props_2]] - `contains` [EXTRACTED]
 - [[content.tsx]] - `imports_from` [EXTRACTED]
 - [[deleteButton()]] - `contains` [EXTRACTED]
 

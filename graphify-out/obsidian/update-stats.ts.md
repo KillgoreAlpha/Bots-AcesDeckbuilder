@@ -11,8 +11,6 @@ tags:
 
 # update-stats.ts
 
-**Source:** [pages/api/analytics/update-stats.ts:L1](../../pages/api/analytics/update-stats.ts)
-
 ## Connections
 - [[analytics-trends.test.js]] - `imports_from` [EXTRACTED]
 - [[handler()_18]] - `contains` [EXTRACTED]

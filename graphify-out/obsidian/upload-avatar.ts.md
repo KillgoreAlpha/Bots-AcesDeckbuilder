@@ -11,8 +11,6 @@ tags:
 
 # upload-avatar.ts
 
-**Source:** [pages/api/account/upload-avatar.ts:L1](../../pages/api/account/upload-avatar.ts)
-
 ## Connections
 - [[AVATAR_EXTENSIONS]] - `imports` [EXTRACTED]
 - [[AVATAR_MIME_EXTENSIONS]] - `imports` [EXTRACTED]

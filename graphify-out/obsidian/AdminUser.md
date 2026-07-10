@@ -11,8 +11,6 @@ tags:
 
 # AdminUser
 
-**Source:** [components/admin/UserTable.tsx:L4](../../components/admin/UserTable.tsx)
-
 ## Connections
 - [[UserTable.tsx]] - `contains` [EXTRACTED]
 

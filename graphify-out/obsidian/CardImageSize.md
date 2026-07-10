@@ -11,8 +11,6 @@ tags:
 
 # CardImageSize
 
-**Source:** [lib/cardImages.ts:L150](../../lib/cardImages.ts)
-
 ## Connections
 - [[cardImages.ts]] - `contains` [EXTRACTED]
 

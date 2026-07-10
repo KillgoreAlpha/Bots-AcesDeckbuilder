@@ -11,8 +11,6 @@ tags:
 
 # next-auth/jwt
 
-**Source:** [auth.d.ts:L17](../../auth.d.ts)
-
 ## Connections
 - [[auth.d.ts]] - `contains` [EXTRACTED]
 

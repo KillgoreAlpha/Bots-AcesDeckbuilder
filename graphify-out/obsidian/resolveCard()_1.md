@@ -11,8 +11,6 @@ tags:
 
 # resolveCard()
 
-**Source:** [prisma/seed-precons.js:L9](../../prisma/seed-precons.js)
-
 ## Connections
 - [[importDeck()]] - `calls` [EXTRACTED]
 - [[seed-precons.js]] - `contains` [EXTRACTED]

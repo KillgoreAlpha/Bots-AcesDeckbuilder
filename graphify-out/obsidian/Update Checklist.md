@@ -11,8 +11,6 @@ tags:
 
 # Update Checklist
 
-**Source:** [ORGANIZATION_COMPLETE.md:L352](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🔄 Maintenance Going Forward]] - `contains` [EXTRACTED]
 

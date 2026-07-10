@@ -11,8 +11,6 @@ tags:
 
 # dateUtils.ts
 
-**Source:** [lib/dateUtils.ts:L1](../../lib/dateUtils.ts)
-
 ## Connections
 - [[RelativeTimeOptions]] - `contains` [EXTRACTED]
 - [[id.tsx_2]] - `imports_from` [EXTRACTED]

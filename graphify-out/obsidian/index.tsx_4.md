@@ -11,8 +11,6 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/compare/index.tsx:L1](../../pages/compare/index.tsx)
-
 ## Connections
 - [[ComparePage()]] - `contains` [EXTRACTED]
 - [[ComparisonResult_1]] - `contains` [EXTRACTED]

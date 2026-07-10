@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/account-update.test.js:L17](../../__tests__/account-update.test.js)
-
 ## Connections
 - [[account-update.test.js]] - `contains` [EXTRACTED]
 

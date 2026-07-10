@@ -11,8 +11,6 @@ tags:
 
 # CardFilterSidebarProps
 
-**Source:** [components/deck-builder/CardFilterSidebar.tsx:L7](../../components/deck-builder/CardFilterSidebar.tsx)
-
 ## Connections
 - [[CardFilterSidebar.tsx]] - `contains` [EXTRACTED]
 - [[CardFilters]] - `references` [EXTRACTED]

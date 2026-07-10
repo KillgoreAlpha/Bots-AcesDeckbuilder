@@ -11,8 +11,6 @@ tags:
 
 # beamFunnel
 
-**Source:** [__tests__/support-unit-loadout.test.js:L12](../../__tests__/support-unit-loadout.test.js)
-
 ## Connections
 - [[support-unit-loadout.test.js]] - `contains` [EXTRACTED]
 

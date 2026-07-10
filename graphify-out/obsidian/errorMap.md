@@ -11,8 +11,6 @@ tags:
 
 # errorMap
 
-**Source:** [pages/auth/error.tsx:L11](../../pages/auth/error.tsx)
-
 ## Connections
 - [[error.tsx]] - `contains` [EXTRACTED]
 

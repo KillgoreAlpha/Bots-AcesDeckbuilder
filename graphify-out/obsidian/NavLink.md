@@ -11,8 +11,6 @@ tags:
 
 # NavLink
 
-**Source:** [components/navigation/header.tsx:L6](../../components/navigation/header.tsx)
-
 ## Connections
 - [[header.tsx]] - `contains` [EXTRACTED]
 

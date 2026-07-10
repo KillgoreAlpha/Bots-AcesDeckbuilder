@@ -11,8 +11,6 @@ tags:
 
 # CardImage.tsx
 
-**Source:** [components/ui/CardImage.tsx:L1](../../components/ui/CardImage.tsx)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports_from` [EXTRACTED]
 - [[CARD_IMAGE_SIZES]] - `imports` [EXTRACTED]

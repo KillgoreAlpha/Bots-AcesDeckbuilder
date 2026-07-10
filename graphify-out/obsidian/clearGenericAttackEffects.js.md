@@ -11,13 +11,11 @@ tags:
 
 # clearGenericAttackEffects.js
 
-**Source:** [scripts/clearGenericAttackEffects.js:L1](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[XLSX_2]] - `contains` [EXTRACTED]
 - [[cardNumberCol]] - `contains` [EXTRACTED]
 - [[effectCol]] - `contains` [EXTRACTED]
-- [[path_20]] - `contains` [EXTRACTED]
+- [[path_6]] - `contains` [EXTRACTED]
 - [[rows]] - `contains` [EXTRACTED]
 - [[workbook_1]] - `contains` [EXTRACTED]
 - [[xlsxPath]] - `contains` [EXTRACTED]

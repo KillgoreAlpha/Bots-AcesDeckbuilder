@@ -11,8 +11,6 @@ tags:
 
 # cards.ts
 
-**Source:** [pages/api/decks/cards.ts:L1](../../pages/api/decks/cards.ts)
-
 ## Connections
 - [[DECK_CARD_RELATIONS]] - `imports` [EXTRACTED]
 - [[api.ts]] - `imports_from` [EXTRACTED]

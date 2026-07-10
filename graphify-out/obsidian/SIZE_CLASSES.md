@@ -11,8 +11,6 @@ tags:
 
 # SIZE_CLASSES
 
-**Source:** [components/ui/StatBlock.tsx:L13](../../components/ui/StatBlock.tsx)
-
 ## Connections
 - [[StatBlock.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # extras-pdf.test.js
 
-**Source:** [__tests__/extras-pdf.test.js:L1](../../__tests__/extras-pdf.test.js)
-
 ## Connections
 - [[buildExtraImageList()]] - `imports` [EXTRACTED]
 - [[exportUtils.ts]] - `imports_from` [EXTRACTED]

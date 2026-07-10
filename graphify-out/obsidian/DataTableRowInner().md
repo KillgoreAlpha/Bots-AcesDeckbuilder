@@ -11,8 +11,6 @@ tags:
 
 # DataTableRowInner()
 
-**Source:** [components/admin/DataTable.tsx:L19](../../components/admin/DataTable.tsx)
-
 ## Connections
 - [[DataTable.tsx]] - `indirect_call` [INFERRED]
 

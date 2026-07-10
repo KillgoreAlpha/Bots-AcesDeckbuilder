@@ -11,10 +11,8 @@ tags:
 
 # Test-HealthCheck()
 
-**Source:** [scripts/docker-test.ps1:L108](../../scripts/docker-test.ps1)
-
 ## Connections
-- [[Cleanup()_1]] - `calls` [EXTRACTED]
+- [[Cleanup()]] - `calls` [EXTRACTED]
 - [[Log-Error()]] - `calls` [EXTRACTED]
 - [[Log-Info()]] - `calls` [EXTRACTED]
 - [[docker-test.ps1]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # compare.ts
 
-**Source:** [pages/api/compare.ts:L1](../../pages/api/compare.ts)
-
 ## Connections
 - [[cardUtils.ts]] - `imports_from` [EXTRACTED]
 - [[compareDecks()]] - `imports` [EXTRACTED]

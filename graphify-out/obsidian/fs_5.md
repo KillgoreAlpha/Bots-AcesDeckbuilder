@@ -1,19 +1,17 @@
 ---
-source_file: "license-server/server.js"
+source_file: "scripts/applyFlavorTextFixes.js"
 type: "code"
-community: "server.js"
-location: "L7"
+community: "applyFlavorTextFixes.js"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/serverjs
+  - community/applyFlavorTextFixesjs
 ---
 
 # fs
 
-**Source:** [license-server/server.js:L7](../../license-server/server.js)
-
 ## Connections
-- [[server.js]] - `contains` [EXTRACTED]
+- [[applyFlavorTextFixes.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/serverjs
+#graphify/code #graphify/EXTRACTED #community/applyFlavorTextFixesjs

@@ -11,8 +11,6 @@ tags:
 
 # beamSword
 
-**Source:** [__tests__/support-unit-loadout.test.js:L11](../../__tests__/support-unit-loadout.test.js)
-
 ## Connections
 - [[support-unit-loadout.test.js]] - `contains` [EXTRACTED]
 

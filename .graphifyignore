@@ -1,0 +1,4 @@
+# Claude Code config/skills/hooks and vendored plugins aren't project source —
+# keep them out of the knowledge graph and Obsidian vault.
+/.claude/
+/CLAUDE.md

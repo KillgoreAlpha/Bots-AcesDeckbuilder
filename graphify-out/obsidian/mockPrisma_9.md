@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/deck-export-api.test.js:L5](../../__tests__/deck-export-api.test.js)
-
 ## Connections
 - [[deck-export-api.test.js]] - `contains` [EXTRACTED]
 

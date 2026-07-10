@@ -11,8 +11,6 @@ tags:
 
 # Deck()
 
-**Source:** [components/ui/deck.tsx:L10](../../components/ui/deck.tsx)
-
 ## Connections
 - [[deck.tsx]] - `contains` [EXTRACTED]
 - [[getCardFromDeckCard()]] - `calls` [EXTRACTED]

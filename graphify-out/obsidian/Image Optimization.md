@@ -11,8 +11,6 @@ tags:
 
 # Image Optimization
 
-**Source:** [CARD_IMAGES_SETUP.md:L258](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[💡 Pro Tips]] - `contains` [EXTRACTED]
 

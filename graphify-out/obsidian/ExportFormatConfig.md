@@ -11,10 +11,8 @@ tags:
 
 # ExportFormatConfig
 
-**Source:** [components/export/ExportMenu.tsx:L10](../../components/export/ExportMenu.tsx)
-
 ## Connections
 - [[DeckWithCards]] - `references` [EXTRACTED]
-- [[ExportMenu.tsx_1]] - `contains` [EXTRACTED]
+- [[ExportMenu.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/exportUtilsts

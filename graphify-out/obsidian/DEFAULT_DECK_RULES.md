@@ -11,8 +11,6 @@ tags:
 
 # DEFAULT_DECK_RULES
 
-**Source:** [lib/deckRules.ts:L39](../../lib/deckRules.ts)
-
 ## Connections
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 

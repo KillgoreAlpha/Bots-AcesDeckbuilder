@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/\[id\]/ban.ts:L5](../../pages/api/admin/users/[id]/ban.ts)
-
 ## Connections
 - [[ban.ts]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]

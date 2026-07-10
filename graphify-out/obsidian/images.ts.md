@@ -11,8 +11,6 @@ tags:
 
 # images.ts
 
-**Source:** [pages/api/extras/images.ts:L1](../../pages/api/extras/images.ts)
-
 ## Connections
 - [[handler()_40]] - `contains` [EXTRACTED]
 

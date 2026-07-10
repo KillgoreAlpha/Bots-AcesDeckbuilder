@@ -11,13 +11,11 @@ tags:
 
 # seed.js
 
-**Source:** [prisma/seed.js:L1](../../prisma/seed.js)
-
 ## Connections
 - [[SEEDS_PATH]] - `contains` [EXTRACTED]
-- [[fs_7]] - `contains` [EXTRACTED]
-- [[main()_27]] - `contains` [EXTRACTED]
-- [[path_17]] - `contains` [EXTRACTED]
+- [[fs_3]] - `contains` [EXTRACTED]
+- [[main()_2]] - `contains` [EXTRACTED]
+- [[path_3]] - `contains` [EXTRACTED]
 - [[prisma_7]] - `contains` [EXTRACTED]
 - [[{ PrismaClient }_3]] - `contains` [EXTRACTED]
 

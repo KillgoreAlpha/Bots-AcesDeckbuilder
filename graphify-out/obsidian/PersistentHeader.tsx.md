@@ -11,12 +11,10 @@ tags:
 
 # PersistentHeader.tsx
 
-**Source:** [components/deck-builder/PersistentHeader.tsx:L1](../../components/deck-builder/PersistentHeader.tsx)
-
 ## Connections
 - [[DeckWithCards]] - `imports` [EXTRACTED]
-- [[ExportMenu()_1]] - `imports` [EXTRACTED]
-- [[ExportMenu.tsx_1]] - `imports_from` [EXTRACTED]
+- [[ExportMenu()]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports_from` [EXTRACTED]
 - [[PersistentHeader()]] - `contains` [EXTRACTED]
 - [[PersistentHeaderProps]] - `contains` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports_from` [EXTRACTED]

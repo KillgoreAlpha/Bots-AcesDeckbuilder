@@ -11,8 +11,6 @@ tags:
 
 # signup.ts
 
-**Source:** [pages/api/auth/signup.ts:L1](../../pages/api/auth/signup.ts)
-
 ## Connections
 - [[handler()_22]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

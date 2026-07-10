@@ -11,8 +11,6 @@ tags:
 
 # auth.d.ts
 
-**Source:** [auth.d.ts:L1](../../auth.d.ts)
-
 ## Connections
 - [[JWT]] - `contains` [EXTRACTED]
 - [[Session]] - `contains` [EXTRACTED]

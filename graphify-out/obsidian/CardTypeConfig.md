@@ -1,19 +1,17 @@
 ---
 source_file: "components/ui/BotsAndAcesCard.tsx"
 type: "code"
-community: "BotsAndAcesCard.tsx"
+community: "Community 36"
 location: "L61"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/BotsAndAcesCardtsx
+  - community/Community_36
 ---
 
 # CardTypeConfig
 
-**Source:** [components/ui/BotsAndAcesCard.tsx:L61](../../components/ui/BotsAndAcesCard.tsx)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/BotsAndAcesCardtsx
+#graphify/code #graphify/EXTRACTED #community/Community_36

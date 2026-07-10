@@ -11,8 +11,6 @@ tags:
 
 # PubSub
 
-**Source:** [lib/pubsub.js:L3](../../lib/pubsub.js)
-
 ## Connections
 - [[.publish()]] - `method` [EXTRACTED]
 - [[.subscribe()]] - `method` [EXTRACTED]

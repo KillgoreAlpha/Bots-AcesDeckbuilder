@@ -11,8 +11,6 @@ tags:
 
 # SOURCE_DIR
 
-**Source:** [scripts/organizeCardImages.js:L22](../../scripts/organizeCardImages.js)
-
 ## Connections
 - [[organizeCardImages.js]] - `contains` [EXTRACTED]
 

@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/tree-sitter-dart-wasm/package.json"
+source_file: "public/manifest.json"
 type: "code"
-community: "Community None"
-location: "L5"
+community: "manifest.json"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/manifestjson
 ---
 
 # description
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/tree-sitter-dart-wasm/package.json:L5](../../.claude/vendor/understand-anything-plugin/packages/tree-sitter-dart-wasm/package.json)
-
 ## Connections
-- [[package.json_3]] - `contains` [EXTRACTED]
+- [[manifest.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/manifestjson

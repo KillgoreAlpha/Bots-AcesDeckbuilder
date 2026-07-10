@@ -11,8 +11,6 @@ tags:
 
 # PopularCard
 
-**Source:** [components/CardPopularity.tsx:L10](../../components/CardPopularity.tsx)
-
 ## Connections
 - [[CardPopularity.tsx]] - `contains` [EXTRACTED]
 

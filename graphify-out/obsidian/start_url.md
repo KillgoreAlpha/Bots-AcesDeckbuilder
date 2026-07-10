@@ -11,8 +11,6 @@ tags:
 
 # start_url
 
-**Source:** [public/manifest.json:L5](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

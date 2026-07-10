@@ -11,8 +11,6 @@ tags:
 
 # applyCardFilters()
 
-**Source:** [lib/cardFilters.ts:L72](../../lib/cardFilters.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[cardFilters.ts]] - `contains` [EXTRACTED]

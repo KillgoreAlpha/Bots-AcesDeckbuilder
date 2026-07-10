@@ -11,8 +11,6 @@ tags:
 
 # getCachedTable()
 
-**Source:** [lib/cards.ts:L64](../../lib/cards.ts)
-
 ## Connections
 - [[cards.ts]] - `contains` [EXTRACTED]
 - [[getAllCards()]] - `calls` [EXTRACTED]

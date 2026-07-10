@@ -11,8 +11,6 @@ tags:
 
 # Project Organization Complete ✅
 
-**Source:** [ORGANIZATION_COMPLETE.md:L1](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[ORGANIZATION_COMPLETE]] - `contains` [EXTRACTED]
 - [[Overview_1]] - `contains` [EXTRACTED]

@@ -11,9 +11,7 @@ tags:
 
 # exclude
 
-**Source:** [tsconfig.json:L19](../../tsconfig.json)
-
 ## Connections
-- [[tsconfig.json_3]] - `contains` [EXTRACTED]
+- [[tsconfig.json]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/compilerOptions

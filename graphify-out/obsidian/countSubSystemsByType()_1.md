@@ -11,8 +11,6 @@ tags:
 
 # countSubSystemsByType()
 
-**Source:** [lib/deckValidation.ts:L245](../../lib/deckValidation.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deckValidation.ts]] - `contains` [EXTRACTED]

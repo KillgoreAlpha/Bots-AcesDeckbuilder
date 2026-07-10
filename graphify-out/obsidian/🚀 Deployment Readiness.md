@@ -11,8 +11,6 @@ tags:
 
 # 🚀 Deployment Readiness
 
-**Source:** [ORGANIZATION_COMPLETE.md:L250](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Deployment Checklist]] - `contains` [EXTRACTED]
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]

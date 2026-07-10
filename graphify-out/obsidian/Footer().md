@@ -11,8 +11,6 @@ tags:
 
 # Footer()
 
-**Source:** [components/navigation/footer.tsx:L4](../../components/navigation/footer.tsx)
-
 ## Connections
 - [[_app.tsx]] - `imports` [EXTRACTED]
 - [[footer.tsx]] - `contains` [EXTRACTED]

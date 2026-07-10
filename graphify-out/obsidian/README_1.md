@@ -11,8 +11,6 @@ tags:
 
 # README.md
 
-**Source:** [k8s/README.md:L1](../../k8s/README.md)
-
 ## Connections
 - [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 

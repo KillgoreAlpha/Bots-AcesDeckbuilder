@@ -11,8 +11,6 @@ tags:
 
 # pubsub.js
 
-**Source:** [lib/pubsub.js:L1](../../lib/pubsub.js)
-
 ## Connections
 - [[PubSub]] - `contains` [EXTRACTED]
 - [[_app.tsx]] - `imports_from` [EXTRACTED]

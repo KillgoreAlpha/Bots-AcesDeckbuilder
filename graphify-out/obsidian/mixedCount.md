@@ -11,8 +11,6 @@ tags:
 
 # mixedCount
 
-**Source:** [scripts/detectFlavorText.js:L130](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

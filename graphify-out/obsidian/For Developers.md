@@ -11,8 +11,6 @@ tags:
 
 # For Developers
 
-**Source:** [ORGANIZATION_COMPLETE.md:L324](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎓 Using the New Structure]] - `contains` [EXTRACTED]
 

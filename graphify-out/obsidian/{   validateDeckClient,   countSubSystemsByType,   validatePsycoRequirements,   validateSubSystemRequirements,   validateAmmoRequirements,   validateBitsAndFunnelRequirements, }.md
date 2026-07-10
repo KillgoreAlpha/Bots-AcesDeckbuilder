@@ -10,8 +10,6 @@ tags:
 ---
 
 # {
-
-**Source:** [__tests__/client-deck-validation.test.js:L1](../../__tests__/client-deck-validation.test.js)
   validateDeckClient,
   countSubSystemsByType,
   validatePsycoRequirements,

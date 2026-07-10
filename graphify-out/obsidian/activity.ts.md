@@ -11,8 +11,6 @@ tags:
 
 # activity.ts
 
-**Source:** [pages/api/activity.ts:L1](../../pages/api/activity.ts)
-
 ## Connections
 - [[activity-api.test.js]] - `imports_from` [EXTRACTED]
 - [[handler()_3]] - `contains` [EXTRACTED]

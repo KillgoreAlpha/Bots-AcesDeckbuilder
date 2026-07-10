@@ -11,7 +11,7 @@ members: 5
 
 ## Members
 - [[bcrypt_1]] - code - prisma/seed-admin.js
-- [[main()_25]] - code - prisma/seed-admin.js
+- [[main()]] - code - prisma/seed-admin.js
 - [[prisma_5]] - code - prisma/seed-admin.js
 - [[seed-admin.js]] - code - prisma/seed-admin.js
 - [[{ PrismaClient }_1]] - code - prisma/seed-admin.js

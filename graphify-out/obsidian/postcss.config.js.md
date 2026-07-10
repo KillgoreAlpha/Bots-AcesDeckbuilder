@@ -11,6 +11,4 @@ tags:
 
 # postcss.config.js
 
-**Source:** [postcss.config.js:L1](../../postcss.config.js)
-
 #graphify/code #graphify/EXTRACTED #community/postcssconfigjs

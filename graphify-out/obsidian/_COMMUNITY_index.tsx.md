@@ -16,7 +16,7 @@ members: 31
 - [[SEARCH_HELP_ROWS]] - code - lib/cardSearchUtils.ts
 - [[SORT_LABELS]] - code - pages/users/[id].tsx
 - [[SearchPage()]] - code - pages/search/index.tsx
-- [[SearchResult_1]] - code - pages/search/index.tsx
+- [[SearchResult]] - code - pages/search/index.tsx
 - [[SortKey]] - code - pages/users/[id].tsx
 - [[UserProfile]] - code - pages/users/[id].tsx
 - [[UserProfilePage()]] - code - pages/users/[id].tsx
@@ -50,7 +50,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_BotsAndAcesCard.tsx]]
+- 5 edges to [[_COMMUNITY_Community 36]]
 - 5 edges to [[_COMMUNITY_deck-builder.tsx]]
 - 2 edges to [[_COMMUNITY_BuildTab.tsx]]
 - 2 edges to [[_COMMUNITY_index.tsx_2]]

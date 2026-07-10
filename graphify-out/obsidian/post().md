@@ -11,8 +11,6 @@ tags:
 
 # post()
 
-**Source:** [components/admin/UserActions.tsx:L12](../../components/admin/UserActions.tsx)
-
 ## Connections
 - [[UserActions()]] - `calls` [EXTRACTED]
 - [[UserActions.tsx]] - `contains` [EXTRACTED]

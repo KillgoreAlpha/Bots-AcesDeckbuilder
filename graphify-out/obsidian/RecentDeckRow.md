@@ -11,8 +11,6 @@ tags:
 
 # RecentDeckRow
 
-**Source:** [pages/analytics/index.tsx:L208](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

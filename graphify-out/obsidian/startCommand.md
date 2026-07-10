@@ -11,8 +11,6 @@ tags:
 
 # startCommand
 
-**Source:** [railway.json:L8](../../railway.json)
-
 ## Connections
 - [[deploy]] - `contains` [EXTRACTED]
 

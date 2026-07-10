@@ -11,8 +11,6 @@ tags:
 
 # ITerrainSelectorProps
 
-**Source:** [components/ui/TerrainSelector.tsx:L14](../../components/ui/TerrainSelector.tsx)
-
 ## Connections
 - [[TerrainSelector.tsx]] - `contains` [EXTRACTED]
 

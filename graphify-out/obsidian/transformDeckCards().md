@@ -11,8 +11,6 @@ tags:
 
 # transformDeckCards()
 
-**Source:** [pages/deck-builder.tsx:L27](../../pages/deck-builder.tsx)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[deck-builder.tsx]] - `contains` [EXTRACTED]

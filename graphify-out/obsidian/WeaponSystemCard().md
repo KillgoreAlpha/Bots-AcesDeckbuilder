@@ -11,8 +11,6 @@ tags:
 
 # WeaponSystemCard()
 
-**Source:** [pages/decks/\[id\].tsx:L25](../../pages/decks/[id].tsx)
-
 ## Connections
 - [[id.tsx_1]] - `contains` [EXTRACTED]
 

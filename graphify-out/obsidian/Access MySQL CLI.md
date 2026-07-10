@@ -11,8 +11,6 @@ tags:
 
 # Access MySQL CLI
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L317](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Manual Operations]] - `contains` [EXTRACTED]
 

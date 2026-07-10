@@ -11,8 +11,6 @@ tags:
 
 # Environment Variables
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L91](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Configuration]] - `contains` [EXTRACTED]
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]

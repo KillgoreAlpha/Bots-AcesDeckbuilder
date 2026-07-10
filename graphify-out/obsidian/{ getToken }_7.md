@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/deck-export-api.test.js:L28](../../__tests__/deck-export-api.test.js)
-
 ## Connections
 - [[deck-export-api.test.js]] - `contains` [EXTRACTED]
 

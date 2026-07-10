@@ -11,8 +11,6 @@ tags:
 
 # useCardTooltip()
 
-**Source:** [components/ui/CardTooltip.tsx:L67](../../components/ui/CardTooltip.tsx)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[BotsAndAcesCardImpl()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # validatePsycoRequirements()
 
-**Source:** [lib/clientDeckValidation.ts:L324](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `imports` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

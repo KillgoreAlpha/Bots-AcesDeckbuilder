@@ -11,8 +11,6 @@ tags:
 
 # bugs.ts
 
-**Source:** [pages/api/bugs.ts:L1](../../pages/api/bugs.ts)
-
 ## Connections
 - [[handler()_23]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

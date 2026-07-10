@@ -11,8 +11,6 @@ tags:
 
 # PageEntry
 
-**Source:** [pages/admin/users/index.tsx:L11](../../pages/admin/users/index.tsx)
-
 ## Connections
 - [[index.tsx_2]] - `contains` [EXTRACTED]
 

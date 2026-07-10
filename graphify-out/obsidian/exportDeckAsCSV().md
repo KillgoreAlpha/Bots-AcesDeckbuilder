@@ -11,8 +11,6 @@ tags:
 
 # exportDeckAsCSV()
 
-**Source:** [lib/exportUtils.ts:L495](../../lib/exportUtils.ts)
-
 ## Connections
 - [[downloadDeckAsCSV()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]

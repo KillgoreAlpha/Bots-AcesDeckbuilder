@@ -11,8 +11,6 @@ tags:
 
 # Manual Operations
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L305](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Access MySQL CLI]] - `contains` [EXTRACTED]
 - [[Check Database Tables]] - `contains` [EXTRACTED]

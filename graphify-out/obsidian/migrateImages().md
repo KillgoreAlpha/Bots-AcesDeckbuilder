@@ -11,8 +11,6 @@ tags:
 
 # migrateImages()
 
-**Source:** [scripts/migrateCardImages.js:L161](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[createDirectoryStructure()]] - `calls` [EXTRACTED]
 - [[fetchCardList()]] - `calls` [EXTRACTED]

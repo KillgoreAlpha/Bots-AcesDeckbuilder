@@ -11,8 +11,6 @@ tags:
 
 # WizardConfirmPayload
 
-**Source:** [components/deck-builder/WeaponSystemWizard.tsx:L7](../../components/deck-builder/WeaponSystemWizard.tsx)
-
 ## Connections
 - [[WeaponSystem]] - `references` [EXTRACTED]
 - [[WeaponSystemWizard.tsx]] - `contains` [EXTRACTED]

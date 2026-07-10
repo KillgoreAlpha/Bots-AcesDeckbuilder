@@ -11,8 +11,6 @@ tags:
 
 # nextJest
 
-**Source:** [jest.config.js:L1](../../jest.config.js)
-
 ## Connections
 - [[jest.config.js]] - `contains` [EXTRACTED]
 

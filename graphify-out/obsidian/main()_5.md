@@ -1,26 +1,20 @@
 ---
-source_file: ".claude/skills/understand-domain/extract-domain-context.py"
+source_file: "scripts/extractCardText.js"
 type: "code"
-community: "Community None"
-location: "L376"
+community: "extractCardText.js"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/extractCardTextjs
 ---
 
 # main()
 
-**Source:** [.claude/skills/understand-domain/extract-domain-context.py:L376](../../.claude/skills/understand-domain/extract-domain-context.py)
-
 ## Connections
-- [[Path_4]] - `calls` [EXTRACTED]
-- [[_truncate_to_fit()]] - `calls` [EXTRACTED]
-- [[detect_entry_points()]] - `calls` [EXTRACTED]
-- [[extract-domain-context.py]] - `contains` [EXTRACTED]
-- [[extract_file_signatures()]] - `calls` [EXTRACTED]
-- [[extract_metadata()]] - `calls` [EXTRACTED]
-- [[parse_gitignore()]] - `calls` [EXTRACTED]
-- [[scan_file_tree()]] - `calls` [EXTRACTED]
+- [[extractCardText.js]] - `contains` [EXTRACTED]
+- [[extractText()]] - `calls` [EXTRACTED]
+- [[findImage()]] - `calls` [EXTRACTED]
+- [[sleep()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/extractCardTextjs

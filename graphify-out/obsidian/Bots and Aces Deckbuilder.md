@@ -11,8 +11,6 @@ tags:
 
 # Bots and Aces Deckbuilder
 
-**Source:** [README.md:L1](../../README.md)
-
 ## Connections
 - [[Card Images]] - `contains` [EXTRACTED]
 - [[Database_1]] - `contains` [EXTRACTED]
@@ -24,6 +22,6 @@ tags:
 - [[Precon Decks]] - `contains` [EXTRACTED]
 - [[README]] - `contains` [EXTRACTED]
 - [[Stack]] - `contains` [EXTRACTED]
-- [[Testing_1]] - `contains` [EXTRACTED]
+- [[Testing]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

@@ -11,8 +11,6 @@ tags:
 
 # profile-photo.test.js
 
-**Source:** [__tests__/profile-photo.test.js:L1](../../__tests__/profile-photo.test.js)
-
 ## Connections
 - [[makeReq()_2]] - `contains` [EXTRACTED]
 - [[makeRes()_2]] - `contains` [EXTRACTED]

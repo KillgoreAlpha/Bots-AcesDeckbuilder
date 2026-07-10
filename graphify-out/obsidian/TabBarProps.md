@@ -11,8 +11,6 @@ tags:
 
 # TabBarProps
 
-**Source:** [components/deck-builder/TabBar.tsx:L6](../../components/deck-builder/TabBar.tsx)
-
 ## Connections
 - [[TabBar.tsx]] - `contains` [EXTRACTED]
 

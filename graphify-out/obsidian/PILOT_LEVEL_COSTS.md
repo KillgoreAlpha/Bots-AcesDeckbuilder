@@ -11,8 +11,6 @@ tags:
 
 # PILOT_LEVEL_COSTS
 
-**Source:** [lib/deckRules.ts:L86](../../lib/deckRules.ts)
-
 ## Connections
 - [[PilotLevelSelector.tsx]] - `imports` [EXTRACTED]
 - [[deckRules.ts]] - `contains` [EXTRACTED]

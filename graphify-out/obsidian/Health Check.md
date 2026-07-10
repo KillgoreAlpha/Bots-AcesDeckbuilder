@@ -11,8 +11,6 @@ tags:
 
 # Health Check:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L67](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[5. Application Verification ✅]] - `contains` [EXTRACTED]
 

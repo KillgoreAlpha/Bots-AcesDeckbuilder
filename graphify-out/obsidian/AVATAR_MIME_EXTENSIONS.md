@@ -11,8 +11,6 @@ tags:
 
 # AVATAR_MIME_EXTENSIONS
 
-**Source:** [lib/avatarStorage.ts:L6](../../lib/avatarStorage.ts)
-
 ## Connections
 - [[avatarStorage.ts]] - `contains` [EXTRACTED]
 - [[upload-avatar.ts]] - `imports` [EXTRACTED]

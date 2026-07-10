@@ -1,19 +1,17 @@
 ---
 source_file: "lib/deckExtras.ts"
 type: "code"
-community: "ExtrasTab.tsx"
+community: "Community 66"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ExtrasTabtsx
+  - community/Community_66
 ---
 
 # BASE_CARD_NUMBERS
 
-**Source:** [lib/deckExtras.ts:L8](../../lib/deckExtras.ts)
-
 ## Connections
 - [[deckExtras.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ExtrasTabtsx
+#graphify/code #graphify/EXTRACTED #community/Community_66

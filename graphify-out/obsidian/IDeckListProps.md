@@ -11,8 +11,6 @@ tags:
 
 # IDeckListProps
 
-**Source:** [interfaces/page.interface.ts:L7](../../interfaces/page.interface.ts)
-
 ## Connections
 - [[IDeck]] - `references` [EXTRACTED]
 - [[index.tsx_5]] - `imports` [EXTRACTED]

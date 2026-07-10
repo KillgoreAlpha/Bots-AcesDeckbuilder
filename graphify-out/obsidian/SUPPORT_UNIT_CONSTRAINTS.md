@@ -11,8 +11,6 @@ tags:
 
 # SUPPORT_UNIT_CONSTRAINTS
 
-**Source:** [lib/supportUnitConstraints.ts:L11](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[supportUnitConstraints.ts]] - `contains` [EXTRACTED]
 

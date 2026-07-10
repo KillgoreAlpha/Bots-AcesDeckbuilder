@@ -11,8 +11,6 @@ tags:
 
 # getCardByTypeAndId()
 
-**Source:** [lib/cards.ts:L154](../../lib/cards.ts)
-
 ## Connections
 - [[id.ts_4]] - `imports` [EXTRACTED]
 - [[cards.ts]] - `contains` [EXTRACTED]

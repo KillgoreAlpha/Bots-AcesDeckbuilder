@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/license-status.ts:L7](../../pages/api/license-status.ts)
-
 ## Connections
 - [[license-status.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # validateDeckIds()
 
-**Source:** [lib/compareUtils.ts:L272](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compare.ts]] - `imports` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

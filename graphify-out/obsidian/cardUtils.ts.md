@@ -11,8 +11,6 @@ tags:
 
 # cardUtils.ts
 
-**Source:** [lib/cardUtils.ts:L1](../../lib/cardUtils.ts)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]
 - [[CardFilterSidebar.tsx]] - `imports_from` [EXTRACTED]

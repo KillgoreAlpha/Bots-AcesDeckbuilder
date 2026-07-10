@@ -11,8 +11,6 @@ tags:
 
 # client-deck-validation.test.js
 
-**Source:** [__tests__/client-deck-validation.test.js:L1](../../__tests__/client-deck-validation.test.js)
-
 ## Connections
 - [[ammoSubSystem()]] - `contains` [EXTRACTED]
 - [[ammoWeapon()]] - `contains` [EXTRACTED]

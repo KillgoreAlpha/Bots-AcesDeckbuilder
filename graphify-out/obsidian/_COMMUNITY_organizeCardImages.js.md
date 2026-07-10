@@ -13,13 +13,13 @@ members: 10
 - [[SOURCE_DIR]] - code - scripts/organizeCardImages.js
 - [[TARGET_BASE]] - code - scripts/organizeCardImages.js
 - [[copyCardBacks()]] - code - scripts/organizeCardImages.js
-- [[ensureDir()_1]] - code - scripts/organizeCardImages.js
+- [[ensureDir()]] - code - scripts/organizeCardImages.js
 - [[extractCardNumber()]] - code - scripts/organizeCardImages.js
 - [[getCardType()]] - code - scripts/organizeCardImages.js
-- [[main()_31]] - code - scripts/organizeCardImages.js
+- [[main()_6]] - code - scripts/organizeCardImages.js
 - [[organizeCardImages()]] - code - scripts/organizeCardImages.js
 - [[organizeCardImages.js]] - code - scripts/organizeCardImages.js
-- [[path_27]] - code - scripts/organizeCardImages.js
+- [[path_13]] - code - scripts/organizeCardImages.js
 
 ## Live Query (requires Dataview plugin)
 

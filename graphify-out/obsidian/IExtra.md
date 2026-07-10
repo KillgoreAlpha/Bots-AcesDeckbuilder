@@ -1,17 +1,15 @@
 ---
 source_file: "interfaces/app.interface.ts"
 type: "code"
-community: "ExtrasTab.tsx"
+community: "Community 66"
 location: "L79"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ExtrasTabtsx
+  - community/Community_66
 ---
 
 # IExtra
-
-**Source:** [interfaces/app.interface.ts:L79](../../interfaces/app.interface.ts)
 
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
@@ -23,4 +21,4 @@ tags:
 - [[deckExtras.ts]] - `imports` [EXTRACTED]
 - [[useExtrasCatalog.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ExtrasTabtsx
+#graphify/code #graphify/EXTRACTED #community/Community_66

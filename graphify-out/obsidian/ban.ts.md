@@ -11,8 +11,6 @@ tags:
 
 # ban.ts
 
-**Source:** [pages/api/admin/users/\[id\]/ban.ts:L1](../../pages/api/admin/users/[id]/ban.ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_9]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # deckValidation.ts
 
-**Source:** [lib/deckValidation.ts:L1](../../lib/deckValidation.ts)
-
 ## Connections
 - [[CardCopyCount]] - `imports` [EXTRACTED]
 - [[CardType]] - `imports` [EXTRACTED]

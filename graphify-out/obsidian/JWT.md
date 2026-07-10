@@ -11,8 +11,6 @@ tags:
 
 # JWT
 
-**Source:** [auth.d.ts:L18](../../auth.d.ts)
-
 ## Connections
 - [[auth.d.ts]] - `contains` [EXTRACTED]
 

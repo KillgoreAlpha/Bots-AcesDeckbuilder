@@ -11,8 +11,6 @@ tags:
 
 # validateSubSystemRequirements()
 
-**Source:** [lib/deckValidation.ts:L425](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deck-validation-comprehensive.test.js]] - `imports` [EXTRACTED]
 - [[deckValidation.ts]] - `contains` [EXTRACTED]

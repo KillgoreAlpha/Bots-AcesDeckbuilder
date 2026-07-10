@@ -11,8 +11,6 @@ tags:
 
 # cardNumberCol
 
-**Source:** [scripts/clearGenericAttackEffects.js:L22](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

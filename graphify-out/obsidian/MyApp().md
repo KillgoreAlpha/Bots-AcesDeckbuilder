@@ -11,8 +11,6 @@ tags:
 
 # MyApp()
 
-**Source:** [pages/_app.tsx:L21](../../pages/_app.tsx)
-
 ## Connections
 - [[_app.tsx]] - `contains` [EXTRACTED]
 

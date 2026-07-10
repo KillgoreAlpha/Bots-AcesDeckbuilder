@@ -11,8 +11,6 @@ tags:
 
 # validateSubSystemRequirements()
 
-**Source:** [lib/clientDeckValidation.ts:L419](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `imports` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

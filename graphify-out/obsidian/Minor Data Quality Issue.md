@@ -11,8 +11,6 @@ tags:
 
 # Minor Data Quality Issue:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L172](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[Known Issues]] - `contains` [EXTRACTED]
 

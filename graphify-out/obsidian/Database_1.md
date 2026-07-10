@@ -11,8 +11,6 @@ tags:
 
 # Database
 
-**Source:** [README.md:L174](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

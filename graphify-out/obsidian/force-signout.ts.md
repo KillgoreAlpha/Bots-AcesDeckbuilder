@@ -11,8 +11,6 @@ tags:
 
 # force-signout.ts
 
-**Source:** [pages/api/auth/force-signout.ts:L1](../../pages/api/auth/force-signout.ts)
-
 ## Connections
 - [[handler()_19]] - `contains` [EXTRACTED]
 

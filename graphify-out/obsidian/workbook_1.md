@@ -11,8 +11,6 @@ tags:
 
 # workbook
 
-**Source:** [scripts/clearGenericAttackEffects.js:L12](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

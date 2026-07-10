@@ -18,8 +18,8 @@ members: 73
 - [[EXPORT_FORMAT_BY_ID]] - code - components/export/ExportMenu.tsx
 - [[ExportFormat]] - code - components/export/ExportMenu.tsx
 - [[ExportFormatConfig]] - code - components/export/ExportMenu.tsx
-- [[ExportMenu()_1]] - code - components/export/ExportMenu.tsx
-- [[ExportMenu.tsx_1]] - code - components/export/ExportMenu.tsx
+- [[ExportMenu()]] - code - components/export/ExportMenu.tsx
+- [[ExportMenu.tsx]] - code - components/export/ExportMenu.tsx
 - [[ExportMenuProps]] - code - components/export/ExportMenu.tsx
 - [[LikeButton()]] - code - components/social/LikeButton.tsx
 - [[LikeButton.tsx]] - code - components/social/LikeButton.tsx
@@ -93,20 +93,20 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 14 edges to [[_COMMUNITY_CardImage.tsx]]
-- 11 edges to [[_COMMUNITY_DeckCard]]
+- 11 edges to [[_COMMUNITY_Community 32]]
 - 8 edges to [[_COMMUNITY_deck-builder.tsx]]
 - 6 edges to [[_COMMUNITY_WeaponSystemGroup.tsx]]
 - 4 edges to [[_COMMUNITY_app.interface.ts]]
 - 3 edges to [[_COMMUNITY_parseRequestBody]]
 - 3 edges to [[_COMMUNITY_deckValidation.ts]]
-- 2 edges to [[_COMMUNITY_BotsAndAcesCard.tsx]]
+- 2 edges to [[_COMMUNITY_Community 36]]
 - 2 edges to [[_COMMUNITY_compareUtils.ts]]
 - 2 edges to [[_COMMUNITY_dependencies]]
 - 2 edges to [[_COMMUNITY_prisma.ts]]
 - 1 edge to [[_COMMUNITY_DeckStats.tsx]]
 - 1 edge to [[_COMMUNITY_clientDeckValidation.ts]]
 - 1 edge to [[_COMMUNITY_BuildTab.tsx]]
-- 1 edge to [[_COMMUNITY_deck-validation-comprehensive.test.js]]
+- 1 edge to [[_COMMUNITY_Community 37]]
 
 ## Top bridge nodes
 - [[id.tsx_1]] - degree 23, connects to 7 communities

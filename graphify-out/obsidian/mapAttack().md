@@ -11,8 +11,6 @@ tags:
 
 # mapAttack()
 
-**Source:** [scripts/database-to-json.js:L74](../../scripts/database-to-json.js)
-
 ## Connections
 - [[convert()]] - `indirect_call` [INFERRED]
 - [[database-to-json.js]] - `contains` [EXTRACTED]

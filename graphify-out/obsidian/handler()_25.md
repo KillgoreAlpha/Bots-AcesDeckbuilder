@@ -11,14 +11,12 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/cards/index.ts:L5](../../pages/api/cards/index.ts)
-
 ## Connections
 - [[getAllCards()]] - `calls` [EXTRACTED]
 - [[getCardCount()]] - `calls` [EXTRACTED]
 - [[getCardCountByType()]] - `calls` [EXTRACTED]
 - [[getCardsByType()]] - `calls` [EXTRACTED]
-- [[index.ts_14]] - `contains` [EXTRACTED]
+- [[index.ts_4]] - `contains` [EXTRACTED]
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/parseRequestBody

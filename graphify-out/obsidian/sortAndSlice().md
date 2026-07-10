@@ -11,8 +11,6 @@ tags:
 
 # sortAndSlice()
 
-**Source:** [lib/cards.ts:L25](../../lib/cards.ts)
-
 ## Connections
 - [[cards.ts]] - `contains` [EXTRACTED]
 - [[getAllCards()]] - `calls` [EXTRACTED]

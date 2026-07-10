@@ -11,8 +11,6 @@ tags:
 
 # Docker Database Setup Guide
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L1](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Best Practices]] - `contains` [EXTRACTED]
 - [[Configuration Summary]] - `contains` [EXTRACTED]
@@ -27,7 +25,7 @@ tags:
 - [[Production Considerations]] - `contains` [EXTRACTED]
 - [[Startup Flow]] - `contains` [EXTRACTED]
 - [[Summary_1]] - `contains` [EXTRACTED]
-- [[Troubleshooting_2]] - `contains` [EXTRACTED]
+- [[Troubleshooting]] - `contains` [EXTRACTED]
 - [[Verification]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

@@ -1,19 +1,18 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/package.json"
+source_file: "package.json"
 type: "code"
-community: "Community None"
-location: "L26"
+community: "BuildTab.tsx"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/BuildTabtsx
 ---
 
 # react
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/package.json:L26](../../.claude/vendor/understand-anything-plugin/packages/dashboard/package.json)
-
 ## Connections
-- [[dependencies_2]] - `contains` [EXTRACTED]
+- [[CardFilterSidebar()]] - `references` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/BuildTabtsx

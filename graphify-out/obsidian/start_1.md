@@ -11,9 +11,7 @@ tags:
 
 # start
 
-**Source:** [package.json:L8](../../package.json)
-
 ## Connections
-- [[scripts_4]] - `contains` [EXTRACTED]
+- [[scripts_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

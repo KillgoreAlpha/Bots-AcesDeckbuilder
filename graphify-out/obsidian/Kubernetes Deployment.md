@@ -11,19 +11,17 @@ tags:
 
 # Kubernetes Deployment
 
-**Source:** [k8s/README.md:L1](../../k8s/README.md)
-
 ## Connections
-- [[Clean Up_1]] - `contains` [EXTRACTED]
+- [[Clean Up]] - `contains` [EXTRACTED]
 - [[Cover Art Storage]] - `contains` [EXTRACTED]
 - [[Files Overview]] - `contains` [EXTRACTED]
 - [[Monitoring]] - `contains` [EXTRACTED]
-- [[Prerequisites_1]] - `contains` [EXTRACTED]
+- [[Prerequisites]] - `contains` [EXTRACTED]
 - [[README_1]] - `contains` [EXTRACTED]
 - [[Scaling]] - `contains` [EXTRACTED]
 - [[Security Notes]] - `contains` [EXTRACTED]
 - [[Setup Instructions]] - `contains` [EXTRACTED]
-- [[Troubleshooting_3]] - `contains` [EXTRACTED]
+- [[Troubleshooting_1]] - `contains` [EXTRACTED]
 - [[Updating the Application]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

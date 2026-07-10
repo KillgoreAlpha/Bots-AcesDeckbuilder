@@ -11,8 +11,6 @@ tags:
 
 # deploy
 
-**Source:** [railway.json:L7](../../railway.json)
-
 ## Connections
 - [[healthcheckPath]] - `contains` [EXTRACTED]
 - [[healthcheckTimeout]] - `contains` [EXTRACTED]

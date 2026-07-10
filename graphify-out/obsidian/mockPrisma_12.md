@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/profile-photo.test.js:L6](../../__tests__/profile-photo.test.js)
-
 ## Connections
 - [[profile-photo.test.js]] - `contains` [EXTRACTED]
 

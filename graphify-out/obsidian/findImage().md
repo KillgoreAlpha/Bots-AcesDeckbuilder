@@ -11,10 +11,8 @@ tags:
 
 # findImage()
 
-**Source:** [scripts/extractCardText.js:L60](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
-- [[main()_30]] - `calls` [EXTRACTED]
+- [[main()_5]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/extractCardTextjs

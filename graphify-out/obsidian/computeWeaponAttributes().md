@@ -11,8 +11,6 @@ tags:
 
 # computeWeaponAttributes()
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L73](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckStatsBar()]] - `calls` [EXTRACTED]
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]

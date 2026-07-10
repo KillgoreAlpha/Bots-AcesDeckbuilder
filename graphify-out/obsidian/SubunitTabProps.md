@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/SubunitTab.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # SubunitTabProps
-
-**Source:** [components/deck-builder/SubunitTab.tsx:L8](../../components/deck-builder/SubunitTab.tsx)
 
 ## Connections
 - [[DeckCard]] - `references` [EXTRACTED]
@@ -21,4 +19,4 @@ tags:
 - [[SupportUnitSlotState]] - `references` [EXTRACTED]
 - [[WeaponSystem]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

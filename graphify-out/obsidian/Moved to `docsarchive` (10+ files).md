@@ -11,8 +11,6 @@ tags:
 
 # Moved to `/docs/archive` (10+ files)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L153](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[✅ Files Organized]] - `contains` [EXTRACTED]
 

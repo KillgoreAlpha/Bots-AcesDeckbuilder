@@ -11,8 +11,6 @@ tags:
 
 # Decks()
 
-**Source:** [pages/decks/index.tsx:L10](../../pages/decks/index.tsx)
-
 ## Connections
 - [[index.tsx_5]] - `contains` [EXTRACTED]
 

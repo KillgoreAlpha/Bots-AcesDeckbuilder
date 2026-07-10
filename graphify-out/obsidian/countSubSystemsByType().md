@@ -11,8 +11,6 @@ tags:
 
 # countSubSystemsByType()
 
-**Source:** [lib/clientDeckValidation.ts:L220](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `imports` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

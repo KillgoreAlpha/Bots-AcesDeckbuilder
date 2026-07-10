@@ -11,8 +11,6 @@ tags:
 
 # DIRECTORIES
 
-**Source:** [scripts/migrateCardImages.js:L26](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]
 

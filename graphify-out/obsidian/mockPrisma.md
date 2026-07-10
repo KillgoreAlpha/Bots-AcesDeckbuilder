@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/activity-api.test.js:L2](../../__tests__/activity-api.test.js)
-
 ## Connections
 - [[activity-api.test.js]] - `contains` [EXTRACTED]
 

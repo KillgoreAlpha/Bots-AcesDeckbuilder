@@ -11,8 +11,6 @@ tags:
 
 # demote.ts
 
-**Source:** [pages/api/admin/users/\[id\]/demote.ts:L1](../../pages/api/admin/users/[id]/demote.ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_10]] - `contains` [EXTRACTED]

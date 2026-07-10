@@ -19,9 +19,9 @@ members: 13
 - [[extractCardText.js]] - code - scripts/extractCardText.js
 - [[extractText()]] - code - scripts/extractCardText.js
 - [[findImage()]] - code - scripts/extractCardText.js
-- [[fs_14]] - code - scripts/extractCardText.js
-- [[main()_30]] - code - scripts/extractCardText.js
-- [[path_24]] - code - scripts/extractCardText.js
+- [[fs_10]] - code - scripts/extractCardText.js
+- [[main()_5]] - code - scripts/extractCardText.js
+- [[path_10]] - code - scripts/extractCardText.js
 - [[sleep()_1]] - code - scripts/extractCardText.js
 
 ## Live Query (requires Dataview plugin)

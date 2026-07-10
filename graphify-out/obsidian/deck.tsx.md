@@ -11,8 +11,6 @@ tags:
 
 # deck.tsx
 
-**Source:** [components/ui/deck.tsx:L1](../../components/ui/deck.tsx)
-
 ## Connections
 - [[Deck()]] - `contains` [EXTRACTED]
 - [[IDeckProps]] - `imports` [EXTRACTED]

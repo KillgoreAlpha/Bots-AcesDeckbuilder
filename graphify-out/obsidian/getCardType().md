@@ -11,8 +11,6 @@ tags:
 
 # getCardType()
 
-**Source:** [scripts/organizeCardImages.js:L25](../../scripts/organizeCardImages.js)
-
 ## Connections
 - [[organizeCardImages()]] - `calls` [EXTRACTED]
 - [[organizeCardImages.js]] - `indirect_call` [INFERRED]

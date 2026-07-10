@@ -11,8 +11,6 @@ tags:
 
 # getPilotLevelCost()
 
-**Source:** [lib/deckRules.ts:L102](../../lib/deckRules.ts)
-
 ## Connections
 - [[calculateTotalBuildPoints()]] - `calls` [EXTRACTED]
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]

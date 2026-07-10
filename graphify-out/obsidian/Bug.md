@@ -11,8 +11,6 @@ tags:
 
 # Bug
 
-**Source:** [components/admin/BugTicket.tsx:L3](../../components/admin/BugTicket.tsx)
-
 ## Connections
 - [[BugTicket.tsx]] - `contains` [EXTRACTED]
 

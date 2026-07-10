@@ -11,8 +11,6 @@ tags:
 
 # After Container Startup
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L418](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Verification]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # TerrainTab.tsx
 
-**Source:** [components/deck-builder/TerrainTab.tsx:L1](../../components/deck-builder/TerrainTab.tsx)
-
 ## Connections
 - [[TerrainSelector()]] - `imports` [EXTRACTED]
 - [[TerrainSelector.tsx]] - `imports_from` [EXTRACTED]

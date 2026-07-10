@@ -11,8 +11,6 @@ tags:
 
 # makeRes()
 
-**Source:** [__tests__/profile-photo.test.js:L35](../../__tests__/profile-photo.test.js)
-
 ## Connections
 - [[profile-photo.test.js]] - `contains` [EXTRACTED]
 

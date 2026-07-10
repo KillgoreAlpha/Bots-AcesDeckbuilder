@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/\[id\]/like.ts:L5](../../pages/api/decks/[id]/like.ts)
-
 ## Connections
 - [[like.ts]] - `contains` [EXTRACTED]
 

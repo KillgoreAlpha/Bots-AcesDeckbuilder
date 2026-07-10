@@ -11,8 +11,6 @@ tags:
 
 # log_error()
 
-**Source:** [scripts/docker-test.sh:L23](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[run_all_tests()]] - `calls` [EXTRACTED]

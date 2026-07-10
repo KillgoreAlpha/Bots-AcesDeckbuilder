@@ -11,8 +11,6 @@ tags:
 
 # Build & Testing
 
-**Source:** [ORGANIZATION_COMPLETE.md:L219](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎯 Phase 5 Sprint 6 Achievements]] - `contains` [EXTRACTED]
 

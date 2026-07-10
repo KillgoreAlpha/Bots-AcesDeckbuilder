@@ -11,8 +11,6 @@ tags:
 
 # customJestConfig
 
-**Source:** [jest.config.js:L9](../../jest.config.js)
-
 ## Connections
 - [[jest.config.js]] - `contains` [EXTRACTED]
 

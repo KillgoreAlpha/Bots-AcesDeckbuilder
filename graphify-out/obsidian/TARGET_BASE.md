@@ -11,8 +11,6 @@ tags:
 
 # TARGET_BASE
 
-**Source:** [scripts/organizeCardImages.js:L23](../../scripts/organizeCardImages.js)
-
 ## Connections
 - [[organizeCardImages.js]] - `contains` [EXTRACTED]
 

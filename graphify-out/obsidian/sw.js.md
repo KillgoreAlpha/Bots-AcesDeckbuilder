@@ -11,8 +11,6 @@ tags:
 
 # sw.js
 
-**Source:** [public/sw.js:L1](../../public/sw.js)
-
 ## Connections
 - [[STATIC_ASSETS]] - `contains` [EXTRACTED]
 

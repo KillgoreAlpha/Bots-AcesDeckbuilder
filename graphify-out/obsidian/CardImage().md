@@ -11,8 +11,6 @@ tags:
 
 # CardImage()
 
-**Source:** [components/ui/CardImage.tsx:L30](../../components/ui/CardImage.tsx)
-
 ## Connections
 - [[CardImage.tsx]] - `indirect_call` [INFERRED]
 - [[getCardImagePathsWithFallbacks()]] - `calls` [EXTRACTED]

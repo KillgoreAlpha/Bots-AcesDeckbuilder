@@ -11,8 +11,6 @@ tags:
 
 # findCardByNumber()
 
-**Source:** [lib/cards.ts:L129](../../lib/cards.ts)
-
 ## Connections
 - [[id.ts_4]] - `imports` [EXTRACTED]
 - [[cards.ts]] - `contains` [EXTRACTED]

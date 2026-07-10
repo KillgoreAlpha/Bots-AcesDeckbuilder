@@ -11,8 +11,6 @@ tags:
 
 # CARD_TYPES
 
-**Source:** [scripts/extractCardText.js:L22](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
 

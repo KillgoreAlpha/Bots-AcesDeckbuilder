@@ -1,17 +1,15 @@
 ---
 source_file: "lib/clientDeckValidation.ts"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # DeckCard
-
-**Source:** [lib/clientDeckValidation.ts:L25](../../lib/clientDeckValidation.ts)
 
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
@@ -36,4 +34,4 @@ tags:
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]
 - [[useExtrasCatalog.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

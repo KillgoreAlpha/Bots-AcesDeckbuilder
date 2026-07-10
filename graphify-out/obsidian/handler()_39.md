@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/validate.ts:L6](../../pages/api/decks/validate.ts)
-
 ## Connections
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 - [[validate.ts]] - `contains` [EXTRACTED]

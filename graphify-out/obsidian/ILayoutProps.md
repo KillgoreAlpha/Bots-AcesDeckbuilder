@@ -11,8 +11,6 @@ tags:
 
 # ILayoutProps
 
-**Source:** [interfaces/layout.interface.ts:L8](../../interfaces/layout.interface.ts)
-
 ## Connections
 - [[default.tsx]] - `imports` [EXTRACTED]
 - [[layout.interface.ts]] - `contains` [EXTRACTED]

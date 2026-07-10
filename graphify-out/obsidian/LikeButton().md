@@ -11,8 +11,6 @@ tags:
 
 # LikeButton()
 
-**Source:** [components/social/LikeButton.tsx:L11](../../components/social/LikeButton.tsx)
-
 ## Connections
 - [[LikeButton.tsx]] - `contains` [EXTRACTED]
 

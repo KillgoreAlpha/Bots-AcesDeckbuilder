@@ -11,8 +11,6 @@ tags:
 
 # Configuration Summary
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L9](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Automatic Setup Features]] - `contains` [EXTRACTED]
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]

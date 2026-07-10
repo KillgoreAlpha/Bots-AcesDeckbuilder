@@ -1,19 +1,17 @@
 ---
 source_file: "__tests__/deck-builder-ui.test.js"
 type: "code"
-community: "SkillRankTracker.tsx"
+community: "Community 51"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/SkillRankTrackertsx
+  - community/Community_51
 ---
 
 # mockRouter
 
-**Source:** [__tests__/deck-builder-ui.test.js:L24](../../__tests__/deck-builder-ui.test.js)
-
 ## Connections
 - [[deck-builder-ui.test.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/SkillRankTrackertsx
+#graphify/code #graphify/EXTRACTED #community/Community_51

@@ -11,8 +11,6 @@ tags:
 
 # formatDate()
 
-**Source:** [components/social/Comment.tsx:L31](../../components/social/Comment.tsx)
-
 ## Connections
 - [[Comment()]] - `calls` [EXTRACTED]
 - [[Comment.tsx]] - `contains` [EXTRACTED]

@@ -11,16 +11,14 @@ tags:
 
 # applyExtractedText.js
 
-**Source:** [scripts/applyExtractedText.js:L1](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[EXTRACTED_PATH]] - `contains` [EXTRACTED]
 - [[SHEET_MAP]] - `contains` [EXTRACTED]
 - [[XLSX_1]] - `contains` [EXTRACTED]
 - [[XLSX_PATH_1]] - `contains` [EXTRACTED]
 - [[extracted]] - `contains` [EXTRACTED]
-- [[fs_8]] - `contains` [EXTRACTED]
-- [[path_18]] - `contains` [EXTRACTED]
+- [[fs_4]] - `contains` [EXTRACTED]
+- [[path_4]] - `contains` [EXTRACTED]
 - [[workbook]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/applyExtractedTextjs

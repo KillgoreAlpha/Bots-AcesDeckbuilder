@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/compare.ts:L6](../../pages/api/compare.ts)
-
 ## Connections
 - [[compare.ts]] - `contains` [EXTRACTED]
 - [[compareDecks()]] - `calls` [EXTRACTED]

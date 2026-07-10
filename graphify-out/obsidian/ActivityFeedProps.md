@@ -11,8 +11,6 @@ tags:
 
 # ActivityFeedProps
 
-**Source:** [pages/activity/index.tsx:L191](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

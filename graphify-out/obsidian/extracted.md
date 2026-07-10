@@ -11,8 +11,6 @@ tags:
 
 # extracted
 
-**Source:** [scripts/applyExtractedText.js:L23](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[applyExtractedText.js]] - `contains` [EXTRACTED]
 

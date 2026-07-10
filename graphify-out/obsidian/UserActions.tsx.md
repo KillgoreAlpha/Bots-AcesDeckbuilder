@@ -11,11 +11,9 @@ tags:
 
 # UserActions.tsx
 
-**Source:** [components/admin/UserActions.tsx:L1](../../components/admin/UserActions.tsx)
-
 ## Connections
 - [[Modal]] - `contains` [EXTRACTED]
-- [[Props_7]] - `contains` [EXTRACTED]
+- [[Props_3]] - `contains` [EXTRACTED]
 - [[UserActions()]] - `contains` [EXTRACTED]
 - [[id.tsx]] - `imports_from` [EXTRACTED]
 - [[id.tsx_2]] - `imports_from` [EXTRACTED]

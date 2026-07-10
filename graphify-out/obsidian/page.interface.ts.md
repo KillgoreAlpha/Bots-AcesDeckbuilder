@@ -11,8 +11,6 @@ tags:
 
 # page.interface.ts
 
-**Source:** [interfaces/page.interface.ts:L1](../../interfaces/page.interface.ts)
-
 ## Connections
 - [[IDeck]] - `imports` [EXTRACTED]
 - [[IDeckListProps]] - `contains` [EXTRACTED]

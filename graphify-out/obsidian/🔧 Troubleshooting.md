@@ -11,8 +11,6 @@ tags:
 
 # 🔧 Troubleshooting
 
-**Source:** [CARD_IMAGES_SETUP.md:L191](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 - [[Images Not Loading]] - `contains` [EXTRACTED]

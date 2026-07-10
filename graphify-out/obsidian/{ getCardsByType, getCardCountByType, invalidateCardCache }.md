@@ -11,8 +11,6 @@ tags:
 
 # { getCardsByType, getCardCountByType, invalidateCardCache }
 
-**Source:** [__tests__/cards-extra-type.test.js:L11](../../__tests__/cards-extra-type.test.js)
-
 ## Connections
 - [[cards-extra-type.test.js]] - `contains` [EXTRACTED]
 

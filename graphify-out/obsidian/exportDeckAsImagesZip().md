@@ -11,10 +11,8 @@ tags:
 
 # exportDeckAsImagesZip()
 
-**Source:** [lib/exportUtils.ts:L1126](../../lib/exportUtils.ts)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[buildExtraImageList()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]
 - [[getCardFromDeckCard()]] - `calls` [EXTRACTED]

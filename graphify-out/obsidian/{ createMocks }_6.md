@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/analytics-trends.test.js:L30](../../__tests__/analytics-trends.test.js)
-
 ## Connections
 - [[analytics-trends.test.js]] - `contains` [EXTRACTED]
 

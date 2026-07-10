@@ -11,8 +11,6 @@ tags:
 
 # DOCKER_BUILD_TEST_COMPLETE.md
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L1](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[Docker Build and Database Seeding Test - Complete]] - `contains` [EXTRACTED]
 

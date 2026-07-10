@@ -11,8 +11,6 @@ tags:
 
 # TrendingDeck
 
-**Source:** [pages/activity/index.tsx:L169](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

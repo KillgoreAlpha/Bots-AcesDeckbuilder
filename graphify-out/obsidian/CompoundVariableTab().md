@@ -11,15 +11,12 @@ tags:
 
 # CompoundVariableTab()
 
-**Source:** [components/deck-builder/CompoundVariableTab.tsx:L17](../../components/deck-builder/CompoundVariableTab.tsx)
-
 ## Connections
 - [[CompoundVariableTab.tsx]] - `contains` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]
 - [[effectiveSystemBP()]] - `calls` [EXTRACTED]
 - [[getCardBuildPoints()]] - `calls` [EXTRACTED]
 - [[getSystemCardNumber()]] - `calls` [EXTRACTED]
-- [[payload()]] - `indirect_call` [INFERRED]
 - [[useCardTooltip()]] - `calls` [EXTRACTED]
 - [[weapon-system-wizard.test.js]] - `imports` [EXTRACTED]
 

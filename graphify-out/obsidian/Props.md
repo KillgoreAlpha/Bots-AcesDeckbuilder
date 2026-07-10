@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileBottomNav.tsx"
+source_file: "components/admin/AuditLog.tsx"
 type: "code"
-community: "Community None"
-location: "L6"
+community: "index.tsx"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/indextsx
 ---
 
 # Props
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileBottomNav.tsx:L6](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileBottomNav.tsx)
-
 ## Connections
-- [[MobileBottomNav.tsx]] - `contains` [EXTRACTED]
+- [[AuditLog.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/indextsx

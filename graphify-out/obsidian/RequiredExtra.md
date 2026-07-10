@@ -1,20 +1,18 @@
 ---
 source_file: "lib/deckExtras.ts"
 type: "code"
-community: "ExtrasTab.tsx"
+community: "Community 66"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ExtrasTabtsx
+  - community/Community_66
 ---
 
 # RequiredExtra
-
-**Source:** [lib/deckExtras.ts:L3](../../lib/deckExtras.ts)
 
 ## Connections
 - [[IExtra]] - `references` [EXTRACTED]
 - [[deckExtras.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ExtrasTabtsx
+#graphify/code #graphify/EXTRACTED #community/Community_66

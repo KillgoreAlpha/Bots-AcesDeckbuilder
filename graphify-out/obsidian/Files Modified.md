@@ -11,8 +11,6 @@ tags:
 
 # Files Modified
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L86](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[1. `docker-entrypoint.sh`]] - `contains` [EXTRACTED]
 - [[2. `Dockerfile`]] - `contains` [EXTRACTED]

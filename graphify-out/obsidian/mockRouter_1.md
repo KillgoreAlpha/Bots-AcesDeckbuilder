@@ -11,8 +11,6 @@ tags:
 
 # mockRouter
 
-**Source:** [__tests__/draft-persistence.test.js:L12](../../__tests__/draft-persistence.test.js)
-
 ## Connections
 - [[draft-persistence.test.js]] - `contains` [EXTRACTED]
 

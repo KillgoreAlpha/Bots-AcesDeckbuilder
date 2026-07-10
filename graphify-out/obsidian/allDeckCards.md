@@ -11,8 +11,6 @@ tags:
 
 # allDeckCards
 
-**Source:** [__tests__/support-unit-loadout.test.js:L22](../../__tests__/support-unit-loadout.test.js)
-
 ## Connections
 - [[support-unit-loadout.test.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # { parseQuery, matchesQuery }
 
-**Source:** [__tests__/card-search-utils.test.js:L1](../../__tests__/card-search-utils.test.js)
-
 ## Connections
 - [[card-search-utils.test.js]] - `contains` [EXTRACTED]
 

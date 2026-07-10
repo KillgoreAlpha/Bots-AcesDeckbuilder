@@ -11,8 +11,6 @@ tags:
 
 # Consumer()
 
-**Source:** [__tests__/card-tooltip.test.js:L13](../../__tests__/card-tooltip.test.js)
-
 ## Connections
 - [[card-tooltip.test.js]] - `contains` [EXTRACTED]
 - [[useCardTooltip()]] - `calls` [EXTRACTED]

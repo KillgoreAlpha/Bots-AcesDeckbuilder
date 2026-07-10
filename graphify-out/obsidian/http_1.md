@@ -11,8 +11,6 @@ tags:
 
 # http
 
-**Source:** [scripts/migrateCardImages.js:L15](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # CardComparison
 
-**Source:** [lib/compareUtils.ts:L25](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareUtils.ts]] - `contains` [EXTRACTED]
 

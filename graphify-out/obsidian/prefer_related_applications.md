@@ -11,8 +11,6 @@ tags:
 
 # prefer_related_applications
 
-**Source:** [public/manifest.json:L50](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

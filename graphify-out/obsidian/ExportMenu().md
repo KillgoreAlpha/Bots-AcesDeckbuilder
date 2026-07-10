@@ -1,26 +1,20 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx"
+source_file: "components/export/ExportMenu.tsx"
 type: "code"
-community: "Community None"
-location: "L22"
+community: "exportUtils.ts"
+location: "L122"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/exportUtilsts
 ---
 
 # ExportMenu()
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx:L22](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/ExportMenu.tsx)
-
 ## Connections
 - [[ExportMenu.tsx]] - `contains` [EXTRACTED]
-- [[downloadBlob()]] - `calls` [EXTRACTED]
-- [[escapeXml()]] - `calls` [EXTRACTED]
-- [[filterEdges()]] - `calls` [EXTRACTED]
-- [[filterNodes()]] - `calls` [EXTRACTED]
-- [[useDashboardStore]] - `calls` [EXTRACTED]
-- [[useI18n()]] - `calls` [EXTRACTED]
-- [[x()]] - `indirect_call` [INFERRED]
+- [[PersistentHeader.tsx]] - `imports` [EXTRACTED]
+- [[id.tsx_1]] - `imports` [EXTRACTED]
+- [[publishAlert()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/exportUtilsts

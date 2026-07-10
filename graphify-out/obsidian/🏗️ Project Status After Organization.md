@@ -11,11 +11,9 @@ tags:
 
 # 🏗️ Project Status After Organization
 
-**Source:** [ORGANIZATION_COMPLETE.md:L168](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Build Status]] - `contains` [EXTRACTED]
-- [[Code Quality_1]] - `contains` [EXTRACTED]
+- [[Code Quality]] - `contains` [EXTRACTED]
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]
 - [[Test Status]] - `contains` [EXTRACTED]
 

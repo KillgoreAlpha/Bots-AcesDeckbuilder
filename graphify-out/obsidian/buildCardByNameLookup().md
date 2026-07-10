@@ -11,8 +11,6 @@ tags:
 
 # buildCardByNameLookup()
 
-**Source:** [lib/deckValidation.ts:L137](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[getCardFromDeckCard()]] - `calls` [EXTRACTED]

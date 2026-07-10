@@ -11,8 +11,6 @@ tags:
 
 # parseWeaponSystems()
 
-**Source:** [lib/exportUtils.ts:L17](../../lib/exportUtils.ts)
-
 ## Connections
 - [[buildDeckExportData()]] - `calls` [EXTRACTED]
 - [[exportDeckAsPDF()]] - `calls` [EXTRACTED]

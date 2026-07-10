@@ -11,8 +11,6 @@ tags:
 
 # ACTION_LABELS
 
-**Source:** [components/admin/AuditLog.tsx:L1](../../components/admin/AuditLog.tsx)
-
 ## Connections
 - [[AuditLog.tsx]] - `contains` [EXTRACTED]
 

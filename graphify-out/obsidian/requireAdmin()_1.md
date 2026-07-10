@@ -11,10 +11,7 @@ tags:
 
 # requireAdmin()
 
-**Source:** [license-server/server.js:L33](../../license-server/server.js)
-
 ## Connections
-- [[buffer]] - `references` [EXTRACTED]
 - [[server.js]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/serverjs

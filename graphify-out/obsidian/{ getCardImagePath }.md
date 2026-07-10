@@ -11,8 +11,6 @@ tags:
 
 # { getCardImagePath }
 
-**Source:** [__tests__/export-utils.test.js:L9](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

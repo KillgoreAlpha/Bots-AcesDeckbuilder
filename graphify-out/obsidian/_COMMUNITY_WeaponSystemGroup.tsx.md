@@ -34,12 +34,12 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 11 edges to [[_COMMUNITY_BuildTab.tsx]]
-- 8 edges to [[_COMMUNITY_DeckCard]]
+- 8 edges to [[_COMMUNITY_Community 32]]
 - 8 edges to [[_COMMUNITY_app.interface.ts]]
 - 6 edges to [[_COMMUNITY_exportUtils.ts]]
 - 6 edges to [[_COMMUNITY_deck-builder.tsx]]
-- 4 edges to [[_COMMUNITY_BotsAndAcesCard.tsx]]
-- 3 edges to [[_COMMUNITY_ExtrasTab.tsx]]
+- 4 edges to [[_COMMUNITY_Community 36]]
+- 3 edges to [[_COMMUNITY_Community 66]]
 - 2 edges to [[_COMMUNITY__app.tsx]]
 - 1 edge to [[_COMMUNITY_clientDeckValidation.ts]]
 - 1 edge to [[_COMMUNITY_CardImage.tsx]]
@@ -51,4 +51,4 @@ SORT file.name ASC
 - [[CardTooltip.tsx]] - degree 14, connects to 6 communities
 - [[CardType]] - degree 14, connects to 6 communities
 - [[useCardTooltip()]] - degree 13, connects to 5 communities
-- [[CompoundVariableTab()]] - degree 8, connects to 3 communities
+- [[CompoundVariableTab()]] - degree 7, connects to 3 communities

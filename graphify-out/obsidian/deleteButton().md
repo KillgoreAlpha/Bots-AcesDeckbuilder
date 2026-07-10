@@ -11,8 +11,6 @@ tags:
 
 # deleteButton()
 
-**Source:** [components/admin/ContentTable.tsx:L79](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable()]] - `calls` [EXTRACTED]
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Short Term (Sprint 7)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L380](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📞 Next Steps]] - `contains` [EXTRACTED]
 

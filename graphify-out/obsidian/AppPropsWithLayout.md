@@ -11,8 +11,6 @@ tags:
 
 # AppPropsWithLayout
 
-**Source:** [pages/_app.tsx:L17](../../pages/_app.tsx)
-
 ## Connections
 - [[_app.tsx]] - `contains` [EXTRACTED]
 

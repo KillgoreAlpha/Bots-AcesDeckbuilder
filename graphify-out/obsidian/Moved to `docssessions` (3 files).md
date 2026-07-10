@@ -11,8 +11,6 @@ tags:
 
 # Moved to `/docs/sessions` (3 files)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L133](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[✅ Files Organized]] - `contains` [EXTRACTED]
 

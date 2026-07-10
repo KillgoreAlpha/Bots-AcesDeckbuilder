@@ -11,11 +11,9 @@ tags:
 
 # DeckWithCards
 
-**Source:** [lib/exportUtils.ts:L50](../../lib/exportUtils.ts)
-
 ## Connections
 - [[ExportFormatConfig]] - `references` [EXTRACTED]
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[ExportMenuProps]] - `references` [EXTRACTED]
 - [[PersistentHeader.tsx]] - `imports` [EXTRACTED]
 - [[id.tsx_1]] - `imports` [EXTRACTED]

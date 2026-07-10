@@ -11,8 +11,6 @@ tags:
 
 # LikedActivity
 
-**Source:** [pages/activity/index.tsx:L123](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

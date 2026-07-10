@@ -11,8 +11,6 @@ tags:
 
 # ActivityType
 
-**Source:** [pages/activity/index.tsx:L9](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

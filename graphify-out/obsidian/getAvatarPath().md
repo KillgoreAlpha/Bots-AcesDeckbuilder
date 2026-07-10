@@ -11,8 +11,6 @@ tags:
 
 # getAvatarPath()
 
-**Source:** [lib/avatarStorage.ts:L17](../../lib/avatarStorage.ts)
-
 ## Connections
 - [[avatarStorage.ts]] - `contains` [EXTRACTED]
 - [[getAvatarsDir()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Anthropic
 
-**Source:** [scripts/extractCardText.js:L9](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
 

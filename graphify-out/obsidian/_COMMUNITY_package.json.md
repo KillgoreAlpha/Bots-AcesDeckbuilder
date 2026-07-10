@@ -11,15 +11,15 @@ members: 10
 
 ## Members
 - [[better-sqlite3]] - code - license-server/package.json
-- [[dependencies_3]] - code - license-server/package.json
+- [[dependencies]] - code - license-server/package.json
 - [[express]] - code - license-server/package.json
-- [[main_4]] - code - license-server/package.json
-- [[name_5]] - code - license-server/package.json
-- [[package.json_5]] - code - license-server/package.json
-- [[private_1]] - code - license-server/package.json
-- [[scripts_3]] - code - license-server/package.json
+- [[main]] - code - license-server/package.json
+- [[name]] - code - license-server/package.json
+- [[package.json]] - code - license-server/package.json
+- [[private]] - code - license-server/package.json
+- [[scripts]] - code - license-server/package.json
 - [[start]] - code - license-server/package.json
-- [[version_5]] - code - license-server/package.json
+- [[version]] - code - license-server/package.json
 
 ## Live Query (requires Dataview plugin)
 

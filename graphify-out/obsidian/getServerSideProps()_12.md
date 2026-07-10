@@ -11,8 +11,6 @@ tags:
 
 # getServerSideProps()
 
-**Source:** [pages/users/\[id\].tsx:L256](../../pages/users/[id].tsx)
-
 ## Connections
 - [[id.tsx_2]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # like.ts
 
-**Source:** [pages/api/decks/\[id\]/like.ts:L1](../../pages/api/decks/[id]/like.ts)
-
 ## Connections
 - [[handler()_30]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

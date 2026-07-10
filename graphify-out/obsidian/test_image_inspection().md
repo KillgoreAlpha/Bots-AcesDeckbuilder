@@ -11,8 +11,6 @@ tags:
 
 # test_image_inspection()
 
-**Source:** [scripts/docker-test.sh:L55](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

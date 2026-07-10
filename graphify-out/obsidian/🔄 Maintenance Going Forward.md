@@ -11,8 +11,6 @@ tags:
 
 # 🔄 Maintenance Going Forward
 
-**Source:** [ORGANIZATION_COMPLETE.md:L342](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Adding New Documentation]] - `contains` [EXTRACTED]
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]

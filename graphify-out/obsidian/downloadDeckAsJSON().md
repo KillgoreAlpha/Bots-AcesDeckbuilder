@@ -11,10 +11,8 @@ tags:
 
 # downloadDeckAsJSON()
 
-**Source:** [lib/exportUtils.ts:L578](../../lib/exportUtils.ts)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[downloadTextFile()]] - `calls` [EXTRACTED]
 - [[exportDeckAsJSON()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]

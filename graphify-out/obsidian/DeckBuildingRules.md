@@ -11,8 +11,6 @@ tags:
 
 # DeckBuildingRules
 
-**Source:** [lib/deckRules.ts:L17](../../lib/deckRules.ts)
-
 ## Connections
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 

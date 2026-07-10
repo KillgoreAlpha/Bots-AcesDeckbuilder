@@ -11,8 +11,6 @@ tags:
 
 # generateComparisonSummary()
 
-**Source:** [lib/compareUtils.ts:L218](../../lib/compareUtils.ts)
-
 ## Connections
 - [[ComparePage()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

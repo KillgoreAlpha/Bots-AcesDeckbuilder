@@ -11,10 +11,8 @@ tags:
 
 # a11y-dialog
 
-**Source:** [package.json:L16](../../package.json)
-
 ## Connections
 - [[Login()]] - `references` [EXTRACTED]
-- [[dependencies_4]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/dependencies

@@ -13,7 +13,7 @@ members: 6
 - [[AdminComment_1]] - code - pages/admin/content.tsx
 - [[AdminContentPage()]] - code - pages/admin/content.tsx
 - [[AdminDeck_1]] - code - pages/admin/content.tsx
-- [[Props_10]] - code - pages/admin/content.tsx
+- [[Props_6]] - code - pages/admin/content.tsx
 - [[content.tsx]] - code - pages/admin/content.tsx
 - [[getServerSideProps()_3]] - code - pages/admin/content.tsx
 

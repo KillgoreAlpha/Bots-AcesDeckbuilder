@@ -11,8 +11,6 @@ tags:
 
 # supportUnitConstraints.ts
 
-**Source:** [lib/supportUnitConstraints.ts:L1](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[DeckCardLike]] - `contains` [EXTRACTED]
 - [[ISubSystem]] - `imports` [EXTRACTED]

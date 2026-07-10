@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/cards/\[id\].ts:L1](../../pages/api/cards/[id].ts)
-
 ## Connections
 - [[CardType_1]] - `imports` [EXTRACTED]
 - [[api.ts]] - `imports_from` [EXTRACTED]

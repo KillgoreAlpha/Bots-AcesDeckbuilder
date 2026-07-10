@@ -11,9 +11,7 @@ tags:
 
 # @anthropic-ai/sdk
 
-**Source:** [package.json:L39](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

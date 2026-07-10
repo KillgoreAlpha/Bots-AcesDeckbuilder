@@ -11,8 +11,6 @@ tags:
 
 # { buildExtraImageList }
 
-**Source:** [__tests__/extras-pdf.test.js:L13](../../__tests__/extras-pdf.test.js)
-
 ## Connections
 - [[extras-pdf.test.js]] - `contains` [EXTRACTED]
 

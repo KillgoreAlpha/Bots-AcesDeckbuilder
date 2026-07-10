@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/\[id\].ts:L6](../../pages/api/decks/[id].ts)
-
 ## Connections
 - [[id.ts_5]] - `contains` [EXTRACTED]
 - [[parseRequestBody()]] - `calls` [EXTRACTED]

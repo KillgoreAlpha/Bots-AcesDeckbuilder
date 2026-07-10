@@ -11,17 +11,15 @@ tags:
 
 # organizeCardImages.js
 
-**Source:** [scripts/organizeCardImages.js:L1](../../scripts/organizeCardImages.js)
-
 ## Connections
 - [[SOURCE_DIR]] - `contains` [EXTRACTED]
 - [[TARGET_BASE]] - `contains` [EXTRACTED]
 - [[copyCardBacks()]] - `contains` [EXTRACTED]
-- [[ensureDir()_1]] - `contains` [EXTRACTED]
+- [[ensureDir()]] - `contains` [EXTRACTED]
 - [[extractCardNumber()]] - `indirect_call` [INFERRED]
 - [[getCardType()]] - `indirect_call` [INFERRED]
-- [[main()_31]] - `contains` [EXTRACTED]
+- [[main()_6]] - `contains` [EXTRACTED]
 - [[organizeCardImages()]] - `indirect_call` [INFERRED]
-- [[path_27]] - `contains` [EXTRACTED]
+- [[path_13]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/organizeCardImagesjs

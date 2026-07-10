@@ -11,8 +11,6 @@ tags:
 
 # cards.ts
 
-**Source:** [lib/cards.ts:L1](../../lib/cards.ts)
-
 ## Connections
 - [[CARD_TABLE_FETCHERS]] - `contains` [EXTRACTED]
 - [[CardType]] - `imports` [EXTRACTED]
@@ -32,7 +30,7 @@ tags:
 - [[getCardCountByType()]] - `contains` [EXTRACTED]
 - [[getCardFromDeckCard()]] - `imports` [EXTRACTED]
 - [[getCardsByType()]] - `contains` [EXTRACTED]
-- [[index.ts_14]] - `imports_from` [EXTRACTED]
+- [[index.ts_4]] - `imports_from` [EXTRACTED]
 - [[invalidateCardCache()]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]
 - [[sortAndSlice()]] - `contains` [EXTRACTED]

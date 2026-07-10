@@ -11,8 +11,6 @@ tags:
 
 # xlsxPath
 
-**Source:** [scripts/clearGenericAttackEffects.js:L10](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

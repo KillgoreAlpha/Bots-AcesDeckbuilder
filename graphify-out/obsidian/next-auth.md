@@ -11,8 +11,6 @@ tags:
 
 # next-auth
 
-**Source:** [auth.d.ts:L4](../../auth.d.ts)
-
 ## Connections
 - [[auth.d.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # daysRemaining()
 
-**Source:** [license-server/server.js:L49](../../license-server/server.js)
-
 ## Connections
 - [[formatLicense()]] - `calls` [EXTRACTED]
 - [[server.js]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # parseErrorMessage()
 
-**Source:** [lib/adminApi.ts:L3](../../lib/adminApi.ts)
-
 ## Connections
 - [[AdminBugsPage()]] - `calls` [EXTRACTED]
 - [[Comment()]] - `calls` [EXTRACTED]

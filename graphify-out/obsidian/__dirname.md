@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/detect.mjs"
+source_file: "scripts/extractPdfText.mjs"
 type: "code"
-community: "Community None"
-location: "L7"
+community: "dependencies"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/dependencies
 ---
 
 # __dirname
 
-**Source:** [.claude/skills/impeccable/scripts/detect.mjs:L7](../../.claude/skills/impeccable/scripts/detect.mjs)
-
 ## Connections
-- [[detect.mjs]] - `contains` [EXTRACTED]
+- [[extractPdfText.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/dependencies

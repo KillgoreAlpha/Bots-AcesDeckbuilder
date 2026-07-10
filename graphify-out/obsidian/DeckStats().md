@@ -11,8 +11,6 @@ tags:
 
 # DeckStats()
 
-**Source:** [components/DeckStats.tsx:L49](../../components/DeckStats.tsx)
-
 ## Connections
 - [[DeckStats.tsx]] - `contains` [EXTRACTED]
 

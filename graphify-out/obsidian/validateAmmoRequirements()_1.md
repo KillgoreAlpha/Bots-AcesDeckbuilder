@@ -11,8 +11,6 @@ tags:
 
 # validateAmmoRequirements()
 
-**Source:** [lib/deckValidation.ts:L527](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

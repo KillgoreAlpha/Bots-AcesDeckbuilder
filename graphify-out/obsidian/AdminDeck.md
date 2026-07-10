@@ -11,8 +11,6 @@ tags:
 
 # AdminDeck
 
-**Source:** [components/admin/ContentTable.tsx:L4](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 

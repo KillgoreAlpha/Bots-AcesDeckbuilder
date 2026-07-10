@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx"
+source_file: "components/admin/ContentTable.tsx"
 type: "code"
-community: "Community None"
-location: "L22"
+community: "ContentTable.tsx"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/ContentTabletsx
 ---
 
 # Props
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx:L22](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx)
-
 ## Connections
-- [[MobileLayout.tsx]] - `contains` [EXTRACTED]
+- [[ContentTable.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/ContentTabletsx

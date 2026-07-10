@@ -11,9 +11,7 @@ tags:
 
 # node-mocks-http
 
-**Source:** [package.json:L55](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

@@ -11,8 +11,6 @@ tags:
 
 # Stack
 
-**Source:** [README.md:L5](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

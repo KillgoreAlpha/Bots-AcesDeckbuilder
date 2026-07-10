@@ -11,8 +11,6 @@ tags:
 
 # client
 
-**Source:** [scripts/extractCardText.js:L13](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
 

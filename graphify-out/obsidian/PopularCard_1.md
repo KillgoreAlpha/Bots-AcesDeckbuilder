@@ -11,8 +11,6 @@ tags:
 
 # PopularCard
 
-**Source:** [components/DeckStats.tsx:L15](../../components/DeckStats.tsx)
-
 ## Connections
 - [[DeckStats.tsx]] - `contains` [EXTRACTED]
 

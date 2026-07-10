@@ -1,8 +1,8 @@
 ---
-source_file: "components/admin/AuditLog.tsx"
+source_file: "components/admin/UserTable.tsx"
 type: "code"
 community: "index.tsx"
-location: "L22"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Props
 
-**Source:** [components/admin/AuditLog.tsx:L22](../../components/admin/AuditLog.tsx)
-
 ## Connections
-- [[AuditLog.tsx]] - `contains` [EXTRACTED]
+- [[UserTable.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/indextsx

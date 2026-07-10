@@ -11,8 +11,6 @@ tags:
 
 # admin-users-api.test.js
 
-**Source:** [__tests__/admin-users-api.test.js:L1](../../__tests__/admin-users-api.test.js)
-
 ## Connections
 - [[asAdmin()]] - `contains` [EXTRACTED]
 - [[asNonAdmin()]] - `contains` [EXTRACTED]

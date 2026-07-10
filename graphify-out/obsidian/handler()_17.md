@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/analytics/trends.ts:L4](../../pages/api/analytics/trends.ts)
-
 ## Connections
 - [[trends.ts]] - `contains` [EXTRACTED]
 

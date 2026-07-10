@@ -11,8 +11,6 @@ tags:
 
 # $schema
 
-**Source:** [railway.json:L2](../../railway.json)
-
 ## Connections
 - [[railway.json]] - `contains` [EXTRACTED]
 

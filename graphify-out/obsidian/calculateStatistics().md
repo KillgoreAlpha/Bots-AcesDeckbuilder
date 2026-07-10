@@ -11,8 +11,6 @@ tags:
 
 # calculateStatistics()
 
-**Source:** [lib/compareUtils.ts:L109](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareDecks()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

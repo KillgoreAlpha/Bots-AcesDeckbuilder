@@ -11,8 +11,6 @@ tags:
 
 # Test Status
 
-**Source:** [ORGANIZATION_COMPLETE.md:L178](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🏗️ Project Status After Organization]] - `contains` [EXTRACTED]
 

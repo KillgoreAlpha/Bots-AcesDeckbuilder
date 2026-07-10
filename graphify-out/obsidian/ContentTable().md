@@ -11,8 +11,6 @@ tags:
 
 # ContentTable()
 
-**Source:** [components/admin/ContentTable.tsx:L104](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 - [[deleteButton()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # buildDeckExportData()
 
-**Source:** [lib/exportUtils.ts:L336](../../lib/exportUtils.ts)
-
 ## Connections
 - [[buildExtraImageList()]] - `calls` [EXTRACTED]
 - [[deck-export-api.test.js]] - `imports` [EXTRACTED]

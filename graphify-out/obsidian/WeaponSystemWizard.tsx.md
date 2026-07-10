@@ -11,8 +11,6 @@ tags:
 
 # WeaponSystemWizard.tsx
 
-**Source:** [components/deck-builder/WeaponSystemWizard.tsx:L1](../../components/deck-builder/WeaponSystemWizard.tsx)
-
 ## Connections
 - [[CompoundVariableTab.tsx]] - `imports_from` [EXTRACTED]
 - [[DeckCard]] - `imports` [EXTRACTED]

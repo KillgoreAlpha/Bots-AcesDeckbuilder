@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/impeccable/reference/colorize.md"
+source_file: "README.md"
 type: "document"
 community: "Community None"
-location: "L224"
+location: "L184"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Testing
 
-**Source:** [.claude/skills/impeccable/reference/colorize.md:L224](../../.claude/skills/impeccable/reference/colorize.md)
-
 ## Connections
-- [[Contrast & Accessibility]] - `contains` [EXTRACTED]
+- [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

@@ -11,8 +11,6 @@ tags:
 
 # cardListSelect
 
-**Source:** [lib/prisma.ts:L17](../../lib/prisma.ts)
-
 ## Connections
 - [[prisma.ts]] - `contains` [EXTRACTED]
 

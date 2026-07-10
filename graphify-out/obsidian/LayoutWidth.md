@@ -11,8 +11,6 @@ tags:
 
 # LayoutWidth
 
-**Source:** [interfaces/layout.interface.ts:L6](../../interfaces/layout.interface.ts)
-
 ## Connections
 - [[default.tsx]] - `imports` [EXTRACTED]
 - [[layout.interface.ts]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # UserActions()
 
-**Source:** [components/admin/UserActions.tsx:L32](../../components/admin/UserActions.tsx)
-
 ## Connections
 - [[UserActions.tsx]] - `contains` [EXTRACTED]
 - [[del()]] - `calls` [EXTRACTED]

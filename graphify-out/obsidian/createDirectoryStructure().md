@@ -11,8 +11,6 @@ tags:
 
 # createDirectoryStructure()
 
-**Source:** [scripts/migrateCardImages.js:L73](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `indirect_call` [INFERRED]
 - [[migrateImages()]] - `calls` [EXTRACTED]

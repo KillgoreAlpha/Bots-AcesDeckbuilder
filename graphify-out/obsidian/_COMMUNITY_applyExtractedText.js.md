@@ -16,8 +16,8 @@ members: 9
 - [[XLSX_PATH_1]] - code - scripts/applyExtractedText.js
 - [[applyExtractedText.js]] - code - scripts/applyExtractedText.js
 - [[extracted]] - code - scripts/applyExtractedText.js
-- [[fs_8]] - code - scripts/applyExtractedText.js
-- [[path_18]] - code - scripts/applyExtractedText.js
+- [[fs_4]] - code - scripts/applyExtractedText.js
+- [[path_4]] - code - scripts/applyExtractedText.js
 - [[workbook]] - code - scripts/applyExtractedText.js
 
 ## Live Query (requires Dataview plugin)

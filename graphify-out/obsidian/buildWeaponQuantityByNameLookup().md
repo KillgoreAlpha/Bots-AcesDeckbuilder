@@ -11,8 +11,6 @@ tags:
 
 # buildWeaponQuantityByNameLookup()
 
-**Source:** [lib/deckValidation.ts:L152](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # express
 
-**Source:** [license-server/server.js:L3](../../license-server/server.js)
-
 ## Connections
 - [[server.js]] - `contains` [EXTRACTED]
 

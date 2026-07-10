@@ -11,8 +11,6 @@ tags:
 
 # getSubtypeTags()
 
-**Source:** [lib/cardTagUtils.ts:L1](../../lib/cardTagUtils.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[BotsAndAcesCardImpl()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Development vs Production
 
-**Source:** [CARD_IMAGES_SETUP.md:L270](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[💡 Pro Tips]] - `contains` [EXTRACTED]
 

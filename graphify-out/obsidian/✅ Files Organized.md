@@ -11,8 +11,6 @@ tags:
 
 # ✅ Files Organized
 
-**Source:** [ORGANIZATION_COMPLETE.md:L120](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Created New]] - `contains` [EXTRACTED]
 - [[Moved to `docsarchive` (10+ files)]] - `contains` [EXTRACTED]

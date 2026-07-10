@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/api-endpoints.test.js:L12](../../__tests__/api-endpoints.test.js)
-
 ## Connections
 - [[api-endpoints.test.js]] - `contains` [EXTRACTED]
 

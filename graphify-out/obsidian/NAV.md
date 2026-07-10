@@ -11,8 +11,6 @@ tags:
 
 # NAV
 
-**Source:** [pages/admin/index.tsx:L27](../../pages/admin/index.tsx)
-
 ## Connections
 - [[index.tsx_1]] - `contains` [EXTRACTED]
 

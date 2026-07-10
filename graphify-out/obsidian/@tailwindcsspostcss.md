@@ -11,9 +11,7 @@ tags:
 
 # @tailwindcss/postcss
 
-**Source:** [package.json:L40](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

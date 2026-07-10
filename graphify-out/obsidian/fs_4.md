@@ -1,19 +1,17 @@
 ---
-source_file: "__tests__/database-excel-integrity.test.js"
+source_file: "scripts/applyExtractedText.js"
 type: "code"
-community: "database-excel-integrity.test.js"
-location: "L12"
+community: "applyExtractedText.js"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/database-excel-integritytestjs
+  - community/applyExtractedTextjs
 ---
 
 # fs
 
-**Source:** [__tests__/database-excel-integrity.test.js:L12](../../__tests__/database-excel-integrity.test.js)
-
 ## Connections
-- [[database-excel-integrity.test.js]] - `contains` [EXTRACTED]
+- [[applyExtractedText.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/database-excel-integritytestjs
+#graphify/code #graphify/EXTRACTED #community/applyExtractedTextjs

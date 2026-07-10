@@ -11,6 +11,4 @@ tags:
 
 # jest.setup.js
 
-**Source:** [jest.setup.js:L1](../../jest.setup.js)
-
 #graphify/code #graphify/EXTRACTED #community/jestsetupjs

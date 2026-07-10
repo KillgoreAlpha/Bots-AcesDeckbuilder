@@ -11,8 +11,6 @@ tags:
 
 # app.interface.ts
 
-**Source:** [interfaces/app.interface.ts:L1](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports_from` [EXTRACTED]
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]

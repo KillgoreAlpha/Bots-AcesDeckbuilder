@@ -11,8 +11,6 @@ tags:
 
 # admin-content-api.test.js
 
-**Source:** [__tests__/admin-content-api.test.js:L1](../../__tests__/admin-content-api.test.js)
-
 ## Connections
 - [[mockPrisma_3]] - `contains` [EXTRACTED]
 - [[{ createMocks }_3]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # validate.ts
 
-**Source:** [pages/api/decks/validate.ts:L1](../../pages/api/decks/validate.ts)
-
 ## Connections
 - [[api-endpoints.test.js]] - `imports_from` [EXTRACTED]
 - [[api.ts]] - `imports_from` [EXTRACTED]

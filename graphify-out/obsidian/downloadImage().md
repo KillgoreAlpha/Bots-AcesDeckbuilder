@@ -11,8 +11,6 @@ tags:
 
 # downloadImage()
 
-**Source:** [scripts/migrateCardImages.js:L101](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[fetchUrl()]] - `calls` [EXTRACTED]
 - [[migrateCardImage()]] - `calls` [EXTRACTED]

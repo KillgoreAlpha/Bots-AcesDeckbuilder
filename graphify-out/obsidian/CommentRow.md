@@ -11,8 +11,6 @@ tags:
 
 # CommentRow
 
-**Source:** [pages/admin/users/\[id\].tsx:L26](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[id.tsx]] - `contains` [EXTRACTED]
 

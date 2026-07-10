@@ -11,8 +11,6 @@ tags:
 
 # compareDecks()
 
-**Source:** [lib/compareUtils.ts:L162](../../lib/compareUtils.ts)
-
 ## Connections
 - [[calculateCardOverlap()]] - `calls` [EXTRACTED]
 - [[calculateStatistics()]] - `calls` [EXTRACTED]

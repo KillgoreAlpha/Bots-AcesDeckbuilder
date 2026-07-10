@@ -11,8 +11,6 @@ tags:
 
 # card-images.test.js
 
-**Source:** [__tests__/card-images.test.js:L1](../../__tests__/card-images.test.js)
-
 ## Connections
 - [[cardImages.ts]] - `imports_from` [EXTRACTED]
 - [[getCardImagePath()]] - `imports` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Bug
 
-**Source:** [pages/admin/bugs.tsx:L7](../../pages/admin/bugs.tsx)
-
 ## Connections
 - [[bugs.tsx]] - `contains` [EXTRACTED]
 

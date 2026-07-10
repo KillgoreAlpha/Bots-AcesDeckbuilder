@@ -11,8 +11,6 @@ tags:
 
 # CardImageProps
 
-**Source:** [components/ui/CardImage.tsx:L11](../../components/ui/CardImage.tsx)
-
 ## Connections
 - [[CardImage.tsx]] - `contains` [EXTRACTED]
 

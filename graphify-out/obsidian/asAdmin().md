@@ -11,8 +11,6 @@ tags:
 
 # asAdmin()
 
-**Source:** [__tests__/admin-users-api.test.js:L27](../../__tests__/admin-users-api.test.js)
-
 ## Connections
 - [[admin-users-api.test.js]] - `contains` [EXTRACTED]
 

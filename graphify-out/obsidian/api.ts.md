@@ -11,8 +11,6 @@ tags:
 
 # api.ts
 
-**Source:** [lib/api.ts:L1](../../lib/api.ts)
-
 ## Connections
 - [[id.ts_4]] - `imports_from` [EXTRACTED]
 - [[id.ts_5]] - `imports_from` [EXTRACTED]
@@ -20,8 +18,8 @@ tags:
 - [[canAddCard.ts]] - `imports_from` [EXTRACTED]
 - [[cards.ts_1]] - `imports_from` [EXTRACTED]
 - [[import.ts]] - `imports_from` [EXTRACTED]
-- [[index.ts_14]] - `imports_from` [EXTRACTED]
-- [[index.ts_15]] - `imports_from` [EXTRACTED]
+- [[index.ts_4]] - `imports_from` [EXTRACTED]
+- [[index.ts_5]] - `imports_from` [EXTRACTED]
 - [[new.ts]] - `imports_from` [EXTRACTED]
 - [[parseRequestBody()]] - `contains` [EXTRACTED]
 - [[remove-cover.ts]] - `imports_from` [EXTRACTED]

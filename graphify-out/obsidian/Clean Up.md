@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/impeccable/reference/polish.md"
+source_file: "k8s/README.md"
 type: "document"
 community: "Community None"
-location: "L234"
+location: "L184"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Clean Up
 
-**Source:** [.claude/skills/impeccable/reference/polish.md:L234](../../.claude/skills/impeccable/reference/polish.md)
-
 ## Connections
-- [[polish]] - `contains` [EXTRACTED]
+- [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

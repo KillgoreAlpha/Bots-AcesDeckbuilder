@@ -11,8 +11,6 @@ tags:
 
 # Precon Decks
 
-**Source:** [README.md:L146](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

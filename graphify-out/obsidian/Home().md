@@ -11,8 +11,6 @@ tags:
 
 # Home()
 
-**Source:** [pages/index.tsx:L8](../../pages/index.tsx)
-
 ## Connections
 - [[index.tsx_6]] - `contains` [EXTRACTED]
 

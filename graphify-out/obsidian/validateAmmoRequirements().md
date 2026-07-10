@@ -11,8 +11,6 @@ tags:
 
 # validateAmmoRequirements()
 
-**Source:** [lib/clientDeckValidation.ts:L448](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `imports` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

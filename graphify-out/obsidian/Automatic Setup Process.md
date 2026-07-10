@@ -11,8 +11,6 @@ tags:
 
 # Automatic Setup Process:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L44](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[4. Container Startup and Database Seeding ✅]] - `contains` [EXTRACTED]
 

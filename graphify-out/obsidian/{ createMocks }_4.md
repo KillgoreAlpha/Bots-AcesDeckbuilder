@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/admin-users-api.test.js:L25](../../__tests__/admin-users-api.test.js)
-
 ## Connections
 - [[admin-users-api.test.js]] - `contains` [EXTRACTED]
 

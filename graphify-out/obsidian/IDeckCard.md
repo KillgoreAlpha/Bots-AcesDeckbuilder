@@ -11,8 +11,6 @@ tags:
 
 # IDeckCard
 
-**Source:** [interfaces/app.interface.ts:L108](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[app.interface.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # parseRequestBody()
 
-**Source:** [lib/api.ts:L1](../../lib/api.ts)
-
 ## Connections
 - [[id.ts_4]] - `imports` [EXTRACTED]
 - [[id.ts_5]] - `imports` [EXTRACTED]
@@ -34,8 +32,8 @@ tags:
 - [[handler()_38]] - `calls` [EXTRACTED]
 - [[handler()_39]] - `calls` [EXTRACTED]
 - [[import.ts]] - `imports` [EXTRACTED]
-- [[index.ts_14]] - `imports` [EXTRACTED]
-- [[index.ts_15]] - `imports` [EXTRACTED]
+- [[index.ts_4]] - `imports` [EXTRACTED]
+- [[index.ts_5]] - `imports` [EXTRACTED]
 - [[new.ts]] - `imports` [EXTRACTED]
 - [[remove-cover.ts]] - `imports` [EXTRACTED]
 - [[update.ts]] - `imports` [EXTRACTED]

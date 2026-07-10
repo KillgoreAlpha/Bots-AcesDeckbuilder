@@ -1,22 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/core/src/search.ts"
+source_file: "pages/search/index.tsx"
 type: "code"
-community: "Community None"
-location: "L4"
+community: "index.tsx"
+location: "L94"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/indextsx
 ---
 
 # SearchResult
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/core/src/search.ts:L4](../../.claude/vendor/understand-anything-plugin/packages/core/src/search.ts)
-
 ## Connections
-- [[.search()]] - `references` [EXTRACTED]
-- [[embedding-search.ts]] - `imports` [EXTRACTED]
-- [[index.ts]] - `re_exports` [EXTRACTED]
-- [[search.ts]] - `contains` [EXTRACTED]
+- [[index.tsx_7]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/indextsx

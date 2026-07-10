@@ -11,8 +11,6 @@ tags:
 
 # SkillRank
 
-**Source:** [lib/deckRules.ts:L50](../../lib/deckRules.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `imports` [EXTRACTED]
 - [[deckRules.ts]] - `contains` [EXTRACTED]

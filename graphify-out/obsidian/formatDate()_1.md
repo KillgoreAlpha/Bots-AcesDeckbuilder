@@ -11,8 +11,6 @@ tags:
 
 # formatDate()
 
-**Source:** [pages/analytics/index.tsx:L8](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

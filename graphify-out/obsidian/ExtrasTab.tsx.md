@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/ExtrasTab.tsx"
 type: "code"
-community: "ExtrasTab.tsx"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ExtrasTabtsx
+  - community/Community_66
 ---
 
 # ExtrasTab.tsx
-
-**Source:** [components/deck-builder/ExtrasTab.tsx:L1](../../components/deck-builder/ExtrasTab.tsx)
 
 ## Connections
 - [[CardImage.tsx]] - `imports_from` [EXTRACTED]
@@ -27,4 +25,4 @@ tags:
 - [[useExtrasCatalog()]] - `imports` [EXTRACTED]
 - [[useExtrasCatalog.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ExtrasTabtsx
+#graphify/code #graphify/EXTRACTED #community/Community_66

@@ -11,8 +11,6 @@ tags:
 
 # authorize()
 
-**Source:** [pages/api/auth/\[...nextauth\].ts:L40](../../pages/api/auth/[...nextauth].ts)
-
 ## Connections
 - [[...nextauth.ts]] - `contains` [EXTRACTED]
 

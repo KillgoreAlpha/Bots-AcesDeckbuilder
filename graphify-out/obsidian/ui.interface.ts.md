@@ -11,8 +11,6 @@ tags:
 
 # ui.interface.ts
 
-**Source:** [interfaces/ui.interface.ts:L1](../../interfaces/ui.interface.ts)
-
 ## Connections
 - [[IDeck]] - `imports` [EXTRACTED]
 - [[IDeckProps]] - `contains` [EXTRACTED]

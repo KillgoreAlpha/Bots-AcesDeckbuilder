@@ -11,8 +11,6 @@ tags:
 
 # weapon-system-bp.test.js
 
-**Source:** [__tests__/weapon-system-bp.test.js:L1](../../__tests__/weapon-system-bp.test.js)
-
 ## Connections
 - [[compoundSubWeaponCost()]] - `imports` [EXTRACTED]
 - [[effectiveSystemBP()]] - `imports` [EXTRACTED]

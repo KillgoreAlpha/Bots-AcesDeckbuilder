@@ -11,8 +11,6 @@ tags:
 
 # VALID_DECK
 
-**Source:** [__tests__/analytics-trends.test.js:L34](../../__tests__/analytics-trends.test.js)
-
 ## Connections
 - [[analytics-trends.test.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # effectCol
 
-**Source:** [scripts/clearGenericAttackEffects.js:L23](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

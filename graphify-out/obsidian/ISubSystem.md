@@ -11,8 +11,6 @@ tags:
 
 # ISubSystem
 
-**Source:** [interfaces/app.interface.ts:L54](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[DeckCardRow.tsx]] - `imports` [EXTRACTED]

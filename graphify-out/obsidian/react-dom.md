@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/package.json"
+source_file: "package.json"
 type: "code"
-community: "Community None"
-location: "L27"
+community: "dependencies"
+location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/dependencies
 ---
 
 # react-dom
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/package.json:L27](../../.claude/vendor/understand-anything-plugin/packages/dashboard/package.json)
-
 ## Connections
-- [[dependencies_2]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/dependencies

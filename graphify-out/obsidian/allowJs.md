@@ -11,9 +11,7 @@ tags:
 
 # allowJs
 
-**Source:** [tsconfig.json:L5](../../tsconfig.json)
-
 ## Connections
-- [[compilerOptions_3]] - `contains` [EXTRACTED]
+- [[compilerOptions]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/compilerOptions

@@ -11,8 +11,6 @@ tags:
 
 # Reset Database
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L338](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Manual Operations]] - `contains` [EXTRACTED]
 

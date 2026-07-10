@@ -45,7 +45,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_deck-validation-comprehensive.test.js]]
+- 15 edges to [[_COMMUNITY_Community 37]]
 - 12 edges to [[_COMMUNITY_parseRequestBody]]
 - 8 edges to [[_COMMUNITY_deckRules.ts]]
 - 5 edges to [[_COMMUNITY_clientDeckValidation.ts]]
@@ -53,7 +53,7 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_prisma.ts]]
 - 1 edge to [[_COMMUNITY_app.interface.ts]]
 - 1 edge to [[_COMMUNITY_WeaponSystemGroup.tsx]]
-- 1 edge to [[_COMMUNITY_SkillRankTracker.tsx]]
+- 1 edge to [[_COMMUNITY_Community 51]]
 
 ## Top bridge nodes
 - [[deckValidation.ts]] - degree 43, connects to 9 communities

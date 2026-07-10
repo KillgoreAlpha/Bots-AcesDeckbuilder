@@ -11,8 +11,6 @@ tags:
 
 # config
 
-**Source:** [middleware.ts:L48](../../middleware.ts)
-
 ## Connections
 - [[middleware.ts]] - `contains` [EXTRACTED]
 

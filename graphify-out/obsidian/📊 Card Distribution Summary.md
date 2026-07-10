@@ -11,8 +11,6 @@ tags:
 
 # 📊 Card Distribution Summary
 
-**Source:** [CARD_IMAGES_SETUP.md:L294](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

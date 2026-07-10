@@ -11,8 +11,6 @@ tags:
 
 # update.ts
 
-**Source:** [pages/api/account/update.ts:L1](../../pages/api/account/update.ts)
-
 ## Connections
 - [[account-update.test.js]] - `imports_from` [EXTRACTED]
 - [[api.ts]] - `imports_from` [EXTRACTED]

@@ -11,9 +11,7 @@ tags:
 
 # @types/bcryptjs
 
-**Source:** [package.json:L44](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

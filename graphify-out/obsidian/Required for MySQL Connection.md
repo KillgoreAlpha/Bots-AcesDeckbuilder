@@ -11,8 +11,6 @@ tags:
 
 # Required for MySQL Connection
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L97](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Configuration]] - `contains` [EXTRACTED]
 

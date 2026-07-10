@@ -24,7 +24,7 @@ members: 15
 - [[migrateCardImage()]] - code - scripts/migrateCardImages.js
 - [[migrateCardImages.js]] - code - scripts/migrateCardImages.js
 - [[migrateImages()]] - code - scripts/migrateCardImages.js
-- [[path_26]] - code - scripts/migrateCardImages.js
+- [[path_12]] - code - scripts/migrateCardImages.js
 
 ## Live Query (requires Dataview plugin)
 

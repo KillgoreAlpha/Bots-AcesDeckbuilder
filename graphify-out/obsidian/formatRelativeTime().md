@@ -11,8 +11,6 @@ tags:
 
 # formatRelativeTime()
 
-**Source:** [lib/dateUtils.ts:L15](../../lib/dateUtils.ts)
-
 ## Connections
 - [[SearchPage()]] - `calls` [EXTRACTED]
 - [[UserProfilePage()]] - `calls` [EXTRACTED]

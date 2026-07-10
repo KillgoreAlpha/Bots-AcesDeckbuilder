@@ -11,8 +11,6 @@ tags:
 
 # Features
 
-**Source:** [README.md:L13](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

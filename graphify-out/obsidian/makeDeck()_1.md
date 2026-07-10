@@ -11,8 +11,6 @@ tags:
 
 # makeDeck()
 
-**Source:** [__tests__/extras-pdf.test.js:L15](../../__tests__/extras-pdf.test.js)
-
 ## Connections
 - [[extras-pdf.test.js]] - `contains` [EXTRACTED]
 

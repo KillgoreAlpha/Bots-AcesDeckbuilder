@@ -11,9 +11,7 @@ tags:
 
 # builder
 
-**Source:** [railway.json:L4](../../railway.json)
-
 ## Connections
-- [[build_4]] - `contains` [EXTRACTED]
+- [[build_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/deploy

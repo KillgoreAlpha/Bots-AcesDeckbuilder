@@ -11,8 +11,6 @@ tags:
 
 # deck-delete-api.test.js
 
-**Source:** [__tests__/deck-delete-api.test.js:L1](../../__tests__/deck-delete-api.test.js)
-
 ## Connections
 - [[id.ts_5]] - `imports_from` [EXTRACTED]
 - [[mockPrisma_8]] - `contains` [EXTRACTED]

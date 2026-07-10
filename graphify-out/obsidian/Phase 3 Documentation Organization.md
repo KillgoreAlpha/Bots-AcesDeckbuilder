@@ -11,8 +11,6 @@ tags:
 
 # Phase 3: Documentation Organization
 
-**Source:** [ORGANIZATION_COMPLETE.md:L23](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎯 Organization Summary]] - `contains` [EXTRACTED]
 

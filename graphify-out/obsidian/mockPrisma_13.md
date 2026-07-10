@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/search-decks-api.test.js:L2](../../__tests__/search-decks-api.test.js)
-
 ## Connections
 - [[search-decks-api.test.js]] - `contains` [EXTRACTED]
 

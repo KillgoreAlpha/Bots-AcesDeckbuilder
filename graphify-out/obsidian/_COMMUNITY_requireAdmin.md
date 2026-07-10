@@ -27,10 +27,10 @@ members: 25
 - [[handler()_12]] - code - pages/api/admin/users/[id]/promote.ts
 - [[handler()_13]] - code - pages/api/admin/users/[id]/unban.ts
 - [[handler()_14]] - code - pages/api/admin/users/index.ts
-- [[index.ts_10]] - code - pages/api/admin/bugs/index.ts
-- [[index.ts_11]] - code - pages/api/admin/logs/index.ts
-- [[index.ts_12]] - code - pages/api/admin/users/[id]/index.ts
-- [[index.ts_13]] - code - pages/api/admin/users/index.ts
+- [[index.ts]] - code - pages/api/admin/bugs/index.ts
+- [[index.ts_1]] - code - pages/api/admin/logs/index.ts
+- [[index.ts_2]] - code - pages/api/admin/users/[id]/index.ts
+- [[index.ts_3]] - code - pages/api/admin/users/index.ts
 - [[promote.ts]] - code - pages/api/admin/users/[id]/promote.ts
 - [[requireAdmin()]] - code - lib/adminUtils.ts
 - [[unban.ts]] - code - pages/api/admin/users/[id]/unban.ts
@@ -45,7 +45,7 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 12 edges to [[_COMMUNITY_prisma.ts]]
-- 3 edges to [[_COMMUNITY_admin-utils.test.js]]
+- 3 edges to [[_COMMUNITY_Community 72]]
 
 ## Top bridge nodes
 - [[adminUtils.ts]] - degree 15, connects to 2 communities

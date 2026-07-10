@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/admin/bugs/\[id\].ts:L1](../../pages/api/admin/bugs/[id].ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_4]] - `contains` [EXTRACTED]

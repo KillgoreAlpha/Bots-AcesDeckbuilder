@@ -1,19 +1,17 @@
 ---
-source_file: "components/admin/UserActions.tsx"
+source_file: "pages/admin/index.tsx"
 type: "code"
-community: "parseErrorMessage"
-location: "L4"
+community: "index.tsx"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/parseErrorMessage
+  - community/indextsx
 ---
 
 # Props
 
-**Source:** [components/admin/UserActions.tsx:L4](../../components/admin/UserActions.tsx)
-
 ## Connections
-- [[UserActions.tsx]] - `contains` [EXTRACTED]
+- [[index.tsx_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/parseErrorMessage
+#graphify/code #graphify/EXTRACTED #community/indextsx

@@ -11,8 +11,6 @@ tags:
 
 # EXTRACTED_PATH
 
-**Source:** [scripts/applyFlavorTextFixes.js:L11](../../scripts/applyFlavorTextFixes.js)
-
 ## Connections
 - [[applyFlavorTextFixes.js]] - `contains` [EXTRACTED]
 

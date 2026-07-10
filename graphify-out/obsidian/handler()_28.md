@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/\[id\]/comments.ts:L5](../../pages/api/decks/[id]/comments.ts)
-
 ## Connections
 - [[comments.ts]] - `contains` [EXTRACTED]
 

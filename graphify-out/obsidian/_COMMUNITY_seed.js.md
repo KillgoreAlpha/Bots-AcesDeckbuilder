@@ -11,9 +11,9 @@ members: 7
 
 ## Members
 - [[SEEDS_PATH]] - code - prisma/seed.js
-- [[fs_7]] - code - prisma/seed.js
-- [[main()_27]] - code - prisma/seed.js
-- [[path_17]] - code - prisma/seed.js
+- [[fs_3]] - code - prisma/seed.js
+- [[main()_2]] - code - prisma/seed.js
+- [[path_3]] - code - prisma/seed.js
 - [[prisma_7]] - code - prisma/seed.js
 - [[seed.js]] - code - prisma/seed.js
 - [[{ PrismaClient }_3]] - code - prisma/seed.js

@@ -11,8 +11,6 @@ tags:
 
 # countDeckCards()
 
-**Source:** [lib/deckValidation.ts:L85](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

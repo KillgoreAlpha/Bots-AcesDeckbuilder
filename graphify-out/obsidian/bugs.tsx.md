@@ -11,13 +11,11 @@ tags:
 
 # bugs.tsx
 
-**Source:** [pages/admin/bugs.tsx:L1](../../pages/admin/bugs.tsx)
-
 ## Connections
 - [[AdminBugsPage()]] - `contains` [EXTRACTED]
 - [[Bug_1]] - `contains` [EXTRACTED]
 - [[BugTicket.tsx]] - `imports_from` [EXTRACTED]
-- [[Props_9]] - `contains` [EXTRACTED]
+- [[Props_5]] - `contains` [EXTRACTED]
 - [[adminApi.ts]] - `imports_from` [EXTRACTED]
 - [[getServerSideProps()_2]] - `contains` [EXTRACTED]
 - [[parseErrorMessage()]] - `imports` [EXTRACTED]

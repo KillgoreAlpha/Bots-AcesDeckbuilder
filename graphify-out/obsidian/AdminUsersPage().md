@@ -11,8 +11,6 @@ tags:
 
 # AdminUsersPage()
 
-**Source:** [pages/admin/users/index.tsx:L48](../../pages/admin/users/index.tsx)
-
 ## Connections
 - [[getPageEntries()]] - `calls` [EXTRACTED]
 - [[index.tsx_2]] - `contains` [EXTRACTED]

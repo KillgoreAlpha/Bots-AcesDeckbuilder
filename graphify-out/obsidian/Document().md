@@ -11,8 +11,6 @@ tags:
 
 # Document()
 
-**Source:** [pages/_document.tsx:L3](../../pages/_document.tsx)
-
 ## Connections
 - [[_document.tsx]] - `contains` [EXTRACTED]
 

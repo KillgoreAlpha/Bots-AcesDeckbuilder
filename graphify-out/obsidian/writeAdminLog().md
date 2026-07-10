@@ -11,8 +11,6 @@ tags:
 
 # writeAdminLog()
 
-**Source:** [lib/adminUtils.ts:L17](../../lib/adminUtils.ts)
-
 ## Connections
 - [[id.ts]] - `imports` [EXTRACTED]
 - [[id.ts_1]] - `imports` [EXTRACTED]
@@ -29,7 +27,7 @@ tags:
 - [[handler()_11]] - `calls` [EXTRACTED]
 - [[handler()_12]] - `calls` [EXTRACTED]
 - [[handler()_13]] - `calls` [EXTRACTED]
-- [[index.ts_12]] - `imports` [EXTRACTED]
+- [[index.ts_2]] - `imports` [EXTRACTED]
 - [[promote.ts]] - `imports` [EXTRACTED]
 - [[unban.ts]] - `imports` [EXTRACTED]
 

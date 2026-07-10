@@ -11,8 +11,6 @@ tags:
 
 # formatOverlapPercentage()
 
-**Source:** [lib/compareUtils.ts:L301](../../lib/compareUtils.ts)
-
 ## Connections
 - [[ComparePage()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

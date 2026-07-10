@@ -11,14 +11,12 @@ tags:
 
 # content.tsx
 
-**Source:** [pages/admin/content.tsx:L1](../../pages/admin/content.tsx)
-
 ## Connections
 - [[AdminComment_1]] - `contains` [EXTRACTED]
 - [[AdminContentPage()]] - `contains` [EXTRACTED]
 - [[AdminDeck_1]] - `contains` [EXTRACTED]
 - [[ContentTable.tsx]] - `imports_from` [EXTRACTED]
-- [[Props_10]] - `contains` [EXTRACTED]
+- [[Props_6]] - `contains` [EXTRACTED]
 - [[adminApi.ts]] - `imports_from` [EXTRACTED]
 - [[getServerSideProps()_3]] - `contains` [EXTRACTED]
 - [[parseErrorMessage()]] - `imports` [EXTRACTED]

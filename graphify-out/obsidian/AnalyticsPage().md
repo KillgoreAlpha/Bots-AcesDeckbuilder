@@ -11,8 +11,6 @@ tags:
 
 # AnalyticsPage()
 
-**Source:** [pages/analytics/index.tsx:L233](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

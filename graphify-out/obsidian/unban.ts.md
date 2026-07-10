@@ -11,8 +11,6 @@ tags:
 
 # unban.ts
 
-**Source:** [pages/api/admin/users/\[id\]/unban.ts:L1](../../pages/api/admin/users/[id]/unban.ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_13]] - `contains` [EXTRACTED]

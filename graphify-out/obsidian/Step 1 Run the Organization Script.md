@@ -11,8 +11,6 @@ tags:
 
 # Step 1: Run the Organization Script
 
-**Source:** [CARD_IMAGES_SETUP.md:L52](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🚀 Quick Setup]] - `contains` [EXTRACTED]
 

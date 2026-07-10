@@ -11,8 +11,6 @@ tags:
 
 # Run Migrations Manually
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L307](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Manual Operations]] - `contains` [EXTRACTED]
 

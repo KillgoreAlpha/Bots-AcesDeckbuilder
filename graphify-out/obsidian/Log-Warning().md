@@ -11,8 +11,6 @@ tags:
 
 # Log-Warning()
 
-**Source:** [scripts/docker-test.ps1:L24](../../scripts/docker-test.ps1)
-
 ## Connections
 - [[Test-DockerCompose()]] - `calls` [EXTRACTED]
 - [[Test-Security()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # SEARCH_HELP_ROWS
 
-**Source:** [lib/cardSearchUtils.ts:L119](../../lib/cardSearchUtils.ts)
-
 ## Connections
 - [[CardFilterSidebar.tsx]] - `imports` [EXTRACTED]
 - [[cardSearchUtils.ts]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # extractTrailingFlavor()
 
-**Source:** [scripts/detectFlavorText.js:L52](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 - [[hasRulesText()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/cards/\[id\].ts:L7](../../pages/api/cards/[id].ts)
-
 ## Connections
 - [[id.ts_4]] - `contains` [EXTRACTED]
 - [[findCardByNumber()]] - `calls` [EXTRACTED]

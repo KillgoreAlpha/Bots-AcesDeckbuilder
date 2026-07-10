@@ -11,8 +11,6 @@ tags:
 
 # deckRules.ts
 
-**Source:** [lib/deckRules.ts:L1](../../lib/deckRules.ts)
-
 ## Connections
 - [[CardCopyCount]] - `contains` [EXTRACTED]
 - [[DEFAULT_DECK_RULES]] - `contains` [EXTRACTED]

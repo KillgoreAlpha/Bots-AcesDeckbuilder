@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/tsconfig.app.json"
+source_file: "tsconfig.json"
 type: "code"
-community: "Community None"
-location: "L12"
+community: "compilerOptions"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/compilerOptions
 ---
 
 # isolatedModules
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/tsconfig.app.json:L12](../../.claude/vendor/understand-anything-plugin/packages/dashboard/tsconfig.app.json)
-
 ## Connections
-- [[compilerOptions_1]] - `contains` [EXTRACTED]
+- [[compilerOptions]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/compilerOptions

@@ -11,8 +11,6 @@ tags:
 
 # WeaponForBP
 
-**Source:** [lib/weaponSystemBP.ts:L3](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[weaponSystemBP.ts]] - `contains` [EXTRACTED]
 

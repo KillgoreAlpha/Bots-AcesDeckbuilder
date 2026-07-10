@@ -11,8 +11,6 @@ tags:
 
 # DeckRow
 
-**Source:** [pages/admin/users/\[id\].tsx:L18](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[id.tsx]] - `contains` [EXTRACTED]
 

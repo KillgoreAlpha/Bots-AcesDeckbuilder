@@ -11,8 +11,6 @@ tags:
 
 # test_build()
 
-**Source:** [scripts/docker-test.sh:L38](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

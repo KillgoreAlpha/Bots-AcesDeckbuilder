@@ -11,8 +11,6 @@ tags:
 
 # ComparisonResult
 
-**Source:** [pages/compare/index.tsx:L12](../../pages/compare/index.tsx)
-
 ## Connections
 - [[index.tsx_4]] - `contains` [EXTRACTED]
 

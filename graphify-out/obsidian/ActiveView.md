@@ -11,8 +11,6 @@ tags:
 
 # ActiveView
 
-**Source:** [components/deck-builder/BuildTab.tsx:L17](../../components/deck-builder/BuildTab.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `contains` [EXTRACTED]
 

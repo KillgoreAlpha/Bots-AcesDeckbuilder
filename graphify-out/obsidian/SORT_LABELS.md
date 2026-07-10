@@ -11,8 +11,6 @@ tags:
 
 # SORT_LABELS
 
-**Source:** [pages/users/\[id\].tsx:L59](../../pages/users/[id].tsx)
-
 ## Connections
 - [[id.tsx_2]] - `contains` [EXTRACTED]
 

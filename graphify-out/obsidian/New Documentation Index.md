@@ -11,8 +11,6 @@ tags:
 
 # New Documentation Index
 
-**Source:** [ORGANIZATION_COMPLETE.md:L305](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📚 Documentation Highlights]] - `contains` [EXTRACTED]
 

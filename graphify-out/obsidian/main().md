@@ -1,23 +1,17 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/critique-storage.mjs"
+source_file: "prisma/seed-admin.js"
 type: "code"
-community: "Community None"
-location: "L183"
+community: "seed-admin.js"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/seed-adminjs
 ---
 
 # main()
 
-**Source:** [.claude/skills/impeccable/scripts/critique-storage.mjs:L183](../../.claude/skills/impeccable/scripts/critique-storage.mjs)
-
 ## Connections
-- [[critique-storage.mjs]] - `contains` [EXTRACTED]
-- [[readLatestSnapshot()]] - `calls` [EXTRACTED]
-- [[readTrend()]] - `calls` [EXTRACTED]
-- [[slugFromTarget()]] - `calls` [EXTRACTED]
-- [[writeSnapshot()]] - `calls` [EXTRACTED]
+- [[seed-admin.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/seed-adminjs

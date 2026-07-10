@@ -11,8 +11,6 @@ tags:
 
 # countWeaponsDeckCards()
 
-**Source:** [lib/clientDeckValidation.ts:L96](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeckClient()]] - `calls` [EXTRACTED]

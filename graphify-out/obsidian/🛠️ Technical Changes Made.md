@@ -11,8 +11,6 @@ tags:
 
 # 🛠️ Technical Changes Made
 
-**Source:** [CARD_IMAGES_SETUP.md:L105](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[1. Updated Image Library (`libcardImages.ts`)]] - `contains` [EXTRACTED]
 - [[2. Enhanced CardImage Component (`componentsuiCardImage.tsx`)]] - `contains` [EXTRACTED]

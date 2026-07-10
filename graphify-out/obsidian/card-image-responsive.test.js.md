@@ -11,8 +11,6 @@ tags:
 
 # card-image-responsive.test.js
 
-**Source:** [__tests__/card-image-responsive.test.js:L1](../../__tests__/card-image-responsive.test.js)
-
 ## Connections
 - [[CardImage.tsx]] - `imports_from` [EXTRACTED]
 

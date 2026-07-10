@@ -11,8 +11,6 @@ tags:
 
 # BASE_EXTRAS
 
-**Source:** [lib/exportUtils.ts:L597](../../lib/exportUtils.ts)
-
 ## Connections
 - [[exportUtils.ts]] - `contains` [EXTRACTED]
 

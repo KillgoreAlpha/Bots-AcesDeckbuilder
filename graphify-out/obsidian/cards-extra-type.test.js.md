@@ -11,8 +11,6 @@ tags:
 
 # cards-extra-type.test.js
 
-**Source:** [__tests__/cards-extra-type.test.js:L1](../../__tests__/cards-extra-type.test.js)
-
 ## Connections
 - [[cards.ts]] - `imports_from` [EXTRACTED]
 - [[getCardCountByType()]] - `imports` [EXTRACTED]

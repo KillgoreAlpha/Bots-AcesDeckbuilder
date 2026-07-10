@@ -17,10 +17,10 @@ members: 12
 - [[client]] - code - scripts/extractCardNames.js
 - [[extractCardName()]] - code - scripts/extractCardNames.js
 - [[extractCardNames.js]] - code - scripts/extractCardNames.js
-- [[fs_13]] - code - scripts/extractCardNames.js
+- [[fs_9]] - code - scripts/extractCardNames.js
 - [[getCardImages()]] - code - scripts/extractCardNames.js
-- [[main()_29]] - code - scripts/extractCardNames.js
-- [[path_23]] - code - scripts/extractCardNames.js
+- [[main()_4]] - code - scripts/extractCardNames.js
+- [[path_9]] - code - scripts/extractCardNames.js
 - [[sleep()]] - code - scripts/extractCardNames.js
 
 ## Live Query (requires Dataview plugin)

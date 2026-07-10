@@ -11,8 +11,6 @@ tags:
 
 # Deployment Checklist
 
-**Source:** [ORGANIZATION_COMPLETE.md:L260](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🚀 Deployment Readiness]] - `contains` [EXTRACTED]
 

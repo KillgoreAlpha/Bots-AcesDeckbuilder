@@ -11,8 +11,6 @@ tags:
 
 # CARD_DIRS
 
-**Source:** [scripts/extractCardNames.js:L22](../../scripts/extractCardNames.js)
-
 ## Connections
 - [[extractCardNames.js]] - `contains` [EXTRACTED]
 

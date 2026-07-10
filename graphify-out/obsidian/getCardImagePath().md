@@ -11,8 +11,6 @@ tags:
 
 # getCardImagePath()
 
-**Source:** [lib/cardImages.ts:L28](../../lib/cardImages.ts)
-
 ## Connections
 - [[CardImage.tsx]] - `imports` [EXTRACTED]
 - [[Deck()]] - `calls` [EXTRACTED]

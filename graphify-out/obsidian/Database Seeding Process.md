@@ -11,8 +11,6 @@ tags:
 
 # Database Seeding Process
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L127](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]
 - [[Seed Script Location]] - `contains` [EXTRACTED]

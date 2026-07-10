@@ -11,8 +11,6 @@ tags:
 
 # clearAllFilters()
 
-**Source:** [lib/searchUtils.ts:L101](../../lib/searchUtils.ts)
-
 ## Connections
 - [[SearchPage()]] - `calls` [EXTRACTED]
 - [[index.tsx_7]] - `imports` [EXTRACTED]

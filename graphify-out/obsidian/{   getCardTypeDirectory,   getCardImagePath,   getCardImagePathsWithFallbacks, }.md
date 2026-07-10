@@ -10,8 +10,6 @@ tags:
 ---
 
 # {
-
-**Source:** [__tests__/card-images.test.js:L1](../../__tests__/card-images.test.js)
   getCardTypeDirectory,
   getCardImagePath,
   getCardImagePathsWithFallbacks,

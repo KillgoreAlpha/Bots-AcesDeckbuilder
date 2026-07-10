@@ -11,8 +11,6 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/index.tsx:L1](../../pages/index.tsx)
-
 ## Connections
 - [[Deck()]] - `imports` [EXTRACTED]
 - [[Home()]] - `contains` [EXTRACTED]

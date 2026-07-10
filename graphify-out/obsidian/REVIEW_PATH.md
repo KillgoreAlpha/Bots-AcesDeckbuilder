@@ -11,8 +11,6 @@ tags:
 
 # REVIEW_PATH
 
-**Source:** [scripts/applyFlavorTextFixes.js:L12](../../scripts/applyFlavorTextFixes.js)
-
 ## Connections
 - [[applyFlavorTextFixes.js]] - `contains` [EXTRACTED]
 

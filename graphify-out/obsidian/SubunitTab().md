@@ -11,8 +11,6 @@ tags:
 
 # SubunitTab()
 
-**Source:** [components/deck-builder/SubunitTab.tsx:L18](../../components/deck-builder/SubunitTab.tsx)
-
 ## Connections
 - [[SubunitTab.tsx]] - `contains` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]

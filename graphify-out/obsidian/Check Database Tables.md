@@ -11,8 +11,6 @@ tags:
 
 # Check Database Tables
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L322](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Manual Operations]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # countPilotDeckCards()
 
-**Source:** [lib/clientDeckValidation.ts:L87](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeckClient()]] - `calls` [EXTRACTED]

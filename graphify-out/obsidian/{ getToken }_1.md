@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/admin-bugs-logs-api.test.js:L16](../../__tests__/admin-bugs-logs-api.test.js)
-
 ## Connections
 - [[admin-bugs-logs-api.test.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # AccountPage()
 
-**Source:** [pages/account.tsx:L36](../../pages/account.tsx)
-
 ## Connections
 - [[account.tsx]] - `contains` [EXTRACTED]
 - [[getCroppedImg()]] - `calls` [EXTRACTED]

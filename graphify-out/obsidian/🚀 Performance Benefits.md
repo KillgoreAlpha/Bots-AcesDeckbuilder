@@ -11,8 +11,6 @@ tags:
 
 # 🚀 Performance Benefits
 
-**Source:** [CARD_IMAGES_SETUP.md:L280](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Docker Compose Files
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L22](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[1. `docker-compose.dev.yml` - Development]] - `contains` [EXTRACTED]
 - [[2. `docker-compose.yml` - General Use]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # MIME_TO_EXT
 
-**Source:** [pages/api/decks/upload-cover.ts:L10](../../pages/api/decks/upload-cover.ts)
-
 ## Connections
 - [[upload-cover.ts]] - `contains` [EXTRACTED]
 

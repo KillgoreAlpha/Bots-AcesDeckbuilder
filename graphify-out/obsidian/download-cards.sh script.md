@@ -11,8 +11,6 @@ tags:
 
 # download-cards.sh script
 
-**Source:** [scripts/download-cards.sh:L1](../../scripts/download-cards.sh)
-
 ## Connections
 - [[download-cards.sh]] - `contains` [EXTRACTED]
 

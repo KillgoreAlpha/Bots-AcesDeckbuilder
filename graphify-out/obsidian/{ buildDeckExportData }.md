@@ -11,8 +11,6 @@ tags:
 
 # { buildDeckExportData }
 
-**Source:** [__tests__/deck-export-api.test.js:L29](../../__tests__/deck-export-api.test.js)
-
 ## Connections
 - [[deck-export-api.test.js]] - `contains` [EXTRACTED]
 

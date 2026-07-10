@@ -11,8 +11,6 @@ tags:
 
 # Immediate (Complete Sprint 6)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L375](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📞 Next Steps]] - `contains` [EXTRACTED]
 

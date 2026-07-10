@@ -11,8 +11,6 @@ tags:
 
 # short_name
 
-**Source:** [public/manifest.json:L3](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

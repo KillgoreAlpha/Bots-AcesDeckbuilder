@@ -11,8 +11,6 @@ tags:
 
 # Scaling
 
-**Source:** [k8s/README.md:L132](../../k8s/README.md)
-
 ## Connections
 - [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # makeDeck()
 
-**Source:** [__tests__/export-utils.test.js:L24](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

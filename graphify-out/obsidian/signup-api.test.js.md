@@ -11,8 +11,6 @@ tags:
 
 # signup-api.test.js
 
-**Source:** [__tests__/signup-api.test.js:L1](../../__tests__/signup-api.test.js)
-
 ## Connections
 - [[prisma_3]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

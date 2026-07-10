@@ -11,8 +11,6 @@ tags:
 
 # CardImageData
 
-**Source:** [lib/exportUtils.ts:L25](../../lib/exportUtils.ts)
-
 ## Connections
 - [[exportUtils.ts]] - `contains` [EXTRACTED]
 

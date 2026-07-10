@@ -11,8 +11,6 @@ tags:
 
 # mockWeaponCard()
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L12](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

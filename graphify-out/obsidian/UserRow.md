@@ -11,8 +11,6 @@ tags:
 
 # UserRow
 
-**Source:** [components/admin/UserTable.tsx:L18](../../components/admin/UserTable.tsx)
-
 ## Connections
 - [[UserTable.tsx]] - `contains` [EXTRACTED]
 

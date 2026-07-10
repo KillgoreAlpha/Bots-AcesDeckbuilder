@@ -11,8 +11,6 @@ tags:
 
 # convert()
 
-**Source:** [scripts/database-to-json.js:L158](../../scripts/database-to-json.js)
-
 ## Connections
 - [[database-to-json.js]] - `contains` [EXTRACTED]
 - [[mapAttack()]] - `indirect_call` [INFERRED]

@@ -50,7 +50,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_DeckCard]]
+- 17 edges to [[_COMMUNITY_Community 32]]
 - 11 edges to [[_COMMUNITY_BuildTab.tsx]]
 - 9 edges to [[_COMMUNITY_app.interface.ts]]
 - 8 edges to [[_COMMUNITY_clientDeckValidation.ts]]
@@ -58,12 +58,12 @@ SORT file.name ASC
 - 6 edges to [[_COMMUNITY_WeaponSystemGroup.tsx]]
 - 5 edges to [[_COMMUNITY_index.tsx]]
 - 3 edges to [[_COMMUNITY_support-unit-loadout.test.js]]
-- 3 edges to [[_COMMUNITY_ExtrasTab.tsx]]
+- 3 edges to [[_COMMUNITY_Community 66]]
 - 2 edges to [[_COMMUNITY_CardImage.tsx]]
 - 2 edges to [[_COMMUNITY__app.tsx]]
-- 1 edge to [[_COMMUNITY_SkillRankTracker.tsx]]
+- 1 edge to [[_COMMUNITY_Community 51]]
 - 1 edge to [[_COMMUNITY_draft-persistence.test.js]]
-- 1 edge to [[_COMMUNITY_deck-validation-comprehensive.test.js]]
+- 1 edge to [[_COMMUNITY_Community 37]]
 
 ## Top bridge nodes
 - [[deck-builder.tsx]] - degree 53, connects to 12 communities

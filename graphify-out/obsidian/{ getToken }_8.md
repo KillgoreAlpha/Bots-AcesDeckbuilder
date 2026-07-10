@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/deck-import.test.js:L24](../../__tests__/deck-import.test.js)
-
 ## Connections
 - [[deck-import.test.js]] - `contains` [EXTRACTED]
 

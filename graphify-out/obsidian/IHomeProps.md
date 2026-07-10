@@ -11,8 +11,6 @@ tags:
 
 # IHomeProps
 
-**Source:** [interfaces/page.interface.ts:L3](../../interfaces/page.interface.ts)
-
 ## Connections
 - [[IDeck]] - `references` [EXTRACTED]
 - [[index.tsx_6]] - `imports` [EXTRACTED]

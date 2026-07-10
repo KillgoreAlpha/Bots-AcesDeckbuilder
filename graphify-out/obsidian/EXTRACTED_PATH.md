@@ -11,8 +11,6 @@ tags:
 
 # EXTRACTED_PATH
 
-**Source:** [scripts/applyExtractedText.js:L14](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[applyExtractedText.js]] - `contains` [EXTRACTED]
 

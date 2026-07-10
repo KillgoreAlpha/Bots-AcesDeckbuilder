@@ -11,14 +11,12 @@ tags:
 
 # getCardsByType()
 
-**Source:** [lib/cards.ts:L176](../../lib/cards.ts)
-
 ## Connections
 - [[cards-extra-type.test.js]] - `imports` [EXTRACTED]
 - [[cards.ts]] - `contains` [EXTRACTED]
 - [[getCachedTable()]] - `calls` [EXTRACTED]
 - [[handler()_25]] - `calls` [EXTRACTED]
-- [[index.ts_14]] - `imports` [EXTRACTED]
+- [[index.ts_4]] - `imports` [EXTRACTED]
 - [[sortAndSlice()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/parseRequestBody

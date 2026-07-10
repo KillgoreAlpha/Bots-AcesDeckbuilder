@@ -11,9 +11,7 @@ tags:
 
 # eslint-config-next
 
-**Source:** [package.json:L52](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

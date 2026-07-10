@@ -11,10 +11,8 @@ tags:
 
 # sleep()
 
-**Source:** [scripts/extractCardNames.js:L37](../../scripts/extractCardNames.js)
-
 ## Connections
 - [[extractCardNames.js]] - `contains` [EXTRACTED]
-- [[main()_29]] - `calls` [EXTRACTED]
+- [[main()_4]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/extractCardNamesjs

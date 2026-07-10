@@ -11,8 +11,6 @@ tags:
 
 # signIn()
 
-**Source:** [pages/api/auth/\[...nextauth\].ts:L82](../../pages/api/auth/[...nextauth].ts)
-
 ## Connections
 - [[...nextauth.ts]] - `contains` [EXTRACTED]
 

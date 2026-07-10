@@ -11,8 +11,6 @@ tags:
 
 # countCardCopies()
 
-**Source:** [lib/clientDeckValidation.ts:L105](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeckClient()]] - `calls` [EXTRACTED]

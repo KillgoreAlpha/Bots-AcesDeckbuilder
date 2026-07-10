@@ -11,9 +11,7 @@ tags:
 
 # Issue: "Migrations failed"
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L259](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
-- [[Troubleshooting_2]] - `contains` [EXTRACTED]
+- [[Troubleshooting]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

@@ -11,8 +11,6 @@ tags:
 
 # middleware()
 
-**Source:** [middleware.ts:L5](../../middleware.ts)
-
 ## Connections
 - [[admin-middleware.test.js]] - `imports` [EXTRACTED]
 - [[middleware.ts]] - `contains` [EXTRACTED]

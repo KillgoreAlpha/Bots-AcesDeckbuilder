@@ -11,8 +11,6 @@ tags:
 
 # Charlie Set (C###)
 
-**Source:** [CARD_IMAGES_SETUP.md:L42](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🎲 Bots and Aces Card Numbering System]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # IWeapon
 
-**Source:** [interfaces/app.interface.ts:L16](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]

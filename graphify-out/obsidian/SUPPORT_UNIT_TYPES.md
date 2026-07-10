@@ -11,8 +11,6 @@ tags:
 
 # SUPPORT_UNIT_TYPES
 
-**Source:** [lib/supportUnitConstraints.ts:L21](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[getEligibleCards()]] - `references` [EXTRACTED]
 - [[supportUnitConstraints.ts]] - `contains` [EXTRACTED]

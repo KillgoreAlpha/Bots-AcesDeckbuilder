@@ -1,24 +1,19 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/core/src/persistence/index.ts"
+source_file: "scripts/organizeCardImages.js"
 type: "code"
-community: "Community None"
-location: "L13"
+community: "organizeCardImages.js"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/organizeCardImagesjs
 ---
 
 # ensureDir()
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/core/src/persistence/index.ts:L13](../../.claude/vendor/understand-anything-plugin/packages/core/src/persistence/index.ts)
-
 ## Connections
-- [[index.ts_4]] - `contains` [EXTRACTED]
-- [[saveConfig()]] - `calls` [EXTRACTED]
-- [[saveDomainGraph()]] - `calls` [EXTRACTED]
-- [[saveFingerprints()]] - `calls` [EXTRACTED]
-- [[saveGraph()]] - `calls` [EXTRACTED]
-- [[saveMeta()]] - `calls` [EXTRACTED]
+- [[copyCardBacks()]] - `calls` [EXTRACTED]
+- [[organizeCardImages()]] - `calls` [EXTRACTED]
+- [[organizeCardImages.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/organizeCardImagesjs

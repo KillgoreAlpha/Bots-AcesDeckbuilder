@@ -11,8 +11,6 @@ tags:
 
 # deck-builder.tsx
 
-**Source:** [pages/deck-builder.tsx:L1](../../pages/deck-builder.tsx)
-
 ## Connections
 - [[ActiveTab]] - `imports` [EXTRACTED]
 - [[BuildTab()]] - `imports` [EXTRACTED]

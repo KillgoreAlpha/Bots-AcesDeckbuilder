@@ -1,19 +1,17 @@
 ---
-source_file: "components/admin/ContentTable.tsx"
+source_file: "pages/admin/content.tsx"
 type: "code"
-community: "ContentTable.tsx"
-location: "L21"
+community: "content.tsx"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ContentTabletsx
+  - community/contenttsx
 ---
 
 # Props
 
-**Source:** [components/admin/ContentTable.tsx:L21](../../components/admin/ContentTable.tsx)
-
 ## Connections
-- [[ContentTable.tsx]] - `contains` [EXTRACTED]
+- [[content.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ContentTabletsx
+#graphify/code #graphify/EXTRACTED #community/contenttsx

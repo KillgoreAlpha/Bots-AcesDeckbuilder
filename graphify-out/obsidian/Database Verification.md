@@ -11,8 +11,6 @@ tags:
 
 # Database Verification:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L77](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[5. Application Verification ✅]] - `contains` [EXTRACTED]
 

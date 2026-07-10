@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/skills/understand/generate-ignore.mjs"
+source_file: "scripts/database-to-json.js"
 type: "code"
-community: "Community None"
-location: "L57"
+community: "database-to-json.js"
+location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/database-to-jsonjs
 ---
 
 # outPath
 
-**Source:** [.claude/skills/understand/generate-ignore.mjs:L57](../../.claude/skills/understand/generate-ignore.mjs)
-
 ## Connections
-- [[generate-ignore.mjs]] - `contains` [EXTRACTED]
+- [[database-to-json.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/database-to-jsonjs

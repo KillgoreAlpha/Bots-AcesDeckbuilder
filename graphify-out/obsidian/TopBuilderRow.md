@@ -11,8 +11,6 @@ tags:
 
 # TopBuilderRow
 
-**Source:** [pages/analytics/index.tsx:L179](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

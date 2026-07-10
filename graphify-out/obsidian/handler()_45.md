@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/uploads/\[...path\].ts:L15](../../pages/api/uploads/[...path].ts)
-
 ## Connections
 - [[...path.ts]] - `contains` [EXTRACTED]
 

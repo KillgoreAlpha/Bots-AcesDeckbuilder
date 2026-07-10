@@ -11,8 +11,6 @@ tags:
 
 # start-app.sh
 
-**Source:** [start-app.sh:L1](../../start-app.sh)
-
 ## Connections
 - [[start-app.sh script]] - `contains` [EXTRACTED]
 

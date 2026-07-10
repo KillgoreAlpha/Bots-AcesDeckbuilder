@@ -1,17 +1,15 @@
 ---
 source_file: "interfaces/app.interface.ts"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L168"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # WeaponSystem
-
-**Source:** [interfaces/app.interface.ts:L168](../../interfaces/app.interface.ts)
 
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
@@ -31,4 +29,4 @@ tags:
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]
 - [[supportUnitConstraints.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

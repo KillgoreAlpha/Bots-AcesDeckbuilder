@@ -11,8 +11,6 @@ tags:
 
 # AVATAR_EXTENSIONS
 
-**Source:** [lib/avatarStorage.ts:L11](../../lib/avatarStorage.ts)
-
 ## Connections
 - [[avatarStorage.ts]] - `contains` [EXTRACTED]
 - [[remove-avatar.ts]] - `imports` [EXTRACTED]

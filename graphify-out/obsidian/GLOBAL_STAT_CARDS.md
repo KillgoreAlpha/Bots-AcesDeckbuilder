@@ -11,8 +11,6 @@ tags:
 
 # GLOBAL_STAT_CARDS
 
-**Source:** [pages/analytics/index.tsx:L132](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

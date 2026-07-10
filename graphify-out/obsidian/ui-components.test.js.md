@@ -11,8 +11,6 @@ tags:
 
 # ui-components.test.js
 
-**Source:** [__tests__/ui-components.test.js:L1](../../__tests__/ui-components.test.js)
-
 ## Connections
 - [[Deck()]] - `imports` [EXTRACTED]
 - [[deck.tsx]] - `imports_from` [EXTRACTED]

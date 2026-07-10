@@ -1,8 +1,8 @@
 ---
-source_file: "components/admin/BugTicket.tsx"
+source_file: "pages/admin/bugs.tsx"
 type: "code"
 community: "bugs.tsx"
-location: "L10"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Props
 
-**Source:** [components/admin/BugTicket.tsx:L10](../../components/admin/BugTicket.tsx)
-
 ## Connections
-- [[BugTicket.tsx]] - `contains` [EXTRACTED]
+- [[bugs.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/bugstsx

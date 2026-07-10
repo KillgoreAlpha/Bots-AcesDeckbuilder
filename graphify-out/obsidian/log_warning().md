@@ -11,8 +11,6 @@ tags:
 
 # log_warning()
 
-**Source:** [scripts/docker-test.sh:L27](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[test_docker_compose()]] - `calls` [EXTRACTED]

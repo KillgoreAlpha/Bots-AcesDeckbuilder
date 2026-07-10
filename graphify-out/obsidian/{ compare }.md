@@ -11,8 +11,6 @@ tags:
 
 # { compare }
 
-**Source:** [__tests__/admin-auth.test.js:L21](../../__tests__/admin-auth.test.js)
-
 ## Connections
 - [[admin-auth.test.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # test_env_variables()
 
-**Source:** [scripts/docker-test.sh:L80](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

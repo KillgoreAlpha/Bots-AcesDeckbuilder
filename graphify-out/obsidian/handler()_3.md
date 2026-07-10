@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/activity.ts:L4](../../pages/api/activity.ts)
-
 ## Connections
 - [[activity.ts]] - `contains` [EXTRACTED]
 

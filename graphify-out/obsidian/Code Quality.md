@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/impeccable/reference/polish.md"
+source_file: "ORGANIZATION_COMPLETE.md"
 type: "document"
 community: "Community None"
-location: "L171"
+location: "L186"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Code Quality
 
-**Source:** [.claude/skills/impeccable/reference/polish.md:L171](../../.claude/skills/impeccable/reference/polish.md)
-
 ## Connections
-- [[Polish Systematically]] - `contains` [EXTRACTED]
+- [[🏗️ Project Status After Organization]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

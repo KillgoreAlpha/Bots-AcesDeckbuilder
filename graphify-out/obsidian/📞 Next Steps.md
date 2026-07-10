@@ -11,8 +11,6 @@ tags:
 
 # 📞 Next Steps
 
-**Source:** [ORGANIZATION_COMPLETE.md:L373](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Immediate (Complete Sprint 6)]] - `contains` [EXTRACTED]
 - [[Medium Term (Phase 6)]] - `contains` [EXTRACTED]

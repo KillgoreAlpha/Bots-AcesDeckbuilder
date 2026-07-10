@@ -11,8 +11,6 @@ tags:
 
 # AdminComment
 
-**Source:** [components/admin/ContentTable.tsx:L12](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 

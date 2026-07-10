@@ -11,8 +11,6 @@ tags:
 
 # updateDeckStatistics()
 
-**Source:** [lib/deckValidation.ts:L1275](../../lib/deckValidation.ts)
-
 ## Connections
 - [[add.ts]] - `imports` [EXTRACTED]
 - [[calculateDeckBuildPoints()]] - `calls` [EXTRACTED]

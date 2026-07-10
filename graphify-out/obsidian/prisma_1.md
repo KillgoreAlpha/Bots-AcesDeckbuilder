@@ -11,8 +11,6 @@ tags:
 
 # prisma
 
-**Source:** [__tests__/cards-extra-type.test.js:L10](../../__tests__/cards-extra-type.test.js)
-
 ## Connections
 - [[cards-extra-type.test.js]] - `contains` [EXTRACTED]
 

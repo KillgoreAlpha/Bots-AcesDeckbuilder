@@ -11,8 +11,6 @@ tags:
 
 # ownDeck
 
-**Source:** [__tests__/deck-listing.test.js:L55](../../__tests__/deck-listing.test.js)
-
 ## Connections
 - [[deck-listing.test.js]] - `contains` [EXTRACTED]
 

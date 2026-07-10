@@ -11,8 +11,6 @@ tags:
 
 # 📈 Progress Summary
 
-**Source:** [ORGANIZATION_COMPLETE.md:L233](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Phase 5 Overall 85.7% Complete]] - `contains` [EXTRACTED]
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]

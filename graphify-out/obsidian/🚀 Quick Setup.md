@@ -11,8 +11,6 @@ tags:
 
 # 🚀 Quick Setup
 
-**Source:** [CARD_IMAGES_SETUP.md:L50](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 - [[Step 1 Run the Organization Script]] - `contains` [EXTRACTED]

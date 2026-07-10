@@ -11,8 +11,6 @@ tags:
 
 # review
 
-**Source:** [scripts/detectFlavorText.js:L79](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

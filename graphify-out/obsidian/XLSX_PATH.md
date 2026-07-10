@@ -11,8 +11,6 @@ tags:
 
 # XLSX_PATH
 
-**Source:** [__tests__/database-excel-integrity.test.js:L14](../../__tests__/database-excel-integrity.test.js)
-
 ## Connections
 - [[database-excel-integrity.test.js]] - `contains` [EXTRACTED]
 

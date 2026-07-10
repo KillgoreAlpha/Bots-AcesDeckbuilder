@@ -11,8 +11,6 @@ tags:
 
 # UPLOADS_DIR
 
-**Source:** [pages/api/uploads/\[...path\].ts:L5](../../pages/api/uploads/[...path].ts)
-
 ## Connections
 - [[...path.ts]] - `contains` [EXTRACTED]
 

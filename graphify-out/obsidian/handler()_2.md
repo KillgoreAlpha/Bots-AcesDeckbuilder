@@ -11,10 +11,7 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/account/upload-avatar.ts:L10](../../pages/api/account/upload-avatar.ts)
-
 ## Connections
-- [[buffer]] - `references` [EXTRACTED]
 - [[getAvatarPath()]] - `calls` [EXTRACTED]
 - [[getAvatarsDir()]] - `calls` [EXTRACTED]
 - [[upload-avatar.ts]] - `contains` [EXTRACTED]

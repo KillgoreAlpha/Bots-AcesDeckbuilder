@@ -11,8 +11,6 @@ tags:
 
 # db
 
-**Source:** [license-server/server.js:L15](../../license-server/server.js)
-
 ## Connections
 - [[server.js]] - `contains` [EXTRACTED]
 

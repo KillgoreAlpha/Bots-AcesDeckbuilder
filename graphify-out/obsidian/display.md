@@ -11,8 +11,6 @@ tags:
 
 # display
 
-**Source:** [public/manifest.json:L6](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

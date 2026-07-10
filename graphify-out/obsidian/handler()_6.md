@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/comments/\[id\].ts:L5](../../pages/api/admin/comments/[id].ts)
-
 ## Connections
 - [[id.ts_1]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # test_security()
 
-**Source:** [scripts/docker-test.sh:L204](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

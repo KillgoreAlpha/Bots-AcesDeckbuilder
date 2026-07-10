@@ -11,8 +11,6 @@ tags:
 
 # resolveCard()
 
-**Source:** [pages/api/decks/import.ts:L12](../../pages/api/decks/import.ts)
-
 ## Connections
 - [[handler()_34]] - `calls` [EXTRACTED]
 - [[import.ts]] - `contains` [EXTRACTED]

@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/BuildTab.tsx"
 type: "code"
-community: "ExtrasTab.tsx"
+community: "Community 66"
 location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/ExtrasTabtsx
+  - community/Community_66
 ---
 
 # BuildTab()
-
-**Source:** [components/deck-builder/BuildTab.tsx:L59](../../components/deck-builder/BuildTab.tsx)
 
 ## Connections
 - [[BuildTab.tsx]] - `contains` [EXTRACTED]
@@ -19,4 +17,4 @@ tags:
 - [[useCardTooltip()]] - `calls` [EXTRACTED]
 - [[useExtrasCatalog()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/ExtrasTabtsx
+#graphify/code #graphify/EXTRACTED #community/Community_66

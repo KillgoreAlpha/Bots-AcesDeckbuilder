@@ -11,8 +11,6 @@ tags:
 
 # ComparePage()
 
-**Source:** [pages/compare/index.tsx:L19](../../pages/compare/index.tsx)
-
 ## Connections
 - [[exportComparisonCSV()]] - `calls` [EXTRACTED]
 - [[exportComparisonJSON()]] - `calls` [EXTRACTED]

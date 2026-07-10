@@ -14,8 +14,8 @@ members: 7
 - [[REVIEW_PATH]] - code - scripts/applyFlavorTextFixes.js
 - [[applyFlavorTextFixes.js]] - code - scripts/applyFlavorTextFixes.js
 - [[extracted_1]] - code - scripts/applyFlavorTextFixes.js
-- [[fs_9]] - code - scripts/applyFlavorTextFixes.js
-- [[path_19]] - code - scripts/applyFlavorTextFixes.js
+- [[fs_5]] - code - scripts/applyFlavorTextFixes.js
+- [[path_5]] - code - scripts/applyFlavorTextFixes.js
 - [[review]] - code - scripts/applyFlavorTextFixes.js
 
 ## Live Query (requires Dataview plugin)

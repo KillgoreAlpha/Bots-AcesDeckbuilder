@@ -11,8 +11,6 @@ tags:
 
 # CommentSection()
 
-**Source:** [components/social/CommentSection.tsx:L34](../../components/social/CommentSection.tsx)
-
 ## Connections
 - [[CommentSection.tsx]] - `contains` [EXTRACTED]
 

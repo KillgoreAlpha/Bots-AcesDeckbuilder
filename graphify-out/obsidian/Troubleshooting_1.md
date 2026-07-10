@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/obsidian-bases/SKILL.md"
+source_file: "k8s/README.md"
 type: "document"
 community: "Community None"
-location: "L433"
+location: "L162"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,11 +11,7 @@ tags:
 
 # Troubleshooting
 
-**Source:** [.claude/skills/obsidian-bases/SKILL.md:L433](../../.claude/skills/obsidian-bases/SKILL.md)
-
 ## Connections
-- [[Common Formula Errors]] - `contains` [EXTRACTED]
-- [[Obsidian Bases Skill]] - `contains` [EXTRACTED]
-- [[YAML Syntax Errors]] - `contains` [EXTRACTED]
+- [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

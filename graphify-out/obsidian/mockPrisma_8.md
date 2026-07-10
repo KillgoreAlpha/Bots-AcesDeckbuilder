@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/deck-delete-api.test.js:L5](../../__tests__/deck-delete-api.test.js)
-
 ## Connections
 - [[deck-delete-api.test.js]] - `contains` [EXTRACTED]
 

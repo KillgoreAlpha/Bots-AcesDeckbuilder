@@ -11,8 +11,6 @@ tags:
 
 # write_env_file()
 
-**Source:** [docker-entrypoint.sh:L85](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh]] - `defines` [EXTRACTED]
 - [[docker-entrypoint.sh script]] - `calls` [EXTRACTED]

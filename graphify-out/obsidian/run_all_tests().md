@@ -11,8 +11,6 @@ tags:
 
 # run_all_tests()
 
-**Source:** [scripts/docker-test.sh:L227](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

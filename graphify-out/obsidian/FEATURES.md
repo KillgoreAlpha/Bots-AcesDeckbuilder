@@ -11,8 +11,6 @@ tags:
 
 # FEATURES
 
-**Source:** [components/pwa/InstallPrompt.tsx:L15](../../components/pwa/InstallPrompt.tsx)
-
 ## Connections
 - [[InstallPrompt.tsx]] - `contains` [EXTRACTED]
 

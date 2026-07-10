@@ -11,8 +11,6 @@ tags:
 
 # INPUT_PATH
 
-**Source:** [scripts/detectFlavorText.js:L13](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

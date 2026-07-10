@@ -11,8 +11,6 @@ tags:
 
 # WeaponSystemGroup.tsx
 
-**Source:** [components/deck-builder/WeaponSystemGroup.tsx:L1](../../components/deck-builder/WeaponSystemGroup.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]
 - [[CardTooltip.tsx]] - `imports_from` [EXTRACTED]

@@ -11,10 +11,8 @@ tags:
 
 # downloadDeckAsCSV()
 
-**Source:** [lib/exportUtils.ts:L587](../../lib/exportUtils.ts)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[downloadTextFile()]] - `calls` [EXTRACTED]
 - [[exportDeckAsCSV()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]

@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/CompoundVariableTab.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # CompoundVariableTab.tsx
-
-**Source:** [components/deck-builder/CompoundVariableTab.tsx:L1](../../components/deck-builder/CompoundVariableTab.tsx)
 
 ## Connections
 - [[CardTooltip.tsx]] - `imports_from` [EXTRACTED]
@@ -33,4 +31,4 @@ tags:
 - [[weapon-system-wizard.test.js]] - `imports_from` [EXTRACTED]
 - [[weaponSystemBP.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

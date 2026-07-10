@@ -11,8 +11,6 @@ tags:
 
 # about.tsx
 
-**Source:** [pages/about.tsx:L1](../../pages/about.tsx)
-
 ## Connections
 - [[About()]] - `contains` [EXTRACTED]
 

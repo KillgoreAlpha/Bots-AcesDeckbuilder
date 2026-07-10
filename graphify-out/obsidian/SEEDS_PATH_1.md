@@ -11,8 +11,6 @@ tags:
 
 # SEEDS_PATH
 
-**Source:** [scripts/extractCardText.js:L15](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
 

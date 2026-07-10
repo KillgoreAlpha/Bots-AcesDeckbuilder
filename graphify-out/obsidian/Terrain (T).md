@@ -11,8 +11,6 @@ tags:
 
 # Terrain (T##)
 
-**Source:** [CARD_IMAGES_SETUP.md:L47](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🎲 Bots and Aces Card Numbering System]] - `contains` [EXTRACTED]
 

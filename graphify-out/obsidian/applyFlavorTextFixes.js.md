@@ -11,14 +11,12 @@ tags:
 
 # applyFlavorTextFixes.js
 
-**Source:** [scripts/applyFlavorTextFixes.js:L1](../../scripts/applyFlavorTextFixes.js)
-
 ## Connections
 - [[EXTRACTED_PATH_1]] - `contains` [EXTRACTED]
 - [[REVIEW_PATH]] - `contains` [EXTRACTED]
 - [[extracted_1]] - `contains` [EXTRACTED]
-- [[fs_9]] - `contains` [EXTRACTED]
-- [[path_19]] - `contains` [EXTRACTED]
+- [[fs_5]] - `contains` [EXTRACTED]
+- [[path_5]] - `contains` [EXTRACTED]
 - [[review]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/applyFlavorTextFixesjs

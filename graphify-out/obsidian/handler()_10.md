@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/\[id\]/demote.ts:L5](../../pages/api/admin/users/[id]/demote.ts)
-
 ## Connections
 - [[demote.ts]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]

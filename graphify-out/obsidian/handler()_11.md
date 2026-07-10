@@ -11,10 +11,8 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/\[id\]/index.ts:L5](../../pages/api/admin/users/[id]/index.ts)
-
 ## Connections
-- [[index.ts_12]] - `contains` [EXTRACTED]
+- [[index.ts_2]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]
 - [[writeAdminLog()]] - `calls` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # prisma
 
-**Source:** [prisma/seed-admin.js:L4](../../prisma/seed-admin.js)
-
 ## Connections
 - [[seed-admin.js]] - `contains` [EXTRACTED]
 

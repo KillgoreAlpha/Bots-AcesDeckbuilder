@@ -11,8 +11,6 @@ tags:
 
 # ammoWeapon()
 
-**Source:** [__tests__/client-deck-validation.test.js:L424](../../__tests__/client-deck-validation.test.js)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `contains` [EXTRACTED]
 

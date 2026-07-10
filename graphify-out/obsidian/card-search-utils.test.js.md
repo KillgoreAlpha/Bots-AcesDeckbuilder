@@ -11,8 +11,6 @@ tags:
 
 # card-search-utils.test.js
 
-**Source:** [__tests__/card-search-utils.test.js:L1](../../__tests__/card-search-utils.test.js)
-
 ## Connections
 - [[cardSearchUtils.ts]] - `imports_from` [EXTRACTED]
 - [[matchesQuery()]] - `imports` [EXTRACTED]

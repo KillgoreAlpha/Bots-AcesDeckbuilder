@@ -11,8 +11,6 @@ tags:
 
 # setupVariable()
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L218](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

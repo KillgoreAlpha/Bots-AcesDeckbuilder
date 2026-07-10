@@ -11,8 +11,6 @@ tags:
 
 # MIME_TYPES
 
-**Source:** [pages/api/uploads/\[...path\].ts:L7](../../pages/api/uploads/[...path].ts)
-
 ## Connections
 - [[...path.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # analytics-cron.sh
 
-**Source:** [analytics-cron.sh:L1](../../analytics-cron.sh)
-
 ## Connections
 - [[analytics-cron.sh script]] - `contains` [EXTRACTED]
 

@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/impeccable/reference/live.md"
+source_file: "DOCKER_DATABASE_SETUP.md"
 type: "document"
 community: "Community None"
-location: "L714"
+location: "L213"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,9 +11,11 @@ tags:
 
 # Troubleshooting
 
-**Source:** [.claude/skills/impeccable/reference/live.md:L714](../../.claude/skills/impeccable/reference/live.md)
-
 ## Connections
-- [[First-time setup (config missing or invalid)]] - `contains` [EXTRACTED]
+- [[Docker Database Setup Guide]] - `contains` [EXTRACTED]
+- [[Issue Can't reach database server]] - `contains` [EXTRACTED]
+- [[Issue Container keeps restarting]] - `contains` [EXTRACTED]
+- [[Issue Migrations failed]] - `contains` [EXTRACTED]
+- [[Issue Seeding failed]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

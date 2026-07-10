@@ -11,8 +11,6 @@ tags:
 
 # 📊 Project Metrics
 
-**Source:** [ORGANIZATION_COMPLETE.md:L194](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]
 

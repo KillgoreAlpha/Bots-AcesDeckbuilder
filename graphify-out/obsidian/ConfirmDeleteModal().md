@@ -11,8 +11,6 @@ tags:
 
 # ConfirmDeleteModal()
 
-**Source:** [components/admin/ContentTable.tsx:L28](../../components/admin/ContentTable.tsx)
-
 ## Connections
 - [[ContentTable.tsx]] - `contains` [EXTRACTED]
 

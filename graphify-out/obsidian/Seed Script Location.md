@@ -11,8 +11,6 @@ tags:
 
 # Seed Script Location
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L150](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Seeding Process]] - `contains` [EXTRACTED]
 

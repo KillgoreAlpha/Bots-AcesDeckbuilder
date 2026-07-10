@@ -11,8 +11,6 @@ tags:
 
 # remove-avatar.ts
 
-**Source:** [pages/api/account/remove-avatar.ts:L1](../../pages/api/account/remove-avatar.ts)
-
 ## Connections
 - [[AVATAR_EXTENSIONS]] - `imports` [EXTRACTED]
 - [[avatarStorage.ts]] - `imports_from` [EXTRACTED]

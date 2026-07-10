@@ -11,8 +11,6 @@ tags:
 
 # DataTableProps
 
-**Source:** [components/admin/DataTable.tsx:L12](../../components/admin/DataTable.tsx)
-
 ## Connections
 - [[DataTable.tsx]] - `contains` [EXTRACTED]
 

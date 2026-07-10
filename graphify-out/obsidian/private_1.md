@@ -1,19 +1,17 @@
 ---
-source_file: "license-server/package.json"
+source_file: "package.json"
 type: "code"
-community: "package.json"
+community: "devDependencies"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/packagejson
+  - community/devDependencies
 ---
 
 # private
 
-**Source:** [license-server/package.json:L4](../../license-server/package.json)
-
 ## Connections
-- [[package.json_5]] - `contains` [EXTRACTED]
+- [[package.json_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/packagejson
+#graphify/code #graphify/EXTRACTED #community/devDependencies

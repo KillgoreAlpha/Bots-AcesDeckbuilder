@@ -11,8 +11,6 @@ tags:
 
 # FilterType
 
-**Source:** [pages/activity/index.tsx:L17](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # sheetToRows()
 
-**Source:** [scripts/database-to-json.js:L38](../../scripts/database-to-json.js)
-
 ## Connections
 - [[convert()]] - `calls` [EXTRACTED]
 - [[database-to-json.js]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # docker-entrypoint.sh
 
-**Source:** [docker-entrypoint.sh:L1](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh script]] - `contains` [EXTRACTED]
 - [[gen_secret()]] - `defines` [EXTRACTED]

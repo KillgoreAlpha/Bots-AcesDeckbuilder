@@ -11,8 +11,6 @@ tags:
 
 # http
 
-**Source:** [scripts/check-license.js:L4](../../scripts/check-license.js)
-
 ## Connections
 - [[check-license.js]] - `contains` [EXTRACTED]
 

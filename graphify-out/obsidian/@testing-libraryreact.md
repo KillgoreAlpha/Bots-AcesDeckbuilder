@@ -11,9 +11,7 @@ tags:
 
 # @testing-library/react
 
-**Source:** [package.json:L43](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

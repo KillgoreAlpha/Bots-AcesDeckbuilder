@@ -11,8 +11,6 @@ tags:
 
 # getSkillRanksForLevel()
 
-**Source:** [lib/deckRules.ts:L112](../../lib/deckRules.ts)
-
 ## Connections
 - [[PilotLevelSelector()]] - `calls` [EXTRACTED]
 - [[PilotLevelSelector.tsx]] - `imports` [EXTRACTED]

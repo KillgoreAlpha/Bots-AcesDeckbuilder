@@ -11,8 +11,6 @@ tags:
 
 # AdminBugsPage()
 
-**Source:** [pages/admin/bugs.tsx:L18](../../pages/admin/bugs.tsx)
-
 ## Connections
 - [[bugs.tsx]] - `contains` [EXTRACTED]
 - [[parseErrorMessage()]] - `calls` [EXTRACTED]

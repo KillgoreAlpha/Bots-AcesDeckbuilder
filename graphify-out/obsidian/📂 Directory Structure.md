@@ -11,8 +11,6 @@ tags:
 
 # 📂 Directory Structure
 
-**Source:** [CARD_IMAGES_SETUP.md:L15](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

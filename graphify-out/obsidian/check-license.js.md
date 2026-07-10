@@ -11,15 +11,13 @@ tags:
 
 # check-license.js
 
-**Source:** [scripts/check-license.js:L1](../../scripts/check-license.js)
-
 ## Connections
 - [[fetchValidation()]] - `contains` [EXTRACTED]
-- [[fs_10]] - `contains` [EXTRACTED]
+- [[fs_6]] - `contains` [EXTRACTED]
 - [[http]] - `contains` [EXTRACTED]
 - [[https]] - `contains` [EXTRACTED]
-- [[main()_28]] - `contains` [EXTRACTED]
-- [[readCache()_1]] - `contains` [EXTRACTED]
+- [[main()_3]] - `contains` [EXTRACTED]
+- [[readCache()]] - `contains` [EXTRACTED]
 - [[writeCache()]] - `contains` [EXTRACTED]
 - [[writeStatus()]] - `contains` [EXTRACTED]
 

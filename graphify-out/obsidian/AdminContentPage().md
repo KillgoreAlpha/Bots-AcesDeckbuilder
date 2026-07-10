@@ -11,8 +11,6 @@ tags:
 
 # AdminContentPage()
 
-**Source:** [pages/admin/content.tsx:L29](../../pages/admin/content.tsx)
-
 ## Connections
 - [[content.tsx]] - `contains` [EXTRACTED]
 

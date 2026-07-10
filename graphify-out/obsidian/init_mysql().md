@@ -11,8 +11,6 @@ tags:
 
 # init_mysql()
 
-**Source:** [docker-entrypoint.sh:L113](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh]] - `defines` [EXTRACTED]
 - [[docker-entrypoint.sh script]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # forgot-password.tsx
 
-**Source:** [pages/auth/forgot-password.tsx:L1](../../pages/auth/forgot-password.tsx)
-
 ## Connections
 - [[ForgotPasswordPage()]] - `contains` [EXTRACTED]
 

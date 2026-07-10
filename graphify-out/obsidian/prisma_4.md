@@ -11,10 +11,8 @@ tags:
 
 # prisma
 
-**Source:** [package.json:L57](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

@@ -11,8 +11,6 @@ tags:
 
 # SKILL_RANKS_BY_LEVEL
 
-**Source:** [lib/deckRules.ts:L68](../../lib/deckRules.ts)
-
 ## Connections
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 

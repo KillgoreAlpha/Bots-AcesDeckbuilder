@@ -11,8 +11,6 @@ tags:
 
 # FILTER_TABS
 
-**Source:** [pages/activity/index.tsx:L21](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

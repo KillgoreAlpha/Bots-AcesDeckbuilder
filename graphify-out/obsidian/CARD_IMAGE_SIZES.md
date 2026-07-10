@@ -11,8 +11,6 @@ tags:
 
 # CARD_IMAGE_SIZES
 
-**Source:** [lib/cardImages.ts:L143](../../lib/cardImages.ts)
-
 ## Connections
 - [[CardImage.tsx]] - `imports` [EXTRACTED]
 - [[cardImages.ts]] - `contains` [EXTRACTED]

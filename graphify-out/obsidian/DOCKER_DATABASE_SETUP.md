@@ -11,8 +11,6 @@ tags:
 
 # DOCKER_DATABASE_SETUP.md
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L1](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]
 

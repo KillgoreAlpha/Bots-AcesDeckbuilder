@@ -11,13 +11,11 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/admin/users/index.tsx:L1](../../pages/admin/users/index.tsx)
-
 ## Connections
 - [[AdminUser_1]] - `contains` [EXTRACTED]
 - [[AdminUsersPage()]] - `contains` [EXTRACTED]
 - [[PageEntry]] - `contains` [EXTRACTED]
-- [[Props_13]] - `contains` [EXTRACTED]
+- [[Props_9]] - `contains` [EXTRACTED]
 - [[UserTable.tsx]] - `imports_from` [EXTRACTED]
 - [[getPageEntries()]] - `contains` [EXTRACTED]
 - [[getServerSideProps()_6]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # signup.tsx
 
-**Source:** [pages/auth/signup.tsx:L1](../../pages/auth/signup.tsx)
-
 ## Connections
 - [[FieldErrors]] - `contains` [EXTRACTED]
 - [[SignupPage()]] - `contains` [EXTRACTED]

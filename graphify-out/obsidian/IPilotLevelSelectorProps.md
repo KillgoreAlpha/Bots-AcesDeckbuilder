@@ -11,8 +11,6 @@ tags:
 
 # IPilotLevelSelectorProps
 
-**Source:** [components/ui/PilotLevelSelector.tsx:L4](../../components/ui/PilotLevelSelector.tsx)
-
 ## Connections
 - [[PilotLevelSelector.tsx]] - `contains` [EXTRACTED]
 

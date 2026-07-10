@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/admin/decks/\[id\].ts:L1](../../pages/api/admin/decks/[id].ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_7]] - `contains` [EXTRACTED]

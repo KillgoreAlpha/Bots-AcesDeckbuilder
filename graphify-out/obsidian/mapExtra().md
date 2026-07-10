@@ -11,8 +11,6 @@ tags:
 
 # mapExtra()
 
-**Source:** [scripts/database-to-json.js:L141](../../scripts/database-to-json.js)
-
 ## Connections
 - [[convert()]] - `indirect_call` [INFERRED]
 - [[database-to-json.js]] - `contains` [EXTRACTED]

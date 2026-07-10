@@ -11,8 +11,6 @@ tags:
 
 # validateSkillRanks()
 
-**Source:** [lib/clientDeckValidation.ts:L130](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[getSkillRanksForLevel()]] - `calls` [EXTRACTED]

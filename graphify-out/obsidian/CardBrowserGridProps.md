@@ -11,8 +11,6 @@ tags:
 
 # CardBrowserGridProps
 
-**Source:** [components/deck-builder/CardBrowserGrid.tsx:L7](../../components/deck-builder/CardBrowserGrid.tsx)
-
 ## Connections
 - [[CardBrowserGrid.tsx]] - `contains` [EXTRACTED]
 - [[IAttack]] - `references` [EXTRACTED]

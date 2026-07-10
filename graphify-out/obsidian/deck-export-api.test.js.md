@@ -11,8 +11,6 @@ tags:
 
 # deck-export-api.test.js
 
-**Source:** [__tests__/deck-export-api.test.js:L1](../../__tests__/deck-export-api.test.js)
-
 ## Connections
 - [[PRIVATE_DECK]] - `contains` [EXTRACTED]
 - [[PUBLIC_DECK]] - `contains` [EXTRACTED]

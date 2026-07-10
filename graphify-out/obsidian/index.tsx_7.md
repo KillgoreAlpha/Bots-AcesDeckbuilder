@@ -11,14 +11,12 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/search/index.tsx:L1](../../pages/search/index.tsx)
-
 ## Connections
 - [[CardImage.tsx]] - `imports_from` [EXTRACTED]
 - [[FlippableCardImage()]] - `contains` [EXTRACTED]
 - [[SEARCH_HELP_ROWS]] - `imports` [EXTRACTED]
 - [[SearchPage()]] - `contains` [EXTRACTED]
-- [[SearchResult_1]] - `contains` [EXTRACTED]
+- [[SearchResult]] - `contains` [EXTRACTED]
 - [[buildQueryString()]] - `imports` [EXTRACTED]
 - [[cardSearchUtils.ts]] - `imports_from` [EXTRACTED]
 - [[cardTagUtils.ts]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # CARD_IMAGES_SETUP.md
 
-**Source:** [CARD_IMAGES_SETUP.md:L1](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

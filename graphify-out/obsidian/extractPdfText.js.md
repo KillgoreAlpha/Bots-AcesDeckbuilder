@@ -11,11 +11,9 @@ tags:
 
 # extractPdfText.js
 
-**Source:** [scripts/extractPdfText.js:L1](../../scripts/extractPdfText.js)
-
 ## Connections
 - [[extractPdfText()]] - `indirect_call` [INFERRED]
-- [[fs_15]] - `contains` [EXTRACTED]
-- [[path_25]] - `contains` [EXTRACTED]
+- [[fs_11]] - `contains` [EXTRACTED]
+- [[path_11]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/dependencies

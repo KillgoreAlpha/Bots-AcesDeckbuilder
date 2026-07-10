@@ -11,8 +11,6 @@ tags:
 
 # TerrainTabProps
 
-**Source:** [components/deck-builder/TerrainTab.tsx:L5](../../components/deck-builder/TerrainTab.tsx)
-
 ## Connections
 - [[TerrainTab.tsx]] - `contains` [EXTRACTED]
 

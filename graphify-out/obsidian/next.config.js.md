@@ -11,8 +11,6 @@ tags:
 
 # next.config.js
 
-**Source:** [next.config.js:L1](../../next.config.js)
-
 ## Connections
 - [[nextConfig]] - `contains` [EXTRACTED]
 

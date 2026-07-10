@@ -11,8 +11,6 @@ tags:
 
 # 📦 What's Included
 
-**Source:** [CARD_IMAGES_SETUP.md:L233](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 - [[Key Features]] - `contains` [EXTRACTED]

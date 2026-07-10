@@ -11,8 +11,6 @@ tags:
 
 # validateSkillRanks()
 
-**Source:** [lib/deckValidation.ts:L165](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deck-validation-comprehensive.test.js]] - `imports` [EXTRACTED]
 - [[deckValidation.ts]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/admin/comments/\[id\].ts:L1](../../pages/api/admin/comments/[id].ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_6]] - `contains` [EXTRACTED]

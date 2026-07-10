@@ -11,8 +11,6 @@ tags:
 
 # 🎯 Overview
 
-**Source:** [CARD_IMAGES_SETUP.md:L5](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

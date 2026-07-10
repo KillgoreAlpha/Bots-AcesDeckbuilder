@@ -11,8 +11,6 @@ tags:
 
 # Development (`docker-compose.dev.yml`):
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L158](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[Environment Variables]] - `contains` [EXTRACTED]
 

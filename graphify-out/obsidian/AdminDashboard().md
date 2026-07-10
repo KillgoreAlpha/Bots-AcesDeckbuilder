@@ -11,8 +11,6 @@ tags:
 
 # AdminDashboard()
 
-**Source:** [pages/admin/index.tsx:L33](../../pages/admin/index.tsx)
-
 ## Connections
 - [[index.tsx_1]] - `contains` [EXTRACTED]
 

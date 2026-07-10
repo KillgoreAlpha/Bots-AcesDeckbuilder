@@ -11,8 +11,6 @@ tags:
 
 # IDeckProps
 
-**Source:** [interfaces/ui.interface.ts:L3](../../interfaces/ui.interface.ts)
-
 ## Connections
 - [[IDeck]] - `references` [EXTRACTED]
 - [[deck.tsx]] - `imports` [EXTRACTED]

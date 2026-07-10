@@ -11,8 +11,6 @@ tags:
 
 # admin-bugs-logs-api.test.js
 
-**Source:** [__tests__/admin-bugs-logs-api.test.js:L1](../../__tests__/admin-bugs-logs-api.test.js)
-
 ## Connections
 - [[SAMPLE_BUGS]] - `contains` [EXTRACTED]
 - [[mockPrisma_2]] - `contains` [EXTRACTED]

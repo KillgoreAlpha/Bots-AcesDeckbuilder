@@ -11,8 +11,6 @@ tags:
 
 # TIME_PERIODS
 
-**Source:** [pages/analytics/index.tsx:L118](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

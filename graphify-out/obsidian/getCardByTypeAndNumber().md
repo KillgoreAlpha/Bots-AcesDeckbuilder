@@ -11,8 +11,6 @@ tags:
 
 # getCardByTypeAndNumber()
 
-**Source:** [lib/deckValidation.ts:L962](../../lib/deckValidation.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deckValidation.ts]] - `contains` [EXTRACTED]

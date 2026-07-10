@@ -11,8 +11,6 @@ tags:
 
 # my-decks.tsx
 
-**Source:** [pages/my-decks.tsx:L1](../../pages/my-decks.tsx)
-
 ## Connections
 - [[DECK_CARD_LIST_RELATIONS]] - `imports` [EXTRACTED]
 - [[Deck()]] - `imports` [EXTRACTED]

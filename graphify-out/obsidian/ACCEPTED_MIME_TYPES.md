@@ -11,8 +11,6 @@ tags:
 
 # ACCEPTED_MIME_TYPES
 
-**Source:** [pages/api/decks/upload-cover.ts:L8](../../pages/api/decks/upload-cover.ts)
-
 ## Connections
 - [[handler()_38]] - `references` [EXTRACTED]
 - [[upload-cover.ts]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # ParsedQuery
 
-**Source:** [lib/cardSearchUtils.ts:L1](../../lib/cardSearchUtils.ts)
-
 ## Connections
 - [[cardSearchUtils.ts]] - `contains` [EXTRACTED]
 

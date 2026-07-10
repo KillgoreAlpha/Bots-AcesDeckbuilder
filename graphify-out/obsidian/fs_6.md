@@ -1,19 +1,17 @@
 ---
-source_file: "prisma/seed-precons.js"
+source_file: "scripts/check-license.js"
 type: "code"
-community: "seed-precons.js"
-location: "L3"
+community: "check-license.js"
+location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/seed-preconsjs
+  - community/check-licensejs
 ---
 
 # fs
 
-**Source:** [prisma/seed-precons.js:L3](../../prisma/seed-precons.js)
-
 ## Connections
-- [[seed-precons.js]] - `contains` [EXTRACTED]
+- [[check-license.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/seed-preconsjs
+#graphify/code #graphify/EXTRACTED #community/check-licensejs

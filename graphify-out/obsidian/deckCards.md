@@ -11,8 +11,6 @@ tags:
 
 # deckCards
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L20](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

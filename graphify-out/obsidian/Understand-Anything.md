@@ -11,8 +11,6 @@ tags:
 
 # Understand-Anything
 
-**Source:** [README.md:L197](../../README.md)
-
 ## Connections
 - [[Knowledge Graph]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # detectFlavorText.js
 
-**Source:** [scripts/detectFlavorText.js:L1](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[INPUT_PATH]] - `contains` [EXTRACTED]
 - [[OUTPUT_PATH]] - `contains` [EXTRACTED]
@@ -20,10 +18,10 @@ tags:
 - [[data]] - `contains` [EXTRACTED]
 - [[extractFlavorParagraphs()]] - `contains` [EXTRACTED]
 - [[extractTrailingFlavor()]] - `contains` [EXTRACTED]
-- [[fs_12]] - `contains` [EXTRACTED]
+- [[fs_8]] - `contains` [EXTRACTED]
 - [[hasRulesText()]] - `contains` [EXTRACTED]
 - [[mixedCount]] - `contains` [EXTRACTED]
-- [[path_22]] - `contains` [EXTRACTED]
+- [[path_8]] - `contains` [EXTRACTED]
 - [[pureCount]] - `contains` [EXTRACTED]
 - [[review_1]] - `contains` [EXTRACTED]
 

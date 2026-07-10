@@ -11,8 +11,6 @@ tags:
 
 # scope
 
-**Source:** [public/manifest.json:L10](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

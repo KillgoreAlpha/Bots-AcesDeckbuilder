@@ -11,8 +11,6 @@ tags:
 
 # cardSearchUtils.ts
 
-**Source:** [lib/cardSearchUtils.ts:L1](../../lib/cardSearchUtils.ts)
-
 ## Connections
 - [[CardFilterSidebar.tsx]] - `imports_from` [EXTRACTED]
 - [[ParsedQuery]] - `contains` [EXTRACTED]

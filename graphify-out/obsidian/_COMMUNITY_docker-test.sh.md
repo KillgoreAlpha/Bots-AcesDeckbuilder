@@ -10,7 +10,7 @@ members: 14
 **Members:** 14 nodes
 
 ## Members
-- [[cleanup()_2]] - code - scripts/docker-test.sh
+- [[cleanup()_1]] - code - scripts/docker-test.sh
 - [[docker-test.sh]] - code - scripts/docker-test.sh
 - [[docker-test.sh script]] - code - scripts/docker-test.sh
 - [[log_error()]] - code - scripts/docker-test.sh

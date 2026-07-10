@@ -11,8 +11,6 @@ tags:
 
 # DeckStats
 
-**Source:** [components/deck-builder/BuildTab.tsx:L19](../../components/deck-builder/BuildTab.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `contains` [EXTRACTED]
 

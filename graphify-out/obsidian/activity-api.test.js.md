@@ -11,8 +11,6 @@ tags:
 
 # activity-api.test.js
 
-**Source:** [__tests__/activity-api.test.js:L1](../../__tests__/activity-api.test.js)
-
 ## Connections
 - [[VALID_DECK]] - `contains` [EXTRACTED]
 - [[activity.ts]] - `imports_from` [EXTRACTED]

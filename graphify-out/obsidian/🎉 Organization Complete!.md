@@ -11,8 +11,6 @@ tags:
 
 # 🎉 Organization Complete!
 
-**Source:** [ORGANIZATION_COMPLETE.md:L361](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[Project Organization Complete ✅]] - `contains` [EXTRACTED]
 

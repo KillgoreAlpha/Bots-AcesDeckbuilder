@@ -75,8 +75,8 @@ SORT file.name ASC
 - 3 edges to [[_COMMUNITY_prisma.ts]]
 - 2 edges to [[_COMMUNITY_deck-builder.tsx]]
 - 1 edge to [[_COMMUNITY_CardPopularity.tsx]]
-- 1 edge to [[_COMMUNITY_ExtrasTab.tsx]]
-- 1 edge to [[_COMMUNITY_BotsAndAcesCard.tsx]]
+- 1 edge to [[_COMMUNITY_Community 66]]
+- 1 edge to [[_COMMUNITY_Community 36]]
 - 1 edge to [[_COMMUNITY_WeaponSystemGroup.tsx]]
 - 1 edge to [[_COMMUNITY_index.tsx]]
 

@@ -11,8 +11,6 @@ tags:
 
 # Environment Variables
 
-**Source:** [README.md:L88](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 

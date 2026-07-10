@@ -11,8 +11,6 @@ tags:
 
 # ITerrain
 
-**Source:** [interfaces/app.interface.ts:L74](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[ICardBase]] - `inherits` [EXTRACTED]

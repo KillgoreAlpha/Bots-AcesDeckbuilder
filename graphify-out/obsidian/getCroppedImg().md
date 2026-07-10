@@ -11,8 +11,6 @@ tags:
 
 # getCroppedImg()
 
-**Source:** [pages/account.tsx:L7](../../pages/account.tsx)
-
 ## Connections
 - [[AccountPage()]] - `calls` [EXTRACTED]
 - [[account.tsx]] - `contains` [EXTRACTED]

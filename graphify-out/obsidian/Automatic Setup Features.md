@@ -11,8 +11,6 @@ tags:
 
 # Automatic Setup Features
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L11](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Configuration Summary]] - `contains` [EXTRACTED]
 

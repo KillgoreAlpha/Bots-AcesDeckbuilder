@@ -11,8 +11,6 @@ tags:
 
 # ActiveBuilder
 
-**Source:** [pages/activity/index.tsx:L182](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

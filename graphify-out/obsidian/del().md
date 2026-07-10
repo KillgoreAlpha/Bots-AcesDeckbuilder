@@ -11,8 +11,6 @@ tags:
 
 # del()
 
-**Source:** [components/admin/UserActions.tsx:L21](../../components/admin/UserActions.tsx)
-
 ## Connections
 - [[UserActions()]] - `calls` [EXTRACTED]
 - [[UserActions.tsx]] - `contains` [EXTRACTED]

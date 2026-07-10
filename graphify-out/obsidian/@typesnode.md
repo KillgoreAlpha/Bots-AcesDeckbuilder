@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/package.json"
+source_file: "package.json"
 type: "code"
-community: "Community None"
-location: "L17"
+community: "devDependencies"
+location: "L47"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/devDependencies
 ---
 
 # @types/node
 
-**Source:** [.claude/vendor/understand-anything-plugin/package.json:L17](../../.claude/vendor/understand-anything-plugin/package.json)
-
 ## Connections
 - [[devDependencies]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/devDependencies

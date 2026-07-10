@@ -11,8 +11,6 @@ tags:
 
 # LicenseWarningBanner()
 
-**Source:** [components/admin/LicenseWarningBanner.tsx:L7](../../components/admin/LicenseWarningBanner.tsx)
-
 ## Connections
 - [[LicenseWarningBanner.tsx]] - `contains` [EXTRACTED]
 - [[_app.tsx]] - `imports` [EXTRACTED]

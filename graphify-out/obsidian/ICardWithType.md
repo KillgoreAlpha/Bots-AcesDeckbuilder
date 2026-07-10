@@ -11,8 +11,6 @@ tags:
 
 # ICardWithType
 
-**Source:** [interfaces/app.interface.ts:L92](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports` [EXTRACTED]
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]

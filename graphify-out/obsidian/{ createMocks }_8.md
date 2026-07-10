@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/deck-delete-api.test.js:L17](../../__tests__/deck-delete-api.test.js)
-
 ## Connections
 - [[deck-delete-api.test.js]] - `contains` [EXTRACTED]
 

@@ -11,10 +11,8 @@ tags:
 
 # downloadDeckAsText()
 
-**Source:** [lib/exportUtils.ts:L569](../../lib/exportUtils.ts)
-
 ## Connections
-- [[ExportMenu.tsx_1]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports` [EXTRACTED]
 - [[downloadTextFile()]] - `calls` [EXTRACTED]
 - [[exportDeckAsText()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]

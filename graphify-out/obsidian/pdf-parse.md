@@ -11,10 +11,8 @@ tags:
 
 # pdf-parse
 
-**Source:** [package.json:L27](../../package.json)
-
 ## Connections
-- [[dependencies_4]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 - [[extractPdfText()]] - `references` [EXTRACTED]
 - [[extractPdfText()_1]] - `references` [EXTRACTED]
 

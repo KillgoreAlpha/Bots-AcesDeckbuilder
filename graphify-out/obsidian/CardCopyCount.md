@@ -11,8 +11,6 @@ tags:
 
 # CardCopyCount
 
-**Source:** [lib/deckRules.ts:L166](../../lib/deckRules.ts)
-
 ## Connections
 - [[deckRules.ts]] - `contains` [EXTRACTED]
 - [[deckValidation.ts]] - `imports` [EXTRACTED]

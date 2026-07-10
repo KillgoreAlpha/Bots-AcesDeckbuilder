@@ -1,19 +1,17 @@
 ---
-source_file: "prisma/seed.js"
+source_file: "scripts/database-to-json.js"
 type: "code"
-community: "seed.js"
-location: "L3"
+community: "database-to-json.js"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/seedjs
+  - community/database-to-jsonjs
 ---
 
 # fs
 
-**Source:** [prisma/seed.js:L3](../../prisma/seed.js)
-
 ## Connections
-- [[seed.js]] - `contains` [EXTRACTED]
+- [[database-to-json.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/seedjs
+#graphify/code #graphify/EXTRACTED #community/database-to-jsonjs

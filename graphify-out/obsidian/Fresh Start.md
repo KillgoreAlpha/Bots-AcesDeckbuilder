@@ -11,8 +11,6 @@ tags:
 
 # Fresh Start:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L124](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[How to Use]] - `contains` [EXTRACTED]
 

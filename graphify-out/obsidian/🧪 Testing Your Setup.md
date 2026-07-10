@@ -11,8 +11,6 @@ tags:
 
 # 🧪 Testing Your Setup
 
-**Source:** [CARD_IMAGES_SETUP.md:L157](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[1. Basic Functionality Test]] - `contains` [EXTRACTED]
 - [[2. Application Test]] - `contains` [EXTRACTED]

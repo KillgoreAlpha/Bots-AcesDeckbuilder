@@ -11,8 +11,6 @@ tags:
 
 # validateArmorStacks()
 
-**Source:** [lib/clientDeckValidation.ts:L289](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeckClient()]] - `calls` [EXTRACTED]

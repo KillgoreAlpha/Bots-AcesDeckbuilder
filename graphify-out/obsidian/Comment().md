@@ -11,8 +11,6 @@ tags:
 
 # Comment()
 
-**Source:** [components/social/Comment.tsx:L47](../../components/social/Comment.tsx)
-
 ## Connections
 - [[Comment.tsx]] - `indirect_call` [INFERRED]
 - [[formatDate()]] - `calls` [EXTRACTED]

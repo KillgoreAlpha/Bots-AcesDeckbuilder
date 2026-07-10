@@ -11,8 +11,6 @@ tags:
 
 # Script Issues?
 
-**Source:** [CARD_IMAGES_SETUP.md:L213](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🔧 Troubleshooting]] - `contains` [EXTRACTED]
 

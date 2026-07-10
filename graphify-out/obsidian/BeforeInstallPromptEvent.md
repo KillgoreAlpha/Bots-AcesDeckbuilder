@@ -11,8 +11,6 @@ tags:
 
 # BeforeInstallPromptEvent
 
-**Source:** [components/pwa/InstallPrompt.tsx:L3](../../components/pwa/InstallPrompt.tsx)
-
 ## Connections
 - [[InstallPrompt.tsx]] - `contains` [EXTRACTED]
 

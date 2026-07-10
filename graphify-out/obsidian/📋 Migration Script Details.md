@@ -11,8 +11,6 @@ tags:
 
 # 📋 Migration Script Details
 
-**Source:** [CARD_IMAGES_SETUP.md:L82](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Bots and Aces Card Images Setup Guide]] - `contains` [EXTRACTED]
 

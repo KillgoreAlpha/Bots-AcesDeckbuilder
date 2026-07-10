@@ -11,8 +11,6 @@ tags:
 
 # _app.tsx
 
-**Source:** [pages/_app.tsx:L1](../../pages/_app.tsx)
-
 ## Connections
 - [[Alert()]] - `imports` [EXTRACTED]
 - [[AppPropsWithLayout]] - `contains` [EXTRACTED]

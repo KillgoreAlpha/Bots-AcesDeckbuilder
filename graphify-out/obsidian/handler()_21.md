@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/auth/reset-password.ts:L5](../../pages/api/auth/reset-password.ts)
-
 ## Connections
 - [[reset-password.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Phase 1: Cache Cleanup
 
-**Source:** [ORGANIZATION_COMPLETE.md:L11](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎯 Organization Summary]] - `contains` [EXTRACTED]
 

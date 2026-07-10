@@ -11,8 +11,6 @@ tags:
 
 # resend
 
-**Source:** [pages/api/auth/forgot-password.ts:L6](../../pages/api/auth/forgot-password.ts)
-
 ## Connections
 - [[forgot-password.ts]] - `contains` [EXTRACTED]
 

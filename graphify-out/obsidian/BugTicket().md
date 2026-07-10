@@ -11,8 +11,6 @@ tags:
 
 # BugTicket()
 
-**Source:** [components/admin/BugTicket.tsx:L15](../../components/admin/BugTicket.tsx)
-
 ## Connections
 - [[BugTicket.tsx]] - `indirect_call` [INFERRED]
 

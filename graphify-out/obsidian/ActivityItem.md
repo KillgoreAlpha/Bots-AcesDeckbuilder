@@ -11,8 +11,6 @@ tags:
 
 # ActivityItem
 
-**Source:** [pages/activity/index.tsx:L11](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

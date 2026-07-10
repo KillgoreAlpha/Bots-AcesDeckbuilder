@@ -11,8 +11,6 @@ tags:
 
 # analytics-trends.test.js
 
-**Source:** [__tests__/analytics-trends.test.js:L1](../../__tests__/analytics-trends.test.js)
-
 ## Connections
 - [[VALID_DECK_1]] - `contains` [EXTRACTED]
 - [[mockPrisma_6]] - `contains` [EXTRACTED]

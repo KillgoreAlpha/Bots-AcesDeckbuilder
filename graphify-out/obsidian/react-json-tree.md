@@ -11,9 +11,7 @@ tags:
 
 # react-json-tree
 
-**Source:** [package.json:L32](../../package.json)
-
 ## Connections
-- [[dependencies_4]] - `contains` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/dependencies

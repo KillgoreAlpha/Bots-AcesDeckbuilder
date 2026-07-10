@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/CompoundVariableTab.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # CompoundVariableTabProps
-
-**Source:** [components/deck-builder/CompoundVariableTab.tsx:L9](../../components/deck-builder/CompoundVariableTab.tsx)
 
 ## Connections
 - [[CompoundVariableTab.tsx]] - `contains` [EXTRACTED]
@@ -19,4 +17,4 @@ tags:
 - [[SupportUnitSlotState]] - `references` [EXTRACTED]
 - [[WeaponSystem]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

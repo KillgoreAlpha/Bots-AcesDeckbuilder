@@ -17,7 +17,7 @@ members: 9
 - [[ContentTable()]] - code - components/admin/ContentTable.tsx
 - [[ContentTable.tsx]] - code - components/admin/ContentTable.tsx
 - [[DECK_COLUMNS]] - code - components/admin/ContentTable.tsx
-- [[Props_6]] - code - components/admin/ContentTable.tsx
+- [[Props_2]] - code - components/admin/ContentTable.tsx
 - [[deleteButton()]] - code - components/admin/ContentTable.tsx
 
 ## Live Query (requires Dataview plugin)

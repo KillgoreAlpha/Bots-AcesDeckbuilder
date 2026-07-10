@@ -11,8 +11,6 @@ tags:
 
 # CardBrowserGrid.tsx
 
-**Source:** [components/deck-builder/CardBrowserGrid.tsx:L1](../../components/deck-builder/CardBrowserGrid.tsx)
-
 ## Connections
 - [[BotsAndAcesCard]] - `imports` [EXTRACTED]
 - [[BotsAndAcesCard.tsx]] - `imports_from` [EXTRACTED]

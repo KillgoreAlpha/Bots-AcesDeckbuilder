@@ -11,8 +11,6 @@ tags:
 
 # buildQueryString()
 
-**Source:** [lib/searchUtils.ts:L31](../../lib/searchUtils.ts)
-
 ## Connections
 - [[SearchPage()]] - `calls` [EXTRACTED]
 - [[index.tsx_7]] - `imports` [EXTRACTED]

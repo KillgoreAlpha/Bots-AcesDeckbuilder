@@ -11,8 +11,6 @@ tags:
 
 # C. **Database Schema Creation**
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L31](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[2. Docker Configuration Fixes ✅]] - `contains` [EXTRACTED]
 

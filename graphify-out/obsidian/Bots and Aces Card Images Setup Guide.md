@@ -11,8 +11,6 @@ tags:
 
 # Bots and Aces Card Images Setup Guide
 
-**Source:** [CARD_IMAGES_SETUP.md:L1](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[CARD_IMAGES_SETUP]] - `contains` [EXTRACTED]
 - [[🎯 Next Steps]] - `contains` [EXTRACTED]

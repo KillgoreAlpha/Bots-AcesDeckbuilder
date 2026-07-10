@@ -11,8 +11,6 @@ tags:
 
 # Comment.tsx
 
-**Source:** [components/social/Comment.tsx:L1](../../components/social/Comment.tsx)
-
 ## Connections
 - [[Comment()]] - `indirect_call` [INFERRED]
 - [[CommentData]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # adminUtils.ts
 
-**Source:** [lib/adminUtils.ts:L1](../../lib/adminUtils.ts)
-
 ## Connections
 - [[id.ts]] - `imports_from` [EXTRACTED]
 - [[id.ts_1]] - `imports_from` [EXTRACTED]
@@ -20,10 +18,10 @@ tags:
 - [[admin-utils.test.js]] - `imports_from` [EXTRACTED]
 - [[ban.ts]] - `imports_from` [EXTRACTED]
 - [[demote.ts]] - `imports_from` [EXTRACTED]
-- [[index.ts_10]] - `imports_from` [EXTRACTED]
-- [[index.ts_11]] - `imports_from` [EXTRACTED]
-- [[index.ts_12]] - `imports_from` [EXTRACTED]
-- [[index.ts_13]] - `imports_from` [EXTRACTED]
+- [[index.ts]] - `imports_from` [EXTRACTED]
+- [[index.ts_1]] - `imports_from` [EXTRACTED]
+- [[index.ts_2]] - `imports_from` [EXTRACTED]
+- [[index.ts_3]] - `imports_from` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]
 - [[promote.ts]] - `imports_from` [EXTRACTED]
 - [[requireAdmin()]] - `contains` [EXTRACTED]

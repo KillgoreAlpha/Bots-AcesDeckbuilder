@@ -11,8 +11,6 @@ tags:
 
 # shortcuts
 
-**Source:** [public/manifest.json:L26](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

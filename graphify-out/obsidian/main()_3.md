@@ -1,22 +1,21 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/hook.mjs"
+source_file: "scripts/check-license.js"
 type: "code"
-community: "Community None"
-location: "L25"
+community: "check-license.js"
+location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/check-licensejs
 ---
 
 # main()
 
-**Source:** [.claude/skills/impeccable/scripts/hook.mjs:L25](../../.claude/skills/impeccable/scripts/hook.mjs)
-
 ## Connections
-- [[hook.mjs]] - `contains` [EXTRACTED]
-- [[readStdin()_1]] - `calls` [EXTRACTED]
-- [[runHook()]] - `calls` [EXTRACTED]
-- [[writeAuditLog()]] - `calls` [EXTRACTED]
+- [[check-license.js]] - `contains` [EXTRACTED]
+- [[fetchValidation()]] - `calls` [EXTRACTED]
+- [[readCache()]] - `calls` [EXTRACTED]
+- [[writeCache()]] - `calls` [EXTRACTED]
+- [[writeStatus()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/check-licensejs

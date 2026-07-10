@@ -11,8 +11,6 @@ tags:
 
 # Verify Seeding:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L135](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[How to Use]] - `contains` [EXTRACTED]
 

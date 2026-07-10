@@ -11,8 +11,6 @@ tags:
 
 # exportDeckAsText()
 
-**Source:** [lib/exportUtils.ts:L66](../../lib/exportUtils.ts)
-
 ## Connections
 - [[compoundSubWeaponCost()]] - `calls` [EXTRACTED]
 - [[downloadDeckAsText()]] - `calls` [EXTRACTED]

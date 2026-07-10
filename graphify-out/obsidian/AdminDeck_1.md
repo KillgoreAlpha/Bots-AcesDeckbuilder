@@ -11,8 +11,6 @@ tags:
 
 # AdminDeck
 
-**Source:** [pages/admin/content.tsx:L7](../../pages/admin/content.tsx)
-
 ## Connections
 - [[content.tsx]] - `contains` [EXTRACTED]
 

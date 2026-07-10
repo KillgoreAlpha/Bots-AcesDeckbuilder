@@ -11,8 +11,6 @@ tags:
 
 # Step 2: Verify the Organization
 
-**Source:** [CARD_IMAGES_SETUP.md:L67](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🚀 Quick Setup]] - `contains` [EXTRACTED]
 

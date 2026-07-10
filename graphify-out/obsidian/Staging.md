@@ -11,8 +11,6 @@ tags:
 
 # Staging
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L461](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Best Practices]] - `contains` [EXTRACTED]
 

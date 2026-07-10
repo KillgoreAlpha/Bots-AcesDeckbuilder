@@ -11,8 +11,6 @@ tags:
 
 # CommentActivity
 
-**Source:** [pages/activity/index.tsx:L83](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

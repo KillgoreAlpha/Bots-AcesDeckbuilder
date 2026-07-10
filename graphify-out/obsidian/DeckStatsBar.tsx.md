@@ -11,8 +11,6 @@ tags:
 
 # DeckStatsBar.tsx
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L1](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[BPBreakdown]] - `contains` [EXTRACTED]
 - [[DeckCard]] - `imports` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Seeding Statistics
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L139](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Seeding Process]] - `contains` [EXTRACTED]
 

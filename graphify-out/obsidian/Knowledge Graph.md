@@ -11,11 +11,10 @@ tags:
 
 # Knowledge Graph
 
-**Source:** [README.md:L193](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
-- [[Graphify_3]] - `contains` [EXTRACTED]
+- [[Graphify]] - `contains` [EXTRACTED]
+- [[Obsidian]] - `contains` [EXTRACTED]
 - [[Understand-Anything]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

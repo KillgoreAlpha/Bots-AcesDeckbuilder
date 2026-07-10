@@ -11,8 +11,6 @@ tags:
 
 # CardTooltipProvider()
 
-**Source:** [components/ui/CardTooltip.tsx:L24](../../components/ui/CardTooltip.tsx)
-
 ## Connections
 - [[CardTooltip.tsx]] - `contains` [EXTRACTED]
 - [[_app.tsx]] - `imports` [EXTRACTED]

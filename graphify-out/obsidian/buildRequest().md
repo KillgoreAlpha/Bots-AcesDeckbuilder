@@ -11,8 +11,6 @@ tags:
 
 # buildRequest()
 
-**Source:** [__tests__/admin-middleware.test.js:L18](../../__tests__/admin-middleware.test.js)
-
 ## Connections
 - [[admin-middleware.test.js]] - `contains` [EXTRACTED]
 

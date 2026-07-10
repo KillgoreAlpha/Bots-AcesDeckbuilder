@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/account-update.test.js:L18](../../__tests__/account-update.test.js)
-
 ## Connections
 - [[account-update.test.js]] - `contains` [EXTRACTED]
 

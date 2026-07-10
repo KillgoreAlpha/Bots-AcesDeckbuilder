@@ -11,8 +11,6 @@ tags:
 
 # categories
 
-**Source:** [public/manifest.json:L25](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

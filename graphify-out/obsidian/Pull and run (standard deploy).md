@@ -11,8 +11,6 @@ tags:
 
 # Pull and run (standard deploy)
 
-**Source:** [README.md:L43](../../README.md)
-
 ## Connections
 - [[Docker Deployment]] - `contains` [EXTRACTED]
 

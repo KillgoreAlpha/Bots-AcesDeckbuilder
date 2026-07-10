@@ -11,8 +11,6 @@ tags:
 
 # LoadoutCardState
 
-**Source:** [interfaces/app.interface.ts:L152](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[app.interface.ts]] - `contains` [EXTRACTED]
 

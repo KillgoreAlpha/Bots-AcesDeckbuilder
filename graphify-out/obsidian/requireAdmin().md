@@ -11,8 +11,6 @@ tags:
 
 # requireAdmin()
 
-**Source:** [lib/adminUtils.ts:L5](../../lib/adminUtils.ts)
-
 ## Connections
 - [[id.ts]] - `imports` [EXTRACTED]
 - [[id.ts_1]] - `imports` [EXTRACTED]
@@ -32,10 +30,10 @@ tags:
 - [[handler()_12]] - `calls` [EXTRACTED]
 - [[handler()_13]] - `calls` [EXTRACTED]
 - [[handler()_14]] - `calls` [EXTRACTED]
-- [[index.ts_10]] - `imports` [EXTRACTED]
-- [[index.ts_11]] - `imports` [EXTRACTED]
-- [[index.ts_12]] - `imports` [EXTRACTED]
-- [[index.ts_13]] - `imports` [EXTRACTED]
+- [[index.ts]] - `imports` [EXTRACTED]
+- [[index.ts_1]] - `imports` [EXTRACTED]
+- [[index.ts_2]] - `imports` [EXTRACTED]
+- [[index.ts_3]] - `imports` [EXTRACTED]
 - [[promote.ts]] - `imports` [EXTRACTED]
 - [[unban.ts]] - `imports` [EXTRACTED]
 

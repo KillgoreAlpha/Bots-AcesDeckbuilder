@@ -11,8 +11,6 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/decks/index.tsx:L1](../../pages/decks/index.tsx)
-
 ## Connections
 - [[DECK_CARD_LIST_RELATIONS]] - `imports` [EXTRACTED]
 - [[Deck()]] - `imports` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # advanceToStep2()
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L88](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

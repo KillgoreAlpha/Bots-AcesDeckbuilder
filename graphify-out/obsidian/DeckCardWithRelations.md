@@ -11,8 +11,6 @@ tags:
 
 # DeckCardWithRelations
 
-**Source:** [lib/deckValidation.ts:L51](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 

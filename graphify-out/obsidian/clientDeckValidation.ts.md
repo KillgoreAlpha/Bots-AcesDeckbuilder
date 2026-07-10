@@ -11,8 +11,6 @@ tags:
 
 # clientDeckValidation.ts
 
-**Source:** [lib/clientDeckValidation.ts:L1](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]
 - [[ClientValidationResult]] - `contains` [EXTRACTED]

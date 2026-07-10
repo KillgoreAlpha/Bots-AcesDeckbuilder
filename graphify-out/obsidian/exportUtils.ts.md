@@ -11,13 +11,11 @@ tags:
 
 # exportUtils.ts
 
-**Source:** [lib/exportUtils.ts:L1](../../lib/exportUtils.ts)
-
 ## Connections
 - [[BASE_EXTRAS]] - `contains` [EXTRACTED]
 - [[CardImageData]] - `contains` [EXTRACTED]
 - [[DeckWithCards]] - `contains` [EXTRACTED]
-- [[ExportMenu.tsx_1]] - `imports_from` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports_from` [EXTRACTED]
 - [[PersistentHeader.tsx]] - `imports_from` [EXTRACTED]
 - [[id.tsx_1]] - `imports_from` [EXTRACTED]
 - [[buildDeckExportData()]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # Docker Deployment
 
-**Source:** [README.md:L39](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 - [[Build the image locally (no cache)]] - `contains` [EXTRACTED]

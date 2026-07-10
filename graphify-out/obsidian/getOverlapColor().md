@@ -11,8 +11,6 @@ tags:
 
 # getOverlapColor()
 
-**Source:** [lib/compareUtils.ts:L311](../../lib/compareUtils.ts)
-
 ## Connections
 - [[ComparePage()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

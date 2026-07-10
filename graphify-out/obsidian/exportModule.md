@@ -11,8 +11,6 @@ tags:
 
 # exportModule
 
-**Source:** [__tests__/export-utils.test.js:L10](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

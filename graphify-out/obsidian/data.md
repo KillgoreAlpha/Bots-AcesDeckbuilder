@@ -11,8 +11,6 @@ tags:
 
 # data
 
-**Source:** [scripts/detectFlavorText.js:L78](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # StatBlock()
 
-**Source:** [components/ui/StatBlock.tsx:L20](../../components/ui/StatBlock.tsx)
-
 ## Connections
 - [[CardPopularity.tsx]] - `imports` [EXTRACTED]
 - [[DeckStats.tsx]] - `imports` [EXTRACTED]

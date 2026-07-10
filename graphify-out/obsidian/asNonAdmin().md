@@ -11,8 +11,6 @@ tags:
 
 # asNonAdmin()
 
-**Source:** [__tests__/admin-users-api.test.js:L30](../../__tests__/admin-users-api.test.js)
-
 ## Connections
 - [[admin-users-api.test.js]] - `contains` [EXTRACTED]
 

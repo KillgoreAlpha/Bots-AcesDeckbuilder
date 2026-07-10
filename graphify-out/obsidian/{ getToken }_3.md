@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/admin-middleware.test.js:L16](../../__tests__/admin-middleware.test.js)
-
 ## Connections
 - [[admin-middleware.test.js]] - `contains` [EXTRACTED]
 

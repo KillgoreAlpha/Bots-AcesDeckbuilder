@@ -11,8 +11,6 @@ tags:
 
 # { randomUUID, timingSafeEqual }
 
-**Source:** [license-server/server.js:L5](../../license-server/server.js)
-
 ## Connections
 - [[server.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # reset-password.ts
 
-**Source:** [pages/api/auth/reset-password.ts:L1](../../pages/api/auth/reset-password.ts)
-
 ## Connections
 - [[handler()_21]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

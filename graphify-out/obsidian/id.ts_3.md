@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/analytics/deck/\[id\].ts:L1](../../pages/api/analytics/deck/[id].ts)
-
 ## Connections
 - [[handler()_16]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

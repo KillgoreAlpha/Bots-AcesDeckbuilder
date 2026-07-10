@@ -11,8 +11,6 @@ tags:
 
 # matchesQuery()
 
-**Source:** [lib/cardSearchUtils.ts:L53](../../lib/cardSearchUtils.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[card-search-utils.test.js]] - `imports` [EXTRACTED]

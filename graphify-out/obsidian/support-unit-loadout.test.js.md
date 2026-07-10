@@ -11,8 +11,6 @@ tags:
 
 # support-unit-loadout.test.js
 
-**Source:** [__tests__/support-unit-loadout.test.js:L1](../../__tests__/support-unit-loadout.test.js)
-
 ## Connections
 - [[allDeckCards]] - `contains` [EXTRACTED]
 - [[beamFunnel]] - `contains` [EXTRACTED]

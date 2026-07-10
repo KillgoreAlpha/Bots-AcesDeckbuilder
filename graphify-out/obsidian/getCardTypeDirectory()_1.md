@@ -11,8 +11,6 @@ tags:
 
 # getCardTypeDirectory()
 
-**Source:** [scripts/migrateCardImages.js:L30](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImage()]] - `calls` [EXTRACTED]
 - [[migrateCardImages.js]] - `indirect_call` [INFERRED]

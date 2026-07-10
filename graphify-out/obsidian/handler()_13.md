@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/\[id\]/unban.ts:L5](../../pages/api/admin/users/[id]/unban.ts)
-
 ## Connections
 - [[requireAdmin()]] - `calls` [EXTRACTED]
 - [[unban.ts]] - `contains` [EXTRACTED]

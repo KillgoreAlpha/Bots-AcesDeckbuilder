@@ -11,8 +11,6 @@ tags:
 
 # healthcheckPath
 
-**Source:** [railway.json:L9](../../railway.json)
-
 ## Connections
 - [[deploy]] - `contains` [EXTRACTED]
 

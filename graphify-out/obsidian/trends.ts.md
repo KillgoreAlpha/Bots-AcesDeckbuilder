@@ -11,8 +11,6 @@ tags:
 
 # trends.ts
 
-**Source:** [pages/api/analytics/trends.ts:L1](../../pages/api/analytics/trends.ts)
-
 ## Connections
 - [[analytics-trends.test.js]] - `imports_from` [EXTRACTED]
 - [[handler()_17]] - `contains` [EXTRACTED]

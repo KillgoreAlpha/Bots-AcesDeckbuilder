@@ -11,8 +11,6 @@ tags:
 
 # AdminUserDetailPage()
 
-**Source:** [pages/admin/users/\[id\].tsx:L49](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[id.tsx]] - `contains` [EXTRACTED]
 

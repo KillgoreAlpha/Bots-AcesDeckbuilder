@@ -11,8 +11,6 @@ tags:
 
 # prisma.ts
 
-**Source:** [lib/prisma.ts:L1](../../lib/prisma.ts)
-
 ## Connections
 - [[DECK_CARD_LIST_RELATIONS]] - `contains` [EXTRACTED]
 - [[DECK_CARD_RELATIONS]] - `contains` [EXTRACTED]
@@ -54,11 +52,11 @@ tags:
 - [[globalForPrisma]] - `contains` [EXTRACTED]
 - [[health.ts]] - `imports_from` [EXTRACTED]
 - [[import.ts]] - `imports_from` [EXTRACTED]
-- [[index.ts_10]] - `imports_from` [EXTRACTED]
-- [[index.ts_11]] - `imports_from` [EXTRACTED]
-- [[index.ts_12]] - `imports_from` [EXTRACTED]
-- [[index.ts_13]] - `imports_from` [EXTRACTED]
-- [[index.ts_15]] - `imports_from` [EXTRACTED]
+- [[index.ts]] - `imports_from` [EXTRACTED]
+- [[index.ts_1]] - `imports_from` [EXTRACTED]
+- [[index.ts_2]] - `imports_from` [EXTRACTED]
+- [[index.ts_3]] - `imports_from` [EXTRACTED]
+- [[index.ts_5]] - `imports_from` [EXTRACTED]
 - [[index.tsx]] - `imports_from` [EXTRACTED]
 - [[index.tsx_5]] - `imports_from` [EXTRACTED]
 - [[index.tsx_6]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # DataTableRow
 
-**Source:** [components/admin/DataTable.tsx:L41](../../components/admin/DataTable.tsx)
-
 ## Connections
 - [[DataTable.tsx]] - `contains` [EXTRACTED]
 

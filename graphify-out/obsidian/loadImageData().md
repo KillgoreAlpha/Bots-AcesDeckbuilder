@@ -11,8 +11,6 @@ tags:
 
 # loadImageData()
 
-**Source:** [lib/exportUtils.ts:L31](../../lib/exportUtils.ts)
-
 ## Connections
 - [[exportDeckAsPDF()]] - `calls` [EXTRACTED]
 - [[exportUtils.ts]] - `contains` [EXTRACTED]

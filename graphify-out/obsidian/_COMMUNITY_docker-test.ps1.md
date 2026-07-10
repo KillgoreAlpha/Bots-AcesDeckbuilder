@@ -10,7 +10,7 @@ members: 13
 **Members:** 13 nodes
 
 ## Members
-- [[Cleanup()_1]] - code - scripts/docker-test.ps1
+- [[Cleanup()]] - code - scripts/docker-test.ps1
 - [[Log-Error()]] - code - scripts/docker-test.ps1
 - [[Log-Info()]] - code - scripts/docker-test.ps1
 - [[Log-Warning()]] - code - scripts/docker-test.ps1

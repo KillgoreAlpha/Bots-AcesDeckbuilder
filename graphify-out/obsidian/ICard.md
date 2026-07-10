@@ -11,8 +11,6 @@ tags:
 
 # ICard
 
-**Source:** [interfaces/app.interface.ts:L89](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[app.interface.ts]] - `contains` [EXTRACTED]
 - [[cardUtils.ts]] - `imports` [EXTRACTED]

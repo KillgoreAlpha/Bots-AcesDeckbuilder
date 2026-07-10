@@ -11,8 +11,6 @@ tags:
 
 # getServerSideProps()
 
-**Source:** [pages/admin/users/\[id\].tsx:L115](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[id.tsx]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

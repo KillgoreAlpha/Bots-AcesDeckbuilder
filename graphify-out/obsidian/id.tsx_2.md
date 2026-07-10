@@ -11,8 +11,6 @@ tags:
 
 # [id].tsx
 
-**Source:** [pages/users/\[id\].tsx:L1](../../pages/users/[id].tsx)
-
 ## Connections
 - [[SORT_LABELS]] - `contains` [EXTRACTED]
 - [[SortKey]] - `contains` [EXTRACTED]

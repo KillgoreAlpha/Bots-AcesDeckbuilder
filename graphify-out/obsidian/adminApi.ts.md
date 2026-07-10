@@ -11,8 +11,6 @@ tags:
 
 # adminApi.ts
 
-**Source:** [lib/adminApi.ts:L1](../../lib/adminApi.ts)
-
 ## Connections
 - [[Comment.tsx]] - `imports_from` [EXTRACTED]
 - [[UserActions.tsx]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/analytics/update-stats.ts:L12](../../pages/api/analytics/update-stats.ts)
-
 ## Connections
 - [[update-stats.ts]] - `contains` [EXTRACTED]
 

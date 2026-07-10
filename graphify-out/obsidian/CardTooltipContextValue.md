@@ -11,8 +11,6 @@ tags:
 
 # CardTooltipContextValue
 
-**Source:** [components/ui/CardTooltip.tsx:L14](../../components/ui/CardTooltip.tsx)
-
 ## Connections
 - [[CardTooltip.tsx]] - `contains` [EXTRACTED]
 

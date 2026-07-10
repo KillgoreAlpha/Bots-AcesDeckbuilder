@@ -11,8 +11,6 @@ tags:
 
 # Updated Files:
 
-**Source:** [CARD_IMAGES_SETUP.md:L235](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[📦 What's Included]] - `contains` [EXTRACTED]
 

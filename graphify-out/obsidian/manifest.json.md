@@ -11,15 +11,13 @@ tags:
 
 # manifest.json
 
-**Source:** [public/manifest.json:L1](../../public/manifest.json)
-
 ## Connections
 - [[background_color]] - `contains` [EXTRACTED]
 - [[categories]] - `contains` [EXTRACTED]
-- [[description_2]] - `contains` [EXTRACTED]
+- [[description]] - `contains` [EXTRACTED]
 - [[display]] - `contains` [EXTRACTED]
 - [[icons]] - `contains` [EXTRACTED]
-- [[name_7]] - `contains` [EXTRACTED]
+- [[name_2]] - `contains` [EXTRACTED]
 - [[orientation]] - `contains` [EXTRACTED]
 - [[prefer_related_applications]] - `contains` [EXTRACTED]
 - [[scope]] - `contains` [EXTRACTED]

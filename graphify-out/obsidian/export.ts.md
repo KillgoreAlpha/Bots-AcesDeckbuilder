@@ -11,8 +11,6 @@ tags:
 
 # export.ts
 
-**Source:** [pages/api/decks/\[id\]/export.ts:L1](../../pages/api/decks/[id]/export.ts)
-
 ## Connections
 - [[DECK_CARD_RELATIONS]] - `imports` [EXTRACTED]
 - [[buildDeckExportData()]] - `imports` [EXTRACTED]

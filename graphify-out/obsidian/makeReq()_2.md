@@ -11,8 +11,6 @@ tags:
 
 # makeReq()
 
-**Source:** [__tests__/profile-photo.test.js:L25](../../__tests__/profile-photo.test.js)
-
 ## Connections
 - [[profile-photo.test.js]] - `contains` [EXTRACTED]
 

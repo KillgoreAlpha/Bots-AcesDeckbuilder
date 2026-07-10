@@ -11,8 +11,6 @@ tags:
 
 # verifyPassword()
 
-**Source:** [lib/auth.ts:L8](../../lib/auth.ts)
-
 ## Connections
 - [[auth.ts]] - `contains` [EXTRACTED]
 

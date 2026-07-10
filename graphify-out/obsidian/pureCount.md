@@ -11,8 +11,6 @@ tags:
 
 # pureCount
 
-**Source:** [scripts/detectFlavorText.js:L129](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

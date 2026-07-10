@@ -11,8 +11,6 @@ tags:
 
 # docker-entrypoint.sh script
 
-**Source:** [docker-entrypoint.sh:L1](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh]] - `contains` [EXTRACTED]
 - [[init_mysql()]] - `calls` [EXTRACTED]

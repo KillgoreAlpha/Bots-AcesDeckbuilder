@@ -11,8 +11,6 @@ tags:
 
 # Session
 
-**Source:** [auth.d.ts:L10](../../auth.d.ts)
-
 ## Connections
 - [[auth.d.ts]] - `contains` [EXTRACTED]
 

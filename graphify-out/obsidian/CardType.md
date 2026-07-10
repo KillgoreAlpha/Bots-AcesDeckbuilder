@@ -11,8 +11,6 @@ tags:
 
 # CardType
 
-**Source:** [lib/cardUtils.ts:L9](../../lib/cardUtils.ts)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
 - [[BuildTabProps]] - `references` [EXTRACTED]

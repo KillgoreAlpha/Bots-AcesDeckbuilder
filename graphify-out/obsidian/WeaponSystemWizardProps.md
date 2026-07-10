@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/WeaponSystemWizard.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # WeaponSystemWizardProps
-
-**Source:** [components/deck-builder/WeaponSystemWizard.tsx:L12](../../components/deck-builder/WeaponSystemWizard.tsx)
 
 ## Connections
 - [[DeckCard]] - `references` [EXTRACTED]
@@ -19,4 +17,4 @@ tags:
 - [[WeaponSystem]] - `references` [EXTRACTED]
 - [[WeaponSystemWizard.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

@@ -11,8 +11,6 @@ tags:
 
 # Startup Flow
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L158](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[1. Container Initialization]] - `contains` [EXTRACTED]
 - [[2. Database Wait]] - `contains` [EXTRACTED]

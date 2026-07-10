@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/users/\[id\].ts:L1](../../pages/api/users/[id].ts)
-
 ## Connections
 - [[handler()_46]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

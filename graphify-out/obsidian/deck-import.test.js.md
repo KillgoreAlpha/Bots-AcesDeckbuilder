@@ -11,8 +11,6 @@ tags:
 
 # deck-import.test.js
 
-**Source:** [__tests__/deck-import.test.js:L1](../../__tests__/deck-import.test.js)
-
 ## Connections
 - [[import.ts]] - `imports_from` [EXTRACTED]
 - [[makeReq()_1]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # RelativeTimeOptions
 
-**Source:** [lib/dateUtils.ts:L8](../../lib/dateUtils.ts)
-
 ## Connections
 - [[dateUtils.ts]] - `contains` [EXTRACTED]
 

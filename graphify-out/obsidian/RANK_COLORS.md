@@ -1,19 +1,17 @@
 ---
 source_file: "components/ui/SkillRankTracker.tsx"
 type: "code"
-community: "SkillRankTracker.tsx"
+community: "Community 51"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/SkillRankTrackertsx
+  - community/Community_51
 ---
 
 # RANK_COLORS
 
-**Source:** [components/ui/SkillRankTracker.tsx:L12](../../components/ui/SkillRankTracker.tsx)
-
 ## Connections
 - [[SkillRankTracker.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/SkillRankTrackertsx
+#graphify/code #graphify/EXTRACTED #community/Community_51

@@ -11,10 +11,8 @@ tags:
 
 # Log-Info()
 
-**Source:** [scripts/docker-test.ps1:L14](../../scripts/docker-test.ps1)
-
 ## Connections
-- [[Cleanup()_1]] - `calls` [EXTRACTED]
+- [[Cleanup()]] - `calls` [EXTRACTED]
 - [[Run-AllTests()]] - `calls` [EXTRACTED]
 - [[Test-Build()]] - `calls` [EXTRACTED]
 - [[Test-DockerCompose()]] - `calls` [EXTRACTED]

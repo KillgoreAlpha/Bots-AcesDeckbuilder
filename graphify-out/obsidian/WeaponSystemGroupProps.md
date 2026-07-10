@@ -11,8 +11,6 @@ tags:
 
 # WeaponSystemGroupProps
 
-**Source:** [components/deck-builder/WeaponSystemGroup.tsx:L9](../../components/deck-builder/WeaponSystemGroup.tsx)
-
 ## Connections
 - [[CardType]] - `references` [EXTRACTED]
 - [[DeckCard]] - `references` [EXTRACTED]

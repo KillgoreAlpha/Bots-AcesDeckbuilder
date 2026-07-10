@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/OnboardingOverlay.tsx"
+source_file: "components/admin/UserActions.tsx"
 type: "code"
-community: "Community None"
-location: "L15"
+community: "parseErrorMessage"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/parseErrorMessage
 ---
 
 # Props
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/OnboardingOverlay.tsx:L15](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/OnboardingOverlay.tsx)
-
 ## Connections
-- [[OnboardingOverlay.tsx]] - `contains` [EXTRACTED]
+- [[UserActions.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/parseErrorMessage

@@ -11,8 +11,6 @@ tags:
 
 # LogEntry
 
-**Source:** [components/admin/AuditLog.tsx:L12](../../components/admin/AuditLog.tsx)
-
 ## Connections
 - [[AuditLog.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # app
 
-**Source:** [license-server/server.js:L9](../../license-server/server.js)
-
 ## Connections
 - [[server.js]] - `contains` [EXTRACTED]
 

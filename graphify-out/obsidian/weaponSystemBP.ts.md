@@ -11,8 +11,6 @@ tags:
 
 # weaponSystemBP.ts
 
-**Source:** [lib/weaponSystemBP.ts:L1](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[CompoundVariableTab.tsx]] - `imports_from` [EXTRACTED]
 - [[SystemForBP]] - `contains` [EXTRACTED]

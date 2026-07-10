@@ -11,8 +11,6 @@ tags:
 
 # subSystemWithReq()
 
-**Source:** [__tests__/client-deck-validation.test.js:L345](../../__tests__/client-deck-validation.test.js)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `contains` [EXTRACTED]
 

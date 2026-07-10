@@ -11,8 +11,6 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/activity/index.tsx:L1](../../pages/activity/index.tsx)
-
 ## Connections
 - [[ACTIVITY_RENDERERS]] - `contains` [EXTRACTED]
 - [[ActiveBuilder]] - `contains` [EXTRACTED]

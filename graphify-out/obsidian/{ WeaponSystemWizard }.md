@@ -11,8 +11,6 @@ tags:
 
 # { WeaponSystemWizard }
 
-**Source:** [__tests__/weapon-system-wizard.test.js:L9](../../__tests__/weapon-system-wizard.test.js)
-
 ## Connections
 - [[weapon-system-wizard.test.js]] - `contains` [EXTRACTED]
 

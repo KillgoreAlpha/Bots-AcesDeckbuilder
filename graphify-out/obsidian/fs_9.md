@@ -1,19 +1,17 @@
 ---
-source_file: "scripts/applyFlavorTextFixes.js"
+source_file: "scripts/extractCardNames.js"
 type: "code"
-community: "applyFlavorTextFixes.js"
-location: "L8"
+community: "extractCardNames.js"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/applyFlavorTextFixesjs
+  - community/extractCardNamesjs
 ---
 
 # fs
 
-**Source:** [scripts/applyFlavorTextFixes.js:L8](../../scripts/applyFlavorTextFixes.js)
-
 ## Connections
-- [[applyFlavorTextFixes.js]] - `contains` [EXTRACTED]
+- [[extractCardNames.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/applyFlavorTextFixesjs
+#graphify/code #graphify/EXTRACTED #community/extractCardNamesjs

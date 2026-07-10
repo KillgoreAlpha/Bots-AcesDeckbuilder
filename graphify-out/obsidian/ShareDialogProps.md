@@ -11,8 +11,6 @@ tags:
 
 # ShareDialogProps
 
-**Source:** [components/social/ShareDialog.tsx:L3](../../components/social/ShareDialog.tsx)
-
 ## Connections
 - [[ShareDialog.tsx]] - `contains` [EXTRACTED]
 

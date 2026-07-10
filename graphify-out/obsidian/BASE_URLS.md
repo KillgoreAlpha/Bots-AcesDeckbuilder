@@ -11,8 +11,6 @@ tags:
 
 # BASE_URLS
 
-**Source:** [scripts/migrateCardImages.js:L17](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[migrateCardImages.js]] - `contains` [EXTRACTED]
 

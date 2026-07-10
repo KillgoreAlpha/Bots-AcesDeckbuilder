@@ -11,8 +11,6 @@ tags:
 
 # Updating the Application
 
-**Source:** [k8s/README.md:L145](../../k8s/README.md)
-
 ## Connections
 - [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 

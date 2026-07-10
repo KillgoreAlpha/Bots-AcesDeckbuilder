@@ -11,8 +11,6 @@ tags:
 
 # export-utils.test.js
 
-**Source:** [__tests__/export-utils.test.js:L1](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[cardImages.ts]] - `imports_from` [EXTRACTED]
 - [[cardUtils.ts]] - `imports_from` [EXTRACTED]

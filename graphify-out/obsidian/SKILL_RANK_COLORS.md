@@ -11,8 +11,6 @@ tags:
 
 # SKILL_RANK_COLORS
 
-**Source:** [components/ui/PilotLevelSelector.tsx:L10](../../components/ui/PilotLevelSelector.tsx)
-
 ## Connections
 - [[PilotLevelSelector.tsx]] - `contains` [EXTRACTED]
 

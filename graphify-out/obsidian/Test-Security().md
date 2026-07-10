@@ -11,8 +11,6 @@ tags:
 
 # Test-Security()
 
-**Source:** [scripts/docker-test.ps1:L214](../../scripts/docker-test.ps1)
-
 ## Connections
 - [[Log-Error()]] - `calls` [EXTRACTED]
 - [[Log-Info()]] - `calls` [EXTRACTED]

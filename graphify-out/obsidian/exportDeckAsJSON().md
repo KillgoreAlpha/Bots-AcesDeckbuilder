@@ -11,8 +11,6 @@ tags:
 
 # exportDeckAsJSON()
 
-**Source:** [lib/exportUtils.ts:L473](../../lib/exportUtils.ts)
-
 ## Connections
 - [[buildDeckExportData()]] - `calls` [EXTRACTED]
 - [[downloadDeckAsJSON()]] - `calls` [EXTRACTED]

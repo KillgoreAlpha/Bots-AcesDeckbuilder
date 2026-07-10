@@ -11,8 +11,6 @@ tags:
 
 # Documentation
 
-**Source:** [ORGANIZATION_COMPLETE.md:L285](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[💡 Key Improvements Made]] - `contains` [EXTRACTED]
 

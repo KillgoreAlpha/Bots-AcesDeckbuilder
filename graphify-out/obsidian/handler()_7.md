@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/decks/\[id\].ts:L5](../../pages/api/admin/decks/[id].ts)
-
 ## Connections
 - [[id.ts_2]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]

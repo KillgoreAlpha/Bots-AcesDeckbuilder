@@ -11,8 +11,6 @@ tags:
 
 # extends
 
-**Source:** [.eslintrc.json:L2](../../.eslintrc.json)
-
 ## Connections
 - [[.eslintrc.json]] - `contains` [EXTRACTED]
 

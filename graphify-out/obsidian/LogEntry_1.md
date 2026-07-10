@@ -11,8 +11,6 @@ tags:
 
 # LogEntry
 
-**Source:** [pages/admin/index.tsx:L12](../../pages/admin/index.tsx)
-
 ## Connections
 - [[index.tsx_1]] - `contains` [EXTRACTED]
 

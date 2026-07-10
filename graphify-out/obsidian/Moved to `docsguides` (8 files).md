@@ -11,8 +11,6 @@ tags:
 
 # Moved to `/docs/guides` (8 files)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L138](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[✅ Files Organized]] - `contains` [EXTRACTED]
 

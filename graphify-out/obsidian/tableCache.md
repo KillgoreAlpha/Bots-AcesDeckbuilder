@@ -11,8 +11,6 @@ tags:
 
 # tableCache
 
-**Source:** [lib/cards.ts:L62](../../lib/cards.ts)
-
 ## Connections
 - [[cards.ts]] - `contains` [EXTRACTED]
 

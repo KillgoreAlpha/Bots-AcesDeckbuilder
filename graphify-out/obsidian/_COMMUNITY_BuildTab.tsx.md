@@ -30,7 +30,7 @@ members: 21
 - [[IDeckValidationStatusProps]] - code - components/ui/DeckValidationStatus.tsx
 - [[IWeapon]] - code - interfaces/app.interface.ts
 - [[cardFilters.ts]] - code - lib/cardFilters.ts
-- [[react_1]] - code - package.json
+- [[react]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -43,11 +43,11 @@ SORT file.name ASC
 - 14 edges to [[_COMMUNITY_app.interface.ts]]
 - 11 edges to [[_COMMUNITY_WeaponSystemGroup.tsx]]
 - 11 edges to [[_COMMUNITY_deck-builder.tsx]]
-- 8 edges to [[_COMMUNITY_DeckCard]]
-- 7 edges to [[_COMMUNITY_BotsAndAcesCard.tsx]]
-- 5 edges to [[_COMMUNITY_ExtrasTab.tsx]]
+- 8 edges to [[_COMMUNITY_Community 32]]
+- 7 edges to [[_COMMUNITY_Community 36]]
+- 5 edges to [[_COMMUNITY_Community 66]]
 - 4 edges to [[_COMMUNITY_clientDeckValidation.ts]]
-- 3 edges to [[_COMMUNITY_SkillRankTracker.tsx]]
+- 3 edges to [[_COMMUNITY_Community 51]]
 - 2 edges to [[_COMMUNITY_deckRules.ts]]
 - 2 edges to [[_COMMUNITY_index.tsx]]
 - 1 edge to [[_COMMUNITY_parseRequestBody]]

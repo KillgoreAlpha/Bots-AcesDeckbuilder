@@ -1,19 +1,17 @@
 ---
-source_file: "pages/admin/bugs.tsx"
+source_file: "pages/admin/users/index.tsx"
 type: "code"
-community: "bugs.tsx"
-location: "L14"
+community: "index.tsx"
+location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/bugstsx
+  - community/indextsx
 ---
 
 # Props
 
-**Source:** [pages/admin/bugs.tsx:L14](../../pages/admin/bugs.tsx)
-
 ## Connections
-- [[bugs.tsx]] - `contains` [EXTRACTED]
+- [[index.tsx_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/bugstsx
+#graphify/code #graphify/EXTRACTED #community/indextsx

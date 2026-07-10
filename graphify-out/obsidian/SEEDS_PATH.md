@@ -11,8 +11,6 @@ tags:
 
 # SEEDS_PATH
 
-**Source:** [prisma/seed.js:L8](../../prisma/seed.js)
-
 ## Connections
 - [[seed.js]] - `contains` [EXTRACTED]
 

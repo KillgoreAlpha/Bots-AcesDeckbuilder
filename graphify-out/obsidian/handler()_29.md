@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/\[id\]/export.ts:L6](../../pages/api/decks/[id]/export.ts)
-
 ## Connections
 - [[buildDeckExportData()]] - `calls` [EXTRACTED]
 - [[export.ts]] - `contains` [EXTRACTED]

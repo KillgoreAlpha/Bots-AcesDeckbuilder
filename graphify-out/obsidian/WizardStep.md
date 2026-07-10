@@ -11,8 +11,6 @@ tags:
 
 # WizardStep
 
-**Source:** [components/deck-builder/WeaponSystemWizard.tsx:L21](../../components/deck-builder/WeaponSystemWizard.tsx)
-
 ## Connections
 - [[WeaponSystemWizard.tsx]] - `contains` [EXTRACTED]
 

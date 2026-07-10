@@ -11,8 +11,6 @@ tags:
 
 # decks.ts
 
-**Source:** [pages/api/search/decks.ts:L1](../../pages/api/search/decks.ts)
-
 ## Connections
 - [[handler()_44]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

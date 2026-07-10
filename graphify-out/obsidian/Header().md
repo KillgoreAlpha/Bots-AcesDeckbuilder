@@ -11,8 +11,6 @@ tags:
 
 # Header()
 
-**Source:** [components/navigation/header.tsx:L35](../../components/navigation/header.tsx)
-
 ## Connections
 - [[_app.tsx]] - `imports` [EXTRACTED]
 - [[header.tsx]] - `contains` [EXTRACTED]

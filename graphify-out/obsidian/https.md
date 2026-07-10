@@ -11,8 +11,6 @@ tags:
 
 # https
 
-**Source:** [scripts/check-license.js:L3](../../scripts/check-license.js)
-
 ## Connections
 - [[check-license.js]] - `contains` [EXTRACTED]
 

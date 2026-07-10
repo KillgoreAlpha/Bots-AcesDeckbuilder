@@ -11,8 +11,6 @@ tags:
 
 # globalForPrisma
 
-**Source:** [lib/prisma.ts:L27](../../lib/prisma.ts)
-
 ## Connections
 - [[prisma.ts]] - `contains` [EXTRACTED]
 

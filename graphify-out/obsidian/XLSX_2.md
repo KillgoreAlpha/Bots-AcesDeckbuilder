@@ -11,8 +11,6 @@ tags:
 
 # XLSX
 
-**Source:** [scripts/clearGenericAttackEffects.js:L7](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

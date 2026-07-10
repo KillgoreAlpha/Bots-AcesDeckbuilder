@@ -11,8 +11,6 @@ tags:
 
 # hashPassword()
 
-**Source:** [lib/auth.ts:L3](../../lib/auth.ts)
-
 ## Connections
 - [[auth.ts]] - `contains` [EXTRACTED]
 

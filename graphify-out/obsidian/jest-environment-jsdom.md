@@ -11,9 +11,7 @@ tags:
 
 # jest-environment-jsdom
 
-**Source:** [package.json:L54](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

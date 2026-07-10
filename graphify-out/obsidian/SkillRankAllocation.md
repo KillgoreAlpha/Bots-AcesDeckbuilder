@@ -11,8 +11,6 @@ tags:
 
 # SkillRankAllocation
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L6](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]
 

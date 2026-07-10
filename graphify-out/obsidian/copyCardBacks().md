@@ -11,10 +11,8 @@ tags:
 
 # copyCardBacks()
 
-**Source:** [scripts/organizeCardImages.js:L179](../../scripts/organizeCardImages.js)
-
 ## Connections
-- [[ensureDir()_1]] - `calls` [EXTRACTED]
+- [[ensureDir()]] - `calls` [EXTRACTED]
 - [[organizeCardImages()]] - `calls` [EXTRACTED]
 - [[organizeCardImages.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # searchUtils.ts
 
-**Source:** [lib/searchUtils.ts:L1](../../lib/searchUtils.ts)
-
 ## Connections
 - [[buildQueryString()]] - `contains` [EXTRACTED]
 - [[clearAllFilters()]] - `contains` [EXTRACTED]

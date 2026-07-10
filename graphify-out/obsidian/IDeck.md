@@ -11,8 +11,6 @@ tags:
 
 # IDeck
 
-**Source:** [interfaces/app.interface.ts:L128](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[IDeckListProps]] - `references` [EXTRACTED]
 - [[IDeckListingPageProps]] - `references` [EXTRACTED]

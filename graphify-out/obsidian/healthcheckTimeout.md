@@ -11,8 +11,6 @@ tags:
 
 # healthcheckTimeout
 
-**Source:** [railway.json:L10](../../railway.json)
-
 ## Connections
 - [[deploy]] - `contains` [EXTRACTED]
 

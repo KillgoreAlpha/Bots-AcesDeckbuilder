@@ -11,14 +11,12 @@ tags:
 
 # database-to-json.js
 
-**Source:** [scripts/database-to-json.js:L1](../../scripts/database-to-json.js)
-
 ## Connections
 - [[XLSX_3]] - `contains` [EXTRACTED]
-- [[args_3]] - `contains` [EXTRACTED]
+- [[args]] - `contains` [EXTRACTED]
 - [[bool()]] - `contains` [EXTRACTED]
 - [[convert()]] - `contains` [EXTRACTED]
-- [[fs_11]] - `contains` [EXTRACTED]
+- [[fs_7]] - `contains` [EXTRACTED]
 - [[getArg()]] - `contains` [EXTRACTED]
 - [[int()]] - `contains` [EXTRACTED]
 - [[mapAttack()]] - `contains` [EXTRACTED]
@@ -27,8 +25,8 @@ tags:
 - [[mapSubSystem()]] - `contains` [EXTRACTED]
 - [[mapTerrain()]] - `contains` [EXTRACTED]
 - [[mapWeapon()]] - `contains` [EXTRACTED]
-- [[outPath_2]] - `contains` [EXTRACTED]
-- [[path_21]] - `contains` [EXTRACTED]
+- [[outPath]] - `contains` [EXTRACTED]
+- [[path_7]] - `contains` [EXTRACTED]
 - [[sheetToRows()]] - `contains` [EXTRACTED]
 - [[str()]] - `contains` [EXTRACTED]
 - [[xlsxPath_1]] - `contains` [EXTRACTED]

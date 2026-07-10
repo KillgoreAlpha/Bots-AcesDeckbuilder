@@ -1,17 +1,15 @@
 ---
 source_file: "components/deck-builder/DeckInfoTab.tsx"
 type: "code"
-community: "DeckCard"
+community: "Community 32"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/DeckCard
+  - community/Community_32
 ---
 
 # DeckInfoTab.tsx
-
-**Source:** [components/deck-builder/DeckInfoTab.tsx:L1](../../components/deck-builder/DeckInfoTab.tsx)
 
 ## Connections
 - [[DeckCard]] - `imports` [EXTRACTED]
@@ -27,4 +25,4 @@ tags:
 - [[deck-info-tab.test.js]] - `imports_from` [EXTRACTED]
 - [[getCardBuildPoints()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/DeckCard
+#graphify/code #graphify/EXTRACTED #community/Community_32

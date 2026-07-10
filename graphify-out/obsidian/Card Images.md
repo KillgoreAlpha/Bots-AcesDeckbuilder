@@ -11,8 +11,6 @@ tags:
 
 # Card Images
 
-**Source:** [README.md:L112](../../README.md)
-
 ## Connections
 - [[Bots and Aces Deckbuilder]] - `contains` [EXTRACTED]
 - [[Updating card images]] - `contains` [EXTRACTED]

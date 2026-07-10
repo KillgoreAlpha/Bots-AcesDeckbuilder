@@ -11,8 +11,6 @@ tags:
 
 # hasRulesText()
 
-**Source:** [scripts/detectFlavorText.js:L30](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[RULES_KEYWORDS]] - `references` [EXTRACTED]
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]

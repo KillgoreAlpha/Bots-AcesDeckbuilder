@@ -11,12 +11,9 @@ tags:
 
 # DeckBuilderPage()
 
-**Source:** [pages/deck-builder.tsx:L64](../../pages/deck-builder.tsx)
-
 ## Connections
 - [[applyCardFilters()]] - `calls` [EXTRACTED]
 - [[compoundSubWeaponCost()]] - `calls` [EXTRACTED]
-- [[dataUrl()]] - `indirect_call` [INFERRED]
 - [[deck-builder.tsx]] - `contains` [EXTRACTED]
 - [[getCardBuildPoints()]] - `calls` [EXTRACTED]
 - [[getDeckCardCost()]] - `calls` [EXTRACTED]

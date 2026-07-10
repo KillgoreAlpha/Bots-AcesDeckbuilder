@@ -11,8 +11,6 @@ tags:
 
 # account-update.test.js
 
-**Source:** [__tests__/account-update.test.js:L1](../../__tests__/account-update.test.js)
-
 ## Connections
 - [[CURRENT_USER]] - `contains` [EXTRACTED]
 - [[bcrypt]] - `contains` [EXTRACTED]

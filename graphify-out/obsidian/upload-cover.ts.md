@@ -11,8 +11,6 @@ tags:
 
 # upload-cover.ts
 
-**Source:** [pages/api/decks/upload-cover.ts:L1](../../pages/api/decks/upload-cover.ts)
-
 ## Connections
 - [[ACCEPTED_MIME_TYPES]] - `contains` [EXTRACTED]
 - [[MIME_TO_EXT]] - `contains` [EXTRACTED]

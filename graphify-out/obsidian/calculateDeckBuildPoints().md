@@ -1,17 +1,15 @@
 ---
 source_file: "lib/deckValidation.ts"
 type: "code"
-community: "deck-validation-comprehensive.test.js"
+community: "Community 37"
 location: "L57"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/deck-validation-comprehensivetestjs
+  - community/Community_37
 ---
 
 # calculateDeckBuildPoints()
-
-**Source:** [lib/deckValidation.ts:L57](../../lib/deckValidation.ts)
 
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
@@ -23,4 +21,4 @@ tags:
 - [[updateDeckStatistics()]] - `calls` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/deck-validation-comprehensivetestjs
+#graphify/code #graphify/EXTRACTED #community/Community_37

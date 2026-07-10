@@ -11,8 +11,6 @@ tags:
 
 # login.tsx
 
-**Source:** [components/ui/login.tsx:L1](../../components/ui/login.tsx)
-
 ## Connections
 - [[Login()]] - `contains` [EXTRACTED]
 - [[_app.tsx]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # calculateTotalBuildPoints()
 
-**Source:** [lib/clientDeckValidation.ts:L66](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[deck-builder-ammo.test.js]] - `imports` [EXTRACTED]

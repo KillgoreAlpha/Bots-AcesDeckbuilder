@@ -1,17 +1,15 @@
 ---
 source_file: "lib/cardUtils.ts"
 type: "code"
-community: "deck-validation-comprehensive.test.js"
+community: "Community 37"
 location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/deck-validation-comprehensivetestjs
+  - community/Community_37
 ---
 
 # getCardCost()
-
-**Source:** [lib/cardUtils.ts:L42](../../lib/cardUtils.ts)
 
 ## Connections
 - [[cardUtils.ts]] - `contains` [EXTRACTED]
@@ -20,4 +18,4 @@ tags:
 - [[getCardBuildPoints()]] - `calls` [EXTRACTED]
 - [[getCardBuildPoints()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/deck-validation-comprehensivetestjs
+#graphify/code #graphify/EXTRACTED #community/Community_37

@@ -11,8 +11,6 @@ tags:
 
 # computeBPBreakdown()
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L44](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckStatsBar()]] - `calls` [EXTRACTED]
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]

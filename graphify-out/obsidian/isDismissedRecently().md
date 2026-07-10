@@ -11,8 +11,6 @@ tags:
 
 # isDismissedRecently()
 
-**Source:** [components/pwa/InstallPrompt.tsx:L10](../../components/pwa/InstallPrompt.tsx)
-
 ## Connections
 - [[InstallPrompt()]] - `calls` [EXTRACTED]
 - [[InstallPrompt.tsx]] - `contains` [EXTRACTED]

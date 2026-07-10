@@ -11,8 +11,6 @@ tags:
 
 # ResetPasswordPage()
 
-**Source:** [pages/auth/reset-password.tsx:L6](../../pages/auth/reset-password.tsx)
-
 ## Connections
 - [[reset-password.tsx]] - `contains` [EXTRACTED]
 

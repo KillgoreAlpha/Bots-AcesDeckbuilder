@@ -11,8 +11,6 @@ tags:
 
 # DECK_COLUMNS
 
-**Source:** [pages/admin/users/\[id\].tsx:L33](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[id.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Optional MySQL Settings
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L102](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Database Configuration]] - `contains` [EXTRACTED]
 

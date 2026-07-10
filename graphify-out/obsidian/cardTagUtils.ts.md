@@ -11,8 +11,6 @@ tags:
 
 # cardTagUtils.ts
 
-**Source:** [lib/cardTagUtils.ts:L1](../../lib/cardTagUtils.ts)
-
 ## Connections
 - [[BotsAndAcesCard.tsx]] - `imports_from` [EXTRACTED]
 - [[getSubtypeTagStyle()]] - `contains` [EXTRACTED]

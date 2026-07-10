@@ -11,8 +11,6 @@ tags:
 
 # getSystemCardNumber()
 
-**Source:** [lib/weaponSystemBP.ts:L27](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[CompoundVariableTab()]] - `calls` [EXTRACTED]
 - [[CompoundVariableTab.tsx]] - `imports` [EXTRACTED]

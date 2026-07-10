@@ -11,8 +11,6 @@ tags:
 
 # fetchDeckCards()
 
-**Source:** [lib/deckValidation.ts:L38](../../lib/deckValidation.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deckValidation.ts]] - `contains` [EXTRACTED]

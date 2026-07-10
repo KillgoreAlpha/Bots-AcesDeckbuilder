@@ -11,8 +11,6 @@ tags:
 
 # UserProfilePage()
 
-**Source:** [pages/users/\[id\].tsx:L65](../../pages/users/[id].tsx)
-
 ## Connections
 - [[id.tsx_2]] - `contains` [EXTRACTED]
 - [[formatRelativeTime()]] - `calls` [EXTRACTED]

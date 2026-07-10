@@ -11,8 +11,6 @@ tags:
 
 # Seeding Results:
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L51](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[4. Container Startup and Database Seeding ✅]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # theme_color
 
-**Source:** [public/manifest.json:L7](../../public/manifest.json)
-
 ## Connections
 - [[manifest.json]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # Organization Benefits
 
-**Source:** [ORGANIZATION_COMPLETE.md:L313](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📚 Documentation Highlights]] - `contains` [EXTRACTED]
 

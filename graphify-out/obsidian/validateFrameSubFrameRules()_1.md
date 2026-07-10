@@ -11,8 +11,6 @@ tags:
 
 # validateFrameSubFrameRules()
 
-**Source:** [lib/deckValidation.ts:L578](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # PersistentHeaderProps
 
-**Source:** [components/deck-builder/PersistentHeader.tsx:L6](../../components/deck-builder/PersistentHeader.tsx)
-
 ## Connections
 - [[PersistentHeader.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # mockPrisma
 
-**Source:** [__tests__/analytics-trends.test.js:L2](../../__tests__/analytics-trends.test.js)
-
 ## Connections
 - [[analytics-trends.test.js]] - `contains` [EXTRACTED]
 

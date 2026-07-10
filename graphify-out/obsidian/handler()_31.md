@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/add.ts:L7](../../pages/api/decks/add.ts)
-
 ## Connections
 - [[add.ts]] - `contains` [EXTRACTED]
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # RULES_KEYWORDS
 
-**Source:** [scripts/detectFlavorText.js:L17](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 - [[hasRulesText()]] - `references` [EXTRACTED]

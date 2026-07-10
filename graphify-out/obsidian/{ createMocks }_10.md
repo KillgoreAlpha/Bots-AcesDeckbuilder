@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/signup-api.test.js:L13](../../__tests__/signup-api.test.js)
-
 ## Connections
 - [[signup-api.test.js]] - `contains` [EXTRACTED]
 

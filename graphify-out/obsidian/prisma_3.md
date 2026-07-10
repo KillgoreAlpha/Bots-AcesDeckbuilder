@@ -11,8 +11,6 @@ tags:
 
 # prisma
 
-**Source:** [__tests__/signup-api.test.js:L14](../../__tests__/signup-api.test.js)
-
 ## Connections
 - [[signup-api.test.js]] - `contains` [EXTRACTED]
 

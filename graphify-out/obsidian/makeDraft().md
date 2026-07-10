@@ -11,8 +11,6 @@ tags:
 
 # makeDraft()
 
-**Source:** [__tests__/draft-persistence.test.js:L55](../../__tests__/draft-persistence.test.js)
-
 ## Connections
 - [[draft-persistence.test.js]] - `contains` [EXTRACTED]
 

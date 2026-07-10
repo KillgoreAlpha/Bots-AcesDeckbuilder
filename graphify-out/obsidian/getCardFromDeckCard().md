@@ -11,8 +11,6 @@ tags:
 
 # getCardFromDeckCard()
 
-**Source:** [lib/cardUtils.ts:L15](../../lib/cardUtils.ts)
-
 ## Connections
 - [[Deck()]] - `calls` [EXTRACTED]
 - [[buildCardByNameLookup()]] - `calls` [EXTRACTED]

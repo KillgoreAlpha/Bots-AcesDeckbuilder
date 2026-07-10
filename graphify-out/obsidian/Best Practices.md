@@ -11,8 +11,6 @@ tags:
 
 # Best Practices
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L453](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Development]] - `contains` [EXTRACTED]
 - [[Docker Database Setup Guide]] - `contains` [EXTRACTED]

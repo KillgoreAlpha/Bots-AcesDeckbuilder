@@ -11,8 +11,6 @@ tags:
 
 # A. **Prisma CLI Path Issue**
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L20](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[2. Docker Configuration Fixes ✅]] - `contains` [EXTRACTED]
 

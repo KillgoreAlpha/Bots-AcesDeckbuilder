@@ -11,8 +11,6 @@ tags:
 
 # SimilarDeck
 
-**Source:** [components/DeckStats.tsx:L21](../../components/DeckStats.tsx)
-
 ## Connections
 - [[DeckStats.tsx]] - `contains` [EXTRACTED]
 

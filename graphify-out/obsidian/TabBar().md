@@ -11,8 +11,6 @@ tags:
 
 # TabBar()
 
-**Source:** [components/deck-builder/TabBar.tsx:L21](../../components/deck-builder/TabBar.tsx)
-
 ## Connections
 - [[TabBar.tsx]] - `contains` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]

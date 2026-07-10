@@ -11,8 +11,6 @@ tags:
 
 # deck-edit-mode.test.js
 
-**Source:** [__tests__/deck-edit-mode.test.js:L1](../../__tests__/deck-edit-mode.test.js)
-
 ## Connections
 - [[deck-builder.tsx]] - `imports_from` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # UserProfile
 
-**Source:** [pages/users/\[id\].tsx:L9](../../pages/users/[id].tsx)
-
 ## Connections
 - [[id.tsx_2]] - `contains` [EXTRACTED]
 

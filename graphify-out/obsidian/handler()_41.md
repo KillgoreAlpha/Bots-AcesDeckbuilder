@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/health.ts:L4](../../pages/api/health.ts)
-
 ## Connections
 - [[health.ts]] - `contains` [EXTRACTED]
 

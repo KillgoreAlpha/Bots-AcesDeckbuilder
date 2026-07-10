@@ -11,8 +11,6 @@ tags:
 
 # SharePlatform
 
-**Source:** [components/social/ShareDialog.tsx:L10](../../components/social/ShareDialog.tsx)
-
 ## Connections
 - [[ShareDialog.tsx]] - `contains` [EXTRACTED]
 

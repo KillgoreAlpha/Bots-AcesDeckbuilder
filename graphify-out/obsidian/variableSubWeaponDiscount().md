@@ -11,8 +11,6 @@ tags:
 
 # variableSubWeaponDiscount()
 
-**Source:** [lib/weaponSystemBP.ts:L18](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[WeaponSystemWizard.tsx]] - `imports` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]

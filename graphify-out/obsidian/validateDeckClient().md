@@ -11,8 +11,6 @@ tags:
 
 # validateDeckClient()
 
-**Source:** [lib/clientDeckValidation.ts:L540](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[build-point-validation.test.js]] - `imports` [EXTRACTED]

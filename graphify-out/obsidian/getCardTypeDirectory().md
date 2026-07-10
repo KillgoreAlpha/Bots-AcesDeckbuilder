@@ -11,8 +11,6 @@ tags:
 
 # getCardTypeDirectory()
 
-**Source:** [lib/cardImages.ts:L41](../../lib/cardImages.ts)
-
 ## Connections
 - [[card-images.test.js]] - `imports` [EXTRACTED]
 - [[cardImages.ts]] - `contains` [EXTRACTED]

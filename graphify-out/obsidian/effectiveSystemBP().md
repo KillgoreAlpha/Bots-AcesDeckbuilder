@@ -11,8 +11,6 @@ tags:
 
 # effectiveSystemBP()
 
-**Source:** [lib/weaponSystemBP.ts:L33](../../lib/weaponSystemBP.ts)
-
 ## Connections
 - [[CompoundVariableTab()]] - `calls` [EXTRACTED]
 - [[CompoundVariableTab.tsx]] - `imports` [EXTRACTED]

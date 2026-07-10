@@ -11,8 +11,6 @@ tags:
 
 # Production
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L467](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Best Practices]] - `contains` [EXTRACTED]
 

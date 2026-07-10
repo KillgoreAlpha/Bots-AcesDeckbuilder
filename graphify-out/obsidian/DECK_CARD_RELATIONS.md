@@ -11,8 +11,6 @@ tags:
 
 # DECK_CARD_RELATIONS
 
-**Source:** [lib/prisma.ts:L3](../../lib/prisma.ts)
-
 ## Connections
 - [[id.tsx_1]] - `imports` [EXTRACTED]
 - [[cards.ts_1]] - `imports` [EXTRACTED]

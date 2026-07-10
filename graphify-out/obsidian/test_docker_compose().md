@@ -11,8 +11,6 @@ tags:
 
 # test_docker_compose()
 
-**Source:** [scripts/docker-test.sh:L140](../../scripts/docker-test.sh)
-
 ## Connections
 - [[docker-test.sh]] - `defines` [EXTRACTED]
 - [[docker-test.sh script]] - `calls` [EXTRACTED]

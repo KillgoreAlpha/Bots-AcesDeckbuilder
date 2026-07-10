@@ -11,8 +11,6 @@ tags:
 
 # InstallPrompt()
 
-**Source:** [components/pwa/InstallPrompt.tsx:L53](../../components/pwa/InstallPrompt.tsx)
-
 ## Connections
 - [[InstallPrompt.tsx]] - `contains` [EXTRACTED]
 - [[_app.tsx]] - `imports` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # getCardBuildPoints()
 
-**Source:** [lib/clientDeckValidation.ts:L51](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[CompoundVariableTab()]] - `calls` [EXTRACTED]
 - [[CompoundVariableTab.tsx]] - `imports` [EXTRACTED]

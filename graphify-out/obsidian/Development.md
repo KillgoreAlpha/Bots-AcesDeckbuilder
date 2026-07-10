@@ -11,8 +11,6 @@ tags:
 
 # Development
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L455](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Best Practices]] - `contains` [EXTRACTED]
 

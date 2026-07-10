@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileDrawer.tsx"
+source_file: "components/admin/BugTicket.tsx"
 type: "code"
-community: "Community None"
-location: "L11"
+community: "bugs.tsx"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/bugstsx
 ---
 
 # Props
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileDrawer.tsx:L11](../../.claude/vendor/understand-anything-plugin/packages/dashboard/src/components/MobileDrawer.tsx)
-
 ## Connections
-- [[MobileDrawer.tsx]] - `contains` [EXTRACTED]
+- [[BugTicket.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/bugstsx

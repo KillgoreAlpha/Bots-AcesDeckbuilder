@@ -11,8 +11,6 @@ tags:
 
 # validateBitsAndFunnelRequirements()
 
-**Source:** [lib/deckValidation.ts:L460](../../lib/deckValidation.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeck()]] - `calls` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # [id].tsx
 
-**Source:** [pages/decks/\[id\].tsx:L1](../../pages/decks/[id].tsx)
-
 ## Connections
 - [[BotsAndAcesCard]] - `imports` [EXTRACTED]
 - [[BotsAndAcesCard.tsx]] - `imports_from` [EXTRACTED]
@@ -21,8 +19,8 @@ tags:
 - [[DeckListing()]] - `contains` [EXTRACTED]
 - [[DeckStats.tsx]] - `imports_from` [EXTRACTED]
 - [[DeckWithCards]] - `imports` [EXTRACTED]
-- [[ExportMenu()_1]] - `imports` [EXTRACTED]
-- [[ExportMenu.tsx_1]] - `imports_from` [EXTRACTED]
+- [[ExportMenu()]] - `imports` [EXTRACTED]
+- [[ExportMenu.tsx]] - `imports_from` [EXTRACTED]
 - [[ICardWithType]] - `imports` [EXTRACTED]
 - [[IDeck]] - `imports` [EXTRACTED]
 - [[IDeckListingPageProps]] - `imports` [EXTRACTED]

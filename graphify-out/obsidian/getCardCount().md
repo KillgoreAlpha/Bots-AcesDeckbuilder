@@ -11,12 +11,10 @@ tags:
 
 # getCardCount()
 
-**Source:** [lib/cards.ts:L113](../../lib/cards.ts)
-
 ## Connections
 - [[cards.ts]] - `contains` [EXTRACTED]
 - [[getCachedTable()]] - `calls` [EXTRACTED]
 - [[handler()_25]] - `calls` [EXTRACTED]
-- [[index.ts_14]] - `imports` [EXTRACTED]
+- [[index.ts_4]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/parseRequestBody

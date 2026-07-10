@@ -11,8 +11,6 @@ tags:
 
 # AuditLog()
 
-**Source:** [components/admin/AuditLog.tsx:L26](../../components/admin/AuditLog.tsx)
-
 ## Connections
 - [[AuditLog.tsx]] - `contains` [EXTRACTED]
 

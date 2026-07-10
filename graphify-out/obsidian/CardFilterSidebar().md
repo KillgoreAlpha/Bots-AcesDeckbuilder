@@ -11,10 +11,9 @@ tags:
 
 # CardFilterSidebar()
 
-**Source:** [components/deck-builder/CardFilterSidebar.tsx:L19](../../components/deck-builder/CardFilterSidebar.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports` [EXTRACTED]
 - [[CardFilterSidebar.tsx]] - `contains` [EXTRACTED]
+- [[react]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/BuildTabtsx

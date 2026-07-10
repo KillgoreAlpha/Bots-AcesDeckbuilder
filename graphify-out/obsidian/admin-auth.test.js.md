@@ -11,8 +11,6 @@ tags:
 
 # admin-auth.test.js
 
-**Source:** [__tests__/admin-auth.test.js:L1](../../__tests__/admin-auth.test.js)
-
 ## Connections
 - [[...nextauth.ts]] - `imports_from` [EXTRACTED]
 - [[mockPrisma_1]] - `contains` [EXTRACTED]

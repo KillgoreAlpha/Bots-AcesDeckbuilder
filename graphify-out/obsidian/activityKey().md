@@ -11,8 +11,6 @@ tags:
 
 # activityKey()
 
-**Source:** [pages/activity/index.tsx:L159](../../pages/activity/index.tsx)
-
 ## Connections
 - [[ActivityFeedPage()]] - `calls` [EXTRACTED]
 - [[index.tsx]] - `contains` [EXTRACTED]

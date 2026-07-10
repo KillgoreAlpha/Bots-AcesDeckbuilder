@@ -11,8 +11,6 @@ tags:
 
 # Stats
 
-**Source:** [pages/admin/index.tsx:L5](../../pages/admin/index.tsx)
-
 ## Connections
 - [[index.tsx_1]] - `contains` [EXTRACTED]
 

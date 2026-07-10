@@ -1,8 +1,8 @@
 ---
-source_file: ".claude/skills/impeccable/reference/live.md"
+source_file: "k8s/README.md"
 type: "document"
 community: "Community None"
-location: "L3"
+location: "L5"
 tags:
   - graphify/document
   - graphify/EXTRACTED
@@ -11,9 +11,7 @@ tags:
 
 # Prerequisites
 
-**Source:** [.claude/skills/impeccable/reference/live.md:L3](../../.claude/skills/impeccable/reference/live.md)
-
 ## Connections
-- [[live]] - `contains` [EXTRACTED]
+- [[Kubernetes Deployment]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_None

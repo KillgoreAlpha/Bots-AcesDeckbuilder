@@ -11,8 +11,6 @@ tags:
 
 # CardPopularityProps
 
-**Source:** [components/CardPopularity.tsx:L5](../../components/CardPopularity.tsx)
-
 ## Connections
 - [[CardPopularity.tsx]] - `contains` [EXTRACTED]
 

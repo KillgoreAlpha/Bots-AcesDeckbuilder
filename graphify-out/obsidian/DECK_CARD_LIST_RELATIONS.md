@@ -11,10 +11,8 @@ tags:
 
 # DECK_CARD_LIST_RELATIONS
 
-**Source:** [lib/prisma.ts:L18](../../lib/prisma.ts)
-
 ## Connections
-- [[index.ts_15]] - `imports` [EXTRACTED]
+- [[index.ts_5]] - `imports` [EXTRACTED]
 - [[index.tsx_5]] - `imports` [EXTRACTED]
 - [[my-decks.tsx]] - `imports` [EXTRACTED]
 - [[prisma.ts]] - `contains` [EXTRACTED]

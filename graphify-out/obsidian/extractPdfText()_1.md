@@ -11,8 +11,6 @@ tags:
 
 # extractPdfText()
 
-**Source:** [scripts/extractPdfText.mjs:L18](../../scripts/extractPdfText.mjs)
-
 ## Connections
 - [[extractPdfText.mjs]] - `contains` [EXTRACTED]
 - [[pdf-parse]] - `references` [EXTRACTED]

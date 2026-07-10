@@ -11,8 +11,6 @@ tags:
 
 # validateBitsAndFunnelRequirements()
 
-**Source:** [lib/clientDeckValidation.ts:L366](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `imports` [EXTRACTED]
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]

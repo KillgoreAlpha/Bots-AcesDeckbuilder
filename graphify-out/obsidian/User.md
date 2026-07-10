@@ -11,8 +11,6 @@ tags:
 
 # User
 
-**Source:** [auth.d.ts:L5](../../auth.d.ts)
-
 ## Connections
 - [[auth.d.ts]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # { PrismaClient }
 
-**Source:** [prisma/seed-precons.js:L1](../../prisma/seed-precons.js)
-
 ## Connections
 - [[seed-precons.js]] - `contains` [EXTRACTED]
 

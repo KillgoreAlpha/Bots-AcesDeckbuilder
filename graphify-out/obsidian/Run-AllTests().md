@@ -11,8 +11,6 @@ tags:
 
 # Run-AllTests()
 
-**Source:** [scripts/docker-test.ps1:L238](../../scripts/docker-test.ps1)
-
 ## Connections
 - [[Log-Error()]] - `calls` [EXTRACTED]
 - [[Log-Info()]] - `calls` [EXTRACTED]

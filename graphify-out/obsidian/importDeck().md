@@ -11,10 +11,8 @@ tags:
 
 # importDeck()
 
-**Source:** [prisma/seed-precons.js:L41](../../prisma/seed-precons.js)
-
 ## Connections
-- [[main()_26]] - `calls` [EXTRACTED]
+- [[main()_1]] - `calls` [EXTRACTED]
 - [[resolveCard()_1]] - `calls` [EXTRACTED]
 - [[seed-precons.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # FieldErrors
 
-**Source:** [pages/auth/signup.tsx:L7](../../pages/auth/signup.tsx)
-
 ## Connections
 - [[signup.tsx]] - `contains` [EXTRACTED]
 

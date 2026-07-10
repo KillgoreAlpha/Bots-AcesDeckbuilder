@@ -11,8 +11,6 @@ tags:
 
 # OUTPUT_PATH
 
-**Source:** [scripts/detectFlavorText.js:L14](../../scripts/detectFlavorText.js)
-
 ## Connections
 - [[detectFlavorText.js]] - `contains` [EXTRACTED]
 

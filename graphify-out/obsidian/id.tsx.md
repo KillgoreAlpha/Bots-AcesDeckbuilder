@@ -11,8 +11,6 @@ tags:
 
 # [id].tsx
 
-**Source:** [pages/admin/users/\[id\].tsx:L1](../../pages/admin/users/[id].tsx)
-
 ## Connections
 - [[AdminUserDetailPage()]] - `contains` [EXTRACTED]
 - [[Column]] - `imports` [EXTRACTED]
@@ -21,7 +19,7 @@ tags:
 - [[DataTable()]] - `imports` [EXTRACTED]
 - [[DataTable.tsx]] - `imports_from` [EXTRACTED]
 - [[DeckRow]] - `contains` [EXTRACTED]
-- [[Props_12]] - `contains` [EXTRACTED]
+- [[Props_8]] - `contains` [EXTRACTED]
 - [[UserActions.tsx]] - `imports_from` [EXTRACTED]
 - [[UserDetail]] - `contains` [EXTRACTED]
 - [[getServerSideProps()_5]] - `contains` [EXTRACTED]

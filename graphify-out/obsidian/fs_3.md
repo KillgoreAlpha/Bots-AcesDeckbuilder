@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/hooks/ponytail/ponytail-runtime.js"
+source_file: "prisma/seed.js"
 type: "code"
-community: "Community None"
-location: "L1"
+community: "seed.js"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/seedjs
 ---
 
 # fs
 
-**Source:** [.claude/hooks/ponytail/ponytail-runtime.js:L1](../../.claude/hooks/ponytail/ponytail-runtime.js)
-
 ## Connections
-- [[ponytail-runtime.js]] - `contains` [EXTRACTED]
+- [[seed.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/seedjs

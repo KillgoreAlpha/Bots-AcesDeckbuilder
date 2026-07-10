@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/activity-api.test.js:L23](../../__tests__/activity-api.test.js)
-
 ## Connections
 - [[activity-api.test.js]] - `contains` [EXTRACTED]
 

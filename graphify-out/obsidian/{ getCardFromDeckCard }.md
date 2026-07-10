@@ -11,8 +11,6 @@ tags:
 
 # { getCardFromDeckCard }
 
-**Source:** [__tests__/export-utils.test.js:L8](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

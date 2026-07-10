@@ -11,8 +11,6 @@ tags:
 
 # { parseErrorMessage }
 
-**Source:** [__tests__/admin-api.test.js:L1](../../__tests__/admin-api.test.js)
-
 ## Connections
 - [[admin-api.test.js]] - `contains` [EXTRACTED]
 

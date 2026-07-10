@@ -11,8 +11,6 @@ tags:
 
 # BuildTabProps
 
-**Source:** [components/deck-builder/BuildTab.tsx:L29](../../components/deck-builder/BuildTab.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `contains` [EXTRACTED]
 - [[CardFilters]] - `references` [EXTRACTED]

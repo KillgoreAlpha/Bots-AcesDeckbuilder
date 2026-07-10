@@ -11,8 +11,6 @@ tags:
 
 # getCardFromDeckCard
 
-**Source:** [lib/cards.ts:L17](../../lib/cards.ts)
-
 ## Connections
 - [[deckValidation.ts]] - `imports` [EXTRACTED]
 

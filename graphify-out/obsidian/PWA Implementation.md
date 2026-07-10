@@ -11,8 +11,6 @@ tags:
 
 # PWA Implementation
 
-**Source:** [ORGANIZATION_COMPLETE.md:L211](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[🎯 Phase 5 Sprint 6 Achievements]] - `contains` [EXTRACTED]
 

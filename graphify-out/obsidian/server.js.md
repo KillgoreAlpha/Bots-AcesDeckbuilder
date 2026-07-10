@@ -11,8 +11,6 @@ tags:
 
 # server.js
 
-**Source:** [license-server/server.js:L1](../../license-server/server.js)
-
 ## Connections
 - [[Database]] - `contains` [EXTRACTED]
 - [[app]] - `contains` [EXTRACTED]
@@ -20,8 +18,8 @@ tags:
 - [[db]] - `contains` [EXTRACTED]
 - [[express_1]] - `contains` [EXTRACTED]
 - [[formatLicense()]] - `contains` [EXTRACTED]
-- [[fs_5]] - `contains` [EXTRACTED]
-- [[path_15]] - `contains` [EXTRACTED]
+- [[fs_1]] - `contains` [EXTRACTED]
+- [[path_1]] - `contains` [EXTRACTED]
 - [[requireAdmin()_1]] - `contains` [EXTRACTED]
 - [[{ randomUUID, timingSafeEqual }]] - `contains` [EXTRACTED]
 

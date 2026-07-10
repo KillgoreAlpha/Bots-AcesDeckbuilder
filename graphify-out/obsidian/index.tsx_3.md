@@ -11,8 +11,6 @@ tags:
 
 # index.tsx
 
-**Source:** [pages/analytics/index.tsx:L1](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[AnalyticsPage()]] - `contains` [EXTRACTED]
 - [[AnalyticsPageProps]] - `contains` [EXTRACTED]

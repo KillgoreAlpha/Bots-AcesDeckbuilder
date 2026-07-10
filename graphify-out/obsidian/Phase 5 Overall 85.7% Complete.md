@@ -11,8 +11,6 @@ tags:
 
 # Phase 5 Overall: 85.7% Complete
 
-**Source:** [ORGANIZATION_COMPLETE.md:L235](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[📈 Progress Summary]] - `contains` [EXTRACTED]
 

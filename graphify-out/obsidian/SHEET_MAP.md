@@ -11,8 +11,6 @@ tags:
 
 # SHEET_MAP
 
-**Source:** [scripts/applyExtractedText.js:L16](../../scripts/applyExtractedText.js)
-
 ## Connections
 - [[applyExtractedText.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # 📚 Documentation Highlights
 
-**Source:** [ORGANIZATION_COMPLETE.md:L303](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[New Documentation Index]] - `contains` [EXTRACTED]
 - [[Organization Benefits]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # getEligibleCards()
 
-**Source:** [lib/supportUnitConstraints.ts:L23](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[SUPPORT_UNIT_TYPES]] - `references` [EXTRACTED]
 - [[SubunitTab()]] - `calls` [EXTRACTED]

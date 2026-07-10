@@ -11,8 +11,6 @@ tags:
 
 # validateFrameSubFrameRules()
 
-**Source:** [lib/clientDeckValidation.ts:L491](../../lib/clientDeckValidation.ts)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `contains` [EXTRACTED]
 - [[validateDeckClient()]] - `calls` [EXTRACTED]

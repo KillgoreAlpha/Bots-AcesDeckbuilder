@@ -11,8 +11,6 @@ tags:
 
 # url_encode()
 
-**Source:** [docker-entrypoint.sh:L56](../../docker-entrypoint.sh)
-
 ## Connections
 - [[docker-entrypoint.sh]] - `defines` [EXTRACTED]
 

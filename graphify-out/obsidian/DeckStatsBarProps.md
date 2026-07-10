@@ -11,8 +11,6 @@ tags:
 
 # DeckStatsBarProps
 
-**Source:** [components/deck-builder/DeckStatsBar.tsx:L10](../../components/deck-builder/DeckStatsBar.tsx)
-
 ## Connections
 - [[DeckCard]] - `references` [EXTRACTED]
 - [[DeckStatsBar.tsx]] - `contains` [EXTRACTED]

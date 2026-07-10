@@ -11,8 +11,6 @@ tags:
 
 # XLSX
 
-**Source:** [scripts/database-to-json.js:L12](../../scripts/database-to-json.js)
-
 ## Connections
 - [[database-to-json.js]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # mockSession
 
-**Source:** [__tests__/draft-persistence.test.js:L34](../../__tests__/draft-persistence.test.js)
-
 ## Connections
 - [[draft-persistence.test.js]] - `contains` [EXTRACTED]
 

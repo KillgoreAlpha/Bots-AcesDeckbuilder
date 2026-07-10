@@ -11,8 +11,6 @@ tags:
 
 # Moved to `/docs/deployment` (5 files)
 
-**Source:** [ORGANIZATION_COMPLETE.md:L147](../../ORGANIZATION_COMPLETE.md)
-
 ## Connections
 - [[✅ Files Organized]] - `contains` [EXTRACTED]
 

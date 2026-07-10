@@ -11,8 +11,6 @@ tags:
 
 # Step 3: Test the Application
 
-**Source:** [CARD_IMAGES_SETUP.md:L74](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🚀 Quick Setup]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # MostLikedDeck
 
-**Source:** [pages/analytics/index.tsx:L41](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

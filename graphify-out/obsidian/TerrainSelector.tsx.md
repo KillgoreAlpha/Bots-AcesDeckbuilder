@@ -11,8 +11,6 @@ tags:
 
 # TerrainSelector.tsx
 
-**Source:** [components/ui/TerrainSelector.tsx:L1](../../components/ui/TerrainSelector.tsx)
-
 ## Connections
 - [[ITerrainCard]] - `contains` [EXTRACTED]
 - [[ITerrainSelectorProps]] - `contains` [EXTRACTED]

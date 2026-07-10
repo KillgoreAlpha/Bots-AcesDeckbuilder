@@ -11,8 +11,6 @@ tags:
 
 # default.tsx
 
-**Source:** [components/layout/default.tsx:L1](../../components/layout/default.tsx)
-
 ## Connections
 - [[ILayoutProps]] - `imports` [EXTRACTED]
 - [[Layout()]] - `contains` [EXTRACTED]

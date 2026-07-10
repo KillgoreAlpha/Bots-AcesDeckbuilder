@@ -11,8 +11,6 @@ tags:
 
 # popular.ts
 
-**Source:** [pages/api/analytics/cards/popular.ts:L1](../../pages/api/analytics/cards/popular.ts)
-
 ## Connections
 - [[handler()_15]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

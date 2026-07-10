@@ -11,8 +11,6 @@ tags:
 
 # syncSupportUnitSlots()
 
-**Source:** [lib/supportUnitConstraints.ts:L116](../../lib/supportUnitConstraints.ts)
-
 ## Connections
 - [[DeckBuilderPage()]] - `calls` [EXTRACTED]
 - [[SUPPORT_UNIT_TYPES]] - `references` [EXTRACTED]

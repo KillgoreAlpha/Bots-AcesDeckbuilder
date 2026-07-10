@@ -11,10 +11,8 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/decks/index.ts:L5](../../pages/api/decks/index.ts)
-
 ## Connections
-- [[index.ts_15]] - `contains` [EXTRACTED]
+- [[index.ts_5]] - `contains` [EXTRACTED]
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/parseRequestBody

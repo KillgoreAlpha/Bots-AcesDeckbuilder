@@ -11,8 +11,6 @@ tags:
 
 # CommentProps
 
-**Source:** [components/social/Comment.tsx:L21](../../components/social/Comment.tsx)
-
 ## Connections
 - [[Comment.tsx]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # health.ts
 
-**Source:** [pages/api/health.ts:L1](../../pages/api/health.ts)
-
 ## Connections
 - [[handler()_41]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # IMAGE_BASE
 
-**Source:** [scripts/extractCardNames.js:L17](../../scripts/extractCardNames.js)
-
 ## Connections
 - [[extractCardNames.js]] - `contains` [EXTRACTED]
 

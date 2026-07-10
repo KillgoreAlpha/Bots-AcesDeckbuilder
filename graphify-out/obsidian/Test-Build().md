@@ -11,8 +11,6 @@ tags:
 
 # Test-Build()
 
-**Source:** [scripts/docker-test.ps1:L36](../../scripts/docker-test.ps1)
-
 ## Connections
 - [[Log-Error()]] - `calls` [EXTRACTED]
 - [[Log-Info()]] - `calls` [EXTRACTED]

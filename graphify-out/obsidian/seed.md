@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/palette.mjs"
+source_file: "package.json"
 type: "code"
-community: "Community None"
-location: "L501"
+community: "devDependencies"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/devDependencies
 ---
 
 # seed
 
-**Source:** [.claude/skills/impeccable/scripts/palette.mjs:L501](../../.claude/skills/impeccable/scripts/palette.mjs)
-
 ## Connections
-- [[palette.mjs]] - `contains` [EXTRACTED]
+- [[scripts_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/devDependencies

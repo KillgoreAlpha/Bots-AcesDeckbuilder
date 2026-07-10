@@ -11,8 +11,6 @@ tags:
 
 # ICardBase
 
-**Source:** [interfaces/app.interface.ts:L7](../../interfaces/app.interface.ts)
-
 ## Connections
 - [[IAttack]] - `inherits` [EXTRACTED]
 - [[IExtra]] - `inherits` [EXTRACTED]

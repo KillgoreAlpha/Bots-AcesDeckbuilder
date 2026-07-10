@@ -11,8 +11,6 @@ tags:
 
 # deck-listing.test.js
 
-**Source:** [__tests__/deck-listing.test.js:L1](../../__tests__/deck-listing.test.js)
-
 ## Connections
 - [[id.tsx_1]] - `imports_from` [EXTRACTED]
 - [[mockDeck]] - `contains` [EXTRACTED]

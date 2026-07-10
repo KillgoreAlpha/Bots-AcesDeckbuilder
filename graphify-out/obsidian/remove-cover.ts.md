@@ -11,8 +11,6 @@ tags:
 
 # remove-cover.ts
 
-**Source:** [pages/api/decks/remove-cover.ts:L1](../../pages/api/decks/remove-cover.ts)
-
 ## Connections
 - [[api.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_37]] - `contains` [EXTRACTED]

@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/core/tsconfig.json"
+source_file: "tsconfig.json"
 type: "code"
-community: "Community None"
-location: "L5"
+community: "compilerOptions"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/compilerOptions
 ---
 
 # lib
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/core/tsconfig.json:L5](../../.claude/vendor/understand-anything-plugin/packages/core/tsconfig.json)
-
 ## Connections
 - [[compilerOptions]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/compilerOptions

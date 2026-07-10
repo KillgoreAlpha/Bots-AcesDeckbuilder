@@ -11,8 +11,6 @@ tags:
 
 # signin.tsx
 
-**Source:** [pages/auth/signin.tsx:L1](../../pages/auth/signin.tsx)
-
 ## Connections
 - [[SignInPage()]] - `contains` [EXTRACTED]
 

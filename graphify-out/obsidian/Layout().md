@@ -11,8 +11,6 @@ tags:
 
 # Layout()
 
-**Source:** [components/layout/default.tsx:L10](../../components/layout/default.tsx)
-
 ## Connections
 - [[_app.tsx]] - `imports` [EXTRACTED]
 - [[default.tsx]] - `contains` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/account/update.ts:L9](../../pages/api/account/update.ts)
-
 ## Connections
 - [[parseRequestBody()]] - `calls` [EXTRACTED]
 - [[update.ts]] - `contains` [EXTRACTED]

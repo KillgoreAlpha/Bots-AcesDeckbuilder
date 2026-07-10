@@ -11,8 +11,6 @@ tags:
 
 # rows
 
-**Source:** [scripts/clearGenericAttackEffects.js:L20](../../scripts/clearGenericAttackEffects.js)
-
 ## Connections
 - [[clearGenericAttackEffects.js]] - `contains` [EXTRACTED]
 

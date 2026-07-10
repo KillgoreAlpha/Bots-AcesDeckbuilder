@@ -11,10 +11,8 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/admin/users/index.ts:L7](../../pages/api/admin/users/index.ts)
-
 ## Connections
-- [[index.ts_13]] - `contains` [EXTRACTED]
+- [[index.ts_3]] - `contains` [EXTRACTED]
 - [[requireAdmin()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/requireAdmin

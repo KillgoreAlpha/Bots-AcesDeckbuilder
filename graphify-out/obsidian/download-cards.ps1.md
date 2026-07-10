@@ -11,6 +11,4 @@ tags:
 
 # download-cards.ps1
 
-**Source:** [scripts/download-cards.ps1:L1](../../scripts/download-cards.ps1)
-
 #graphify/code #graphify/EXTRACTED #community/download-cardsps1

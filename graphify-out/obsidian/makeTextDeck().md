@@ -11,8 +11,6 @@ tags:
 
 # makeTextDeck()
 
-**Source:** [__tests__/export-utils.test.js:L293](../../__tests__/export-utils.test.js)
-
 ## Connections
 - [[export-utils.test.js]] - `contains` [EXTRACTED]
 

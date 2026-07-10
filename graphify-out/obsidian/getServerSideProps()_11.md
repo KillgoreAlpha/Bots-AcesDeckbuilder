@@ -11,8 +11,6 @@ tags:
 
 # getServerSideProps()
 
-**Source:** [pages/my-decks.tsx:L233](../../pages/my-decks.tsx)
-
 ## Connections
 - [[my-decks.tsx]] - `contains` [EXTRACTED]
 

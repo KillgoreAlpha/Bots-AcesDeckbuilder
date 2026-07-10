@@ -11,8 +11,6 @@ tags:
 
 # build-point-validation.test.js
 
-**Source:** [__tests__/build-point-validation.test.js:L1](../../__tests__/build-point-validation.test.js)
-
 ## Connections
 - [[clientDeckValidation.ts]] - `imports_from` [EXTRACTED]
 - [[deckValidation.ts]] - `imports_from` [EXTRACTED]

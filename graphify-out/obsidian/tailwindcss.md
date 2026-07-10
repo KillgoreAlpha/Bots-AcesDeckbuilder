@@ -1,19 +1,17 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/dashboard/package.json"
+source_file: "package.json"
 type: "code"
-community: "Community None"
-location: "L38"
+community: "devDependencies"
+location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/devDependencies
 ---
 
 # tailwindcss
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/dashboard/package.json:L38](../../.claude/vendor/understand-anything-plugin/packages/dashboard/package.json)
-
 ## Connections
-- [[devDependencies_2]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/devDependencies

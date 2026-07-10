@@ -11,8 +11,6 @@ tags:
 
 # [id].ts
 
-**Source:** [pages/api/decks/\[id\].ts:L1](../../pages/api/decks/[id].ts)
-
 ## Connections
 - [[api.ts]] - `imports_from` [EXTRACTED]
 - [[deck-delete-api.test.js]] - `imports_from` [EXTRACTED]

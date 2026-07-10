@@ -1,19 +1,19 @@
 ---
-source_file: ".claude/vendor/understand-anything-plugin/packages/core/package.json"
+source_file: "railway.json"
 type: "code"
-community: "Community None"
-location: "L30"
+community: "deploy"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/deploy
 ---
 
 # build
 
-**Source:** [.claude/vendor/understand-anything-plugin/packages/core/package.json:L30](../../.claude/vendor/understand-anything-plugin/packages/core/package.json)
-
 ## Connections
-- [[scripts_1]] - `contains` [EXTRACTED]
+- [[builder]] - `contains` [EXTRACTED]
+- [[dockerfilePath]] - `contains` [EXTRACTED]
+- [[railway.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/deploy

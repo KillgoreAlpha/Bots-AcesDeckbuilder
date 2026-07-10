@@ -11,6 +11,4 @@ tags:
 
 # tailwind.config.js
 
-**Source:** [tailwind.config.js:L1](../../tailwind.config.js)
-
 #graphify/code #graphify/EXTRACTED #community/tailwindconfigjs

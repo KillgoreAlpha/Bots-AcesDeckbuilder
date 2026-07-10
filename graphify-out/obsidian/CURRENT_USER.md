@@ -11,8 +11,6 @@ tags:
 
 # CURRENT_USER
 
-**Source:** [__tests__/account-update.test.js:L23](../../__tests__/account-update.test.js)
-
 ## Connections
 - [[account-update.test.js]] - `contains` [EXTRACTED]
 

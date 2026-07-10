@@ -11,8 +11,6 @@ tags:
 
 # forgot-password.ts
 
-**Source:** [pages/api/auth/forgot-password.ts:L1](../../pages/api/auth/forgot-password.ts)
-
 ## Connections
 - [[handler()_20]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

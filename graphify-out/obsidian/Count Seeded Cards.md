@@ -11,8 +11,6 @@ tags:
 
 # Count Seeded Cards
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L327](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Manual Operations]] - `contains` [EXTRACTED]
 

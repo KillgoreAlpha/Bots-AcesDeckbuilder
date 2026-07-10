@@ -11,8 +11,6 @@ tags:
 
 # DeckCardRow.tsx
 
-**Source:** [components/deck-builder/DeckCardRow.tsx:L1](../../components/deck-builder/DeckCardRow.tsx)
-
 ## Connections
 - [[BuildTab.tsx]] - `imports_from` [EXTRACTED]
 - [[CardTooltip.tsx]] - `imports_from` [EXTRACTED]

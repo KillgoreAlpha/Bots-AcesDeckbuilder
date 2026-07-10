@@ -11,8 +11,6 @@ tags:
 
 # Deck
 
-**Source:** [lib/compareUtils.ts:L16](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareUtils.ts]] - `contains` [EXTRACTED]
 

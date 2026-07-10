@@ -11,8 +11,6 @@ tags:
 
 # import.ts
 
-**Source:** [pages/api/decks/import.ts:L1](../../pages/api/decks/import.ts)
-
 ## Connections
 - [[ImportCardEntry]] - `contains` [EXTRACTED]
 - [[api.ts]] - `imports_from` [EXTRACTED]

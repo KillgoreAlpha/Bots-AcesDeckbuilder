@@ -11,8 +11,6 @@ tags:
 
 # ss()
 
-**Source:** [__tests__/client-deck-validation.test.js:L10](../../__tests__/client-deck-validation.test.js)
-
 ## Connections
 - [[client-deck-validation.test.js]] - `contains` [EXTRACTED]
 

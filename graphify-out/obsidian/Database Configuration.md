@@ -11,8 +11,6 @@ tags:
 
 # Database Configuration
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L93](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[Docker-Specific Controls]] - `contains` [EXTRACTED]
 - [[Environment Variables_1]] - `contains` [EXTRACTED]

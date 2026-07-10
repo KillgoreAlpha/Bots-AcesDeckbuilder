@@ -11,8 +11,6 @@ tags:
 
 # Environment Variables
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L156](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[Development (`docker-compose.dev.yml`)]] - `contains` [EXTRACTED]
 - [[Docker Build and Database Seeding Test - Complete]] - `contains` [EXTRACTED]

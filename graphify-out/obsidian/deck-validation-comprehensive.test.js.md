@@ -1,17 +1,15 @@
 ---
 source_file: "__tests__/deck-validation-comprehensive.test.js"
 type: "code"
-community: "deck-validation-comprehensive.test.js"
+community: "Community 37"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/deck-validation-comprehensivetestjs
+  - community/Community_37
 ---
 
 # deck-validation-comprehensive.test.js
-
-**Source:** [__tests__/deck-validation-comprehensive.test.js:L1](../../__tests__/deck-validation-comprehensive.test.js)
 
 ## Connections
 - [[calculateDeckBuildPoints()]] - `imports` [EXTRACTED]
@@ -29,4 +27,4 @@ tags:
 - [[validateSubSystemRequirements()_1]] - `imports` [EXTRACTED]
 - [[{   validateDeck,   validateSkillRanks,   canAddCardToDeck,   getCardBuildPoints,   generateWeaponsDeckAutoCards,   getGrantedSpecialAttacks,   calculateDeckBuildPoints,   countPilotDeckCards_3d854a0c]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/deck-validation-comprehensivetestjs
+#graphify/code #graphify/EXTRACTED #community/Community_37

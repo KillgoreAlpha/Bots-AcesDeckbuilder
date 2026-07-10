@@ -11,8 +11,6 @@ tags:
 
 # How to Use
 
-**Source:** [DOCKER_BUILD_TEST_COMPLETE.md:L122](../../DOCKER_BUILD_TEST_COMPLETE.md)
-
 ## Connections
 - [[Access Application]] - `contains` [EXTRACTED]
 - [[Docker Build and Database Seeding Test - Complete]] - `contains` [EXTRACTED]

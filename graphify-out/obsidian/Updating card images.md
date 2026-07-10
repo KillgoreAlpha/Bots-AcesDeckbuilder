@@ -11,8 +11,6 @@ tags:
 
 # Updating card images
 
-**Source:** [README.md:L116](../../README.md)
-
 ## Connections
 - [[Card Images]] - `contains` [EXTRACTED]
 

@@ -11,8 +11,6 @@ tags:
 
 # promote.ts
 
-**Source:** [pages/api/admin/users/\[id\]/promote.ts:L1](../../pages/api/admin/users/[id]/promote.ts)
-
 ## Connections
 - [[adminUtils.ts]] - `imports_from` [EXTRACTED]
 - [[handler()_12]] - `contains` [EXTRACTED]

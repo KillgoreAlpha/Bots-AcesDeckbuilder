@@ -11,8 +11,6 @@ tags:
 
 # redirect()
 
-**Source:** [pages/api/auth/\[...nextauth\].ts:L88](../../pages/api/auth/[...nextauth].ts)
-
 ## Connections
 - [[...nextauth.ts]] - `contains` [EXTRACTED]
 

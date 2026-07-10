@@ -11,10 +11,10 @@ members: 9
 
 ## Members
 - [[PRECONS_DIR]] - code - prisma/seed-precons.js
-- [[fs_6]] - code - prisma/seed-precons.js
+- [[fs_2]] - code - prisma/seed-precons.js
 - [[importDeck()]] - code - prisma/seed-precons.js
-- [[main()_26]] - code - prisma/seed-precons.js
-- [[path_16]] - code - prisma/seed-precons.js
+- [[main()_1]] - code - prisma/seed-precons.js
+- [[path_2]] - code - prisma/seed-precons.js
 - [[prisma_6]] - code - prisma/seed-precons.js
 - [[resolveCard()_1]] - code - prisma/seed-precons.js
 - [[seed-precons.js]] - code - prisma/seed-precons.js

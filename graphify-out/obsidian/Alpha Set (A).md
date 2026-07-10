@@ -11,8 +11,6 @@ tags:
 
 # Alpha Set (A###)
 
-**Source:** [CARD_IMAGES_SETUP.md:L32](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[🎲 Bots and Aces Card Numbering System]] - `contains` [EXTRACTED]
 

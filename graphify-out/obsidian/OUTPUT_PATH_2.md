@@ -11,8 +11,6 @@ tags:
 
 # OUTPUT_PATH
 
-**Source:** [scripts/extractCardText.js:L16](../../scripts/extractCardText.js)
-
 ## Connections
 - [[extractCardText.js]] - `contains` [EXTRACTED]
 

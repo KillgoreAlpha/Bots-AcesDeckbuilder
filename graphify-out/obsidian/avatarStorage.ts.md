@@ -11,8 +11,6 @@ tags:
 
 # avatarStorage.ts
 
-**Source:** [lib/avatarStorage.ts:L1](../../lib/avatarStorage.ts)
-
 ## Connections
 - [[AVATAR_EXTENSIONS]] - `contains` [EXTRACTED]
 - [[AVATAR_MIME_EXTENSIONS]] - `contains` [EXTRACTED]

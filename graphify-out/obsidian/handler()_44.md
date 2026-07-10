@@ -11,8 +11,6 @@ tags:
 
 # handler()
 
-**Source:** [pages/api/search/decks.ts:L4](../../pages/api/search/decks.ts)
-
 ## Connections
 - [[decks.ts]] - `contains` [EXTRACTED]
 

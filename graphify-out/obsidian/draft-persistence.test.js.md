@@ -11,8 +11,6 @@ tags:
 
 # draft-persistence.test.js
 
-**Source:** [__tests__/draft-persistence.test.js:L1](../../__tests__/draft-persistence.test.js)
-
 ## Connections
 - [[deck-builder.tsx]] - `imports_from` [EXTRACTED]
 - [[makeDraft()]] - `contains` [EXTRACTED]

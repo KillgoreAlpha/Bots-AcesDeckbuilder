@@ -11,8 +11,6 @@ tags:
 
 # migrateCardImages.js
 
-**Source:** [scripts/migrateCardImages.js:L1](../../scripts/migrateCardImages.js)
-
 ## Connections
 - [[BASE_URLS]] - `contains` [EXTRACTED]
 - [[DIRECTORIES]] - `contains` [EXTRACTED]
@@ -27,6 +25,6 @@ tags:
 - [[https_1]] - `contains` [EXTRACTED]
 - [[migrateCardImage()]] - `contains` [EXTRACTED]
 - [[migrateImages()]] - `indirect_call` [INFERRED]
-- [[path_26]] - `contains` [EXTRACTED]
+- [[path_12]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/migrateCardImagesjs

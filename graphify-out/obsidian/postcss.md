@@ -11,9 +11,7 @@ tags:
 
 # postcss
 
-**Source:** [package.json:L56](../../package.json)
-
 ## Connections
-- [[devDependencies_3]] - `contains` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/devDependencies

@@ -11,8 +11,6 @@ tags:
 
 # 🎲 Bots and Aces Card Numbering System
 
-**Source:** [CARD_IMAGES_SETUP.md:L28](../../CARD_IMAGES_SETUP.md)
-
 ## Connections
 - [[Alpha Set (A)]] - `contains` [EXTRACTED]
 - [[Beta Set (B)]] - `contains` [EXTRACTED]

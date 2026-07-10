@@ -11,8 +11,6 @@ tags:
 
 # getDeckRulesForFormat()
 
-**Source:** [lib/deckRules.ts:L123](../../lib/deckRules.ts)
-
 ## Connections
 - [[canAddCardToDeck()]] - `calls` [EXTRACTED]
 - [[deckRules.ts]] - `contains` [EXTRACTED]

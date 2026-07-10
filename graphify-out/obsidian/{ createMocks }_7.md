@@ -11,8 +11,6 @@ tags:
 
 # { createMocks }
 
-**Source:** [__tests__/api-endpoints.test.js:L59](../../__tests__/api-endpoints.test.js)
-
 ## Connections
 - [[api-endpoints.test.js]] - `contains` [EXTRACTED]
 

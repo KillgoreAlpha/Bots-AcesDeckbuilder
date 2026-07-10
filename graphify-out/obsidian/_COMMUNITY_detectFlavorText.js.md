@@ -17,10 +17,10 @@ members: 13
 - [[detectFlavorText.js]] - code - scripts/detectFlavorText.js
 - [[extractFlavorParagraphs()]] - code - scripts/detectFlavorText.js
 - [[extractTrailingFlavor()]] - code - scripts/detectFlavorText.js
-- [[fs_12]] - code - scripts/detectFlavorText.js
+- [[fs_8]] - code - scripts/detectFlavorText.js
 - [[hasRulesText()]] - code - scripts/detectFlavorText.js
 - [[mixedCount]] - code - scripts/detectFlavorText.js
-- [[path_22]] - code - scripts/detectFlavorText.js
+- [[path_8]] - code - scripts/detectFlavorText.js
 - [[pureCount]] - code - scripts/detectFlavorText.js
 - [[review_1]] - code - scripts/detectFlavorText.js
 

@@ -1,26 +1,18 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/hook-admin.mjs"
+source_file: "prisma/seed-precons.js"
 type: "code"
-community: "Community None"
-location: "L633"
+community: "seed-precons.js"
+location: "L96"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/seed-preconsjs
 ---
 
 # main()
 
-**Source:** [.claude/skills/impeccable/scripts/hook-admin.mjs:L633](../../.claude/skills/impeccable/scripts/hook-admin.mjs)
-
 ## Connections
-- [[ACTIONS]] - `references` [EXTRACTED]
-- [[addIgnoreFile()]] - `calls` [EXTRACTED]
-- [[addIgnoreRule()]] - `calls` [EXTRACTED]
-- [[addIgnoreValue()]] - `calls` [EXTRACTED]
-- [[hook-admin.mjs]] - `contains` [EXTRACTED]
-- [[reset()]] - `calls` [EXTRACTED]
-- [[setEnabled()]] - `calls` [EXTRACTED]
-- [[statusReport()]] - `calls` [EXTRACTED]
+- [[importDeck()]] - `calls` [EXTRACTED]
+- [[seed-precons.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/seed-preconsjs

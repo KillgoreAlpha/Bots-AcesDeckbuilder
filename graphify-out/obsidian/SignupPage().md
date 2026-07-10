@@ -11,8 +11,6 @@ tags:
 
 # SignupPage()
 
-**Source:** [pages/auth/signup.tsx:L15](../../pages/auth/signup.tsx)
-
 ## Connections
 - [[signup.tsx]] - `contains` [EXTRACTED]
 

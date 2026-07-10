@@ -11,14 +11,12 @@ tags:
 
 # seed-precons.js
 
-**Source:** [prisma/seed-precons.js:L1](../../prisma/seed-precons.js)
-
 ## Connections
 - [[PRECONS_DIR]] - `contains` [EXTRACTED]
-- [[fs_6]] - `contains` [EXTRACTED]
+- [[fs_2]] - `contains` [EXTRACTED]
 - [[importDeck()]] - `contains` [EXTRACTED]
-- [[main()_26]] - `contains` [EXTRACTED]
-- [[path_16]] - `contains` [EXTRACTED]
+- [[main()_1]] - `contains` [EXTRACTED]
+- [[path_2]] - `contains` [EXTRACTED]
 - [[prisma_6]] - `contains` [EXTRACTED]
 - [[resolveCard()_1]] - `contains` [EXTRACTED]
 - [[{ PrismaClient }_2]] - `contains` [EXTRACTED]

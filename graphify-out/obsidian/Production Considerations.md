@@ -11,8 +11,6 @@ tags:
 
 # Production Considerations
 
-**Source:** [DOCKER_DATABASE_SETUP.md:L349](../../DOCKER_DATABASE_SETUP.md)
-
 ## Connections
 - [[1. Database Seeding]] - `contains` [EXTRACTED]
 - [[2. Migration Strategy]] - `contains` [EXTRACTED]

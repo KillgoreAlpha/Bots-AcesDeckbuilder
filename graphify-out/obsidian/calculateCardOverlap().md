@@ -11,8 +11,6 @@ tags:
 
 # calculateCardOverlap()
 
-**Source:** [lib/compareUtils.ts:L53](../../lib/compareUtils.ts)
-
 ## Connections
 - [[compareDecks()]] - `calls` [EXTRACTED]
 - [[compareUtils.ts]] - `contains` [EXTRACTED]

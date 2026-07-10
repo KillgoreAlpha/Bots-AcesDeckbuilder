@@ -11,8 +11,6 @@ tags:
 
 # TrendingCardRow
 
-**Source:** [pages/analytics/index.tsx:L193](../../pages/analytics/index.tsx)
-
 ## Connections
 - [[index.tsx_3]] - `contains` [EXTRACTED]
 

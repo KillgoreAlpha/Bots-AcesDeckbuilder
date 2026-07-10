@@ -11,8 +11,6 @@ tags:
 
 # NextPageWithLayout
 
-**Source:** [interfaces/layout.interface.ts:L15](../../interfaces/layout.interface.ts)
-
 ## Connections
 - [[_app.tsx]] - `imports` [EXTRACTED]
 - [[deck-builder.tsx]] - `imports` [EXTRACTED]

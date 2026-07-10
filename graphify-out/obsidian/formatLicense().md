@@ -11,8 +11,6 @@ tags:
 
 # formatLicense()
 
-**Source:** [license-server/server.js:L54](../../license-server/server.js)
-
 ## Connections
 - [[daysRemaining()]] - `calls` [EXTRACTED]
 - [[server.js]] - `contains` [EXTRACTED]

@@ -1,24 +1,18 @@
 ---
-source_file: ".claude/skills/impeccable/scripts/hook-lib.mjs"
+source_file: "scripts/check-license.js"
 type: "code"
-community: "Community None"
-location: "L531"
+community: "check-license.js"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_None
+  - community/check-licensejs
 ---
 
 # readCache()
 
-**Source:** [.claude/skills/impeccable/scripts/hook-lib.mjs:L531](../../.claude/skills/impeccable/scripts/hook-lib.mjs)
-
 ## Connections
-- [[getCachePath()]] - `calls` [EXTRACTED]
-- [[hook-before-edit.mjs]] - `imports` [EXTRACTED]
-- [[hook-lib.mjs]] - `contains` [EXTRACTED]
-- [[main()_2]] - `calls` [EXTRACTED]
-- [[runHook()]] - `calls` [EXTRACTED]
-- [[safeReadJson()_1]] - `calls` [EXTRACTED]
+- [[check-license.js]] - `contains` [EXTRACTED]
+- [[main()_3]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_None
+#graphify/code #graphify/EXTRACTED #community/check-licensejs

@@ -11,8 +11,6 @@ tags:
 
 # jest.config.js
 
-**Source:** [jest.config.js:L1](../../jest.config.js)
-
 ## Connections
 - [[createJestConfig]] - `contains` [EXTRACTED]
 - [[customJestConfig]] - `contains` [EXTRACTED]

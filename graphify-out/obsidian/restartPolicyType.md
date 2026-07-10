@@ -11,8 +11,6 @@ tags:
 
 # restartPolicyType
 
-**Source:** [railway.json:L11](../../railway.json)
-
 ## Connections
 - [[deploy]] - `contains` [EXTRACTED]
 

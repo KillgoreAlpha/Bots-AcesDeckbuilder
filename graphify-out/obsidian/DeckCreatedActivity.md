@@ -11,8 +11,6 @@ tags:
 
 # DeckCreatedActivity
 
-**Source:** [pages/activity/index.tsx:L33](../../pages/activity/index.tsx)
-
 ## Connections
 - [[index.tsx]] - `contains` [EXTRACTED]
 

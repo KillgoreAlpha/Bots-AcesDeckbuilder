@@ -1,19 +1,17 @@
 ---
-source_file: "scripts/applyExtractedText.js"
+source_file: "scripts/detectFlavorText.js"
 type: "code"
-community: "applyExtractedText.js"
+community: "detectFlavorText.js"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/applyExtractedTextjs
+  - community/detectFlavorTextjs
 ---
 
 # fs
 
-**Source:** [scripts/applyExtractedText.js:L10](../../scripts/applyExtractedText.js)
-
 ## Connections
-- [[applyExtractedText.js]] - `contains` [EXTRACTED]
+- [[detectFlavorText.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/applyExtractedTextjs
+#graphify/code #graphify/EXTRACTED #community/detectFlavorTextjs

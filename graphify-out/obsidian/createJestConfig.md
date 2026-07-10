@@ -11,8 +11,6 @@ tags:
 
 # createJestConfig
 
-**Source:** [jest.config.js:L3](../../jest.config.js)
-
 ## Connections
 - [[jest.config.js]] - `contains` [EXTRACTED]
 

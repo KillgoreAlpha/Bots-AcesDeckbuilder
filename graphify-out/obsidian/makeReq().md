@@ -11,8 +11,6 @@ tags:
 
 # makeReq()
 
-**Source:** [__tests__/deck-export-api.test.js:L31](../../__tests__/deck-export-api.test.js)
-
 ## Connections
 - [[deck-export-api.test.js]] - `contains` [EXTRACTED]
 

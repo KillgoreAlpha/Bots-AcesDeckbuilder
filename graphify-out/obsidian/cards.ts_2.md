@@ -11,8 +11,6 @@ tags:
 
 # cards.ts
 
-**Source:** [pages/api/search/cards.ts:L1](../../pages/api/search/cards.ts)
-
 ## Connections
 - [[handler()_43]] - `contains` [EXTRACTED]
 - [[prisma.ts]] - `imports_from` [EXTRACTED]

@@ -11,8 +11,6 @@ tags:
 
 # { getCardBuildPoints }
 
-**Source:** [__tests__/build-point-validation.test.js:L1](../../__tests__/build-point-validation.test.js)
-
 ## Connections
 - [[build-point-validation.test.js]] - `contains` [EXTRACTED]
 

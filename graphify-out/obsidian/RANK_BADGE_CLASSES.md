@@ -11,8 +11,6 @@ tags:
 
 # RANK_BADGE_CLASSES
 
-**Source:** [components/deck-builder/DeckCardRow.tsx:L8](../../components/deck-builder/DeckCardRow.tsx)
-
 ## Connections
 - [[DeckCardRow.tsx]] - `contains` [EXTRACTED]
 

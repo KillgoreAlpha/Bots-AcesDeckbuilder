@@ -11,8 +11,6 @@ tags:
 
 # { getToken }
 
-**Source:** [__tests__/profile-photo.test.js:L23](../../__tests__/profile-photo.test.js)
-
 ## Connections
 - [[profile-photo.test.js]] - `contains` [EXTRACTED]
 
