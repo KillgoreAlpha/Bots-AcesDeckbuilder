@@ -1,3 +1,0 @@
-# Zettel
-
-links [[Welcome]] #zettelkasten
