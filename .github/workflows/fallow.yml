@@ -1,0 +1,28 @@
+name: Fallow
+
+# Codebase intelligence for a target repo's first-party TS/JS (fallow-rs/fallow).
+# Pair with a target .fallowrc.json whose ignorePatterns exclude build output,
+# generated code, static assets, and any vendored trees.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  fallow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fallow-rs/fallow@v3
+        with:
+          command: audit
+          config: .fallowrc.json
+          comment: true
+          review-comments: true
