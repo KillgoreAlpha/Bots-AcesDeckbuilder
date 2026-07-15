@@ -20,6 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: fallow auto-scopes PR runs to the diff vs the PR
+          # base SHA, which a default shallow (depth-1) clone doesn't
+          # contain — the audit dies with "could not determine changed
+          # files for base ref" before analyzing anything.
+          fetch-depth: 0
       - uses: fallow-rs/fallow@v3
         with:
           command: audit
