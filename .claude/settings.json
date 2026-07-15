@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -d .git ] || exit 0; [ -f wiki-vault/.vault-meta/auto-commit.disabled ] && exit 0; if [ -x \"${CLAUDE_PROJECT_DIR}/.claude/vendor/claude-obsidian/scripts/wiki-lock.sh\" ]; then LOCK_LIST=$(WIKI_LOCK_VAULT=\"${CLAUDE_PROJECT_DIR}/wiki-vault\" bash \"${CLAUDE_PROJECT_DIR}/.claude/vendor/claude-obsidian/scripts/wiki-lock.sh\" list 2>/dev/null); LOCK_RC=$?; if [ \"$LOCK_RC\" != \"0\" ]; then mkdir -p wiki-vault/.vault-meta 2>/dev/null; printf '%s wiki-lock list failed rc=%s; deferred auto-commit\\n' \"$(date '+%Y-%m-%dT%H:%M:%SZ')\" \"$LOCK_RC\" >> wiki-vault/.vault-meta/hook.log 2>/dev/null; exit 0; fi; if [ -n \"$LOCK_LIST\" ]; then exit 0; fi; fi; git add -- wiki-vault/wiki/ wiki-vault/.raw/ wiki-vault/.vault-meta/ 2>/dev/null && (git diff --cached --quiet -- wiki-vault/wiki/ wiki-vault/.raw/ wiki-vault/.vault-meta/ || git commit -m \"wiki: auto-commit $(date '+%Y-%m-%d %H:%M')\" -- wiki-vault/wiki/ wiki-vault/.raw/ wiki-vault/.vault-meta/ 2>/dev/null) || true"
+          }
+        ]
+      }
+    ]
+  }
+}

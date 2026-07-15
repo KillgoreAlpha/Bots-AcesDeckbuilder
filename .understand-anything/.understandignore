@@ -1,0 +1,64 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+#
+# Derived from the hub's docs/agents/scope-spec.md (2026-07-15 rescope):
+# understand-anything covers first-party code (executable-language rule:
+# *.ts/tsx/js/jsx/mjs/py/sh/ps1) plus the repo's root README.md — the one
+# documented delta vs graphify's scope. Change the spec first, then this file.
+
+# --- Not first-party code / generated / knowledge systems ---
+.claude/
+CLAUDE.md
+wiki-vault/
+graphify-out/
+.graphifyignore
+.understand-anything/
+.impeccable/
+AGENTS.md
+
+# --- Build output / deps / env (from .gitignore) ---
+/node_modules
+/.pnp
+.pnp.js
+/coverage
+/.next/
+/out/
+/build
+.swc
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.env.development
+.env.production
+.env.test
+*.pem
+k8s/secrets.yaml
+public/card-images/
+card-photos/
+*.tar.gz
+roo/
+data/
+precons/
+sample-data/
+.leann/
+
+# --- The executable-language rule: prose, data-configs, styles, assets ---
+*.md
+*.json
+*.yaml
+*.yml
+*.toml
+*.lock
+*.prisma
+*.xlsx
+*.csv
+*.html
+*.css
+*.svg
+*.png
+*.txt
+
+# --- The documented delta: keep the root README as an orientation anchor ---
+!README.md

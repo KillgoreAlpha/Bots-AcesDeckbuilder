@@ -1,3 +1,8 @@
+# Derived from the hub's docs/agents/scope-spec.md — the graph covers only
+# first-party code (executable-language rule): *.ts/tsx/js/jsx/mjs/py/sh/ps1.
+# Change the spec first, then this file.
+
+# Build output / dependencies / generated
 node_modules/
 .next/
 out/
@@ -6,3 +11,23 @@ build/
 coverage/
 public/
 prisma/generated/
+
+# Knowledge vault (own knowledge system, not project source)
+/wiki-vault/
+
+# Prose, data-configs, styles, and assets are not code (root *.md guides,
+# .eslintrc.json, schema.prisma, xlsx data files all drop out here).
+*.md
+*.json
+*.yaml
+*.yml
+*.toml
+*.lock
+*.prisma
+*.xlsx
+*.csv
+*.html
+*.css
+*.svg
+*.png
+*.txt
